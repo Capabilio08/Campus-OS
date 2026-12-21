@@ -22,7 +22,7 @@ export default function Home() {
           <div className="hero-copy">
             <h1 id="hero-title">Enter it once. The whole college knows.</h1>
             <p className="lede">
-              Capabilio CapOS, the Campus Operating System, runs your college from a single record. Every office works from the same
+              Campus OS runs your college from a single record. Every office works from the same
               information, so nothing is typed twice and nothing waits on a phone call.
             </p>
             <div className="actions">
@@ -68,7 +68,7 @@ export default function Home() {
           <aside className="measure">
             <h3>Measure it before you decide</h3>
             <p>
-              Choose the five tasks your staff repeat most. We time them on ECAP and on Capabilio,
+              Choose the five tasks your staff repeat most. We time them on ECAP and on Campus OS,
               together with your team, and you see the difference in your own numbers.
             </p>
           </aside>
@@ -85,9 +85,9 @@ export default function Home() {
       </main>
 
       <footer className="foot">
-        <span>Capabilio CapOS</span>
+        <span>Campus OS</span>
         <span>
-          ECAP is a name used by its respective owner. Capabilio is not affiliated with or endorsed
+          ECAP is a name used by its respective owner. Campus OS is not affiliated with or endorsed
           by it.
         </span>
       </footer>

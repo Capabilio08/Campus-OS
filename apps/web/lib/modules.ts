@@ -54,7 +54,7 @@ export const MODULES: readonly ErpModule[] = [
     summary: 'Course, program and specific outcomes, measured.',
     scope: ['CO-PO-PSO mapping', 'Attainment calculation', 'Curriculum mapping'] },
   { id: 'reports', name: 'University and accreditation reports', area: 'Academics', status: 'live', href: '/app/reports',
-    summary: 'The yearly reports a college files with its university and with NAAC, prepared from the records CapOS already holds.',
+    summary: 'The yearly reports a college files with its university and with NAAC, prepared from the records Campus OS already holds.',
     scope: ['Annual report to the affiliating university', 'Affiliation return: faculty, library, laboratories, building', 'NAAC AQAR by criterion', 'Deadline calendar, review and approval, frozen copy of what was filed'] },
   { id: 'lms', name: 'Learning management', area: 'Academics', status: 'planned', href: planned('lms'),
     summary: 'Course content, assignments and quizzes.',

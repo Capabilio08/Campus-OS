@@ -22,9 +22,9 @@ const logo = Source_Serif_4({ subsets: ['latin'], weight: ['700', '800'], variab
 const THEME_BOOT = `try{var h=document.documentElement;if(h.dataset.theme==='system'){h.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}}catch(e){}`;
 
 export const metadata: Metadata = {
-  title: 'Capabilio CapOS: the Campus Operating System',
+  title: 'Campus OS',
   description:
-    'CapOS, the Campus Operating System, runs every office from a single record, so nothing is typed twice. See how to move from ECAP one office at a time.',
+    'Campus OS runs every office from a single record, so nothing is typed twice. See how to move from ECAP one office at a time.',
 };
 
 const pick = <T extends string>(v: unknown, allowed: readonly T[], fallback: T): T => (allowed.includes(v as T) ? (v as T) : fallback);

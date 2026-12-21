@@ -9,7 +9,7 @@ type Source = (tx: Tx, c: Ctx) => Promise<AutoValue>;
 const table = (columns: [string, string][], rows: Record<string, string | number>[]): TableValue => ({ columns: columns.map(([key, label]) => ({ key, label })), rows });
 const num = async (tx: Tx, sql: string, p: unknown[] = []) => Number((await tx.query<{ n: number }>(sql, p)).rows[0]!.n);
 
-/** Everything CapOS can fill in on its own. Each source reads the live records for the report's year. */
+/** Everything Campus OS can fill in on its own. Each source reads the live records for the report's year. */
 export const SOURCES: Record<string, Source> = {
   'college.name': async (tx, c) => (await tx.query<{ name: string }>('select name from platform.colleges where id = $1', [c.collegeId])).rows[0]?.name ?? '',
   'programs.list': async (tx) => {

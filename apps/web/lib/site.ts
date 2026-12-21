@@ -3,7 +3,7 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '';
 
 export function requestHref(): string {
   if (!CONTACT_EMAIL) return '#contact';
-  const subject = encodeURIComponent('Capabilio CapOS pilot');
+  const subject = encodeURIComponent('Campus OS pilot');
   return `mailto:${CONTACT_EMAIL}?subject=${subject}`;
 }
 
@@ -91,7 +91,7 @@ export const SWITCH_STEPS = [
   },
   {
     title: 'Start with the office that feels it most',
-    text: 'Pick one area, such as fees or attendance, and run it on Capabilio while everything else stays as it is.',
+    text: 'Pick one area, such as fees or attendance, and run it on Campus OS while everything else stays as it is.',
   },
   {
     title: 'Switch office by office',

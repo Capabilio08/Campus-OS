@@ -65,7 +65,7 @@ export default async function MembersPage({ searchParams }: { searchParams: Prom
         <>
           <section className="pp-invite-card" id="add" aria-labelledby="inv-h">
             <h2 id="inv-h"><UserPlus size={20} aria-hidden="true" /> Add a person</h2>
-            <p className="gmeta" style={{ margin: '0 0 1rem', maxWidth: '70ch' }}>Teachers, office staff, drivers, cleaners, guards: anyone who works at the college. A name and a mobile number is enough. Add an email only for people who will sign in to CapOS, and they get a login invite. As you type the name, anyone already here is shown so nobody is added twice.</p>
+            <p className="gmeta" style={{ margin: '0 0 1rem', maxWidth: '70ch' }}>Teachers, office staff, drivers, cleaners, guards: anyone who works at the college. A name and a mobile number is enough. Add an email only for people who will sign in to Campus OS, and they get a login invite. As you type the name, anyone already here is shown so nobody is added twice.</p>
             <AddPersonForm action={addPersonAction} roles={(roles?.data ?? []).map((r) => ({ code: r.code, name: r.name }))} departments={depts?.data ?? []} college={college.collegeId} initialRole={f.role} />
           </section>
 

@@ -12,7 +12,7 @@ interface Detail {
   profile: { headline: string | null; bio: string | null; expertise: string[]; qualifications: string | null; officeRoom: string | null; officeHours: string | null; updatedAt: string } | null;
 }
 const str = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
-const LOGIN: Record<string, string> = { linked: 'Signs in to CapOS', by_email: 'Has an email. Invite sent, or ready to send', none: 'No login. Recorded with a mobile number only' };
+const LOGIN: Record<string, string> = { linked: 'Signs in to Campus OS', by_email: 'Has an email. Invite sent, or ready to send', none: 'No login. Recorded with a mobile number only' };
 
 async function call(f: FormData, path: string, method: string, body?: unknown): Promise<void> {
   const id = str(f, 'id'); const r = await api<{ invited?: boolean; inviteNote?: string | null }>(`/v1/members/people/${id}${path}`, { method, collegeId: str(f, 'college'), body });
@@ -66,7 +66,7 @@ export default async function Person({ params, searchParams }: { params: Promise
 
         <section className="ex-card" aria-labelledby="acc-h"><h2 id="acc-h"><KeyRound size={18} aria-hidden="true" /> Login and access</h2>
           <p className="pv-line"><b>Login:</b> {LOGIN[d.loginState]}</p>
-          <p className="pv-line"><b>Access to CapOS:</b> {d.access === 'active' ? 'On' : d.access === 'suspended' ? 'Suspended' : 'Partly suspended'}</p>
+          <p className="pv-line"><b>Access to Campus OS:</b> {d.access === 'active' ? 'On' : d.access === 'suspended' ? 'Suspended' : 'Partly suspended'}</p>
           {d.loginState !== 'linked' && (
             <form action={sendLogin} className="ex-row">{hid}<label className="grow">{d.email ? 'Send the invite again to' : 'Email to send a login invite to'}<input name="email" type="email" required defaultValue={d.email ?? ''} /></label><button className="btn small" type="submit">Send login invite</button></form>)}
           <form action={setAccess} className="ex-actions">{hid}<input type="hidden" name="status" value={d.access === 'active' ? 'suspended' : 'active'} />

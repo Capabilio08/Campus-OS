@@ -23,7 +23,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   return (
     <div className="page wide-page rp">
       <div className="page-head"><div><h1>University and accreditation reports</h1>
-        <p className="page-lede">What the college has to file, when it is due, and how far each report has come. CapOS fills in everything it already knows. People type in the rest.</p></div>
+        <p className="page-lede">What the college has to file, when it is due, and how far each report has come. Campus OS fills in everything it already knows. People type in the rest.</p></div>
         <div className="page-actions"><Link className="btn small ghost" href="/app/reports/filings">All filings</Link></div></div>
       <Flash ok={f.ok} error={f.error} />
       {next && (() => { const d = daysUntil(next.dueOn); return (

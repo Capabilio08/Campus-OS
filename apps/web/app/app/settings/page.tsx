@@ -45,7 +45,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <section className="gcard" style={hue('#8a6cff')} aria-label="Who sees your contact details"><div className="stack"><h3 className="gt">Who sees your contact details</h3>
             <PrivacyForm initial={prefs.data} contact={{ email, phone: null }} /></div></section>
           <section className="gcard" style={hue('#f5a524')} aria-label="Your data"><div className="stack"><h3 className="gt">Your data</h3>
-            <p className="gmeta" style={{ margin: 0 }}>Download a copy of what Capabilio holds about you: your profile, publications and settings. Attendance, marks and other college records belong to the college and are not included.</p>
+            <p className="gmeta" style={{ margin: 0 }}>Download a copy of what Campus OS holds about you: your profile, publications and settings. Attendance, marks and other college records belong to the college and are not included.</p>
             <a className="btn small" href="/app/settings/export" download>Download my data</a>
             <p className="gmeta" style={{ margin: 0 }}>Your profile is yours to edit any time from <Link className="link" href="/app/me">My profile</Link>.</p></div></section>
         </div>

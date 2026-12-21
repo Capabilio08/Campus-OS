@@ -73,7 +73,7 @@ export default async function ReportPage({ params, searchParams }: { params: Pro
             <div className="rp-fields">{s.fields.map((fld) => <ReportValue key={fld.key} field={fld} auto={fld.auto ? d.auto[fld.auto] : undefined} value={d.entries[fld.key]} editable={editable} />)}</div>
           </section>
         ))}
-        {editable && <div className="rp-bar"><span><Sparkles size={15} aria-hidden="true" /> Fields marked “from CapOS” update by themselves until the report is filed.</span>
+        {editable && <div className="rp-bar"><span><Sparkles size={15} aria-hidden="true" /> Fields marked “from Campus OS” update by themselves until the report is filed.</span>
           <button className="btn small ghost" name="intent" value="save" type="submit">Save draft</button><button className="btn small" name="intent" value="send" type="submit">Save and send for review</button></div>}
       </form>
 

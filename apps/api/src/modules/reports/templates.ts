@@ -1,4 +1,4 @@
-// The formats colleges must file. Each field is either worked out from CapOS data ("auto") or typed in by a person.
+// The formats colleges must file. Each field is either worked out from Campus OS data ("auto") or typed in by a person.
 // Sources: Kakatiya University "Annual Report, Proforma for Affiliated Colleges" (20 items, due 31 December);
 // JNTUH University Academic Audit Cell (online upload of faculty, staff, library, laboratories and building details);
 // NAAC AQAR (seven criteria, filed every year). Confirm each format against the university's current circular before filing.
@@ -46,14 +46,14 @@ const KU: Template = {
     ] },
     { id: 'staff', title: 'Staff and research', fields: [
       a('staff.teaching', '15. Staff on rolls: teaching', 'staff.teaching'), a('staff.non_teaching', 'Staff on rolls: non-teaching', 'staff.non_teaching'), a('staff.by_department', 'Staff by department', 'staff.by_department'),
-      tbl('staff.gender', 'Staff by cadre and gender', [{ key: 'cadre', label: 'Cadre' }, { key: 'male', label: 'Male' }, { key: 'female', label: 'Female' }], 'CapOS does not record staff gender yet, so type this in.'),
+      tbl('staff.gender', 'Staff by cadre and gender', [{ key: 'cadre', label: 'Cadre' }, { key: 'male', label: 'Male' }, { key: 'female', label: 'Female' }], 'Campus OS does not record staff gender yet, so type this in.'),
       a('research.list', '16. Research and publications during the year', 'publications.list'),
       tbl('research.scholars', 'Staff engaged in research work', [{ key: 'name', label: 'Name' }, { key: 'subject', label: 'Subject' }, { key: 'topic', label: 'Topic of research' }]),
     ] },
     { id: 'students', title: 'Students and results', fields: [
       a('students.gender', '17. Students enrolled, by course and gender', 'students.by_program'),
       a('results.list', '18. Results of the final examinations', 'results.by_program'),
-      tbl('results.divisions', 'Pass divisions (I with distinction, I, II, pass)', [{ key: 'course', label: 'Course' }, { key: 'dist', label: 'I with distinction' }, { key: 'first', label: 'I division' }, { key: 'second', label: 'II division' }, { key: 'pass', label: 'Pass' }], 'CapOS stores SGPA and pass or fail, not divisions.'),
+      tbl('results.divisions', 'Pass divisions (I with distinction, I, II, pass)', [{ key: 'course', label: 'Course' }, { key: 'dist', label: 'I with distinction' }, { key: 'first', label: 'I division' }, { key: 'second', label: 'II division' }, { key: 'pass', label: 'Pass' }], 'Campus OS stores SGPA and pass or fail, not divisions.'),
       a('placement.summary', 'Placements during the year', 'placement.summary'),
     ] },
     { id: 'closing', title: 'Events and remarks', fields: [long('events', '19. Significant events of the year'), long('other', '20. Any other important information')] },
@@ -78,7 +78,7 @@ const AFFILIATION: Template = {
 const CRITERIA = ['Curricular aspects', 'Teaching-learning and evaluation', 'Research, innovations and extension', 'Infrastructure and learning resources', 'Student support and progression', 'Governance, leadership and management', 'Institutional values and best practices'];
 const NAAC: Template = {
   code: 'naac-aqar', name: 'Annual Quality Assurance Report (AQAR)', authority: 'NAAC, through the college IQAC', frequency: 'yearly',
-  summary: 'The yearly self-report that keeps an accredited college’s status current. One page per criterion, with the figures CapOS already holds filled in.',
+  summary: 'The yearly self-report that keeps an accredited college’s status current. One page per criterion, with the figures Campus OS already holds filled in.',
   due: { month: 12, day: 31, note: 'NAAC guidance asks for the previous year’s AQAR before 31 December.' },
   verified: false, sourceNote: 'Criterion-level outline only. NAAC changes the metric list between cycles, so copy the current metric numbers from the template on the NAAC site.',
   sections: [
