@@ -1,0 +1,11 @@
+{
+  "name": "capabilio-erp",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "test": "pnpm -r test",
+    "dev:web": "pnpm --filter @erp/web dev",
+    "dev:api": "pnpm --filter @erp/api dev",
+    "dev:mobile": "pnpm --filter @erp/mobile start"
+  }
+}

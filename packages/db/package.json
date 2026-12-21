@@ -1,0 +1,13 @@
+{
+  "name": "@erp/db",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
