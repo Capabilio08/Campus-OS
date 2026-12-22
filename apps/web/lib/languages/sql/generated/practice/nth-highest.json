@@ -1,0 +1,1007 @@
+[
+  {
+    "kind": "sql",
+    "title": "Top scorers in each class",
+    "statement": "The table exam_scores has one row per student. Return class_name, student_name and marks for the students with the highest marks in their own class. If two students tie for the top, return both. Sort by class_name, then student_name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "A",
+              78
+            ],
+            [
+              2,
+              "Bilal",
+              "A",
+              91
+            ],
+            [
+              3,
+              "Chitra",
+              "A",
+              85
+            ],
+            [
+              4,
+              "Deepak",
+              "B",
+              67
+            ],
+            [
+              5,
+              "Esha",
+              "B",
+              88
+            ],
+            [
+              6,
+              "Farhan",
+              "B",
+              88
+            ],
+            [
+              7,
+              "Geeta",
+              "C",
+              72
+            ],
+            [
+              8,
+              "Harsh",
+              "C",
+              60
+            ],
+            [
+              9,
+              "Imran",
+              "D",
+              55
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              "Kavya",
+              "X",
+              90
+            ],
+            [
+              12,
+              "Lalit",
+              "X",
+              90
+            ],
+            [
+              13,
+              "Manoj",
+              "X",
+              90
+            ],
+            [
+              14,
+              "Neha",
+              "Y",
+              45
+            ],
+            [
+              15,
+              "Om",
+              "Y",
+              80
+            ],
+            [
+              16,
+              "Pooja",
+              "Z",
+              70
+            ],
+            [
+              17,
+              "Qasim",
+              "Z",
+              70
+            ],
+            [
+              18,
+              "Ravi",
+              "Z",
+              65
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              21,
+              "Sita",
+              "P",
+              55
+            ],
+            [
+              22,
+              "Tarun",
+              "P",
+              95
+            ],
+            [
+              23,
+              "Uma",
+              "Q",
+              95
+            ],
+            [
+              24,
+              "Vijay",
+              "Q",
+              94
+            ],
+            [
+              25,
+              "Wasim",
+              "Q",
+              60
+            ],
+            [
+              26,
+              "Yash",
+              "R",
+              100
+            ],
+            [
+              27,
+              "Zoya",
+              "R",
+              99
+            ],
+            [
+              28,
+              "Anil",
+              "R",
+              100
+            ],
+            [
+              29,
+              "Binu",
+              "S",
+              40
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT class_name, student_name, marks\nFROM (\n  SELECT class_name, student_name, marks,\n         RANK() OVER (PARTITION BY class_name ORDER BY marks DESC) AS rk\n  FROM exam_scores\n) AS t\nWHERE rk = 1\nORDER BY class_name, student_name;",
+    "probes": [],
+    "starter": "-- Table: exam_scores(student_id, student_name, class_name, marks)\nSELECT class_name, student_name, marks\nFROM (\n  -- rank students inside each class here\n) AS t\n",
+    "commonMistakes": [
+      "SELECT class_name, student_name, MAX(marks) AS marks FROM exam_scores GROUP BY class_name ORDER BY class_name, student_name;  -- GROUP BY keeps only one row per class, so tied toppers are lost. Some databases reject this query, and the name may be wrong.",
+      "SELECT class_name, student_name, marks FROM (SELECT class_name, student_name, marks, ROW_NUMBER() OVER (PARTITION BY class_name ORDER BY marks DESC) AS rk FROM exam_scores) AS t WHERE rk = 1 ORDER BY class_name, student_name;  -- ROW_NUMBER gives tied students different numbers, so only one of them stays.",
+      "SELECT class_name, student_name, marks FROM exam_scores WHERE marks = (SELECT MAX(marks) FROM exam_scores) ORDER BY class_name, student_name;  -- This finds the top marks of the whole table, not of each class.",
+      "SELECT class_name, student_name, marks FROM (SELECT class_name, student_name, marks, RANK() OVER (PARTITION BY class_name ORDER BY marks) AS rk FROM exam_scores) AS t WHERE rk = 1 ORDER BY class_name, student_name;  -- Sorting without DESC ranks the lowest marks first, so this returns the lowest scorers."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Top scorer in each class, with ties",
+    "statement": "Each student has marks in several subjects. A score can be NULL (not recorded). For each class, find the student or students with the highest total score. Ignore NULL scores when adding. Skip students whose total is NULL. Keep all tied students. Return class_name, name, total_score. Sort by class_name, then name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "A"
+            ],
+            [
+              2,
+              "Bala",
+              "A"
+            ],
+            [
+              3,
+              "Chitra",
+              "B"
+            ],
+            [
+              4,
+              "Dev",
+              "B"
+            ],
+            [
+              5,
+              "Esha",
+              "B"
+            ]
+          ]
+        },
+        {
+          "name": "marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Math",
+              80
+            ],
+            [
+              1,
+              "Science",
+              70
+            ],
+            [
+              2,
+              "Math",
+              90
+            ],
+            [
+              2,
+              "Science",
+              60
+            ],
+            [
+              3,
+              "Math",
+              85
+            ],
+            [
+              3,
+              "Science",
+              null
+            ],
+            [
+              4,
+              "Math",
+              60
+            ],
+            [
+              4,
+              "Science",
+              20
+            ],
+            [
+              5,
+              "Math",
+              80
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "A"
+            ],
+            [
+              2,
+              "Hari",
+              "A"
+            ],
+            [
+              3,
+              "Irfan",
+              "B"
+            ],
+            [
+              4,
+              "Jaya",
+              "C"
+            ],
+            [
+              5,
+              "Kiran",
+              "C"
+            ],
+            [
+              6,
+              "Lata",
+              "C"
+            ]
+          ]
+        },
+        {
+          "name": "marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Math",
+              40
+            ],
+            [
+              1,
+              "Science",
+              50
+            ],
+            [
+              2,
+              "Math",
+              95
+            ],
+            [
+              3,
+              "Math",
+              null
+            ],
+            [
+              4,
+              "Math",
+              70
+            ],
+            [
+              4,
+              "Science",
+              30
+            ],
+            [
+              5,
+              "Math",
+              60
+            ],
+            [
+              5,
+              "Science",
+              40
+            ],
+            [
+              6,
+              "Math",
+              50
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Mona",
+              "A"
+            ],
+            [
+              2,
+              "Nitin",
+              "B"
+            ],
+            [
+              3,
+              "Om",
+              "B"
+            ],
+            [
+              4,
+              "Pooja",
+              "B"
+            ],
+            [
+              5,
+              "Ravi",
+              "C"
+            ]
+          ]
+        },
+        {
+          "name": "marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Math",
+              55
+            ],
+            [
+              1,
+              "Science",
+              45
+            ],
+            [
+              2,
+              "Math",
+              70
+            ],
+            [
+              3,
+              "Math",
+              70
+            ],
+            [
+              4,
+              "Math",
+              70
+            ],
+            [
+              5,
+              "Math",
+              90
+            ],
+            [
+              5,
+              "Science",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH t AS (SELECT s.class_name, s.name, SUM(m.score) AS total_score FROM students s JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.class_name, s.name HAVING SUM(m.score) IS NOT NULL), r AS (SELECT class_name, name, total_score, DENSE_RANK() OVER (PARTITION BY class_name ORDER BY total_score DESC) AS rnk FROM t) SELECT class_name, name, total_score FROM r WHERE rnk = 1 ORDER BY class_name, name;",
+    "probes": [],
+    "starter": "-- students(student_id, name, class_name)\n-- marks(student_id, subject, score)\nWITH t AS (\n  SELECT s.class_name, s.name, SUM(m.score) AS total_score\n  FROM students s\n  -- finish the query",
+    "commonMistakes": [
+      "WITH t AS (SELECT s.class_name, s.name, SUM(m.score) AS total_score FROM students s JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.class_name, s.name HAVING SUM(m.score) IS NOT NULL), r AS (SELECT class_name, name, total_score, ROW_NUMBER() OVER (PARTITION BY class_name ORDER BY total_score DESC, name) AS rnk FROM t) SELECT class_name, name, total_score FROM r WHERE rnk = 1 ORDER BY class_name, name;",
+      "WITH t AS (SELECT s.class_name, s.name, SUM(m.score) AS total_score FROM students s JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.class_name, s.name HAVING SUM(m.score) IS NOT NULL) SELECT class_name, name, MAX(total_score) AS total_score FROM t GROUP BY class_name ORDER BY class_name, name;",
+      "WITH r AS (SELECT s.class_name, s.name, m.score AS total_score, DENSE_RANK() OVER (PARTITION BY s.class_name ORDER BY m.score DESC) AS rnk FROM students s JOIN marks m ON m.student_id = s.student_id WHERE m.score IS NOT NULL) SELECT class_name, name, total_score FROM r WHERE rnk = 1 ORDER BY class_name, name;",
+      "WITH t AS (SELECT s.class_name, s.name, SUM(m.score) AS total_score FROM students s JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.class_name, s.name), r AS (SELECT class_name, name, total_score, DENSE_RANK() OVER (PARTITION BY class_name ORDER BY total_score DESC) AS rnk FROM t) SELECT class_name, name, total_score FROM r WHERE rnk = 1 ORDER BY class_name, name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Second highest marks in each subject",
+    "statement": "Tables: students (student_id, name, city) and scores (student_id, subject, marks). Marks can be NULL if the student was absent. For each subject, find the students whose marks equal the second highest distinct mark in that subject. Ignore NULL marks. Return subject, name, marks. Sort by subject, then name. Skip subjects with fewer than two distinct marks.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Lucknow"
+            ],
+            [
+              3,
+              "Chitra",
+              "Madurai"
+            ],
+            [
+              4,
+              "Dev",
+              "Nagpur"
+            ],
+            [
+              5,
+              "Esha",
+              "Patna"
+            ],
+            [
+              6,
+              "Farhan",
+              "Indore"
+            ],
+            [
+              7,
+              "Gita",
+              "Surat"
+            ],
+            [
+              8,
+              "Hari",
+              "Kota"
+            ]
+          ]
+        },
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              90
+            ],
+            [
+              2,
+              "Maths",
+              85
+            ],
+            [
+              3,
+              "Maths",
+              85
+            ],
+            [
+              4,
+              "Maths",
+              70
+            ],
+            [
+              1,
+              "Physics",
+              78
+            ],
+            [
+              5,
+              "Physics",
+              78
+            ],
+            [
+              6,
+              "Physics",
+              60
+            ],
+            [
+              7,
+              "Physics",
+              55
+            ],
+            [
+              8,
+              "Chemistry",
+              66
+            ],
+            [
+              2,
+              "Chemistry",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Lucknow"
+            ],
+            [
+              3,
+              "Chitra",
+              "Madurai"
+            ],
+            [
+              4,
+              "Dev",
+              "Nagpur"
+            ],
+            [
+              5,
+              "Esha",
+              "Patna"
+            ],
+            [
+              6,
+              "Farhan",
+              "Indore"
+            ],
+            [
+              7,
+              "Gita",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              80
+            ],
+            [
+              2,
+              "Maths",
+              80
+            ],
+            [
+              3,
+              "Maths",
+              80
+            ],
+            [
+              1,
+              "English",
+              92
+            ],
+            [
+              4,
+              "English",
+              88
+            ],
+            [
+              5,
+              "English",
+              88
+            ],
+            [
+              6,
+              "English",
+              75
+            ],
+            [
+              7,
+              "Physics",
+              50
+            ],
+            [
+              1,
+              "Physics",
+              null
+            ],
+            [
+              2,
+              "Hindi",
+              60
+            ],
+            [
+              3,
+              "Hindi",
+              55
+            ],
+            [
+              4,
+              "Hindi",
+              55
+            ],
+            [
+              5,
+              "Hindi",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Delhi"
+            ],
+            [
+              2,
+              "Bilal",
+              "Bhopal"
+            ],
+            [
+              3,
+              "Chitra",
+              "Salem"
+            ],
+            [
+              4,
+              "Dev",
+              "Ranchi"
+            ],
+            [
+              5,
+              "Esha",
+              "Jaipur"
+            ],
+            [
+              6,
+              "Farhan",
+              "Kanpur"
+            ]
+          ]
+        },
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              95
+            ],
+            [
+              2,
+              "Maths",
+              90
+            ],
+            [
+              3,
+              "Maths",
+              80
+            ],
+            [
+              4,
+              "Maths",
+              80
+            ],
+            [
+              5,
+              "Maths",
+              70
+            ],
+            [
+              1,
+              "Science",
+              77
+            ],
+            [
+              2,
+              "Science",
+              77
+            ],
+            [
+              3,
+              "Science",
+              77
+            ],
+            [
+              4,
+              "Science",
+              60
+            ],
+            [
+              6,
+              "Commerce",
+              90
+            ],
+            [
+              5,
+              "Commerce",
+              40
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH ranked AS (SELECT sc.subject, st.name, sc.marks, DENSE_RANK() OVER (PARTITION BY sc.subject ORDER BY sc.marks DESC) AS rnk FROM scores sc JOIN students st ON st.student_id = sc.student_id WHERE sc.marks IS NOT NULL) SELECT subject, name, marks FROM ranked WHERE rnk = 2 ORDER BY subject, name;",
+    "probes": [],
+    "starter": "-- students(student_id, name, city)\n-- scores(student_id, subject, marks)\nWITH ranked AS (\n  SELECT ",
+    "commonMistakes": [
+      "WITH ranked AS (SELECT sc.subject, st.name, sc.marks, RANK() OVER (PARTITION BY sc.subject ORDER BY sc.marks DESC) AS rnk FROM scores sc JOIN students st ON st.student_id = sc.student_id WHERE sc.marks IS NOT NULL) SELECT subject, name, marks FROM ranked WHERE rnk = 2 ORDER BY subject, name;",
+      "WITH ranked AS (SELECT sc.subject, st.name, sc.marks, ROW_NUMBER() OVER (PARTITION BY sc.subject ORDER BY sc.marks DESC, st.name) AS rnk FROM scores sc JOIN students st ON st.student_id = sc.student_id WHERE sc.marks IS NOT NULL) SELECT subject, name, marks FROM ranked WHERE rnk = 2 ORDER BY subject, name;",
+      "WITH ranked AS (SELECT sc.subject, st.name, sc.marks, DENSE_RANK() OVER (ORDER BY sc.marks DESC) AS rnk FROM scores sc JOIN students st ON st.student_id = sc.student_id WHERE sc.marks IS NOT NULL) SELECT subject, name, marks FROM ranked WHERE rnk = 2 ORDER BY subject, name;",
+      "WITH ranked AS (SELECT sc.subject, st.name, sc.marks, DENSE_RANK() OVER (PARTITION BY sc.subject ORDER BY sc.marks DESC) AS rnk FROM scores sc JOIN students st ON st.student_id = sc.student_id) SELECT subject, name, marks FROM ranked WHERE rnk = 2 ORDER BY subject, name;"
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "key": "responsive-checklist",
+    "title": "Make the canteen menu responsive",
+    "statement": "This canteen menu page breaks on a 320px phone. Fix it with the checklist: add the viewport tag, use max-width in ch, make the image fluid, make links 44px tall, and put the menu in details.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n.page{width:600px;margin:0 auto}\nimg{width:600px}\nnav a{display:block;font-size:14px}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<h1>Canteen menu</h1>\n<nav>\n<a href=\"#tea\">Tea</a>\n<a href=\"#snacks\">Snacks</a>\n<a href=\"#meals\">Meals</a>\n</nav>\n<img src=\"thali.jpg\" alt=\"A steel thali with rice and dal\" width=\"600\" height=\"300\">\n<p>Tea and snacks are served from 8 am. Meals are served from 12 pm to 3 pm.</p>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\n.page{max-width:60ch;margin:0 auto;padding:0 12px}\nimg{max-width:100%;height:auto}\nnav a{display:block;min-height:44px;line-height:44px;font-size:16px}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<h1>Canteen menu</h1>\n<details>\n<summary>Menu</summary>\n<nav>\n<a href=\"#tea\">Tea</a>\n<a href=\"#snacks\">Snacks</a>\n<a href=\"#meals\">Meals</a>\n</nav>\n</details>\n<img src=\"thali.jpg\" alt=\"A steel thali with rice and dal\" width=\"600\" height=\"300\">\n<p>Tea and snacks are served from 8 am. Meals are served from 12 pm to 3 pm.</p>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a viewport meta tag with width=device-width.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /width=device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "Give .page a max-width between 45ch and 75ch. Do not set a fixed width in px.",
+        "check": "/ch\\s*$/.test(lc(d.style(\".page\", \"max-width\") ?? \"\")) && num(d.style(\".page\", \"max-width\")) >= 45 && num(d.style(\".page\", \"max-width\")) <= 75 && !/px\\s*$/.test(lc(d.style(\".page\", \"width\") ?? \"\"))"
+      },
+      {
+        "text": "Make the image fluid: set max-width to 100% and do not give it a width in px.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && !/px\\s*$/.test(lc(d.style(\"img\", \"width\") ?? \"\"))"
+      },
+      {
+        "text": "Make each menu link at least 44px tall with min-height (or height).",
+        "check": "((v) => /rem\\s*$/.test(lc(v ?? \"\")) ? num(v) >= 2.75 : /px\\s*$/.test(lc(v ?? \"\")) && num(v) >= 44)(d.styleAny(\"nav a\", [\"min-height\", \"height\"]))"
+      },
+      {
+        "text": "Put the three menu links inside a details element that has a summary.",
+        "check": "d.one(\"details > summary\") !== null && d.all(\"details a\").length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n.page{width:600px;margin:0 auto}\nimg{max-width:100%;height:auto}\nnav a{display:block;min-height:44px;line-height:44px;font-size:16px}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<h1>Canteen menu</h1>\n<details>\n<summary>Menu</summary>\n<nav>\n<a href=\"#tea\">Tea</a>\n<a href=\"#snacks\">Snacks</a>\n<a href=\"#meals\">Meals</a>\n</nav>\n</details>\n<img src=\"thali.jpg\" alt=\"A steel thali with rice and dal\" width=\"600\" height=\"300\">\n<p>Tea and snacks are served from 8 am. Meals are served from 12 pm to 3 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\n.page{max-width:600px;margin:0 auto}\nimg{width:600px}\nnav a{display:block;min-height:44px;line-height:44px;font-size:16px}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<h1>Canteen menu</h1>\n<details>\n<summary>Menu</summary>\n<nav>\n<a href=\"#tea\">Tea</a>\n<a href=\"#snacks\">Snacks</a>\n<a href=\"#meals\">Meals</a>\n</nav>\n</details>\n<img src=\"thali.jpg\" alt=\"A steel thali with rice and dal\" width=\"600\" height=\"300\">\n<p>Tea and snacks are served from 8 am. Meals are served from 12 pm to 3 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\n.page{max-width:60ch;margin:0 auto}\nimg{max-width:100%;height:auto}\nnav a{display:block;font-size:14px}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<h1>Canteen menu</h1>\n<nav>\n<a href=\"#tea\">Tea</a>\n<a href=\"#snacks\">Snacks</a>\n<a href=\"#meals\">Meals</a>\n</nav>\n<img src=\"thali.jpg\" alt=\"A steel thali with rice and dal\" width=\"600\" height=\"300\">\n<p>Tea and snacks are served from 8 am. Meals are served from 12 pm to 3 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\n.page{max-width:60ch;margin:0 auto}\nimg{max-width:100%;height:auto}\nnav a{display:block;min-height:30px;font-size:16px}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<h1>Canteen menu</h1>\n<details>\n<summary>Menu</summary>\n</details>\n<nav>\n<a href=\"#tea\">Tea</a>\n<a href=\"#snacks\">Snacks</a>\n<a href=\"#meals\">Meals</a>\n</nav>\n<img src=\"thali.jpg\" alt=\"A steel thali with rice and dal\" width=\"600\" height=\"300\">\n<p>Tea and snacks are served from 8 am. Meals are served from 12 pm to 3 pm.</p>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "responsive-checklist",
+    "title": "Fix the canteen menu page",
+    "statement": "This canteen menu page breaks on a 320px phone. Fix it with the lesson checklist: add the viewport tag, remove fixed widths, keep lines short, make links tall, and put the menu in details.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{width:600px}\nimg{width:600px;height:200px}\n.note{font-size:18px}\nnav a{display:inline-block;padding:2px;font-size:14px}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<nav><a href=\"#tea\">Tea</a> <a href=\"#meals\">Meals</a> <a href=\"#snacks\">Snacks</a></nav>\n<div class=\"menu\">\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"200\">\n<p class=\"note\">Today the canteen serves a veg thali, hot tea and fresh samosas. Tea is ready from 8 am. Meals are served from 12 pm to 2 pm.</p>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{max-width:600px}\nimg{max-width:100%;height:auto}\n.note{font-size:18px;max-width:60ch}\nnav a{display:block;min-height:44px;line-height:44px;padding:0 8px}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<details>\n<summary>Menu</summary>\n<nav><a href=\"#tea\">Tea</a><a href=\"#meals\">Meals</a><a href=\"#snacks\">Snacks</a></nav>\n</details>\n<div class=\"menu\">\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"200\">\n<p class=\"note\">Today the canteen serves a veg thali, hot tea and fresh samosas. Tea is ready from 8 am. Meals are served from 12 pm to 2 pm.</p>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a viewport meta tag with width=device-width in the head.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /width=device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "Give .menu a max-width, and do not give it a fixed width in px.",
+        "check": "d.style(\".menu\", \"max-width\") !== null && !/^[\\d.]+px$/.test(lc(d.style(\".menu\", \"width\") ?? \"\"))"
+      },
+      {
+        "text": "Make the image fluid: max-width 100% and height auto.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && lc(d.style(\"img\", \"height\") ?? \"auto\") === \"auto\""
+      },
+      {
+        "text": "Limit the .note paragraph with a max-width between 40ch and 70ch.",
+        "check": "/ch$/.test(lc(d.style(\".note\", \"max-width\") ?? \"\")) && num(d.style(\".note\", \"max-width\")) >= 40 && num(d.style(\".note\", \"max-width\")) <= 70"
+      },
+      {
+        "text": "Make the nav links at least 44px tall with min-height or height.",
+        "check": "num(d.styleAny(\"nav a\", [\"min-height\", \"height\"]) ?? \"\") >= 44"
+      },
+      {
+        "text": "Put the three nav links inside a details element that has a summary.",
+        "check": "d.one(\"details > summary\") !== null && d.all(\"details a\").length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{width:600px}\nimg{max-width:100%;height:auto}\n.note{font-size:18px;max-width:60ch}\nnav a{display:block;min-height:44px;line-height:44px;padding:0 8px}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<details>\n<summary>Menu</summary>\n<nav><a href=\"#tea\">Tea</a><a href=\"#meals\">Meals</a><a href=\"#snacks\">Snacks</a></nav>\n</details>\n<div class=\"menu\">\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"200\">\n<p class=\"note\">Today the canteen serves a veg thali, hot tea and fresh samosas. Tea is ready from 8 am. Meals are served from 12 pm to 2 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{max-width:600px}\nimg{width:600px;height:200px}\n.note{font-size:18px;max-width:100ch}\nnav a{display:block;min-height:44px;line-height:44px;padding:0 8px}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<details>\n<summary>Menu</summary>\n<nav><a href=\"#tea\">Tea</a><a href=\"#meals\">Meals</a><a href=\"#snacks\">Snacks</a></nav>\n</details>\n<div class=\"menu\">\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"200\">\n<p class=\"note\">Today the canteen serves a veg thali, hot tea and fresh samosas. Tea is ready from 8 am. Meals are served from 12 pm to 2 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{max-width:600px}\nimg{max-width:100%;height:auto}\n.note{font-size:18px;max-width:60ch}\nnav a{display:inline-block;min-height:30px;padding:2px}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<nav><a href=\"#tea\">Tea</a> <a href=\"#meals\">Meals</a> <a href=\"#snacks\">Snacks</a></nav>\n<div class=\"menu\">\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"200\">\n<p class=\"note\">Today the canteen serves a veg thali, hot tea and fresh samosas. Tea is ready from 8 am. Meals are served from 12 pm to 2 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{max-width:600px}\nimg{max-width:100%;height:auto}\n.note{font-size:18px;max-width:600px}\nnav a{display:block;min-height:44px;line-height:44px;padding:0 8px}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<details>\n<nav><a href=\"#tea\">Tea</a><a href=\"#meals\">Meals</a><a href=\"#snacks\">Snacks</a></nav>\n</details>\n<div class=\"menu\">\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"200\">\n<p class=\"note\">Today the canteen serves a veg thali, hot tea and fresh samosas. Tea is ready from 8 am. Meals are served from 12 pm to 2 pm.</p>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "responsive-checklist",
+    "title": "Fix the canteen menu for 320px",
+    "statement": "This canteen menu page breaks on a 320px phone. Fix it in three steps: make the page fit, keep lines short, and make the menu easy to tap. Then check it at 320px, 768px and 1024px.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:8px}\nmain{width:700px;margin:0 auto}\nimg{width:600px}\nnav a{display:inline-block;padding:2px 4px}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<nav>\n<a href=\"#tea\">Tea</a>\n<a href=\"#meals\">Meals</a>\n<a href=\"#snacks\">Snacks</a>\n</nav>\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"300\">\n<p>Tea, poha and samosa are ready from 8 am. Lunch thali is served from 12 pm to 2 pm.</p>\n<p>Pay at the counter. Please return your plate to the trolley after you eat.</p>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:8px}\nmain{max-width:700px;margin:0 auto}\np{max-width:60ch}\nimg{max-width:100%;height:auto}\nnav a{display:block;min-height:44px;padding:12px 4px;box-sizing:border-box}\nsummary{min-height:44px;padding:12px 4px;box-sizing:border-box}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<nav>\n<details>\n<summary>Menu</summary>\n<a href=\"#tea\">Tea</a>\n<a href=\"#meals\">Meals</a>\n<a href=\"#snacks\">Snacks</a>\n</details>\n</nav>\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"300\">\n<p>Tea, poha and samosa are ready from 8 am. Lunch thali is served from 12 pm to 2 pm.</p>\n<p>Pay at the counter. Please return your plate to the trolley after you eat.</p>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a viewport meta tag with width=device-width in the head.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /device-width/.test(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\")"
+      },
+      {
+        "text": "Make main use max-width, and do not give main a fixed width in px, rem or em.",
+        "check": "lc(d.style(\"main\", \"max-width\") ?? \"none\") !== \"none\" && !/^[\\d.]+(px|rem|em)$/.test(lc(d.style(\"main\", \"width\") ?? \"\"))"
+      },
+      {
+        "text": "Make the image shrink on small screens: max-width 100% and height auto.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Keep text lines short: set a max-width of 70ch or less on p or main.",
+        "check": "[\"p\", \"main\"].some(s => /^[\\d.]+ch$/.test(lc(d.style(s, \"max-width\") ?? \"\")) && num(d.style(s, \"max-width\")) <= 70)"
+      },
+      {
+        "text": "Make each nav link at least 44px tall with min-height, and give links display block or inline-block.",
+        "check": "(v => /rem$/.test(v) ? num(v) * 16 : num(v))(lc(d.styleAny(\"nav a\", [\"min-height\", \"height\"]) ?? \"\")) >= 44 && /^(block|inline-block|flex|inline-flex|grid)$/.test(lc(d.style(\"nav a\", \"display\") ?? \"\"))"
+      },
+      {
+        "text": "Put the three links inside a details element in the nav, with a summary.",
+        "check": "d.one(\"nav details summary\") !== null && d.all(\"nav details a\").length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:8px}\nmain{max-width:700px;margin:0 auto}\np{max-width:60ch}\nimg{max-width:100%;height:auto}\nnav a{display:block;min-height:44px;padding:12px 4px;box-sizing:border-box}\nsummary{min-height:44px;padding:12px 4px;box-sizing:border-box}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<nav>\n<details>\n<summary>Menu</summary>\n<a href=\"#tea\">Tea</a>\n<a href=\"#meals\">Meals</a>\n<a href=\"#snacks\">Snacks</a>\n</details>\n</nav>\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"300\">\n<p>Tea, poha and samosa are ready from 8 am. Lunch thali is served from 12 pm to 2 pm.</p>\n<p>Pay at the counter. Please return your plate to the trolley after you eat.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:8px}\nmain{width:700px;margin:0 auto}\np{max-width:60ch}\nimg{max-width:100%}\nnav a{display:block;min-height:44px;padding:12px 4px;box-sizing:border-box}\nsummary{min-height:44px;padding:12px 4px;box-sizing:border-box}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<nav>\n<details>\n<summary>Menu</summary>\n<a href=\"#tea\">Tea</a>\n<a href=\"#meals\">Meals</a>\n<a href=\"#snacks\">Snacks</a>\n</details>\n</nav>\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"300\">\n<p>Tea, poha and samosa are ready from 8 am. Lunch thali is served from 12 pm to 2 pm.</p>\n<p>Pay at the counter. Please return your plate to the trolley after you eat.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:8px}\nmain{max-width:900px;margin:0 auto}\nimg{max-width:100%;height:auto}\nnav a{display:block;min-height:44px;padding:12px 4px;box-sizing:border-box}\nsummary{min-height:44px;padding:12px 4px;box-sizing:border-box}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<nav>\n<details>\n<summary>Menu</summary>\n<a href=\"#tea\">Tea</a>\n<a href=\"#meals\">Meals</a>\n<a href=\"#snacks\">Snacks</a>\n</details>\n</nav>\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"300\">\n<p>Tea, poha and samosa are ready from 8 am. Lunch thali is served from 12 pm to 2 pm.</p>\n<p>Pay at the counter. Please return your plate to the trolley after you eat.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:8px}\nmain{max-width:700px;margin:0 auto}\np{max-width:60ch}\nimg{max-width:100%;height:auto}\nnav a{display:inline;min-height:44px;padding:12px 4px}\nsummary{min-height:44px;padding:12px 4px;box-sizing:border-box}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<nav>\n<details>\n<summary>Menu</summary>\n<a href=\"#tea\">Tea</a>\n<a href=\"#meals\">Meals</a>\n<a href=\"#snacks\">Snacks</a>\n</details>\n</nav>\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"300\">\n<p>Tea, poha and samosa are ready from 8 am. Lunch thali is served from 12 pm to 2 pm.</p>\n<p>Pay at the counter. Please return your plate to the trolley after you eat.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:8px}\nmain{max-width:700px;margin:0 auto}\np{max-width:60ch}\nimg{max-width:100%;height:auto}\nnav a{display:block;min-height:44px;padding:12px 4px;box-sizing:border-box}\nsummary{min-height:44px;padding:12px 4px;box-sizing:border-box}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<nav>\n<details>\n<summary>Menu</summary>\n</details>\n<a href=\"#tea\">Tea</a>\n<a href=\"#meals\">Meals</a>\n<a href=\"#snacks\">Snacks</a>\n</nav>\n<img src=\"thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"600\" height=\"300\">\n<p>Tea, poha and samosa are ready from 8 am. Lunch thali is served from 12 pm to 2 pm.</p>\n<p>Pay at the counter. Please return your plate to the trolley after you eat.</p>\n</main>\n</body>\n</html>"
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "key": "js-algorithms",
+  "title": "First Position by Binary Search",
+  "statement": "You are given a sorted list of n integers in non-decreasing order. The list may have repeated values. Then you get q queries. For each query value x, print the 0-based index of the first place where x appears in the list. If x is not in the list, print -1. Use binary search, because n and q can be large.",
+  "inputFormat": "Line 1: n. Line 2: n integers in sorted order. Line 3: q. Line 4: q integers, the query values.",
+  "outputFormat": "Print q lines. Line i has the answer for the i-th query.",
+  "constraints": [
+    "1 <= n <= 200000",
+    "1 <= q <= 200000",
+    "-10^9 <= every value <= 10^9",
+    "The list is sorted in non-decreasing order"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "Value 3 first appears at index 1, even though it also appears at index 2. Value 4 is missing, so the answer is -1. Value 9 is at index 4.",
+    "All values are 2. The first one is at index 0. The value 3 is not in the list, so the answer is -1."
+  ],
+  "reference": "import sys\nfrom bisect import bisect_left\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    a = [int(x) for x in data[1:1+n]]\n    q = int(data[1+n])\n    qs = data[2+n:2+n+q]\n    out = []\n    for t in qs:\n        x = int(t)\n        i = bisect_left(a, x)\n        if i < n and a[i] == x:\n            out.append(str(i))\n        else:\n            out.append(\"-1\")\n    print(\"\\n\".join(out))\nmain()",
+  "tests": [
+    {
+      "input": "5\n1 3 3 5 9\n3\n3 4 9\n",
+      "output": "1\n-1\n4\n"
+    },
+    {
+      "input": "6\n2 2 2 2 2 2\n2\n2 3\n",
+      "output": "0\n-1\n"
+    },
+    {
+      "input": "1\n7\n3\n7 6 8\n",
+      "output": "0\n-1\n-1\n"
+    },
+    {
+      "input": "4\n-5 -5 0 10\n5\n-5 0 10 -6 11\n",
+      "output": "0\n2\n3\n-1\n-1\n"
+    },
+    {
+      "input": "8\n1 2 4 4 4 4 7 9\n4\n4 1 9 5\n",
+      "output": "2\n0\n7\n-1\n"
+    },
+    {
+      "input": "3\n-1000000000 0 1000000000\n4\n-1000000000 1000000000 0 999999999\n",
+      "output": "0\n2\n1\n-1\n"
+    },
+    {
+      "input": "10\n1 1 2 2 3 3 4 4 5 5\n6\n1 2 3 4 5 0\n",
+      "output": "0\n2\n4\n6\n8\n-1\n"
+    },
+    {
+      "input": "7\n5 5 5 6 6 7 7\n5\n5 6 7 4 8\n",
+      "output": "0\n3\n5\n-1\n-1\n"
+    }
+  ],
+  "solution": "const data = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(s => s.length).map(Number);\nconst n = data[0];\nconst a = data.slice(1, 1 + n);\nconst q = data[1 + n];\nconst out = [];\nfor (let k = 0; k < q; k++) {\n  const x = data[2 + n + k];\n  let lo = 0, hi = n;\n  while (lo < hi) {\n    const mid = (lo + hi) >> 1;\n    if (a[mid] < x) lo = mid + 1;\n    else hi = mid;\n  }\n  out.push(lo < n && a[lo] === x ? lo : -1);\n}\nconsole.log(out.join('\\n'));"
+}

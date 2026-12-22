@@ -1,0 +1,118 @@
+[
+  {
+    "key": "borders-shadows",
+    "title": "Style a result card",
+    "statement": "Finish the result card. Add a border, rounded corners and a soft shadow to the card. Make the photo a circle. Give the button a clear outline when it has focus.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.card{width:240px;padding:16px}\n.avatar{width:80px;height:80px}\nbutton{padding:8px 12px}\n/* 1. .card: border, radius, shadow */\n/* 2. .avatar: make it a circle */\n/* 3. button:focus: clear outline */\n</style>\n</head>\n<body>\n<div class=\"card\">\n<img class=\"avatar\" src=\"photo.jpg\" alt=\"Student photo\" width=\"80\" height=\"80\">\n<h1>Asha Rao</h1>\n<p>Result: Pass, 78%</p>\n<button>View marks</button>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.card{width:240px;padding:16px;border:2px solid #345;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}\n.avatar{width:80px;height:80px;border-radius:50%}\nbutton{padding:8px 12px}\nbutton:focus{outline:3px solid #c60}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<img class=\"avatar\" src=\"photo.jpg\" alt=\"Student photo\" width=\"80\" height=\"80\">\n<h1>Asha Rao</h1>\n<p>Result: Pass, 78%</p>\n<button>View marks</button>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .card has a visible border: it has a width, a style such as solid, and a colour.",
+        "check": "/\\b(solid|dashed|dotted|double|groove|ridge|inset|outset)\\b/.test(lc(d.styleAny('.card', ['border', 'border-style', 'border-top']) ?? ''))"
+      },
+      {
+        "text": "The .card has rounded corners with border-radius bigger than 0.",
+        "check": "num(d.style('.card', 'border-radius')) > 0"
+      },
+      {
+        "text": "The .card has a box-shadow (not none).",
+        "check": "lc(d.style('.card', 'box-shadow') ?? 'none') !== 'none'"
+      },
+      {
+        "text": "The .avatar is a circle: border-radius is 50% and its width and height are equal.",
+        "check": "(lc(d.style('.avatar', 'border-radius') ?? '') === '50%' || (/px$/.test(lc(d.style('.avatar', 'border-radius') ?? '')) && num(d.style('.avatar', 'border-radius')) >= 40)) && d.style('.avatar', 'width') !== null && d.style('.avatar', 'width') === d.style('.avatar', 'height')"
+      },
+      {
+        "text": "The button has a clear outline on focus, and the page never uses outline: none or outline: 0.",
+        "check": "!/outline\\s*:\\s*(none|0)(?![\\d.])/i.test(d.source) && /button:focus(-visible)?\\s*\\{[^}]*outline(-width)?\\s*:\\s*[^;}]*\\d/i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.card{width:240px;padding:16px;border:2px #345;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}\n.avatar{width:80px;height:80px;border-radius:50%}\nbutton{padding:8px 12px}\nbutton:focus{outline:3px solid #c60}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<img class=\"avatar\" src=\"photo.jpg\" alt=\"Student photo\" width=\"80\" height=\"80\">\n<h1>Asha Rao</h1>\n<p>Result: Pass, 78%</p>\n<button>View marks</button>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.card{width:240px;padding:16px;border:2px solid #345}\n.avatar{width:80px;height:80px;border-radius:50%}\nbutton{padding:8px 12px}\nbutton:focus{outline:3px solid #c60}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<img class=\"avatar\" src=\"photo.jpg\" alt=\"Student photo\" width=\"80\" height=\"80\">\n<h1>Asha Rao</h1>\n<p>Result: Pass, 78%</p>\n<button>View marks</button>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.card{width:240px;padding:16px;border:2px solid #345;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}\n.avatar{width:80px;height:50px;border-radius:50%}\nbutton{padding:8px 12px}\nbutton:focus{outline:3px solid #c60}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<img class=\"avatar\" src=\"photo.jpg\" alt=\"Student photo\" width=\"80\" height=\"80\">\n<h1>Asha Rao</h1>\n<p>Result: Pass, 78%</p>\n<button>View marks</button>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.card{width:240px;padding:16px;border:2px solid #345;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}\n.avatar{width:80px;height:80px;border-radius:8px}\nbutton{padding:8px 12px;outline:none}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<img class=\"avatar\" src=\"photo.jpg\" alt=\"Student photo\" width=\"80\" height=\"80\">\n<h1>Asha Rao</h1>\n<p>Result: Pass, 78%</p>\n<button>View marks</button>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.card{width:240px;padding:16px;border:2px solid #345;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.2)}\n.avatar{width:80px;height:80px;border-radius:50%}\nbutton{padding:8px 12px}\nbutton:focus{outline:none}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<img class=\"avatar\" src=\"photo.jpg\" alt=\"Student photo\" width=\"80\" height=\"80\">\n<h1>Asha Rao</h1>\n<p>Result: Pass, 78%</p>\n<button>View marks</button>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "borders-shadows",
+    "title": "Coding Club signup card",
+    "statement": "Finish the signup card for the Coding Club. Give the card a border, rounded corners and a soft shadow. Make the logo a true circle. The name box has lost its focus outline, so add a clear one back.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;padding:16px}\n.card{max-width:320px}\ninput{padding:8px;outline:none}\nbutton{padding:8px 16px}\n/* Your work: border, padding, radius, shadow, --brand, .logo circle, input:focus */\n</style>\n</head>\n<body>\n<main class=\"card\">\n<h1>Coding Club</h1>\n<img class=\"logo\" src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"80\" height=\"60\">\n<form>\n<p><label for=\"n\">Your name</label><br><input id=\"n\" name=\"n\"></p>\n<button type=\"submit\">Join</button>\n</form>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root{--brand:#234}\nbody{font-family:sans-serif;padding:16px}\n.card{max-width:320px;padding:16px;border:2px solid var(--brand);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n.logo{border-radius:50%}\ninput{padding:8px}\ninput:focus{outline:3px solid #0a58ca;outline-offset:2px}\nbutton{padding:8px 16px}\n</style>\n</head>\n<body>\n<main class=\"card\">\n<h1>Coding Club</h1>\n<img class=\"logo\" src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"60\" height=\"60\">\n<form>\n<p><label for=\"n\">Your name</label><br><input id=\"n\" name=\"n\"></p>\n<button type=\"submit\">Join</button>\n</form>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .card has a border with a width AND a line style (such as solid).",
+        "check": "/\\b(solid|dashed|dotted|double|groove|ridge|inset|outset)\\b/.test(lc((d.style(\".card\", \"border\") ?? \"\") + \" \" + (d.style(\".card\", \"border-style\") ?? \"\"))) && (isNonZeroLength(d.style(\".card\", \"border-width\")) || /\\d/.test(d.style(\".card\", \"border\") ?? \"\"))"
+      },
+      {
+        "text": "The .card has padding and rounded corners (border-radius above 0).",
+        "check": "isNonZeroLength(d.styleAny(\".card\", [\"padding\", \"padding-top\"])) && isNonZeroLength(d.styleAny(\".card\", [\"border-radius\"]))"
+      },
+      {
+        "text": "The .card has a soft box-shadow: it must have a blur distance (the third length).",
+        "check": "/(-?[\\d.]+(px|rem|em)?\\s+){2}[1-9]/.test(lc(d.style(\".card\", \"box-shadow\") ?? \"\").replace(/rgba?\\([^)]*\\)|#[0-9a-f]{3,8}/g, \"\"))"
+      },
+      {
+        "text": "The card border colour uses a custom property: define --brand on :root and use var(--brand).",
+        "check": "d.customProp(\"--brand\") !== null && /var\\(\\s*--brand\\s*\\)/.test((d.style(\".card\", \"border\") ?? \"\") + \" \" + (d.style(\".card\", \"border-color\") ?? \"\"))"
+      },
+      {
+        "text": "The .logo image is a circle: border-radius is 50% and its width and height are equal.",
+        "check": "lc(d.style(\".logo\", \"border-radius\") ?? \"\") === \"50%\" && num(d.style(\".logo\", \"width\") ?? d.one(\".logo\")?.getAttribute(\"width\")) === num(d.style(\".logo\", \"height\") ?? d.one(\".logo\")?.getAttribute(\"height\"))"
+      },
+      {
+        "text": "When the input has focus, it shows a visible outline (with a style such as solid).",
+        "check": "/input:focus[^{]*\\{[^}]*outline(-style)?\\s*:[^;}]*\\b(solid|dashed|dotted|double|auto)\\b/i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root{--brand:#234}\nbody{font-family:sans-serif;padding:16px}\n.card{max-width:320px;padding:16px;border:2px var(--brand);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n.logo{border-radius:50%}\ninput{padding:8px}\ninput:focus{outline:3px solid #0a58ca;outline-offset:2px}\nbutton{padding:8px 16px}\n</style>\n</head>\n<body>\n<main class=\"card\">\n<h1>Coding Club</h1>\n<img class=\"logo\" src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"60\" height=\"60\">\n<form>\n<p><label for=\"n\">Your name</label><br><input id=\"n\" name=\"n\"></p>\n<button type=\"submit\">Join</button>\n</form>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root{--brand:#234}\nbody{font-family:sans-serif;padding:16px}\n.card{max-width:320px;border:2px solid var(--brand);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n.logo{border-radius:50%}\ninput{padding:8px}\ninput:focus{outline:3px solid #0a58ca;outline-offset:2px}\nbutton{padding:8px 16px}\n</style>\n</head>\n<body>\n<main class=\"card\">\n<h1>Coding Club</h1>\n<img class=\"logo\" src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"80\" height=\"60\">\n<form>\n<p><label for=\"n\">Your name</label><br><input id=\"n\" name=\"n\"></p>\n<button type=\"submit\">Join</button>\n</form>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root{--brand:#234}\nbody{font-family:sans-serif;padding:16px}\n.card{max-width:320px;padding:16px;border:2px solid var(--brand);border-radius:12px;box-shadow:4px 4px #000}\n.logo{border-radius:50%}\ninput{padding:8px;outline:none}\ninput:focus{outline:3px #0a58ca}\nbutton{padding:8px 16px}\n</style>\n</head>\n<body>\n<main class=\"card\">\n<h1>Coding Club</h1>\n<img class=\"logo\" src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"60\" height=\"60\">\n<form>\n<p><label for=\"n\">Your name</label><br><input id=\"n\" name=\"n\"></p>\n<button type=\"submit\">Join</button>\n</form>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;padding:16px}\n.card{max-width:320px;padding:16px;border:2px solid #234;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n.logo{border-radius:50%}\ninput{padding:8px}\ninput:focus{outline:3px solid #0a58ca;outline-offset:2px}\nbutton{padding:8px 16px}\n</style>\n</head>\n<body>\n<main class=\"card\">\n<h1>Coding Club</h1>\n<img class=\"logo\" src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"60\" height=\"60\">\n<form>\n<p><label for=\"n\">Your name</label><br><input id=\"n\" name=\"n\"></p>\n<button type=\"submit\">Join</button>\n</form>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root{--brand:#234}\nbody{font-family:sans-serif;padding:16px}\n.card{max-width:320px;padding:16px;border:2px solid var(--brand);border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n.logo{border-radius:50%}\ninput{padding:8px;outline:none}\nbutton{padding:8px 16px}\n</style>\n</head>\n<body>\n<main class=\"card\">\n<h1>Coding Club</h1>\n<img class=\"logo\" src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"60\" height=\"60\">\n<form>\n<p><label for=\"n\">Your name</label><br><input id=\"n\" name=\"n\"></p>\n<button type=\"submit\">Join</button>\n</form>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "borders-shadows",
+    "title": "Club poster: border, circle, shadow, focus",
+    "statement": "Finish the Coding Club poster. Give the card a visible border and a soft shadow. Make the logo a true circle. Round the Join link. Show a clear outline when the link has keyboard focus.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Coding Club</title>\n<style>\nbody{font-family:sans-serif;background:#eef;padding:16px}\n.poster{max-width:320px;background:#fff;padding:16px;text-align:center}\n.logo{width:120px;height:80px}\na{color:#fff;background:#345;padding:8px 16px;text-decoration:none;outline:none}\n</style></head>\n<body>\n<div class=\"poster\">\n<img class=\"logo\" src=\"club.jpg\" alt=\"Coding Club logo\">\n<h1>Coding Club</h1>\n<p>Free HTML and CSS class. Friday, 3 pm, Lab 2.</p>\n<a class=\"join\" href=\"join.html\">Join now</a>\n</div>\n</body></html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Coding Club</title>\n<style>\nbody{font-family:sans-serif;background:#eef;padding:16px}\n.poster{max-width:320px;background:#fff;padding:16px;text-align:center;border:3px solid #345;box-shadow:0 4px 12px rgba(0,0,0,.2)}\n.logo{width:120px;height:120px;border-radius:50%}\na{color:#fff;background:#345;padding:8px 16px;text-decoration:none}\n.join{border-radius:6px}\na:focus{outline:3px solid #c60;outline-offset:2px}\n</style></head>\n<body>\n<div class=\"poster\">\n<img class=\"logo\" src=\"club.jpg\" alt=\"Coding Club logo\">\n<h1>Coding Club</h1>\n<p>Free HTML and CSS class. Friday, 3 pm, Lab 2.</p>\n<a class=\"join\" href=\"join.html\">Join now</a>\n</div>\n</body></html>",
+    "requirements": [
+      {
+        "text": "The .logo box is square: its width and height are the same.",
+        "check": "num(d.style('.logo','width') ?? d.one('.logo')?.getAttribute('width')) > 0 && num(d.style('.logo','width') ?? d.one('.logo')?.getAttribute('width')) === num(d.style('.logo','height') ?? d.one('.logo')?.getAttribute('height'))"
+      },
+      {
+        "text": "The .logo is rounded into a circle with border-radius (50% or a large px value).",
+        "check": "/^(50|100)%$/.test(lc(d.style('.logo','border-radius') ?? '')) || (/px$/.test(lc(d.style('.logo','border-radius') ?? '')) && num(d.style('.logo','border-radius')) >= 60)"
+      },
+      {
+        "text": "The .poster has a border at least 2px wide with a real style such as solid.",
+        "check": "(/(solid|dashed|dotted|double)/.test(lc(d.style('.poster','border') ?? '')) && /(?<![\\w.])([2-9]|\\d{2,})px/.test(lc(d.style('.poster','border') ?? ''))) || (/^(solid|dashed|dotted|double)$/.test(lc(d.style('.poster','border-style') ?? '')) && num(d.style('.poster','border-width')) >= 2)"
+      },
+      {
+        "text": "The .poster has a soft box-shadow: it has a blur value above 0 and is not none.",
+        "check": "/(-?\\d+(\\.\\d+)?(px|rem)?\\s+){2}[1-9]\\d*(\\.\\d+)?(px|rem)/.test(lc(d.style('.poster','box-shadow') ?? ''))"
+      },
+      {
+        "text": "The .join link has rounded corners using border-radius.",
+        "check": "isNonZeroLength(d.styleAny('.join', ['border-radius']))"
+      },
+      {
+        "text": "The link shows a clear outline (at least 2px, with a style) on :focus or :focus-visible.",
+        "check": "/:focus(-visible)?[^{}]*\\{(?:[^}]*outline\\s*:\\s*(?=[^;}]*(?<![\\w.])([2-9]|\\d{2,})px)(?=[^;}]*\\b(solid|dashed|dotted|double)\\b)|(?=[^}]*outline-style\\s*:\\s*(solid|dashed|dotted|double))(?=[^}]*outline-width\\s*:\\s*(?<![\\w.])([2-9]|\\d{2,})px))/i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Coding Club</title>\n<style>\nbody{font-family:sans-serif;background:#eef;padding:16px}\n.poster{max-width:320px;background:#fff;padding:16px;text-align:center;border:3px #345;box-shadow:0 4px 12px rgba(0,0,0,.2)}\n.logo{width:120px;height:80px;border-radius:50%}\na{color:#fff;background:#345;padding:8px 16px;text-decoration:none}\n.join{border-radius:6px}\na:focus{outline:3px solid #c60;outline-offset:2px}\n</style></head>\n<body>\n<div class=\"poster\">\n<img class=\"logo\" src=\"club.jpg\" alt=\"Coding Club logo\">\n<h1>Coding Club</h1>\n<p>Free HTML and CSS class. Friday, 3 pm, Lab 2.</p>\n<a class=\"join\" href=\"join.html\">Join now</a>\n</div>\n</body></html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Coding Club</title>\n<style>\nbody{font-family:sans-serif;background:#eef;padding:16px}\n.poster{max-width:320px;background:#fff;padding:16px;text-align:center;border:3px solid #345;box-shadow:0 4px 12px rgba(0,0,0,.2)}\n.logo{width:120px;height:120px;border-radius:50%}\na{color:#fff;background:#345;padding:8px 16px;text-decoration:none;outline:none}\n.join{border-radius:6px}\n</style></head>\n<body>\n<div class=\"poster\">\n<img class=\"logo\" src=\"club.jpg\" alt=\"Coding Club logo\">\n<h1>Coding Club</h1>\n<p>Free HTML and CSS class. Friday, 3 pm, Lab 2.</p>\n<a class=\"join\" href=\"join.html\">Join now</a>\n</div>\n</body></html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Coding Club</title>\n<style>\nbody{font-family:sans-serif;background:#eef;padding:16px}\n.poster{max-width:320px;background:#fff;padding:16px;text-align:center;border:3px solid #345;box-shadow:10px 10px #000}\n.logo{width:120px;height:120px;border-radius:10px}\na{color:#fff;background:#345;padding:8px 16px;text-decoration:none}\na:focus{outline:3px solid #c60;outline-offset:2px}\n</style></head>\n<body>\n<div class=\"poster\">\n<img class=\"logo\" src=\"club.jpg\" alt=\"Coding Club logo\">\n<h1>Coding Club</h1>\n<p>Free HTML and CSS class. Friday, 3 pm, Lab 2.</p>\n<a class=\"join\" href=\"join.html\">Join now</a>\n</div>\n</body></html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Coding Club</title>\n<style>\nbody{font-family:sans-serif;background:#eef;padding:16px}\n.poster{max-width:320px;background:#fff;padding:16px;text-align:center;border:3px solid #345;box-shadow:0 4px 12px rgba(0,0,0,.2)}\n.logo{width:120px;height:120px;border-radius:50%}\na{color:#fff;background:#345;padding:8px 16px;text-decoration:none}\n.join{border-radius:6px}\na:focus{outline:3px #c60}\n</style></head>\n<body>\n<div class=\"poster\">\n<img class=\"logo\" src=\"club.jpg\" alt=\"Coding Club logo\">\n<h1>Coding Club</h1>\n<p>Free HTML and CSS class. Friday, 3 pm, Lab 2.</p>\n<a class=\"join\" href=\"join.html\">Join now</a>\n</div>\n</body></html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Coding Club</title>\n<style>\nbody{font-family:sans-serif;background:#eef;padding:16px}\n.poster{max-width:320px;background:#fff;padding:16px;text-align:center;border:3px solid #345;box-shadow:0 4px 12px rgba(0,0,0,.2)}\n.logo{width:120px;height:120px;border-radius:50%}\na{color:#fff;background:#345;padding:8px 16px;text-decoration:none}\n.join{border-radius:6px}\na:focus{outline:1px solid #c60}\n</style></head>\n<body>\n<div class=\"poster\">\n<img class=\"logo\" src=\"club.jpg\" alt=\"Coding Club logo\">\n<h1>Coding Club</h1>\n<p>Free HTML and CSS class. Friday, 3 pm, Lab 2.</p>\n<a class=\"join\" href=\"join.html\">Join now</a>\n</div>\n</body></html>"
+    ]
+  }
+]

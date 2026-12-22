@@ -1,0 +1,111 @@
+[
+  {
+    "key": "forms-aria",
+    "title": "Accessible club signup form",
+    "statement": "The Coding Club signup form uses placeholders, loose radio buttons and a div as a button. Fix it so it works with a screen reader: labels, a hint link, a fieldset with legend, and a real button.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:1rem auto}\ninput{display:block;margin:.5rem 0;padding:.4rem}\n.btn{background:#1a5fb4;color:#fff;padding:.5rem;text-align:center}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<input type=\"text\" placeholder=\"Full name\">\n<input type=\"email\" placeholder=\"Email\">\n<p>Use your college email.</p>\n<p>Your year:</p>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n<div class=\"btn\" role=\"button\">Join</div>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:1rem auto}\ninput{display:block;margin:.5rem 0;padding:.4rem}\nbutton{background:#1a5fb4;color:#fff;padding:.5rem 1rem;border:0}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<label for=\"name\">Full name</label>\n<input type=\"text\" id=\"name\">\n<label for=\"email\">Email</label>\n<input type=\"email\" id=\"email\" aria-describedby=\"hint\">\n<p id=\"hint\">Use your college email.</p>\n<fieldset>\n<legend>Your year</legend>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The full name input has a label that is linked to it with for and id.",
+        "check": "labelled(d, \"name\") !== null"
+      },
+      {
+        "text": "The email input has a label that is linked to it with for and id.",
+        "check": "labelled(d, \"email\") !== null"
+      },
+      {
+        "text": "The email input uses aria-describedby that points to the id of the hint text.",
+        "check": "(e => e !== null && d.all(\"[id]\").some(x => x.getAttribute(\"id\") === e.getAttribute(\"aria-describedby\") && lc(d.text(x)).length > 0))(labelled(d, \"email\"))"
+      },
+      {
+        "text": "The radio buttons sit inside a fieldset that has a legend with text.",
+        "check": "d.all(\"fieldset > legend\").some(l => lc(d.text(l)).length > 0) && d.all(\"fieldset input[type=radio]\").length >= 2"
+      },
+      {
+        "text": "The Join control is a real button element, and nothing uses role=button.",
+        "check": "d.all(\"button\").some(b => lc(d.text(b)).length > 0) && d.all(\"[role=button]\").length === 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:1rem auto}\ninput{display:block;margin:.5rem 0;padding:.4rem}\nbutton{background:#1a5fb4;color:#fff;padding:.5rem 1rem;border:0}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<label for=\"fullname\">Full name</label>\n<input type=\"text\" id=\"name\">\n<label for=\"mail\">Email</label>\n<input type=\"email\" id=\"email\" aria-describedby=\"hint\">\n<p id=\"hint\">Use your college email.</p>\n<fieldset>\n<legend>Your year</legend>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:1rem auto}\ninput{display:block;margin:.5rem 0;padding:.4rem}\nbutton{background:#1a5fb4;color:#fff;padding:.5rem 1rem;border:0}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<input type=\"text\" id=\"name\" placeholder=\"Full name\">\n<label for=\"email\">Email</label>\n<input type=\"email\" id=\"email\" aria-describedby=\"hint\">\n<p id=\"hint\">Use your college email.</p>\n<fieldset>\n<legend>Your year</legend>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:1rem auto}\ninput{display:block;margin:.5rem 0;padding:.4rem}\nbutton{background:#1a5fb4;color:#fff;padding:.5rem 1rem;border:0}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<label for=\"name\">Full name</label>\n<input type=\"text\" id=\"name\">\n<label for=\"email\">Email</label>\n<input type=\"email\" id=\"email\" aria-describedby=\"hints\">\n<p id=\"hint\">Use your college email.</p>\n<fieldset>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:1rem auto}\ninput{display:block;margin:.5rem 0;padding:.4rem}\n.btn{background:#1a5fb4;color:#fff;padding:.5rem;text-align:center}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<label for=\"name\">Full name</label>\n<input type=\"text\" id=\"name\">\n<label for=\"email\">Email</label>\n<input type=\"email\" id=\"email\" aria-describedby=\"hint\">\n<p id=\"hint\">Use your college email.</p>\n<fieldset>\n<legend>Your year</legend>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n</fieldset>\n<div class=\"btn\" role=\"button\">Join</div>\n</form>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "forms-aria",
+    "title": "Fix the Coding Club signup form",
+    "statement": "The Coding Club signup page works for mouse users only. Fix it for everyone: add real labels, group the radio choices, link the error text, use a real button, and add padding to the inputs.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.err{color:red}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<input type=\"text\" placeholder=\"Full name\">\n<input type=\"email\" placeholder=\"Email\">\n<p class=\"err\">Enter a valid email.</p>\n<p>Year:</p>\n<input type=\"radio\" name=\"y\" id=\"y1\"> First year\n<input type=\"radio\" name=\"y\" id=\"y2\"> Second year\n<div role=\"button\">Join</div>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.err{color:red;font-weight:bold}\nlabel{display:block;margin-top:8px}\ninput{padding:8px}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<label for=\"nm\">Full name</label>\n<input type=\"text\" id=\"nm\">\n<label for=\"em\">Email</label>\n<input type=\"email\" id=\"em\" aria-describedby=\"e1\">\n<p class=\"err\" id=\"e1\">Error: enter a valid email, like name@college.edu.</p>\n<fieldset>\n<legend>Year</legend>\n<input type=\"radio\" name=\"y\" id=\"y1\">\n<label for=\"y1\">First year</label>\n<input type=\"radio\" name=\"y\" id=\"y2\">\n<label for=\"y2\">Second year</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The name and email inputs each have a label that is connected to them with for and id.",
+        "check": "labelled(d, \"name\") !== null && labelled(d, \"mail\") !== null && labelled(d, \"mail\").getAttribute(\"type\") === \"email\""
+      },
+      {
+        "text": "The two year radio buttons sit inside a fieldset that has a legend with text.",
+        "check": "d.all(\"fieldset input[type=radio]\").length >= 2 && d.one(\"fieldset legend\") !== null && d.text(d.one(\"fieldset legend\")).length > 0"
+      },
+      {
+        "text": "The email input uses aria-describedby that points to the id of an element that has text.",
+        "check": "d.all(\"[id]\").some(e => e.getAttribute(\"id\") === d.one(\"input[type=email]\")?.getAttribute(\"aria-describedby\") && d.text(e).length > 0)"
+      },
+      {
+        "text": "The error message includes the word \"Error\" in its text, so it does not depend on colour alone.",
+        "check": "d.all(\"[id]\").some(e => e.getAttribute(\"id\") === d.one(\"input[type=email]\")?.getAttribute(\"aria-describedby\") && /error/i.test(d.text(e)))"
+      },
+      {
+        "text": "The Join control is a real button element with text, and nothing uses role=\"button\".",
+        "check": "d.all(\"button\").length >= 1 && d.all(\"[role=button]\").length === 0 && d.all(\"button\").some(b => lc(d.text(b)).length > 0)"
+      },
+      {
+        "text": "The email input has padding that is not zero.",
+        "check": "isNonZeroLength(d.styleAny(\"input[type=email]\", [\"padding\", \"padding-top\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.err{color:red;font-weight:bold}\nlabel{display:block;margin-top:8px}\ninput{padding:8px}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<label for=\"name\">Full name</label>\n<input type=\"text\" id=\"nm\">\n<label for=\"mail\">Email</label>\n<input type=\"email\" id=\"em\" aria-describedby=\"e1\">\n<p class=\"err\" id=\"e1\">Error: enter a valid email, like name@college.edu.</p>\n<p>Year:</p>\n<input type=\"radio\" name=\"y\" id=\"y1\">\n<label for=\"y1\">First year</label>\n<input type=\"radio\" name=\"y\" id=\"y2\">\n<label for=\"y2\">Second year</label>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.err{color:red;font-weight:bold}\nlabel{display:block;margin-top:8px}\ninput{padding:8px}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<label for=\"nm\">Full name</label>\n<input type=\"text\" id=\"nm\">\n<label for=\"em\">Email</label>\n<input type=\"email\" id=\"em\" aria-describedby=\"err\">\n<p class=\"err\" id=\"e1\">Enter a valid email.</p>\n<fieldset>\n<legend>Year</legend>\n<input type=\"radio\" name=\"y\" id=\"y1\">\n<label for=\"y1\">First year</label>\n<input type=\"radio\" name=\"y\" id=\"y2\">\n<label for=\"y2\">Second year</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.err{color:red;font-weight:bold}\nlabel{display:block;margin-top:8px}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<label for=\"nm\">Full name</label>\n<input type=\"text\" id=\"nm\">\n<label for=\"em\">Email</label>\n<input type=\"email\" id=\"em\" aria-describedby=\"e1\">\n<p class=\"err\" id=\"e1\">Error: enter a valid email, like name@college.edu.</p>\n<fieldset>\n<legend>Year</legend>\n<input type=\"radio\" name=\"y\" id=\"y1\">\n<label for=\"y1\">First year</label>\n<input type=\"radio\" name=\"y\" id=\"y2\">\n<label for=\"y2\">Second year</label>\n</fieldset>\n<div role=\"button\">Join</div>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.err{color:red;font-weight:bold}\nlabel{display:block;margin-top:8px}\ninput{padding:8px}\n</style>\n</head>\n<body>\n<h1>Join the Coding Club</h1>\n<form>\n<input type=\"text\" id=\"nm\" placeholder=\"Full name\">\n<input type=\"email\" id=\"em\" placeholder=\"Email\" aria-describedby=\"e1\">\n<p class=\"err\" id=\"e1\">Error: enter a valid email, like name@college.edu.</p>\n<fieldset>\n<legend></legend>\n<input type=\"radio\" name=\"y\" id=\"y1\">\n<label for=\"y1\">First year</label>\n<input type=\"radio\" name=\"y\" id=\"y2\">\n<label for=\"y2\">Second year</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "forms-aria",
+    "title": "Fix the library card form",
+    "statement": "The library card signup form works only for people who can see it. Fix it in steps: add real labels, group the year choices, link the error to the email box, and use a real button.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library card</title>\n<style>\nbody{font-family:sans-serif;max-width:420px;margin:1rem auto}\ninput{display:block;margin-top:.8rem}\n.err{color:#b00020}\n.btn{display:inline-block;margin-top:1rem;padding:.5rem 1rem;background:#222;color:#fff}\n</style>\n</head>\n<body>\n<h1>Library card</h1>\n<form>\n<input type=\"text\" placeholder=\"Full name\">\n<input type=\"email\" placeholder=\"Email\">\n<p class=\"err\">Enter a valid email, like asha@college.in</p>\n<p>Your year</p>\n<label><input type=\"radio\" name=\"yr\" value=\"1\"> First</label>\n<label><input type=\"radio\" name=\"yr\" value=\"2\"> Second</label>\n<label><input type=\"radio\" name=\"yr\" value=\"3\"> Third</label>\n<div class=\"btn\" role=\"button\">Join</div>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library card</title>\n<style>\nbody{font-family:sans-serif;max-width:420px;margin:1rem auto}\nlabel{display:block;margin-top:.8rem}\n.err{color:#b00020}\nbutton{margin-top:1rem;padding:.5rem 1rem;background:#222;color:#fff}\n</style>\n</head>\n<body>\n<h1>Library card</h1>\n<form>\n<label for=\"nm\">Full name</label>\n<input id=\"nm\" type=\"text\">\n<label for=\"em\">Email</label>\n<input id=\"em\" type=\"email\" aria-describedby=\"em-err\">\n<p id=\"em-err\" class=\"err\">Error: enter a valid email, like asha@college.in</p>\n<fieldset>\n<legend>Your year</legend>\n<label><input type=\"radio\" name=\"yr\" value=\"1\"> First</label>\n<label><input type=\"radio\" name=\"yr\" value=\"2\"> Second</label>\n<label><input type=\"radio\" name=\"yr\" value=\"3\"> Third</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The name box and the email box each have a visible label connected with for and id.",
+        "check": "labelled(d, \"full name\") !== null && labelled(d, \"email\") !== null"
+      },
+      {
+        "text": "The three year radio buttons sit inside a fieldset that has a legend.",
+        "check": "d.one(\"fieldset > legend\") !== null && d.all(\"fieldset input[type=radio]\").length >= 3"
+      },
+      {
+        "text": "The email input has aria-describedby that points to the id of an element on the page.",
+        "check": "(labelled(d, \"email\")?.getAttribute(\"aria-describedby\") ?? \"\").trim().split(/\\s+/).some(i => i !== \"\" && d.one(\"#\" + i) !== null)"
+      },
+      {
+        "text": "The linked error message has the word Error in its text, so colour is not the only sign.",
+        "check": "(labelled(d, \"email\")?.getAttribute(\"aria-describedby\") ?? \"\").trim().split(/\\s+/).some(i => i !== \"\" && d.one(\"#\" + i) !== null && /error/.test(lc(d.text(d.one(\"#\" + i)))))"
+      },
+      {
+        "text": "The Join control is a button element inside the form, and nothing uses role=button.",
+        "check": "d.one(\"form button\") !== null && d.all(\"[role=button]\").length === 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library card</title>\n<style>\nbody{font-family:sans-serif;max-width:420px;margin:1rem auto}\nlabel{display:block;margin-top:.8rem}\n.err{color:#b00020}\nbutton{margin-top:1rem;padding:.5rem 1rem;background:#222;color:#fff}\n</style>\n</head>\n<body>\n<h1>Library card</h1>\n<form>\n<label for=\"fullname\">Full name</label>\n<input id=\"nm\" type=\"text\">\n<label for=\"email\">Email</label>\n<input id=\"em\" type=\"email\" aria-describedby=\"em-err\">\n<p id=\"em-err\" class=\"err\">Error: enter a valid email, like asha@college.in</p>\n<fieldset>\n<legend>Your year</legend>\n<label><input type=\"radio\" name=\"yr\" value=\"1\"> First</label>\n<label><input type=\"radio\" name=\"yr\" value=\"2\"> Second</label>\n<label><input type=\"radio\" name=\"yr\" value=\"3\"> Third</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library card</title>\n<style>\nbody{font-family:sans-serif;max-width:420px;margin:1rem auto}\nlabel{display:block;margin-top:.8rem}\n.err{color:#b00020}\nbutton{margin-top:1rem;padding:.5rem 1rem;background:#222;color:#fff}\n</style>\n</head>\n<body>\n<h1>Library card</h1>\n<form>\n<label for=\"nm\">Full name</label>\n<input id=\"nm\" type=\"text\">\n<label for=\"em\">Email</label>\n<input id=\"em\" type=\"email\" aria-describedby=\"em-err\">\n<p id=\"em-err\" class=\"err\">Error: enter a valid email, like asha@college.in</p>\n<fieldset>\n<p>Your year</p>\n<label><input type=\"radio\" name=\"yr\" value=\"1\"> First</label>\n<label><input type=\"radio\" name=\"yr\" value=\"2\"> Second</label>\n<label><input type=\"radio\" name=\"yr\" value=\"3\"> Third</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library card</title>\n<style>\nbody{font-family:sans-serif;max-width:420px;margin:1rem auto}\nlabel{display:block;margin-top:.8rem}\n.err{color:#b00020}\nbutton{margin-top:1rem;padding:.5rem 1rem;background:#222;color:#fff}\n</style>\n</head>\n<body>\n<h1>Library card</h1>\n<form>\n<label for=\"nm\">Full name</label>\n<input id=\"nm\" type=\"text\">\n<label for=\"em\">Email</label>\n<input id=\"em\" type=\"email\" aria-describedby=\"email-error\">\n<p id=\"em-err\" class=\"err\">Error: enter a valid email, like asha@college.in</p>\n<fieldset>\n<legend>Your year</legend>\n<label><input type=\"radio\" name=\"yr\" value=\"1\"> First</label>\n<label><input type=\"radio\" name=\"yr\" value=\"2\"> Second</label>\n<label><input type=\"radio\" name=\"yr\" value=\"3\"> Third</label>\n</fieldset>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library card</title>\n<style>\nbody{font-family:sans-serif;max-width:420px;margin:1rem auto}\nlabel{display:block;margin-top:.8rem}\n.err{color:#b00020}\nbutton{margin-top:1rem;padding:.5rem 1rem;background:#222;color:#fff}\n</style>\n</head>\n<body>\n<h1>Library card</h1>\n<form>\n<label for=\"nm\">Full name</label>\n<input id=\"nm\" type=\"text\">\n<label for=\"em\">Email</label>\n<input id=\"em\" type=\"email\" aria-describedby=\"em-err\">\n<p id=\"em-err\" class=\"err\">Enter a valid email, like asha@college.in</p>\n<fieldset>\n<legend>Your year</legend>\n<label><input type=\"radio\" name=\"yr\" value=\"1\"> First</label>\n<label><input type=\"radio\" name=\"yr\" value=\"2\"> Second</label>\n<label><input type=\"radio\" name=\"yr\" value=\"3\"> Third</label>\n</fieldset>\n<div class=\"btn\" role=\"button\">Join</div>\n</form>\n</body>\n</html>"
+    ]
+  }
+]

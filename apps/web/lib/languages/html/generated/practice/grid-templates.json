@@ -1,0 +1,113 @@
+[
+  {
+    "key": "grid-templates",
+    "title": "Canteen menu grid",
+    "statement": "A college canteen menu is a plain stack of boxes. Use CSS Grid on the .menu box to show the dishes in three equal columns with a gap. Make the special dish stretch across all three columns.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 16px; }\n.item { border: 1px solid #888; padding: 8px; }\n.special { background: #ffe9a8; }\n/* Add your grid CSS for .menu and .special below */\n\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item special\">Today's special: Veg Thali</div>\n<div class=\"item\">Idli</div>\n<div class=\"item\">Dosa</div>\n<div class=\"item\">Poha</div>\n<div class=\"item\">Samosa</div>\n<div class=\"item\">Tea</div>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 16px; }\n.menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }\n.item { border: 1px solid #888; padding: 8px; }\n.special { background: #ffe9a8; grid-column: span 3; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item special\">Today's special: Veg Thali</div>\n<div class=\"item\">Idli</div>\n<div class=\"item\">Dosa</div>\n<div class=\"item\">Poha</div>\n<div class=\"item\">Samosa</div>\n<div class=\"item\">Tea</div>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .menu box uses display: grid.",
+        "check": "lc(d.style('.menu', 'display') ?? '') === 'grid'"
+      },
+      {
+        "text": "The .menu box has three equal columns made with fr units.",
+        "check": "/^(repeat\\(\\s*3\\s*,\\s*1fr\\s*\\)|1fr\\s+1fr\\s+1fr)$/.test(lc(d.style('.menu', 'grid-template-columns') ?? ''))"
+      },
+      {
+        "text": "The .menu box has a gap that is not zero.",
+        "check": "isNonZeroLength(d.styleAny('.menu', ['gap', 'grid-gap', 'row-gap', 'column-gap']))"
+      },
+      {
+        "text": "The .special item spans all three columns.",
+        "check": "/span\\s*3|^1\\s*\\/\\s*(-1|4)$/.test(lc(d.styleAny('.special', ['grid-column', 'grid-column-end']) ?? ''))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 16px; }\n.menu { grid-template-columns: repeat(3, 1fr); gap: 12px; }\n.item { border: 1px solid #888; padding: 8px; }\n.special { background: #ffe9a8; grid-column: span 3; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item special\">Today's special: Veg Thali</div>\n<div class=\"item\">Idli</div>\n<div class=\"item\">Dosa</div>\n<div class=\"item\">Poha</div>\n<div class=\"item\">Samosa</div>\n<div class=\"item\">Tea</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 16px; }\n.menu { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }\n.item { border: 1px solid #888; padding: 8px; }\n.special { background: #ffe9a8; grid-column: span 3; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item special\">Today's special: Veg Thali</div>\n<div class=\"item\">Idli</div>\n<div class=\"item\">Dosa</div>\n<div class=\"item\">Poha</div>\n<div class=\"item\">Samosa</div>\n<div class=\"item\">Tea</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 16px; }\n.menu { display: grid; grid-template-columns: repeat(3, 1fr); }\n.item { border: 1px solid #888; padding: 8px; }\n.special { background: #ffe9a8; grid-row: span 3; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item special\">Today's special: Veg Thali</div>\n<div class=\"item\">Idli</div>\n<div class=\"item\">Dosa</div>\n<div class=\"item\">Poha</div>\n<div class=\"item\">Samosa</div>\n<div class=\"item\">Tea</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 16px; }\n.menu { display: grid; grid-template-columns: repeat(3, 1fr); }\n.item { border: 1px solid #888; padding: 8px; gap: 12px; }\n.special { background: #ffe9a8; grid-column: span 2; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item special\">Today's special: Veg Thali</div>\n<div class=\"item\">Idli</div>\n<div class=\"item\">Dosa</div>\n<div class=\"item\">Poha</div>\n<div class=\"item\">Samosa</div>\n<div class=\"item\">Tea</div>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "grid-templates",
+    "title": "Notice board page layout with grid areas",
+    "statement": "Build the layout of a college notice board. Make a header across the top, a menu on the left, notices on the right, and a footer across the bottom. Use CSS Grid with named areas. Keep the HTML order logical.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice Board</title>\n<style>\nbody { font-family: sans-serif; margin: 12px; }\n.page {\n  /* Write your grid rules here */\n}\nheader { background: #cde; padding: 12px; }\nnav { background: #efe; padding: 12px; }\nmain { background: #ffd; padding: 12px; }\nfooter { background: #eee; padding: 12px; }\n/* Add grid-area to each of the four blocks */\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Notice Board</h1></header>\n<nav><ul><li><a href=\"exams.html\">Exams</a></li><li><a href=\"fees.html\">Fees</a></li></ul></nav>\n<main><h2>Exam dates</h2><p>Semester exams start on 10 March.</p></main>\n<footer>Office hours: 10 am to 4 pm</footer>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice Board</title>\n<style>\nbody { font-family: sans-serif; margin: 12px; }\n.page {\n  display: grid;\n  grid-template-columns: 160px 1fr;\n  grid-template-areas:\n    \"top top\"\n    \"side content\"\n    \"foot foot\";\n  gap: 12px;\n}\nheader { grid-area: top; background: #cde; padding: 12px; }\nnav { grid-area: side; background: #efe; padding: 12px; }\nmain { grid-area: content; background: #ffd; padding: 12px; }\nfooter { grid-area: foot; background: #eee; padding: 12px; }\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Notice Board</h1></header>\n<nav><ul><li><a href=\"exams.html\">Exams</a></li><li><a href=\"fees.html\">Fees</a></li></ul></nav>\n<main><h2>Exam dates</h2><p>Semester exams start on 10 March.</p></main>\n<footer>Office hours: 10 am to 4 pm</footer>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .page box uses display: grid.",
+        "check": "lc(d.style('.page', 'display') ?? '') === 'grid'"
+      },
+      {
+        "text": "The .page box sets two columns, and at least one column uses fr.",
+        "check": "/fr/.test(d.style('.page', 'grid-template-columns') ?? '') && (lc(d.style('.page', 'grid-template-columns')).split(/\\s+/).length >= 2)"
+      },
+      {
+        "text": "grid-template-areas has 3 rows, and every row has the same number of names.",
+        "check": "(rows => rows.length === 3 && rows.every(r => r.trim().split(/\\s+/).length === rows[0].trim().split(/\\s+/).length))(((d.style('.page', 'grid-template-areas') ?? '').match(/[\"'][^\"']+[\"']/g) ?? []).map(s => s.slice(1, -1)))"
+      },
+      {
+        "text": "header, nav, main and footer each have a different grid-area, and each name is used in grid-template-areas.",
+        "check": "['header', 'nav', 'main', 'footer'].map(s => lc(d.style(s, 'grid-area') ?? '')).every((n, i, a) => n !== '' && a.indexOf(n) === i && (d.style('.page', 'grid-template-areas') ?? '').split(/[\\s\"']+/).includes(n))"
+      },
+      {
+        "text": "The .page box has a gap between the areas that is not zero.",
+        "check": "isNonZeroLength(d.styleAny('.page', ['gap', 'grid-gap', 'column-gap', 'row-gap']))"
+      },
+      {
+        "text": "Inside .page, the HTML order stays header, nav, main, footer.",
+        "check": "d.one('.page') !== null && Array.from(d.one('.page').children).map(c => c.tagName.toLowerCase()).join(',') === 'header,nav,main,footer'"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice Board</title>\n<style>\nbody { font-family: sans-serif; margin: 12px; }\n.page {\n  grid-template-columns: 160px 1fr;\n  grid-template-areas:\n    \"top top\"\n    \"side content\"\n    \"foot foot\";\n  gap: 12px;\n}\nheader { grid-area: top; background: #cde; padding: 12px; }\nnav { grid-area: side; background: #efe; padding: 12px; }\nmain { grid-area: content; background: #ffd; padding: 12px; }\nfooter { grid-area: foot; background: #eee; padding: 12px; }\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Notice Board</h1></header>\n<nav><ul><li><a href=\"exams.html\">Exams</a></li><li><a href=\"fees.html\">Fees</a></li></ul></nav>\n<main><h2>Exam dates</h2><p>Semester exams start on 10 March.</p></main>\n<footer>Office hours: 10 am to 4 pm</footer>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice Board</title>\n<style>\nbody { font-family: sans-serif; margin: 12px; }\n.page {\n  display: grid;\n  grid-template-columns: 160px 1fr;\n  grid-template-areas:\n    \"top top\"\n    \"side content\"\n    \"foot\";\n  gap: 12px;\n}\nheader { grid-area: top; background: #cde; padding: 12px; }\nnav { grid-area: side; background: #efe; padding: 12px; }\nmain { grid-area: content; background: #ffd; padding: 12px; }\nfooter { grid-area: foot; background: #eee; padding: 12px; }\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Notice Board</h1></header>\n<nav><ul><li><a href=\"exams.html\">Exams</a></li><li><a href=\"fees.html\">Fees</a></li></ul></nav>\n<main><h2>Exam dates</h2><p>Semester exams start on 10 March.</p></main>\n<footer>Office hours: 10 am to 4 pm</footer>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice Board</title>\n<style>\nbody { font-family: sans-serif; margin: 12px; }\n.page {\n  display: grid;\n  grid-template-columns: 160px 400px;\n  grid-template-areas:\n    \"top top\"\n    \"side content\"\n    \"foot foot\";\n  gap: 12px;\n}\nheader { grid-area: top; background: #cde; padding: 12px; }\nnav { grid-area: side; background: #efe; padding: 12px; }\nmain { grid-area: content; background: #ffd; padding: 12px; }\nfooter { grid-area: foot; background: #eee; padding: 12px; }\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Notice Board</h1></header>\n<nav><ul><li><a href=\"exams.html\">Exams</a></li><li><a href=\"fees.html\">Fees</a></li></ul></nav>\n<main><h2>Exam dates</h2><p>Semester exams start on 10 March.</p></main>\n<footer>Office hours: 10 am to 4 pm</footer>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice Board</title>\n<style>\nbody { font-family: sans-serif; margin: 12px; }\n.page {\n  display: grid;\n  grid-template-columns: 160px 1fr;\n  grid-template-areas:\n    \"top top\"\n    \"side content\"\n    \"foot foot\";\n}\nheader { grid-area: top; background: #cde; padding: 12px; }\nnav { grid-area: side; background: #efe; padding: 12px; }\nmain { grid-area: content; background: #ffd; padding: 12px; }\nfooter { grid-area: foot; background: #eee; padding: 12px; }\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Notice Board</h1></header>\n<main><h2>Exam dates</h2><p>Semester exams start on 10 March.</p></main>\n<nav><ul><li><a href=\"exams.html\">Exams</a></li><li><a href=\"fees.html\">Fees</a></li></ul></nav>\n<footer>Office hours: 10 am to 4 pm</footer>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice Board</title>\n<style>\nbody { font-family: sans-serif; margin: 12px; }\n.page {\n  display: grid;\n  grid-template-columns: 160px 1fr;\n  grid-template-areas:\n    \"top top\"\n    \"side content\"\n    \"foot foot\";\n  gap: 12px;\n}\nheader { background: #cde; padding: 12px; }\nnav { grid-area: menu; background: #efe; padding: 12px; }\nmain { grid-area: content; background: #ffd; padding: 12px; }\nfooter { grid-area: content; background: #eee; padding: 12px; }\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Notice Board</h1></header>\n<nav><ul><li><a href=\"exams.html\">Exams</a></li><li><a href=\"fees.html\">Fees</a></li></ul></nav>\n<main><h2>Exam dates</h2><p>Semester exams start on 10 March.</p></main>\n<footer>Office hours: 10 am to 4 pm</footer>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "grid-templates",
+    "title": "Club poster grid layout",
+    "statement": "Make the Coding Club poster a grid page. The header and footer must stretch across both columns. The small side box must sit on the left, but it must stay after main in the HTML. Edit only the CSS.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif}\n.page > *{border:1px solid #444;padding:10px}\n/* Add your grid CSS below */\n\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Coding Club</h1></header>\n<main><p>HTML workshop on Saturday, 10 am, Room 4.</p></main>\n<aside><p>Bring your laptop.</p></aside>\n<footer><p>Contact: club@college.example</p></footer>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif}\n.page > *{border:1px solid #444;padding:10px}\n.page{display:grid;grid-template-columns:1fr 3fr;gap:12px;\ngrid-template-areas:\"top top\" \"side main\" \"foot foot\"}\nheader{grid-area:top}\naside{grid-area:side}\nmain{grid-area:main}\nfooter{grid-area:foot}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Coding Club</h1></header>\n<main><p>HTML workshop on Saturday, 10 am, Room 4.</p></main>\n<aside><p>Bring your laptop.</p></aside>\n<footer><p>Contact: club@college.example</p></footer>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .page box uses display: grid and has two columns, at least one set with fr.",
+        "check": "lc(d.style('.page','display')) === 'grid' && ((c) => c.length === 2 && /fr/.test(c.join(' ')))(lc(d.style('.page','grid-template-columns') ?? '').split(/\\s+/))"
+      },
+      {
+        "text": "grid-template-areas has three rows with two names each. The first and last rows repeat one name.",
+        "check": "((r) => r.length === 3 && r.every(x => x.replace(/[\"']/g,'').trim().split(/\\s+/).length === 2) && [0,2].every(i => new Set(r[i].replace(/[\"']/g,'').trim().split(/\\s+/)).size === 1))(lc(d.style('.page','grid-template-areas') ?? '').match(/[\"'][^\"']+[\"']/g) ?? [])"
+      },
+      {
+        "text": "header, aside, main and footer each get a different grid-area name that is used in grid-template-areas.",
+        "check": "['header','aside','main','footer'].every(s => lc(d.style(s,'grid-area') ?? '') !== '' && lc(d.style('.page','grid-template-areas') ?? '').includes(lc(d.style(s,'grid-area')))) && new Set(['header','aside','main','footer'].map(s => lc(d.style(s,'grid-area')))).size === 4"
+      },
+      {
+        "text": "In the middle row of the areas, the aside name comes first (left) and the main name comes second (right).",
+        "check": "((r) => r.length === 3 && r[1].replace(/[\"']/g,'').trim().split(/\\s+/).join(' ') === lc(d.style('aside','grid-area') ?? '') + ' ' + lc(d.style('main','grid-area') ?? ''))(lc(d.style('.page','grid-template-areas') ?? '').match(/[\"'][^\"']+[\"']/g) ?? [])"
+      },
+      {
+        "text": "The grid has a gap that is not zero.",
+        "check": "isNonZeroLength(d.styleAny('.page', ['gap','grid-gap','row-gap','column-gap']))"
+      },
+      {
+        "text": "The HTML order inside .page stays header, main, aside, footer.",
+        "check": "d.all('.page > *').map(e => lc(e.tagName)).join() === 'header,main,aside,footer'"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif}\n.page > *{border:1px solid #444;padding:10px}\n.page{grid-template-columns:1fr 3fr;gap:12px;\ngrid-template-areas:\"top top\" \"side main\" \"foot foot\"}\nheader{grid-area:top}\naside{grid-area:side}\nmain{grid-area:main}\nfooter{grid-area:foot}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Coding Club</h1></header>\n<main><p>HTML workshop on Saturday, 10 am, Room 4.</p></main>\n<aside><p>Bring your laptop.</p></aside>\n<footer><p>Contact: club@college.example</p></footer>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif}\n.page > *{border:1px solid #444;padding:10px}\n.page{display:grid;grid-template-columns:1fr 3fr;gap:12px;\ngrid-template-areas:\"top\" \"side main\" \"foot foot\"}\nheader{grid-area:top}\naside{grid-area:side}\nmain{grid-area:main}\nfooter{grid-area:foot}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Coding Club</h1></header>\n<main><p>HTML workshop on Saturday, 10 am, Room 4.</p></main>\n<aside><p>Bring your laptop.</p></aside>\n<footer><p>Contact: club@college.example</p></footer>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif}\n.page > *{border:1px solid #444;padding:10px}\n.page{display:grid;grid-template-columns:1fr 3fr;gap:12px;\ngrid-template-areas:\"top top\" \"side main\" \"foot foot\"}\nheader{grid-area:top}\nmain{grid-area:main}\nfooter{grid-area:foot}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Coding Club</h1></header>\n<main><p>HTML workshop on Saturday, 10 am, Room 4.</p></main>\n<aside><p>Bring your laptop.</p></aside>\n<footer><p>Contact: club@college.example</p></footer>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif}\n.page > *{border:1px solid #444;padding:10px}\n.page{display:grid;grid-template-columns:1fr 3fr;gap:12px;\ngrid-template-areas:\"top top\" \"side main\" \"foot foot\"}\nheader{grid-area:top}\naside{grid-area:side}\nmain{grid-area:main}\nfooter{grid-area:foot}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Coding Club</h1></header>\n<aside><p>Bring your laptop.</p></aside>\n<main><p>HTML workshop on Saturday, 10 am, Room 4.</p></main>\n<footer><p>Contact: club@college.example</p></footer>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif}\n.page > *{border:1px solid #444;padding:10px}\n.page{display:grid;grid-template-columns:1fr 3fr;\ngrid-template-areas:\"top top\" \"side main\" \"foot foot\"}\nheader{grid-area:top}\naside{grid-area:side}\nmain{grid-area:main}\nfooter{grid-area:foot}\n</style>\n</head>\n<body>\n<div class=\"page\">\n<header><h1>Coding Club</h1></header>\n<main><p>HTML workshop on Saturday, 10 am, Room 4.</p></main>\n<aside><p>Bring your laptop.</p></aside>\n<footer><p>Contact: club@college.example</p></footer>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

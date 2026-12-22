@@ -1,0 +1,116 @@
+[
+  {
+    "key": "performance-quality",
+    "title": "Speed up a club poster page",
+    "statement": "Fix the Robotics Club poster page so it loads fast. Set image sizes, lazy-load only the images below the fold, add alt text, and defer the script. The top image must load at once.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"app.js\"></script>\n</head>\n<body>\n<h1>Robotics Club Meet</h1>\n<img src=\"hero.jpg\" alt=\"Students building a robot\" loading=\"lazy\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<h2>Last year</h2>\n<img src=\"a.jpg\" alt=\"Team with a line-following robot\">\n<img src=\"b.jpg\">\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"app.js\" defer></script>\n</head>\n<body>\n<h1>Robotics Club Meet</h1>\n<img src=\"hero.jpg\" alt=\"Students building a robot\" width=\"600\" height=\"300\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<h2>Last year</h2>\n<img src=\"a.jpg\" alt=\"Team with a line-following robot\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"b.jpg\" alt=\"Prize table at the contest\" width=\"300\" height=\"200\" loading=\"lazy\">\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The top image (the first img) does not use loading=\"lazy\".",
+        "check": "d.all(\"img\").length >= 3 && lc(d.all(\"img\")[0].getAttribute(\"loading\") ?? \"\") !== \"lazy\""
+      },
+      {
+        "text": "Every image below the top image has loading=\"lazy\".",
+        "check": "d.all(\"img\").slice(1).length >= 2 && d.all(\"img\").slice(1).every(i => lc(i.getAttribute(\"loading\") ?? \"\") === \"lazy\")"
+      },
+      {
+        "text": "Every image has a width and a height attribute with a number above 0.",
+        "check": "d.all(\"img\").length >= 3 && d.all(\"img\").every(i => num(i.getAttribute(\"width\") ?? \"\") > 0 && num(i.getAttribute(\"height\") ?? \"\") > 0)"
+      },
+      {
+        "text": "Every image has non-empty alt text.",
+        "check": "d.all(\"img\").length >= 3 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\") !== \"\")"
+      },
+      {
+        "text": "Every script that has a src also has the defer attribute.",
+        "check": "d.all(\"script[src]\").length >= 1 && d.all(\"script[src]\").every(s => s.getAttribute(\"defer\") !== null)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"app.js\" defer></script>\n</head>\n<body>\n<h1>Robotics Club Meet</h1>\n<img src=\"hero.jpg\" alt=\"Students building a robot\" width=\"600\" height=\"300\" loading=\"lazy\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<h2>Last year</h2>\n<img src=\"a.jpg\" alt=\"Team with a line-following robot\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"b.jpg\" alt=\"Prize table at the contest\" width=\"300\" height=\"200\" loading=\"lazy\">\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"app.js\" defer></script>\n</head>\n<body>\n<h1>Robotics Club Meet</h1>\n<img src=\"hero.jpg\" alt=\"Students building a robot\" width=\"600\" height=\"300\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<h2>Last year</h2>\n<img src=\"a.jpg\" alt=\"Team with a line-following robot\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"b.jpg\" alt=\"Prize table at the contest\" width=\"300\" height=\"200\">\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto;padding:8px}\nimg{max-width:100%;height:auto}\n.s{width:300px}\n</style>\n<script src=\"app.js\" defer></script>\n</head>\n<body>\n<h1>Robotics Club Meet</h1>\n<img src=\"hero.jpg\" alt=\"Students building a robot\" width=\"600\" height=\"300\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<h2>Last year</h2>\n<img class=\"s\" src=\"a.jpg\" alt=\"Team with a line-following robot\" loading=\"lazy\">\n<img class=\"s\" src=\"b.jpg\" alt=\"Prize table at the contest\" loading=\"lazy\">\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"app.js\"></script>\n</head>\n<body>\n<h1>Robotics Club Meet</h1>\n<img src=\"hero.jpg\" alt=\"Students building a robot\" width=\"600\" height=\"300\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<h2>Last year</h2>\n<img src=\"a.jpg\" alt=\"Team with a line-following robot\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"b.jpg\" alt=\"Prize table at the contest\" width=\"300\" height=\"200\" loading=\"lazy\">\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"app.js\" defer></script>\n</head>\n<body>\n<h1>Robotics Club Meet</h1>\n<img src=\"hero.jpg\" alt=\"Students building a robot\" width=\"600\" height=\"300\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<h2>Last year</h2>\n<img src=\"a.jpg\" alt=\"Team with a line-following robot\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"b.jpg\" width=\"300\" height=\"200\" loading=\"lazy\">\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "performance-quality",
+    "title": "Fix the Photo Club poster",
+    "statement": "The Photo Club poster loads slowly and shifts while loading. Fix the images, the script and the head. Keep the top image eager and lazy-load only the images below the fold.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Open Day</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club Open Day</h1>\n<img src=\"hero.jpg\" alt=\"Students with cameras on the lawn\" loading=\"lazy\">\n<p>Join us on Friday at 4 pm in Room 12.</p>\n<h2>Past photos</h2>\n<div class=\"gallery\">\n<img src=\"p1.jpg\" alt=\"Sunrise at the college gate\">\n<img src=\"p2.jpg\" alt=\"Canteen at lunch time\">\n</div>\n<script src=\"club.js\"></script>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Photo Club Open Day</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club Open Day</h1>\n<img src=\"hero.jpg\" alt=\"Students with cameras on the lawn\" width=\"600\" height=\"300\">\n<p>Join us on Friday at 4 pm in Room 12.</p>\n<h2>Past photos</h2>\n<div class=\"gallery\">\n<img src=\"p1.jpg\" alt=\"Sunrise at the college gate\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"p2.jpg\" alt=\"Canteen at lunch time\" width=\"300\" height=\"200\" loading=\"lazy\">\n</div>\n<script src=\"club.js\" defer></script>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The first (top) image must not use loading=\"lazy\".",
+        "check": "d.one(\"img\") !== null && lc(d.one(\"img\").getAttribute(\"loading\") ?? \"\") !== \"lazy\""
+      },
+      {
+        "text": "Every image inside the .gallery div must have loading=\"lazy\".",
+        "check": "d.all(\".gallery img\").length >= 2 && d.all(\".gallery img\").every(i => lc(i.getAttribute(\"loading\") ?? \"\") === \"lazy\")"
+      },
+      {
+        "text": "Every image must have a width, a height and a non-empty alt.",
+        "check": "d.all(\"img\").length >= 3 && d.all(\"img\").every(i => num(i.getAttribute(\"width\") ?? \"\") > 0 && num(i.getAttribute(\"height\") ?? \"\") > 0 && (i.getAttribute(\"alt\") ?? \"\").trim() !== \"\")"
+      },
+      {
+        "text": "In CSS, make images fluid: max-width 100% and height auto.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Every script that has a src must have the defer attribute.",
+        "check": "d.all(\"script[src]\").length > 0 && d.all(\"script[src]\").every(s => s.getAttribute(\"defer\") !== null)"
+      },
+      {
+        "text": "Add the viewport meta tag in the head.",
+        "check": "d.one(\"meta[name=viewport]\") !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Photo Club Open Day</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club Open Day</h1>\n<img src=\"hero.jpg\" alt=\"Students with cameras on the lawn\" width=\"600\" height=\"300\" loading=\"lazy\">\n<p>Join us on Friday at 4 pm in Room 12.</p>\n<h2>Past photos</h2>\n<div class=\"gallery\">\n<img src=\"p1.jpg\" alt=\"Sunrise at the college gate\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"p2.jpg\" alt=\"Canteen at lunch time\" width=\"300\" height=\"200\" loading=\"lazy\">\n</div>\n<script src=\"club.js\" defer></script>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Photo Club Open Day</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club Open Day</h1>\n<img src=\"hero.jpg\" alt=\"Students with cameras on the lawn\" width=\"600\" height=\"300\">\n<p>Join us on Friday at 4 pm in Room 12.</p>\n<h2>Past photos</h2>\n<div class=\"gallery\">\n<img src=\"p1.jpg\" alt=\"Sunrise at the college gate\" width=\"300\" height=\"200\">\n<img src=\"p2.jpg\" alt=\"Canteen at lunch time\" width=\"300\" height=\"200\" loading=\"lazy\">\n</div>\n<script src=\"club.js\"></script>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Photo Club Open Day</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{width:100%}\n</style>\n</head>\n<body>\n<h1>Photo Club Open Day</h1>\n<img src=\"hero.jpg\" alt=\"Students with cameras on the lawn\">\n<p>Join us on Friday at 4 pm in Room 12.</p>\n<h2>Past photos</h2>\n<div class=\"gallery\">\n<img src=\"p1.jpg\" alt=\"Sunrise at the college gate\" loading=\"lazy\">\n<img src=\"p2.jpg\" alt=\"\" width=\"300\" height=\"200\" loading=\"lazy\">\n</div>\n<script src=\"club.js\" defer></script>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Open Day</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club Open Day</h1>\n<img src=\"hero.jpg\" alt=\"Students with cameras on the lawn\" width=\"600\" height=\"300\">\n<p>Join us on Friday at 4 pm in Room 12.</p>\n<h2>Past photos</h2>\n<div class=\"gallery\">\n<img src=\"p1.jpg\" alt=\"Sunrise at the college gate\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"p2.jpg\" alt=\"Canteen at lunch time\" width=\"300\" height=\"200\" loading=\"lazy\">\n</div>\n<script src=\"club.js\" async></script>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "performance-quality",
+    "title": "Speed up the photo club poster",
+    "statement": "The Photo Club poster loads slowly and can jump while loading. Fix the images and the script so the page is fast and steady. Do not change the text or the file names.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0 auto;max-width:600px;padding:8px}\n</style>\n<script src=\"club.js\"></script>\n</head>\n<body>\n<header>\n<h1>Photo Club Walk</h1>\n<img src=\"hero.jpg\" alt=\"Club members on the campus lawn\" loading=\"lazy\">\n</header>\n<main>\n<p>Join us on Saturday at 7 am. Bring your phone or camera.</p>\n<img src=\"walk1.jpg\" alt=\"Banyan tree near the library\">\n<img src=\"walk2.jpg\">\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0 auto;max-width:600px;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"club.js\" defer></script>\n</head>\n<body>\n<header>\n<h1>Photo Club Walk</h1>\n<img src=\"hero.jpg\" alt=\"Club members on the campus lawn\" width=\"600\" height=\"300\">\n</header>\n<main>\n<p>Join us on Saturday at 7 am. Bring your phone or camera.</p>\n<img src=\"walk1.jpg\" alt=\"Banyan tree near the library\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"walk2.jpg\" alt=\"Students at the college gate\" width=\"300\" height=\"200\" loading=\"lazy\">\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The big image at the top (in the header) must load at once, not lazily.",
+        "check": "d.one(\"header img\") !== null && lc(d.one(\"header img\").getAttribute(\"loading\") ?? \"\") !== \"lazy\""
+      },
+      {
+        "text": "Every image inside main has loading=\"lazy\".",
+        "check": "d.all(\"main img\").length >= 2 && d.all(\"main img\").every(i => lc(i.getAttribute(\"loading\") ?? \"\") === \"lazy\")"
+      },
+      {
+        "text": "Every image has width and height attributes with numbers above 0.",
+        "check": "d.all(\"img\").length >= 3 && d.all(\"img\").every(i => num(i.getAttribute(\"width\") ?? \"\") > 0 && num(i.getAttribute(\"height\") ?? \"\") > 0)"
+      },
+      {
+        "text": "In CSS, images get max-width 100% and height auto, so they stay in proportion on small screens.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Every image has alt text that is not empty.",
+        "check": "d.all(\"img\").length >= 3 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\") !== \"\")"
+      },
+      {
+        "text": "The script that has a src file has the defer attribute.",
+        "check": "d.all(\"script[src]\").length >= 1 && d.all(\"script[src]\").every(s => s.getAttribute(\"defer\") !== null)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0 auto;max-width:600px;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"club.js\" defer></script>\n</head>\n<body>\n<header>\n<h1>Photo Club Walk</h1>\n<img src=\"hero.jpg\" alt=\"Club members on the campus lawn\" width=\"600\" height=\"300\" loading=\"lazy\">\n</header>\n<main>\n<p>Join us on Saturday at 7 am. Bring your phone or camera.</p>\n<img src=\"walk1.jpg\" alt=\"Banyan tree near the library\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"walk2.jpg\" alt=\"Students at the college gate\" width=\"300\" height=\"200\" loading=\"lazy\">\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0 auto;max-width:600px;padding:8px}\nimg{max-width:100%;height:auto}\n</style>\n<script src=\"club.js\"></script>\n</head>\n<body>\n<header>\n<h1>Photo Club Walk</h1>\n<img src=\"hero.jpg\" alt=\"Club members on the campus lawn\" width=\"600\" height=\"300\">\n</header>\n<main>\n<p>Join us on Saturday at 7 am. Bring your phone or camera.</p>\n<img src=\"walk1.jpg\" alt=\"Banyan tree near the library\" width=\"300\" height=\"200\">\n<img src=\"walk2.jpg\" alt=\"Students at the college gate\" width=\"300\" height=\"200\">\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0 auto;max-width:600px;padding:8px}\nimg{max-width:100%;height:auto}\nheader img{width:600px;height:300px}\nmain img{width:300px;height:200px}\n</style>\n<script src=\"club.js\" defer></script>\n</head>\n<body>\n<header>\n<h1>Photo Club Walk</h1>\n<img src=\"hero.jpg\" alt=\"Club members on the campus lawn\">\n</header>\n<main>\n<p>Join us on Saturday at 7 am. Bring your phone or camera.</p>\n<img src=\"walk1.jpg\" alt=\"Banyan tree near the library\" loading=\"lazy\">\n<img src=\"walk2.jpg\" alt=\"Students at the college gate\" loading=\"lazy\">\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0 auto;max-width:600px;padding:8px}\n</style>\n<script src=\"club.js\" defer></script>\n</head>\n<body>\n<header>\n<h1>Photo Club Walk</h1>\n<img src=\"hero.jpg\" alt=\"Club members on the campus lawn\" width=\"600\" height=\"300\">\n</header>\n<main>\n<p>Join us on Saturday at 7 am. Bring your phone or camera.</p>\n<img src=\"walk1.jpg\" alt=\"Banyan tree near the library\" width=\"300\" height=\"200\" loading=\"lazy\">\n<img src=\"walk2.jpg\" width=\"300\" height=\"200\" loading=\"lazy\">\n</main>\n</body>\n</html>"
+    ]
+  }
+]

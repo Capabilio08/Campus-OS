@@ -1,0 +1,57 @@
+{
+  "key": "cs-errors-io",
+  "title": "Min, Max and Average of a List",
+  "statement": "The input is one line. It starts with n, then n integers. Print the smallest number, the largest number and the average on one line, separated by single spaces. Print the average with exactly 2 decimals. Round half away from zero: 0.125 becomes 0.13 and -0.125 becomes -0.13. Use exact arithmetic where it helps, because a plain float can round the wrong way.",
+  "inputFormat": "One line: n, then n integers, all separated by spaces.",
+  "outputFormat": "One line: minimum, maximum and average (2 decimals), separated by spaces.",
+  "constraints": [
+    "1 <= n <= 100",
+    "-1000000000 <= each integer <= 1000000000",
+    "The sum can be larger than a 32-bit int"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "The numbers are 3 1 4 1 5. The smallest is 1, the largest is 5. The sum is 14, and 14 divided by 5 is 2.8, shown as 2.80.",
+    "The numbers are 10, 20 and 25. The sum is 55. Divided by 3 this is 18.333..., which rounds to 18.33."
+  ],
+  "reference": "import sys\nt = sys.stdin.read().split()\nn = int(t[0])\na = [int(x) for x in t[1:1 + n]]\ns = sum(a)\nq, r = divmod(abs(s) * 100, n)\nif 2 * r >= n:\n    q += 1\nsign = \"-\" if (s < 0 and q > 0) else \"\"\nprint(\"%d %d %s%d.%02d\" % (min(a), max(a), sign, q // 100, q % 100))",
+  "tests": [
+    {
+      "input": "5 3 1 4 1 5\n",
+      "output": "1 5 2.80\n"
+    },
+    {
+      "input": "3 10 20 25\n",
+      "output": "10 25 18.33\n"
+    },
+    {
+      "input": "1 7\n",
+      "output": "7 7 7.00\n"
+    },
+    {
+      "input": "4 -5 -1 -8 -2\n",
+      "output": "-8 -1 -4.00\n"
+    },
+    {
+      "input": "8 0 0 0 0 0 0 0 1\n",
+      "output": "0 1 0.13\n"
+    },
+    {
+      "input": "8 0 0 0 0 0 0 0 -1\n",
+      "output": "-1 0 -0.13\n"
+    },
+    {
+      "input": "3 1000000000 1000000000 999999999\n",
+      "output": "999999999 1000000000 999999999.67\n"
+    },
+    {
+      "input": "2 -1000000000 1000000000\n",
+      "output": "-1000000000 1000000000 0.00\n"
+    },
+    {
+      "input": "100 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1\n",
+      "output": "-1 0 -0.01\n"
+    }
+  ],
+  "solution": "using System;\nusing System.Linq;\nusing System.Globalization;\n\nclass Program\n{\n    static void Main()\n    {\n        var t = Console.In.ReadToEnd()\n            .Split((char[])null, StringSplitOptions.RemoveEmptyEntries)\n            .Select(long.Parse).ToArray();\n        int n = (int)t[0];\n        var a = t.Skip(1).Take(n).ToArray();\n        decimal avg = Math.Round((decimal)a.Sum() / n, 2, MidpointRounding.AwayFromZero);\n        Console.WriteLine(a.Min() + \" \" + a.Max() + \" \" + avg.ToString(\"F2\", CultureInfo.InvariantCulture));\n    }\n}"
+}

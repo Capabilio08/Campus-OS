@@ -1,0 +1,713 @@
+[
+  {
+    "kind": "sql",
+    "title": "Tickets by category and priority",
+    "statement": "A help desk keeps support tickets in the table tickets. Each row is one ticket. Return one row for each pair of category and priority. Show these columns in this order: category, priority, ticket_count (number of tickets), total_hours (sum of hours). Sort by category A to Z, then by priority A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Network",
+              "High",
+              3
+            ],
+            [
+              2,
+              "Network",
+              "Low",
+              1
+            ],
+            [
+              3,
+              "Network",
+              "High",
+              2
+            ],
+            [
+              4,
+              "Email",
+              "Low",
+              1
+            ],
+            [
+              5,
+              "Email",
+              "Low",
+              2
+            ],
+            [
+              6,
+              "Email",
+              "High",
+              4
+            ],
+            [
+              7,
+              "Login",
+              "Medium",
+              2
+            ],
+            [
+              8,
+              "Network",
+              "Low",
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Login",
+              "High",
+              5
+            ],
+            [
+              2,
+              "Login",
+              "High",
+              5
+            ],
+            [
+              3,
+              "Login",
+              "Low",
+              1
+            ],
+            [
+              4,
+              "Email",
+              "Medium",
+              2
+            ],
+            [
+              5,
+              "Email",
+              "Medium",
+              3
+            ],
+            [
+              6,
+              "Email",
+              "Low",
+              1
+            ],
+            [
+              7,
+              "Network",
+              "High",
+              4
+            ],
+            [
+              8,
+              "Network",
+              "Medium",
+              2
+            ],
+            [
+              9,
+              "Network",
+              "Medium",
+              2
+            ],
+            [
+              10,
+              "Email",
+              "High",
+              6
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Email",
+              "Low",
+              2
+            ],
+            [
+              2,
+              "Email",
+              "High",
+              3
+            ],
+            [
+              3,
+              "Email",
+              "Medium",
+              1
+            ],
+            [
+              4,
+              "Email",
+              "Low",
+              2
+            ],
+            [
+              5,
+              "Email",
+              "High",
+              1
+            ],
+            [
+              6,
+              "Email",
+              "Low",
+              4
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT category, priority, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY category, priority ORDER BY category, priority;",
+    "probes": [],
+    "starter": "-- Table: tickets(ticket_id, category, priority, hours)\nSELECT category, priority,\nFROM tickets",
+    "commonMistakes": [
+      "SELECT category, priority, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY category ORDER BY category, priority;",
+      "SELECT category, priority, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY priority ORDER BY category, priority;",
+      "SELECT category, priority, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY category, priority ORDER BY total_hours DESC;",
+      "SELECT category, priority, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY category, priority ORDER BY priority, category;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Tickets per team and year",
+    "statement": "The table tickets has one row for each support ticket. hours_spent is NULL while work has not started. For each team and each year of opened_on, return team, opened_year, ticket_count and total_hours. total_hours is the sum of hours_spent, or 0 if all values are NULL. Keep only groups with 2 or more tickets. Sort by total_hours highest first, then team, then opened_year.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Network",
+              "2023-03-10",
+              5
+            ],
+            [
+              2,
+              "Network",
+              "2023-07-21",
+              3
+            ],
+            [
+              3,
+              "Network",
+              "2024-01-05",
+              4
+            ],
+            [
+              4,
+              "Billing",
+              "2023-03-10",
+              2
+            ],
+            [
+              5,
+              "Billing",
+              "2023-11-02",
+              null
+            ],
+            [
+              6,
+              "Billing",
+              "2024-02-14",
+              6
+            ],
+            [
+              7,
+              "Billing",
+              "2024-09-30",
+              1
+            ],
+            [
+              8,
+              "Email",
+              "2024-04-01",
+              null
+            ],
+            [
+              9,
+              "Email",
+              "2024-04-01",
+              null
+            ],
+            [
+              10,
+              "Email",
+              "2023-12-12",
+              7
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Security",
+              "2022-05-01",
+              4
+            ],
+            [
+              2,
+              "Security",
+              "2022-08-09",
+              4
+            ],
+            [
+              3,
+              "Network",
+              "2022-05-01",
+              4
+            ],
+            [
+              4,
+              "Network",
+              "2022-05-01",
+              4
+            ],
+            [
+              5,
+              "Network",
+              "2023-05-01",
+              null
+            ],
+            [
+              6,
+              "Billing",
+              "2023-01-15",
+              9
+            ],
+            [
+              7,
+              "Email",
+              "2023-02-20",
+              null
+            ],
+            [
+              8,
+              "Email",
+              "2023-02-20",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Billing",
+              "2024-01-01",
+              null
+            ],
+            [
+              2,
+              "Billing",
+              "2024-12-31",
+              null
+            ],
+            [
+              3,
+              "Billing",
+              "2023-12-31",
+              3
+            ],
+            [
+              4,
+              "Email",
+              "2024-06-06",
+              5
+            ],
+            [
+              5,
+              "Network",
+              "2024-06-06",
+              2
+            ],
+            [
+              6,
+              "Network",
+              "2024-06-07",
+              2
+            ],
+            [
+              7,
+              "Network",
+              "2024-06-08",
+              null
+            ],
+            [
+              8,
+              "Security",
+              "2023-03-03",
+              1
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT team, substr(opened_on, 1, 4) AS opened_year, COUNT(*) AS ticket_count, COALESCE(SUM(hours_spent), 0) AS total_hours FROM tickets GROUP BY team, substr(opened_on, 1, 4) HAVING COUNT(*) >= 2 ORDER BY total_hours DESC, team, opened_year;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, team, opened_on, hours_spent)\nSELECT team, substr(opened_on, 1, 4) AS opened_year",
+    "commonMistakes": [
+      "SELECT team, substr(opened_on, 1, 4) AS opened_year, COUNT(*) AS ticket_count, COALESCE(SUM(hours_spent), 0) AS total_hours FROM tickets GROUP BY team HAVING COUNT(*) >= 2 ORDER BY total_hours DESC, team, opened_year;",
+      "SELECT team, substr(opened_on, 1, 4) AS opened_year, COUNT(*) AS ticket_count, COALESCE(SUM(hours_spent), 0) AS total_hours FROM tickets GROUP BY team, opened_on HAVING COUNT(*) >= 2 ORDER BY total_hours DESC, team, opened_year;",
+      "SELECT team, substr(opened_on, 1, 4) AS opened_year, COUNT(*) AS ticket_count, SUM(hours_spent) AS total_hours FROM tickets GROUP BY team, substr(opened_on, 1, 4) HAVING COUNT(*) >= 2 ORDER BY total_hours DESC, team, opened_year;",
+      "SELECT team, substr(opened_on, 1, 4) AS opened_year, COUNT(hours_spent) AS ticket_count, COALESCE(SUM(hours_spent), 0) AS total_hours FROM tickets GROUP BY team, substr(opened_on, 1, 4) HAVING COUNT(hours_spent) >= 2 ORDER BY total_hours DESC, team, opened_year;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Busy months with open tickets",
+    "statement": "Table tickets has one row for each support ticket. A ticket with resolved_on NULL is still open. Return team, month (the first 7 characters of opened_on, like 2024-01), total_tickets (all tickets) and open_tickets (tickets with resolved_on NULL). Make one row for each team and month. Keep only groups with at least 2 tickets and at least 1 open ticket. Sort by open_tickets from high to low, then team A to Z, then month A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Billing",
+              "2024-01-05",
+              "2024-01-07"
+            ],
+            [
+              2,
+              "Billing",
+              "2024-01-20",
+              null
+            ],
+            [
+              3,
+              "Billing",
+              "2024-02-02",
+              "2024-02-03"
+            ],
+            [
+              4,
+              "Network",
+              "2024-01-10",
+              null
+            ],
+            [
+              5,
+              "Network",
+              "2024-01-15",
+              null
+            ],
+            [
+              6,
+              "Network",
+              "2024-02-11",
+              "2024-02-12"
+            ],
+            [
+              7,
+              "Network",
+              "2024-02-25",
+              null
+            ],
+            [
+              8,
+              "Billing",
+              "2024-01-28",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Billing",
+              "2023-03-04",
+              null
+            ],
+            [
+              2,
+              "Billing",
+              "2024-03-09",
+              null
+            ],
+            [
+              3,
+              "Billing",
+              "2024-03-15",
+              "2024-03-16"
+            ],
+            [
+              4,
+              "Access",
+              "2024-03-01",
+              "2024-03-02"
+            ],
+            [
+              5,
+              "Access",
+              "2024-03-20",
+              "2024-03-21"
+            ],
+            [
+              6,
+              "Access",
+              "2023-03-05",
+              null
+            ],
+            [
+              7,
+              "Network",
+              "2024-04-02",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Access",
+              "2024-05-01",
+              null
+            ],
+            [
+              2,
+              "Access",
+              "2024-05-02",
+              null
+            ],
+            [
+              3,
+              "Billing",
+              "2024-05-03",
+              null
+            ],
+            [
+              4,
+              "Billing",
+              "2024-05-04",
+              null
+            ],
+            [
+              5,
+              "Billing",
+              "2024-06-01",
+              null
+            ],
+            [
+              6,
+              "Billing",
+              "2024-06-09",
+              null
+            ],
+            [
+              7,
+              "Access",
+              "2024-06-10",
+              "2024-06-11"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT team, substr(opened_on, 1, 7) AS month, COUNT(*) AS total_tickets, SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY team, substr(opened_on, 1, 7) HAVING COUNT(*) >= 2 AND SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) >= 1 ORDER BY open_tickets DESC, team, month;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, team, opened_on, resolved_on)\nSELECT team, substr(opened_on, 1, 7) AS month",
+    "commonMistakes": [
+      "SELECT team, substr(opened_on, 1, 7) AS month, COUNT(*) AS total_tickets, SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY team HAVING COUNT(*) >= 2 AND SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) >= 1 ORDER BY open_tickets DESC, team, month;",
+      "SELECT team, substr(opened_on, 1, 7) AS month, COUNT(*) AS total_tickets, COUNT(*) AS open_tickets FROM tickets WHERE resolved_on IS NULL GROUP BY team, substr(opened_on, 1, 7) HAVING COUNT(*) >= 2 ORDER BY open_tickets DESC, team, month;",
+      "SELECT team, substr(opened_on, 6, 2) AS month, COUNT(*) AS total_tickets, SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY team, substr(opened_on, 6, 2) HAVING COUNT(*) >= 2 AND SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) >= 1 ORDER BY open_tickets DESC, team, month;",
+      "SELECT team, substr(opened_on, 1, 7) AS month, COUNT(*) AS total_tickets, SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY team, substr(opened_on, 1, 7) HAVING SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) >= 1 ORDER BY open_tickets DESC, team, month;"
+    ]
+  }
+]

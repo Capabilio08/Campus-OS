@@ -1,0 +1,106 @@
+[
+  {
+    "key": "layout-recipes",
+    "title": "Notice page with a sticky footer",
+    "statement": "This college notice page is short, so the footer floats up under the text. Fix the CSS so the footer stays at the bottom of the window. Use the flex column recipe on body and main.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{background:#1d3557;color:#fff;padding:12px}\nmain{padding:12px}\nfooter{background:#333;color:#fff;padding:12px}\n/* Add the sticky footer rules here */\n</style>\n</head>\n<body>\n<header><h1>Notice Board</h1></header>\n<main><p>Exams start on 10 March. Collect hall tickets from the office.</p></main>\n<footer>Principal's Office</footer>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{margin:0;font-family:sans-serif;display:flex;flex-direction:column;min-height:100vh}\nheader{background:#1d3557;color:#fff;padding:12px}\nmain{flex:1;padding:12px}\nfooter{background:#333;color:#fff;padding:12px}\n</style>\n</head>\n<body>\n<header><h1>Notice Board</h1></header>\n<main><p>Exams start on 10 March. Collect hall tickets from the office.</p></main>\n<footer>Principal's Office</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The body is a flex container (display: flex).",
+        "check": "lc(d.style(\"body\", \"display\") ?? \"\") === \"flex\""
+      },
+      {
+        "text": "The body stacks its children in a column (flex-direction: column).",
+        "check": "/(^|\\s)column(\\s|$)/.test(lc(d.styleAny(\"body\", [\"flex-direction\", \"flex-flow\"]) ?? \"\"))"
+      },
+      {
+        "text": "The body has min-height of 100vh, and does not use a fixed height of 100vh.",
+        "check": "/^100(vh|dvh|svh)$/.test(lc(d.style(\"body\", \"min-height\") ?? \"\")) && !/^100(vh|dvh|svh)$/.test(lc(d.style(\"body\", \"height\") ?? \"\"))"
+      },
+      {
+        "text": "The main element grows to fill the free space (flex: 1).",
+        "check": "num(d.styleAny(\"main\", [\"flex\", \"flex-grow\"]) ?? \"\") >= 1 || lc(d.styleAny(\"main\", [\"flex\"]) ?? \"\") === \"auto\""
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{margin:0;font-family:sans-serif;display:flex;min-height:100vh}\nheader{background:#1d3557;color:#fff;padding:12px}\nmain{flex:1;padding:12px}\nfooter{background:#333;color:#fff;padding:12px}\n</style>\n</head>\n<body>\n<header><h1>Notice Board</h1></header>\n<main><p>Exams start on 10 March. Collect hall tickets from the office.</p></main>\n<footer>Principal's Office</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{margin:0;font-family:sans-serif;display:flex;flex-direction:column;height:100vh}\nheader{background:#1d3557;color:#fff;padding:12px}\nmain{flex:1;padding:12px}\nfooter{background:#333;color:#fff;padding:12px}\n</style>\n</head>\n<body>\n<header><h1>Notice Board</h1></header>\n<main><p>Exams start on 10 March. Collect hall tickets from the office.</p></main>\n<footer>Principal's Office</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{background:#1d3557;color:#fff;padding:12px}\nmain{display:flex;flex-direction:column;min-height:100vh;padding:12px}\nfooter{background:#333;color:#fff;padding:12px}\n</style>\n</head>\n<body>\n<header><h1>Notice Board</h1></header>\n<main><p>Exams start on 10 March. Collect hall tickets from the office.</p></main>\n<footer>Principal's Office</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{margin:0;font-family:sans-serif;display:flex;flex-direction:column;min-height:100vh}\nheader{background:#1d3557;color:#fff;padding:12px}\nmain{padding:12px}\nfooter{background:#333;color:#fff;padding:12px}\n</style>\n</head>\n<body>\n<header><h1>Notice Board</h1></header>\n<main><p>Exams start on 10 March. Collect hall tickets from the office.</p></main>\n<footer>Principal's Office</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{margin:0;font-family:sans-serif;display:flex;flex-direction:column;min-height:100vh}\nheader{background:#1d3557;color:#fff;padding:12px}\nmain{padding:12px}\nfooter{flex:1;background:#333;color:#fff;padding:12px}\n</style>\n</head>\n<body>\n<header><h1>Notice Board</h1></header>\n<main><p>Exams start on 10 March. Collect hall tickets from the office.</p></main>\n<footer>Principal's Office</footer>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "layout-recipes",
+    "title": "Canteen menu with a sticky footer",
+    "statement": "Finish the canteen menu page. The footer must stay at the bottom, even when the page is short. The menu card must sit in the centre of the space between header and footer.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody { margin: 0; font-family: Arial, sans-serif; }\nheader, footer { background: #234; color: #fff; padding: 12px; text-align: center; }\nmain { background: #e8eefc; }\n.card { background: #fff3d6; }\n</style>\n</head>\n<body>\n<header><h1>College Canteen</h1></header>\n<main>\n  <section class=\"card\">\n    <h2>Today's menu</h2>\n    <ul>\n      <li>Idli - Rs 20</li>\n      <li>Poha - Rs 25</li>\n      <li>Tea - Rs 10</li>\n    </ul>\n  </section>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody {\n  margin: 0;\n  font-family: Arial, sans-serif;\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n}\nheader, footer { background: #234; color: #fff; padding: 12px; text-align: center; }\nmain {\n  flex: 1;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  background: #e8eefc;\n}\n.card { background: #fff3d6; padding: 16px 24px; border-radius: 12px; }\n</style>\n</head>\n<body>\n<header><h1>College Canteen</h1></header>\n<main>\n  <section class=\"card\">\n    <h2>Today's menu</h2>\n    <ul>\n      <li>Idli - Rs 20</li>\n      <li>Poha - Rs 25</li>\n      <li>Tea - Rs 10</li>\n    </ul>\n  </section>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Make body a flex container with the direction set to column.",
+        "check": "lc(d.style(\"body\", \"display\") ?? \"\") === \"flex\" && /column/.test(lc(d.styleAny(\"body\", [\"flex-direction\", \"flex-flow\"]) ?? \"\"))"
+      },
+      {
+        "text": "Give body min-height of 100vh, and do not set its height to 100vh.",
+        "check": "/^100d?vh$/.test(lc(d.style(\"body\", \"min-height\") ?? \"\")) && !/^100d?vh$/.test(lc(d.style(\"body\", \"height\") ?? \"\"))"
+      },
+      {
+        "text": "Let main grow to fill the free space, so the footer goes to the bottom.",
+        "check": "num(d.styleAny(\"main\", [\"flex\", \"flex-grow\"]) ?? \"\") >= 1 || lc(d.style(\"main\", \"flex\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Centre the card by making main a flex container with both centring properties.",
+        "check": "lc(d.style(\"main\", \"display\") ?? \"\") === \"flex\" && lc(d.style(\"main\", \"justify-content\") ?? \"\") === \"center\" && lc(d.style(\"main\", \"align-items\") ?? \"\") === \"center\""
+      },
+      {
+        "text": "Give the .card some padding and rounded corners.",
+        "check": "isNonZeroLength(d.styleAny(\".card\", [\"padding\", \"padding-top\"])) && isNonZeroLength(d.styleAny(\".card\", [\"border-radius\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody { margin: 0; font-family: Arial, sans-serif; display: flex; flex-direction: column; height: 100vh; }\nheader, footer { background: #234; color: #fff; padding: 12px; text-align: center; }\nmain { flex: 1; display: flex; justify-content: center; align-items: center; background: #e8eefc; }\n.card { background: #fff3d6; padding: 16px 24px; border-radius: 12px; }\n</style>\n</head>\n<body>\n<header><h1>College Canteen</h1></header>\n<main>\n  <section class=\"card\">\n    <h2>Today's menu</h2>\n    <ul><li>Idli - Rs 20</li><li>Poha - Rs 25</li><li>Tea - Rs 10</li></ul>\n  </section>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody { margin: 0; font-family: Arial, sans-serif; display: flex; flex-direction: column; min-height: 100vh; }\nheader, footer { background: #234; color: #fff; padding: 12px; text-align: center; }\nmain { flex: 1; background: #e8eefc; }\n.card { background: #fff3d6; padding: 16px 24px; border-radius: 12px; display: flex; justify-content: center; align-items: center; }\n</style>\n</head>\n<body>\n<header><h1>College Canteen</h1></header>\n<main>\n  <section class=\"card\">\n    <h2>Today's menu</h2>\n    <ul><li>Idli - Rs 20</li><li>Poha - Rs 25</li><li>Tea - Rs 10</li></ul>\n  </section>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody { margin: 0; font-family: Arial, sans-serif; display: flex; flex-direction: column; min-height: 100vh; }\nheader, footer { background: #234; color: #fff; padding: 12px; text-align: center; }\nmain { display: flex; justify-content: center; align-items: center; background: #e8eefc; }\n.card { background: #fff3d6; padding: 16px 24px; border-radius: 12px; }\n</style>\n</head>\n<body>\n<header><h1>College Canteen</h1></header>\n<main>\n  <section class=\"card\">\n    <h2>Today's menu</h2>\n    <ul><li>Idli - Rs 20</li><li>Poha - Rs 25</li><li>Tea - Rs 10</li></ul>\n  </section>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody { margin: 0; font-family: Arial, sans-serif; display: flex; min-height: 100vh; }\nheader, footer { background: #234; color: #fff; padding: 12px; text-align: center; }\nmain { flex: 1; display: flex; justify-content: center; align-items: center; background: #e8eefc; }\n.card { background: #fff3d6; padding: 16px 24px; border-radius: 12px; }\n</style>\n</head>\n<body>\n<header><h1>College Canteen</h1></header>\n<main>\n  <section class=\"card\">\n    <h2>Today's menu</h2>\n    <ul><li>Idli - Rs 20</li><li>Poha - Rs 25</li><li>Tea - Rs 10</li></ul>\n  </section>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody { margin: 0; font-family: Arial, sans-serif; display: flex; flex-direction: column; min-height: 100vh; }\nheader, footer { background: #234; color: #fff; padding: 12px; text-align: center; }\nmain { flex: 1; display: flex; justify-content: center; align-items: center; background: #e8eefc; }\n.card { background: #fff3d6; }\n</style>\n</head>\n<body>\n<header><h1>College Canteen</h1></header>\n<main>\n  <section class=\"card\">\n    <h2>Today's menu</h2>\n    <ul><li>Idli - Rs 20</li><li>Poha - Rs 25</li><li>Tea - Rs 10</li></ul>\n  </section>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "layout-recipes",
+    "title": "Centred notice with a sticky footer",
+    "statement": "Finish the college notice page. The footer must stay at the bottom, even when the page is short. The notice card must sit in the middle of the space between the header and the footer. Change only the CSS.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{margin:0;font-family:Arial,sans-serif}\nheader,footer{background:#1d3557;color:#fff;padding:12px 16px}\nmain{background:#f1f5f9}\n.notice{background:#fff;border:2px solid #1d3557;padding:16px}\n/* Add your layout CSS below */\n\n</style>\n</head>\n<body>\n<header>City College</header>\n<main>\n<div class=\"notice\">\n<h1>Exam notice</h1>\n<p>Exams start on 4 March. Bring your ID card.</p>\n</div>\n</main>\n<footer>Office: Room 12</footer>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{margin:0;font-family:Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh}\nheader,footer{background:#1d3557;color:#fff;padding:12px 16px}\nmain{flex:1;display:flex;justify-content:center;align-items:center;background:#f1f5f9}\n.notice{background:#fff;border:2px solid #1d3557;padding:16px;max-width:320px}\n</style>\n</head>\n<body>\n<header>City College</header>\n<main>\n<div class=\"notice\">\n<h1>Exam notice</h1>\n<p>Exams start on 4 March. Bring your ID card.</p>\n</div>\n</main>\n<footer>Office: Room 12</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Make body a flex container whose direction is a column.",
+        "check": "lc(d.style(\"body\", \"display\") ?? \"\") === \"flex\" && lc(d.style(\"body\", \"flex-direction\") ?? \"\") === \"column\""
+      },
+      {
+        "text": "Give body a min-height of 100vh. Do not use height:100vh on body.",
+        "check": "/^100[ds]?vh$/.test(lc(d.style(\"body\", \"min-height\") ?? \"\")) && !/100[ds]?vh/.test(lc(d.style(\"body\", \"height\") ?? \"\"))"
+      },
+      {
+        "text": "Let main grow to fill the free space, so the footer goes to the bottom.",
+        "check": "num(d.styleAny(\"main\", [\"flex\", \"flex-grow\"]) ?? \"\") >= 1 || lc(d.style(\"main\", \"flex\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Make main a flex container that centres the notice across and down.",
+        "check": "lc(d.style(\"main\", \"display\") ?? \"\") === \"flex\" && lc(d.style(\"main\", \"justify-content\") ?? \"\") === \"center\" && lc(d.style(\"main\", \"align-items\") ?? \"\") === \"center\""
+      },
+      {
+        "text": "Give .notice a max-width or width in px, em or rem, so it does not stretch.",
+        "check": "isNonZeroLength(d.styleAny(\".notice\", [\"max-width\", \"width\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{margin:0;font-family:Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh}\nheader,footer{background:#1d3557;color:#fff;padding:12px 16px}\nmain{flex:1;background:#f1f5f9}\n.notice{background:#fff;border:2px solid #1d3557;padding:16px;max-width:320px;display:flex;justify-content:center;align-items:center}\n</style>\n</head>\n<body>\n<header>City College</header>\n<main>\n<div class=\"notice\">\n<h1>Exam notice</h1>\n<p>Exams start on 4 March. Bring your ID card.</p>\n</div>\n</main>\n<footer>Office: Room 12</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{margin:0;font-family:Arial,sans-serif;display:flex;flex-direction:column;height:100vh}\nheader,footer{background:#1d3557;color:#fff;padding:12px 16px}\nmain{flex:1;display:flex;justify-content:center;align-items:center;background:#f1f5f9}\n.notice{background:#fff;border:2px solid #1d3557;padding:16px;max-width:320px}\n</style>\n</head>\n<body>\n<header>City College</header>\n<main>\n<div class=\"notice\">\n<h1>Exam notice</h1>\n<p>Exams start on 4 March. Bring your ID card.</p>\n</div>\n</main>\n<footer>Office: Room 12</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{margin:0;font-family:Arial,sans-serif;display:flex;min-height:100vh}\nheader,footer{background:#1d3557;color:#fff;padding:12px 16px}\nmain{flex:1;display:flex;justify-content:center;align-items:center;background:#f1f5f9}\n.notice{background:#fff;border:2px solid #1d3557;padding:16px;max-width:320px}\n</style>\n</head>\n<body>\n<header>City College</header>\n<main>\n<div class=\"notice\">\n<h1>Exam notice</h1>\n<p>Exams start on 4 March. Bring your ID card.</p>\n</div>\n</main>\n<footer>Office: Room 12</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{margin:0;font-family:Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;flex:1}\nheader,footer{background:#1d3557;color:#fff;padding:12px 16px}\nmain{display:flex;justify-content:center;align-items:center;background:#f1f5f9}\n.notice{background:#fff;border:2px solid #1d3557;padding:16px;max-width:320px}\n</style>\n</head>\n<body>\n<header>City College</header>\n<main>\n<div class=\"notice\">\n<h1>Exam notice</h1>\n<p>Exams start on 4 March. Bring your ID card.</p>\n</div>\n</main>\n<footer>Office: Room 12</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{margin:0;font-family:Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh}\nheader,footer{background:#1d3557;color:#fff;padding:12px 16px}\nmain{flex:1;display:flex;justify-content:center;background:#f1f5f9}\n.notice{background:#fff;border:2px solid #1d3557;padding:16px}\n</style>\n</head>\n<body>\n<header>City College</header>\n<main>\n<div class=\"notice\">\n<h1>Exam notice</h1>\n<p>Exams start on 4 March. Bring your ID card.</p>\n</div>\n</main>\n<footer>Office: Room 12</footer>\n</body>\n</html>"
+    ]
+  }
+]

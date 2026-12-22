@@ -1,0 +1,116 @@
+[
+  {
+    "key": "lists-tables",
+    "title": "Canteen menu: a list and a table",
+    "statement": "The canteen menu page fakes a list with br tags and has no price table. Change the items into a real list. Then build a table with a header row and three item rows.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today's items</h2>\n<p>Idli<br>Dosa<br>Poha</p>\n<h2>Prices</h2>\n<!-- Add a table here. Header row: Item, Price. Then 3 rows: Idli 20, Dosa 40, Poha 25. -->\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today's items</h2>\n<ul>\n<li>Idli</li>\n<li>Dosa</li>\n<li>Poha</li>\n</ul>\n<h2>Prices</h2>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Idli</td><td>20</td></tr>\n<tr><td>Dosa</td><td>40</td></tr>\n<tr><td>Poha</td><td>25</td></tr>\n</table>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Show the menu items as a list (ul or ol) with at least 3 li items.",
+        "check": "d.all(\"ul, ol\").length > 0 && d.all(\"ul > li, ol > li\").length >= 3"
+      },
+      {
+        "text": "Inside each ul or ol, put only li elements, not p, div or loose tags.",
+        "check": "d.all(\"ul, ol\").length > 0 && d.all(\"ul, ol\").every(l => Array.from(l.children).every(c => lc(c.tagName) === \"li\"))"
+      },
+      {
+        "text": "Do not use any br tags on the page.",
+        "check": "d.all(\"br\").length === 0"
+      },
+      {
+        "text": "Add a table whose header cells use th, at least 2 of them.",
+        "check": "d.all(\"table th\").length >= 2"
+      },
+      {
+        "text": "Put the item names and prices in td cells: at least 6 td cells in the table.",
+        "check": "d.all(\"table td\").length >= 6"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today's items</h2>\n<p>Idli<br>Dosa<br>Poha</p>\n<h2>Prices</h2>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Idli</td><td>20</td></tr>\n<tr><td>Dosa</td><td>40</td></tr>\n<tr><td>Poha</td><td>25</td></tr>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today's items</h2>\n<ul>\n<li>Idli<br>Dosa<br>Poha</li>\n</ul>\n<h2>Prices</h2>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Idli</td><td>20</td></tr>\n<tr><td>Dosa</td><td>40</td></tr>\n<tr><td>Poha</td><td>25</td></tr>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today's items</h2>\n<ul>\n<p>Idli</p>\n<p>Dosa</p>\n<p>Poha</p>\n</ul>\n<h2>Prices</h2>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Idli</td><td>20</td></tr>\n<tr><td>Dosa</td><td>40</td></tr>\n<tr><td>Poha</td><td>25</td></tr>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today's items</h2>\n<ul>\n<li>Idli</li>\n<li>Dosa</li>\n<li>Poha</li>\n</ul>\n<h2>Prices</h2>\n<table>\n<tr><td>Item</td><td>Price</td></tr>\n<tr><td>Idli</td><td>20</td></tr>\n<tr><td>Dosa</td><td>40</td></tr>\n<tr><td>Poha</td><td>25</td></tr>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today's items</h2>\n<ul>\nIdli\n<li>Dosa</li>\n<li>Poha</li>\n</ul>\n<h2>Prices</h2>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Idli</td><td>20</td></tr>\n<tr><td>Dosa</td><td>40</td></tr>\n</table>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "lists-tables",
+    "title": "Canteen menu page",
+    "statement": "Fix the canteen menu page. Turn the fake steps into a real ordered list. Turn the menu lines into a real table. Add a photo with alt text. Fix the top of the page too.",
+    "starter": "<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>How to order</h2>\n<p>\n1. Pick your items.<br>\n2. Pay at the counter.<br>\n3. Show the token.\n</p>\n<h2>Menu</h2>\n<p>\nItem, Price (Rs), Type<br>\nSamosa, 10, Veg<br>\nEgg roll, 30, Non-veg<br>\nTea, 8, Veg\n</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto}\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<img src=\"canteen.jpg\" alt=\"Students in the canteen queue\" width=\"200\" height=\"120\">\n<h2>How to order</h2>\n<ol>\n<li>Pick your items.</li>\n<li>Pay at the counter.</li>\n<li>Show the token.</li>\n</ol>\n<h2>Menu</h2>\n<table>\n<tr><th>Item</th><th>Price (Rs)</th><th>Type</th></tr>\n<tr><td>Samosa</td><td>10</td><td>Veg</td></tr>\n<tr><td>Egg roll</td><td>30</td><td>Non-veg</td></tr>\n<tr><td>Tea</td><td>8</td><td>Veg</td></tr>\n</table>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page starts with the doctype, and the html tag has a lang attribute.",
+        "check": "d.hasDoctype && d.one(\"html\") !== null && lc(d.one(\"html\").getAttribute(\"lang\") ?? \"\") !== \"\""
+      },
+      {
+        "text": "The ordering steps are in an ol with at least 3 li items, and every direct child of the ol is an li.",
+        "check": "d.all(\"ol\").length >= 1 && d.all(\"ol > li\").length >= 3 && d.all(\"ol > *\").every(e => lc(e.tagName) === \"li\")"
+      },
+      {
+        "text": "The page has no br tags.",
+        "check": "d.all(\"br\").length === 0"
+      },
+      {
+        "text": "The menu is a table with at least 3 th header cells.",
+        "check": "d.all(\"table\").length >= 1 && d.all(\"table th\").length >= 3"
+      },
+      {
+        "text": "The table has at least 3 rows of data, with at least 9 td cells.",
+        "check": "d.all(\"table td\").length >= 9"
+      },
+      {
+        "text": "The page has an img with alt text that is not empty.",
+        "check": "d.all(\"img\").length > 0 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\") !== \"\")"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<img src=\"canteen.jpg\" alt=\"Students in the canteen queue\" width=\"200\" height=\"120\">\n<h2>How to order</h2>\n<p>\n1. Pick your items.<br>\n2. Pay at the counter.<br>\n3. Show the token.\n</p>\n<h2>Menu</h2>\n<table>\n<tr><th>Item</th><th>Price (Rs)</th><th>Type</th></tr>\n<tr><td>Samosa</td><td>10</td><td>Veg</td></tr>\n<tr><td>Egg roll</td><td>30</td><td>Non-veg</td></tr>\n<tr><td>Tea</td><td>8</td><td>Veg</td></tr>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<img src=\"canteen.jpg\" alt=\"Students in the canteen queue\" width=\"200\" height=\"120\">\n<h2>How to order</h2>\n<ol>\n<li>Pick your items.</li>\n<li>Pay at the counter.</li>\n<li>Show the token.</li>\n</ol>\n<h2>Menu</h2>\n<table>\n<tr><td>Item</td><td>Price (Rs)</td><td>Type</td></tr>\n<tr><td>Samosa</td><td>10</td><td>Veg</td></tr>\n<tr><td>Egg roll</td><td>30</td><td>Non-veg</td></tr>\n<tr><td>Tea</td><td>8</td><td>Veg</td></tr>\n</table>\n</body>\n</html>",
+      "<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<img src=\"canteen.jpg\" alt=\"\" width=\"200\" height=\"120\">\n<h2>How to order</h2>\n<ol>\n<li>Pick your items.</li>\n<li>Pay at the counter.</li>\n<li>Show the token.</li>\n</ol>\n<h2>Menu</h2>\n<table>\n<tr><th>Item</th><th>Price (Rs)</th><th>Type</th></tr>\n<tr><td>Samosa</td><td>10</td><td>Veg</td></tr>\n<tr><td>Egg roll</td><td>30</td><td>Non-veg</td></tr>\n<tr><td>Tea</td><td>8</td><td>Veg</td></tr>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<img src=\"canteen.jpg\" alt=\"Students in the canteen queue\" width=\"200\" height=\"120\">\n<h2>How to order</h2>\n<ol>\n<p>Pick your items.</p>\n<p>Pay at the counter.</p>\n<p>Show the token.</p>\n</ol>\n<h2>Menu</h2>\n<table>\n<tr><th>Item</th><th>Price (Rs)</th><th>Type</th></tr>\n<tr><td>Samosa</td><td>10</td><td>Veg</td></tr>\n<tr><td>Tea</td><td>8</td><td>Veg</td></tr>\n</table>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "lists-tables",
+    "title": "Result card: table and nested list",
+    "statement": "Fix a result card page. Turn the fake table header into real header cells. Turn the line-break \"list\" into a numbered list. One step must hold a smaller list inside it.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\ntd,th{border:1px solid #444;padding:6px}\n</style>\n</head>\n<body>\n<h1>Result card: Asha Verma</h1>\n<table>\n<tr><td><b>Subject</b></td><td><b>Marks</b></td><td><b>Grade</b></td></tr>\n<tr><td>Maths</td><td>78</td><td>B</td></tr>\n<tr><td>Physics</td><td>85</td><td>A</td></tr>\n<tr><td>English</td><td>69</td><td>C</td></tr>\n</table>\n<h2>Collect your marksheet</h2>\n<p>1. Go to the exam office<br>\n2. Show these papers: ID card, fee receipt<br>\n3. Sign the register</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\ntd,th{border:1px solid #444;padding:6px}\n</style>\n</head>\n<body>\n<h1>Result card: Asha Verma</h1>\n<table>\n<tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>\n<tr><td>Maths</td><td>78</td><td>B</td></tr>\n<tr><td>Physics</td><td>85</td><td>A</td></tr>\n<tr><td>English</td><td>69</td><td>C</td></tr>\n</table>\n<h2>Collect your marksheet</h2>\n<ol>\n<li>Go to the exam office</li>\n<li>Show these papers:\n<ul>\n<li>ID card</li>\n<li>Fee receipt</li>\n</ul>\n</li>\n<li>Sign the register</li>\n</ol>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The table has header cells (th) with the words Subject, Marks and Grade.",
+        "check": "d.all(\"th\").length >= 3 && [\"subject\",\"marks\",\"grade\"].every(w => d.all(\"th\").some(h => lc(d.text(h)) === w))"
+      },
+      {
+        "text": "The table still has at least 3 rows of data, each with 3 td cells that are not empty.",
+        "check": "d.all(\"td\").length >= 9 && d.all(\"td\").every(c => d.text(c).trim() !== \"\")"
+      },
+      {
+        "text": "The steps are in an ordered list (ol) with at least 3 li items.",
+        "check": "d.all(\"ol > li\").length >= 3"
+      },
+      {
+        "text": "The papers (ID card, fee receipt) are a ul with 2 or more li, placed inside one li of the ol.",
+        "check": "d.all(\"ol > li > ul > li\").length >= 2"
+      },
+      {
+        "text": "The page has no br tags.",
+        "check": "d.all(\"br\").length === 0"
+      },
+      {
+        "text": "Every direct child of each ol and ul is an li.",
+        "check": "d.all(\"ul > :not(li), ol > :not(li)\").length === 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\ntd,th{border:1px solid #444;padding:6px}\n</style>\n</head>\n<body>\n<h1>Result card: Asha Verma</h1>\n<table>\n<tr><td><b>Subject</b></td><td><b>Marks</b></td><td><b>Grade</b></td></tr>\n<tr><td>Maths</td><td>78</td><td>B</td></tr>\n<tr><td>Physics</td><td>85</td><td>A</td></tr>\n<tr><td>English</td><td>69</td><td>C</td></tr>\n</table>\n<h2>Collect your marksheet</h2>\n<ol>\n<li>Go to the exam office</li>\n<li>Show these papers:\n<ul>\n<li>ID card</li>\n<li>Fee receipt</li>\n</ul>\n</li>\n<li>Sign the register</li>\n</ol>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\ntd,th{border:1px solid #444;padding:6px}\n</style>\n</head>\n<body>\n<h1>Result card: Asha Verma</h1>\n<table>\n<tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>\n<tr><td>Maths</td><td>78</td><td>B</td></tr>\n<tr><td>Physics</td><td>85</td><td>A</td></tr>\n</table>\n<h2>Collect your marksheet</h2>\n<ol>\n<li>Go to the exam office</li>\n<li>Show these papers:\n<ul>\n<li>ID card</li>\n<li>Fee receipt</li>\n</ul>\n</li>\n<li>Sign the register</li>\n</ol>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\ntd,th{border:1px solid #444;padding:6px}\n</style>\n</head>\n<body>\n<h1>Result card: Asha Verma</h1>\n<table>\n<tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>\n<tr><td>Maths</td><td>78</td><td>B</td></tr>\n<tr><td>Physics</td><td>85</td><td>A</td></tr>\n<tr><td>English</td><td>69</td><td>C</td></tr>\n</table>\n<h2>Collect your marksheet</h2>\n<p>1. Go to the exam office<br>\n2. Show these papers: ID card, fee receipt<br>\n3. Sign the register</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\ntd,th{border:1px solid #444;padding:6px}\n</style>\n</head>\n<body>\n<h1>Result card: Asha Verma</h1>\n<table>\n<tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>\n<tr><td>Maths</td><td>78</td><td>B</td></tr>\n<tr><td>Physics</td><td>85</td><td>A</td></tr>\n<tr><td>English</td><td>69</td><td>C</td></tr>\n</table>\n<h2>Collect your marksheet</h2>\n<ol>\n<li>Go to the exam office</li>\n<li>Show these papers:</li>\n<ul>\n<li>ID card</li>\n<li>Fee receipt</li>\n</ul>\n<li>Sign the register</li>\n</ol>\n</body>\n</html>"
+    ]
+  }
+]

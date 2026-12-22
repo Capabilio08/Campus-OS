@@ -1,0 +1,112 @@
+[
+  {
+    "key": "pseudo-elements-vars",
+    "title": "Canteen menu theme",
+    "statement": "Finish the canteen menu page. Store the green colour once in a CSS variable called --brand. Use it for the headings. Then add a small star before each h2 using a pseudo-element.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n/* 1. Define --brand on :root with the value #0b6e4f */\n:root {\n}\nbody { font-family: Arial, sans-serif; margin: 20px; }\n/* 2. Replace the repeated colour with var(--brand) */\nh1 { color: #0b6e4f; }\nh2 { color: #0b6e4f; }\n/* 3. Add h2::before with a star in content */\n</style>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli sambar - Rs 20</li>\n<li>Poha - Rs 15</li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 50</li>\n<li>Curd rice - Rs 30</li>\n</ul>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root {\n  --brand: #0b6e4f;\n}\nbody { font-family: Arial, sans-serif; margin: 20px; }\nh1 { color: var(--brand); }\nh2 { color: var(--brand); }\nh2::before {\n  content: \"★ \";\n}\n</style>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli sambar - Rs 20</li>\n<li>Poha - Rs 15</li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 50</li>\n<li>Curd rice - Rs 30</li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define a custom property named --brand on :root.",
+        "check": "d.customProp(\"--brand\") !== null"
+      },
+      {
+        "text": "The h1 colour uses var(--brand).",
+        "check": "/var\\(\\s*--brand/.test(d.style(\"h1\", \"color\") ?? \"\")"
+      },
+      {
+        "text": "The h2 colour uses var(--brand).",
+        "check": "/var\\(\\s*--brand/.test(d.style(\"h2\", \"color\") ?? \"\")"
+      },
+      {
+        "text": "An h2 ::before rule has a content property with some text in quotes.",
+        "check": "/h2[^{}]*::?before\\s*\\{[^}]*content\\s*:\\s*(\"[^\"]+\"|'[^']+')/.test(d.source)"
+      },
+      {
+        "text": "The h1 colour, once the variable is filled in, equals the value of --brand.",
+        "check": "d.styleResolved(\"h1\", \"color\") !== null && lc(d.styleResolved(\"h1\", \"color\")) === lc(d.customProp(\"--brand\") ?? \"none\")"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root {\n  --brand: #0b6e4f;\n}\nbody { font-family: Arial, sans-serif; margin: 20px; }\nh1 { color: var(--colour); }\nh2 { color: var(--colour); }\nh2::before {\n  content: \"★ \";\n}\n</style>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli sambar - Rs 20</li>\n<li>Poha - Rs 15</li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 50</li>\n<li>Curd rice - Rs 30</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root {\n  --brand: #0b6e4f;\n}\nbody { font-family: Arial, sans-serif; margin: 20px; }\nh1 { color: var(--brand); }\nh2 { color: var(--brand); }\nh2::before {\n  color: var(--brand);\n}\n</style>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli sambar - Rs 20</li>\n<li>Poha - Rs 15</li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 50</li>\n<li>Curd rice - Rs 30</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: Arial, sans-serif; margin: 20px; --brand: #0b6e4f; }\nh1 { color: var(--brand); }\nh2 { color: var(--brand); }\nh2::before {\n  content: \"★ \";\n}\n</style>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli sambar - Rs 20</li>\n<li>Poha - Rs 15</li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 50</li>\n<li>Curd rice - Rs 30</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root {\n  --brand: #0b6e4f;\n}\nbody { font-family: Arial, sans-serif; margin: 20px; }\nh1 { color: #0b6e4f; }\nh2 { color: #0b6e4f; }\nh2::before {\n  content: ★;\n}\n</style>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli sambar - Rs 20</li>\n<li>Poha - Rs 15</li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 50</li>\n<li>Curd rice - Rs 30</li>\n</ul>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "pseudo-elements-vars",
+    "title": "Canteen menu theme",
+    "statement": "This canteen menu uses one red colour again and again. Move that colour into one CSS variable on :root. Then add a decorative star before each h2 and style selected text. Keep the prices as real text in the HTML.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:1em auto}\nh1{color:#b03a2e}\nh2{color:#b03a2e;border-bottom:2px solid #b03a2e}\nli{margin:.3em 0}\n.price{font-weight:bold}\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli <span class=\"price\">₹30</span></li>\n<li>Poha <span class=\"price\">₹25</span></li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Thali <span class=\"price\">₹60</span></li>\n</ul>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#b03a2e}\nbody{font-family:sans-serif;max-width:480px;margin:1em auto}\nh1{color:var(--brand)}\nh2{color:var(--brand);border-bottom:2px solid var(--brand)}\nh2::before{content:\"★ \"}\n::selection{background:var(--brand);color:white}\nli{margin:.3em 0}\n.price{font-weight:bold}\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli <span class=\"price\">₹30</span></li>\n<li>Poha <span class=\"price\">₹25</span></li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Thali <span class=\"price\">₹60</span></li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define a custom property --brand on :root.",
+        "check": "d.customProp(\"--brand\") !== null"
+      },
+      {
+        "text": "Make the h1 text colour and the h2 text colour both use var(--brand).",
+        "check": "/var\\(\\s*--brand/.test(d.style(\"h1\", \"color\") ?? \"\") && /var\\(\\s*--brand/.test(d.style(\"h2\", \"color\") ?? \"\")"
+      },
+      {
+        "text": "Use var() at least 3 times, and every variable name you use must be defined on :root.",
+        "check": "(d.source.match(/var\\(\\s*--[\\w-]+/g) ?? []).length >= 3 && (d.source.match(/var\\(\\s*--[\\w-]+/g) ?? []).every(v => d.customProp(v.replace(/var\\(\\s*/, \"\")) !== null)"
+      },
+      {
+        "text": "Add an h2::before (or ::after) rule with a content property that has some text, such as a star.",
+        "check": "/h2\\s*:{1,2}(before|after)\\s*\\{[^}]*content\\s*:\\s*([\"'])[^\"']+\\2/.test(d.source)"
+      },
+      {
+        "text": "Add a ::selection rule that sets the background using var(--brand).",
+        "check": "/::selection\\s*\\{[^}]*background(-color)?\\s*:\\s*var\\(\\s*--brand/.test(d.source)"
+      },
+      {
+        "text": "Keep every price as real text with a number inside a .price element in the HTML, not in CSS content.",
+        "check": "d.all(\".price\").length >= 3 && d.all(\".price\").every(p => /\\d/.test(d.text(p))) && !/content\\s*:\\s*[^;}]*\\d/.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#b03a2e}\nbody{font-family:sans-serif;max-width:480px;margin:1em auto}\nh1{color:var(--brand)}\nh2{color:var(--brand);border-bottom:2px solid var(--brand)}\nh2::before{color:var(--brand)}\n::selection{background:var(--brand);color:white}\nli{margin:.3em 0}\n.price{font-weight:bold}\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli <span class=\"price\">₹30</span></li>\n<li>Poha <span class=\"price\">₹25</span></li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Thali <span class=\"price\">₹60</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#b03a2e}\nbody{font-family:sans-serif;max-width:480px;margin:1em auto}\nh1{color:var(--brand)}\nh2{color:var(--colour);border-bottom:2px solid var(--brand)}\nh2::before{content:\"★ \"}\n::selection{background:var(--brand);color:white}\nli{margin:.3em 0}\n.price{font-weight:bold}\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli <span class=\"price\">₹30</span></li>\n<li>Poha <span class=\"price\">₹25</span></li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Thali <span class=\"price\">₹60</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#b03a2e}\nbody{font-family:sans-serif;max-width:480px;margin:1em auto}\nh1{color:var(--brand)}\nh2{color:var(--brand);border-bottom:2px solid var(--brand)}\nh2::before{content:\"★ \"}\n::selection{background:var(--brand);color:white}\nli{margin:.3em 0}\n.price{font-weight:bold}\n.price::after{content:attr(data-price)}\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli <span class=\"price\" data-price=\"₹30\"></span></li>\n<li>Poha <span class=\"price\" data-price=\"₹25\"></span></li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Thali <span class=\"price\" data-price=\"₹60\"></span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{--brand:#b03a2e;font-family:sans-serif;max-width:480px;margin:1em auto}\nh1{color:var(--brand)}\nh2{color:var(--brand);border-bottom:2px solid var(--brand)}\nh2::before{content:\"★ \"}\n::selection{background:yellow;color:black}\nli{margin:.3em 0}\n.price{font-weight:bold}\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Breakfast</h2>\n<ul>\n<li>Idli <span class=\"price\">₹30</span></li>\n<li>Poha <span class=\"price\">₹25</span></li>\n</ul>\n<h2>Lunch</h2>\n<ul>\n<li>Thali <span class=\"price\">₹60</span></li>\n</ul>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "pseudo-elements-vars",
+    "title": "Canteen menu with one brand colour",
+    "statement": "Finish the canteen menu page. Store the orange colour once in a CSS variable. Use it for the heading, the item borders, a star before special items, and the text-selection colour. The star must come from CSS, not from the HTML.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:420px;margin:1em auto}\nh1{color:#c2410c}\n.menu{list-style:none;padding:0}\n.menu li{border-left:6px solid #c2410c;padding:6px 10px;margin:6px 0;background:#fff7ed}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul class=\"menu\">\n<li class=\"special\">Masala dosa - ₹40</li>\n<li>Idli sambar - ₹30</li>\n<li class=\"special\">Veg thali - ₹60</li>\n<li>Tea - ₹10</li>\n</ul>\n<p>Today's special items have a star.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#c2410c}\nbody{font-family:sans-serif;max-width:420px;margin:1em auto}\nh1{color:var(--brand)}\n.menu{list-style:none;padding:0}\n.menu li{border-left:6px solid var(--brand);padding:6px 10px;margin:6px 0;background:#fff7ed}\n.special::before{content:\"★ \";color:var(--brand)}\n::selection{background:var(--brand);color:#fff}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul class=\"menu\">\n<li class=\"special\">Masala dosa - ₹40</li>\n<li>Idli sambar - ₹30</li>\n<li class=\"special\">Veg thali - ₹60</li>\n<li>Tea - ₹10</li>\n</ul>\n<p>Today's special items have a star.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define the custom property --brand on :root with a colour value.",
+        "check": "!!d.customProp(\"--brand\")"
+      },
+      {
+        "text": "The h1 colour and the .menu li left border both use var(--brand).",
+        "check": "/var\\(\\s*--brand\\s*\\)/.test(d.style(\"h1\", \"color\") ?? \"\") && [\"border-left\", \"border-left-color\", \"border-color\", \"border\"].some(p => /var\\(\\s*--brand\\s*\\)/.test(d.style(\".menu li\", p) ?? \"\"))"
+      },
+      {
+        "text": "A ::before or ::after rule on .special adds a star or other symbol with the content property. No letters or digits.",
+        "check": "/\\.special\\s*:{1,2}(before|after)\\s*\\{[^}]*content\\s*:\\s*[\"'][^\"'A-Za-z0-9]+[\"']/i.test(d.source)"
+      },
+      {
+        "text": "The colour of that star comes from var(--brand).",
+        "check": "/\\.special\\s*:{1,2}(before|after)\\s*\\{[^}]*[;\\s{]color\\s*:\\s*var\\(\\s*--brand\\s*\\)/i.test(d.source)"
+      },
+      {
+        "text": "A ::selection rule sets the background to var(--brand) and also sets a text colour.",
+        "check": "/::selection\\s*\\{[^}]*background(-color)?\\s*:\\s*var\\(\\s*--brand\\s*\\)/i.test(d.source) && /::selection\\s*\\{(?:[^}]*[;\\s])?color\\s*:/i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand-color:#c2410c}\nbody{font-family:sans-serif;max-width:420px;margin:1em auto}\nh1{color:var(--brand)}\n.menu{list-style:none;padding:0}\n.menu li{border-left:6px solid var(--brand);padding:6px 10px;margin:6px 0;background:#fff7ed}\n.special::before{content:\"★ \";color:var(--brand)}\n::selection{background:var(--brand);color:#fff}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul class=\"menu\">\n<li class=\"special\">Masala dosa - ₹40</li>\n<li>Idli sambar - ₹30</li>\n<li class=\"special\">Veg thali - ₹60</li>\n<li>Tea - ₹10</li>\n</ul>\n<p>Today's special items have a star.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#c2410c}\nbody{font-family:sans-serif;max-width:420px;margin:1em auto}\nh1{color:var(--brand)}\n.menu{list-style:none;padding:0}\n.menu li{border-left:6px solid var(--brand);padding:6px 10px;margin:6px 0;background:#fff7ed}\n.special::before{color:var(--brand)}\n::selection{background:var(--brand);color:#fff}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul class=\"menu\">\n<li class=\"special\">Masala dosa - ₹40</li>\n<li>Idli sambar - ₹30</li>\n<li class=\"special\">Veg thali - ₹60</li>\n<li>Tea - ₹10</li>\n</ul>\n<p>Today's special items have a star.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#c2410c}\nbody{font-family:sans-serif;max-width:420px;margin:1em auto}\nh1{color:#c2410c}\n.menu{list-style:none;padding:0}\n.menu li{border-left:6px solid #c2410c;padding:6px 10px;margin:6px 0;background:#fff7ed}\n.special::before{content:\"★ \";color:var(--brand)}\n::selection{background:var(--brand);color:#fff}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul class=\"menu\">\n<li class=\"special\">Masala dosa - ₹40</li>\n<li>Idli sambar - ₹30</li>\n<li class=\"special\">Veg thali - ₹60</li>\n<li>Tea - ₹10</li>\n</ul>\n<p>Today's special items have a star.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#c2410c}\nbody{font-family:sans-serif;max-width:420px;margin:1em auto}\nh1{color:var(--brand)}\n.menu{list-style:none;padding:0}\n.menu li{border-left:6px solid var(--brand);padding:6px 10px;margin:6px 0;background:#fff7ed}\n.special::before{content:\"Special: \";color:var(--brand)}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul class=\"menu\">\n<li class=\"special\">Masala dosa - ₹40</li>\n<li>Idli sambar - ₹30</li>\n<li class=\"special\">Veg thali - ₹60</li>\n<li>Tea - ₹10</li>\n</ul>\n<p>Today's special items have a star.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--brand:#c2410c}\nbody{font-family:sans-serif;max-width:420px;margin:1em auto}\nh1{color:var(--brand)}\n.menu{list-style:none;padding:0}\n.menu li{border-left:6px solid var(--brand);padding:6px 10px;margin:6px 0;background:#fff7ed}\n.special::before{content:\"★ \";color:#c2410c}\n::selection{color:var(--brand)}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul class=\"menu\">\n<li class=\"special\">Masala dosa - ₹40</li>\n<li>Idli sambar - ₹30</li>\n<li class=\"special\">Veg thali - ₹60</li>\n<li>Tea - ₹10</li>\n</ul>\n<p>Today's special items have a star.</p>\n</body>\n</html>"
+    ]
+  }
+]

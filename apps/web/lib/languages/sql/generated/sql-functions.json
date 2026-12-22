@@ -1,0 +1,274 @@
+{
+  "key": "sql-functions",
+  "kind": "sql",
+  "title": "Order size labels with CASE",
+  "statement": "Label each order by its amount with CASE: 'small' if under 500, 'medium' if 500 to 1999, 'large' if 2000 or more. If amount is NULL, use the label 'unknown'. Return two columns in this order: size_label, order_count (the number of orders with that label). Sort by order_count from high to low. If counts are equal, sort by size_label from A to Z.",
+  "mode": "query",
+  "datasets": [
+    [
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "customer",
+            "type": "text"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "name": "order_date",
+            "type": "date"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Asha",
+            250,
+            "delivered",
+            "2024-01-05"
+          ],
+          [
+            2,
+            "Ravi",
+            500,
+            "delivered",
+            "2024-01-07"
+          ],
+          [
+            3,
+            "Meena",
+            1200,
+            "pending",
+            "2024-01-09"
+          ],
+          [
+            4,
+            "Kiran",
+            2000,
+            "delivered",
+            "2024-01-11"
+          ],
+          [
+            5,
+            "Farah",
+            150,
+            "cancelled",
+            "2024-01-12"
+          ],
+          [
+            6,
+            "John",
+            1999,
+            "delivered",
+            "2024-01-15"
+          ],
+          [
+            7,
+            "Sunil",
+            3500,
+            "pending",
+            "2024-01-18"
+          ],
+          [
+            8,
+            "Latha",
+            null,
+            "pending",
+            "2024-01-20"
+          ],
+          [
+            9,
+            "Asha",
+            480,
+            "delivered",
+            "2024-01-22"
+          ],
+          [
+            10,
+            "Ravi",
+            800,
+            "delivered",
+            "2024-01-25"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "customer",
+            "type": "text"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "name": "order_date",
+            "type": "date"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Gita",
+            100,
+            "delivered",
+            "2024-02-01"
+          ],
+          [
+            2,
+            "Hari",
+            499,
+            "delivered",
+            "2024-02-02"
+          ],
+          [
+            3,
+            "Isha",
+            500,
+            "pending",
+            "2024-02-03"
+          ],
+          [
+            4,
+            "Jai",
+            2000,
+            "delivered",
+            "2024-02-05"
+          ],
+          [
+            5,
+            "Kavya",
+            null,
+            "pending",
+            "2024-02-06"
+          ],
+          [
+            6,
+            "Lalit",
+            null,
+            "cancelled",
+            "2024-02-08"
+          ],
+          [
+            7,
+            "Mohan",
+            700,
+            "delivered",
+            "2024-02-09"
+          ],
+          [
+            8,
+            "Nita",
+            50,
+            "delivered",
+            "2024-02-11"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "customer",
+            "type": "text"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "text"
+          },
+          {
+            "name": "order_date",
+            "type": "date"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Om",
+            2500,
+            "delivered",
+            "2024-03-01"
+          ],
+          [
+            2,
+            "Priya",
+            5000,
+            "delivered",
+            "2024-03-03"
+          ],
+          [
+            3,
+            "Qasim",
+            1500,
+            "pending",
+            "2024-03-04"
+          ],
+          [
+            4,
+            "Rita",
+            1000,
+            "delivered",
+            "2024-03-06"
+          ],
+          [
+            5,
+            "Sam",
+            2000,
+            "cancelled",
+            "2024-03-07"
+          ],
+          [
+            6,
+            "Tara",
+            600,
+            "delivered",
+            "2024-03-09"
+          ]
+        ]
+      }
+    ]
+  ],
+  "ordered": true,
+  "reference": "SELECT CASE WHEN amount IS NULL THEN 'unknown' WHEN amount < 500 THEN 'small' WHEN amount < 2000 THEN 'medium' ELSE 'large' END AS size_label, COUNT(*) AS order_count FROM orders GROUP BY size_label ORDER BY order_count DESC, size_label;",
+  "probes": [],
+  "starter": "-- Table: orders(id, customer, amount, status, order_date)\nSELECT CASE\n  WHEN amount IS NULL THEN 'unknown'\n  -- add more WHEN lines here\nEND AS size_label,\nCOUNT(*) AS order_count\nFROM orders",
+  "commonMistakes": [
+    "SELECT CASE WHEN amount < 500 THEN 'small' WHEN amount < 2000 THEN 'medium' ELSE 'large' END AS size_label, COUNT(*) AS order_count FROM orders GROUP BY size_label ORDER BY order_count DESC, size_label;",
+    "SELECT CASE WHEN amount IS NULL THEN 'unknown' WHEN amount <= 500 THEN 'small' WHEN amount <= 2000 THEN 'medium' ELSE 'large' END AS size_label, COUNT(*) AS order_count FROM orders GROUP BY size_label ORDER BY order_count DESC, size_label;",
+    "SELECT CASE WHEN amount IS NULL THEN 'unknown' WHEN amount < 500 THEN 'small' WHEN amount < 2000 THEN 'medium' ELSE 'large' END AS size_label, COUNT(amount) AS order_count FROM orders GROUP BY size_label ORDER BY order_count DESC, size_label;",
+    "SELECT CASE WHEN amount IS NULL THEN 'unknown' WHEN amount < 500 THEN 'small' WHEN amount < 2000 THEN 'medium' ELSE 'large' END AS size_label, COUNT(*) AS order_count FROM orders GROUP BY size_label ORDER BY size_label;"
+  ]
+}

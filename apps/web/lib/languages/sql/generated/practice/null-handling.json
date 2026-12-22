@@ -1,0 +1,721 @@
+[
+  {
+    "kind": "sql",
+    "title": "Final price with a missing discount",
+    "statement": "A shop stores a discount in rupees for each product. Some products have no discount, so the value is NULL. Treat a missing discount as 0. Return name and final_price (price minus discount). Show all products. Sort by final_price from high to low, then by name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "discount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              20,
+              null
+            ],
+            [
+              2,
+              "Notebook",
+              60,
+              10
+            ],
+            [
+              3,
+              "Bag",
+              500,
+              50
+            ],
+            [
+              4,
+              "Ruler",
+              20,
+              0
+            ],
+            [
+              5,
+              "Marker",
+              45,
+              null
+            ],
+            [
+              6,
+              "Compass",
+              120,
+              20
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "discount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Eraser",
+              5,
+              null
+            ],
+            [
+              2,
+              "Pencil",
+              10,
+              null
+            ],
+            [
+              3,
+              "Glue",
+              30,
+              null
+            ],
+            [
+              4,
+              "Stapler",
+              80,
+              5
+            ],
+            [
+              5,
+              "Folder",
+              30,
+              null
+            ],
+            [
+              6,
+              "Tape",
+              15,
+              null
+            ],
+            [
+              7,
+              "Scissors",
+              75,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "discount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Diary",
+              90,
+              90
+            ],
+            [
+              2,
+              "Stamp",
+              90,
+              null
+            ],
+            [
+              3,
+              "Chalk",
+              10,
+              10
+            ],
+            [
+              4,
+              "Board",
+              250,
+              25
+            ],
+            [
+              5,
+              "Duster",
+              40,
+              null
+            ],
+            [
+              6,
+              "File",
+              40,
+              0
+            ],
+            [
+              7,
+              "Paper",
+              225,
+              0
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT name, price - COALESCE(discount, 0) AS final_price FROM products ORDER BY final_price DESC, name ASC;",
+    "probes": [],
+    "starter": "-- Table: products(product_id, name, price, discount)\nSELECT name,\n       price - ",
+    "commonMistakes": [
+      "SELECT name, price - discount AS final_price FROM products ORDER BY final_price DESC, name ASC;  -- Arithmetic with NULL gives NULL, so products with no discount get a NULL final_price.",
+      "SELECT name, price - discount AS final_price FROM products WHERE discount IS NOT NULL ORDER BY final_price DESC, name ASC;  -- This hides every product that has no discount. The problem asks for all products.",
+      "SELECT name, COALESCE(price - discount, 0) AS final_price FROM products ORDER BY final_price DESC, name ASC;  -- The NULL is replaced after the subtraction, so a product with no discount shows 0 instead of its price.",
+      "SELECT name, price - COALESCE(discount, 0) AS final_price FROM products ORDER BY name ASC;  -- The rows are sorted by name only. The problem asks for final_price high to low first."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Return rate per category with NULL care",
+    "statement": "Table shop_items lists items. units_returned is NULL when no return count was recorded. Treat that as 0. For each category, return category, total_returned (sum of units_returned, with NULL counted as 0), and return_pct. return_pct is 100.0 * total_returned / total units_sold, rounded to 1 decimal. If total units_sold is 0, return_pct must be NULL. Sort by category A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "shop_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "units_sold",
+              "type": "number"
+            },
+            {
+              "name": "units_returned",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pens",
+              40,
+              2
+            ],
+            [
+              2,
+              "Pens",
+              60,
+              null
+            ],
+            [
+              3,
+              "Books",
+              25,
+              5
+            ],
+            [
+              4,
+              "Books",
+              15,
+              1
+            ],
+            [
+              5,
+              "Bags",
+              10,
+              null
+            ],
+            [
+              6,
+              "Bags",
+              20,
+              null
+            ],
+            [
+              7,
+              "Bottles",
+              30,
+              3
+            ],
+            [
+              8,
+              "Toys",
+              0,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "shop_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "units_sold",
+              "type": "number"
+            },
+            {
+              "name": "units_returned",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pens",
+              50,
+              null
+            ],
+            [
+              2,
+              "Pens",
+              50,
+              null
+            ],
+            [
+              3,
+              "Books",
+              8,
+              3
+            ],
+            [
+              4,
+              "Books",
+              12,
+              null
+            ],
+            [
+              5,
+              "Toys",
+              0,
+              0
+            ],
+            [
+              6,
+              "Toys",
+              0,
+              null
+            ],
+            [
+              7,
+              "Bags",
+              7,
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "shop_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "units_sold",
+              "type": "number"
+            },
+            {
+              "name": "units_returned",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pens",
+              33,
+              1
+            ],
+            [
+              2,
+              "Books",
+              0,
+              null
+            ],
+            [
+              3,
+              "Bags",
+              45,
+              9
+            ],
+            [
+              4,
+              "Bags",
+              15,
+              null
+            ],
+            [
+              5,
+              "Bags",
+              60,
+              6
+            ],
+            [
+              6,
+              "Pens",
+              17,
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT category, COALESCE(SUM(units_returned), 0) AS total_returned, ROUND(100.0 * COALESCE(SUM(units_returned), 0) / NULLIF(SUM(units_sold), 0), 1) AS return_pct FROM shop_items GROUP BY category ORDER BY category;",
+    "probes": [],
+    "starter": "-- shop_items(item_id, category, units_sold, units_returned)\nSELECT category,\n       ",
+    "commonMistakes": [
+      "SELECT category, SUM(units_returned) AS total_returned, ROUND(100.0 * SUM(units_returned) / NULLIF(SUM(units_sold), 0), 1) AS return_pct FROM shop_items GROUP BY category ORDER BY category; -- SUM of only NULLs is NULL, so total_returned is NULL instead of 0.",
+      "SELECT category, COALESCE(SUM(units_returned), 0) AS total_returned, ROUND(100.0 * SUM(units_returned) / SUM(units_sold), 1) AS return_pct FROM shop_items WHERE units_returned IS NOT NULL GROUP BY category ORDER BY category; -- The WHERE drops rows with NULL. Units sold are lost and some categories vanish.",
+      "SELECT category, COALESCE(SUM(units_returned), 0) AS total_returned, COALESCE(ROUND(100.0 * COALESCE(SUM(units_returned), 0) / NULLIF(SUM(units_sold), 0), 1), 0) AS return_pct FROM shop_items GROUP BY category ORDER BY category; -- The outer COALESCE turns the required NULL into 0 when nothing was sold.",
+      "SELECT category, COALESCE(SUM(units_returned), 0) AS total_returned, ROUND(100 * COALESCE(SUM(units_returned), 0) / NULLIF(SUM(units_sold), 0), 1) AS return_pct FROM shop_items GROUP BY category ORDER BY category; -- 100 is an integer, so the division is whole-number division and loses the decimals."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Exam percentage with absent and cancelled exams",
+    "statement": "Table attempts(attempt_id, student, subject, marks, max_marks). marks is NULL when the student was absent. max_marks is 0 when the exam was cancelled. Return one row per student: student, absent_count (rows with NULL marks and max_marks above 0), pct. pct = 100.0 * total marks / total max_marks, rounded to 1 decimal. Absent counts as 0 marks. If total max_marks is 0, pct is NULL. Sort by student.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "attempts",
+          "columns": [
+            {
+              "name": "attempt_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            },
+            {
+              "name": "max_marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Maths",
+              40,
+              50
+            ],
+            [
+              2,
+              "Asha",
+              "Physics",
+              30,
+              50
+            ],
+            [
+              3,
+              "Asha",
+              "Chemistry",
+              null,
+              50
+            ],
+            [
+              4,
+              "Bilal",
+              "Maths",
+              45,
+              50
+            ],
+            [
+              5,
+              "Bilal",
+              "Physics",
+              35,
+              50
+            ],
+            [
+              6,
+              "Chitra",
+              "Maths",
+              null,
+              0
+            ],
+            [
+              7,
+              "Chitra",
+              "Physics",
+              20,
+              40
+            ],
+            [
+              8,
+              "Chitra",
+              "Chemistry",
+              null,
+              50
+            ],
+            [
+              9,
+              "Dev",
+              "Maths",
+              null,
+              0
+            ],
+            [
+              10,
+              "Dev",
+              "Physics",
+              null,
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "attempts",
+          "columns": [
+            {
+              "name": "attempt_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            },
+            {
+              "name": "max_marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Esha",
+              "Maths",
+              null,
+              100
+            ],
+            [
+              2,
+              "Esha",
+              "Physics",
+              null,
+              50
+            ],
+            [
+              3,
+              "Farhan",
+              "Maths",
+              50,
+              50
+            ],
+            [
+              4,
+              "Gita",
+              "Maths",
+              25,
+              50
+            ],
+            [
+              5,
+              "Gita",
+              "Physics",
+              25,
+              50
+            ],
+            [
+              6,
+              "Hari",
+              "Maths",
+              0,
+              50
+            ],
+            [
+              7,
+              "Hari",
+              "Physics",
+              null,
+              50
+            ],
+            [
+              8,
+              "Imran",
+              "Maths",
+              null,
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "attempts",
+          "columns": [
+            {
+              "name": "attempt_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            },
+            {
+              "name": "max_marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Jaya",
+              "Maths",
+              33,
+              100
+            ],
+            [
+              2,
+              "Jaya",
+              "Physics",
+              67,
+              100
+            ],
+            [
+              3,
+              "Kiran",
+              "Maths",
+              null,
+              0
+            ],
+            [
+              4,
+              "Kiran",
+              "Physics",
+              null,
+              0
+            ],
+            [
+              5,
+              "Lata",
+              "Maths",
+              null,
+              60
+            ],
+            [
+              6,
+              "Lata",
+              "Physics",
+              60,
+              60
+            ],
+            [
+              7,
+              "Lata",
+              "Chemistry",
+              null,
+              0
+            ],
+            [
+              8,
+              "Manoj",
+              "Maths",
+              7,
+              9
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT student,\n       SUM(CASE WHEN marks IS NULL AND max_marks > 0 THEN 1 ELSE 0 END) AS absent_count,\n       ROUND(100.0 * SUM(COALESCE(marks, 0)) / NULLIF(SUM(max_marks), 0), 1) AS pct\nFROM attempts\nGROUP BY student\nORDER BY student;",
+    "probes": [],
+    "starter": "-- attempts(attempt_id, student, subject, marks, max_marks)\nSELECT student\nFROM attempts",
+    "commonMistakes": [
+      "SELECT student, COUNT(*) - COUNT(marks) AS absent_count, ROUND(100.0 * SUM(COALESCE(marks, 0)) / NULLIF(SUM(max_marks), 0), 1) AS pct FROM attempts GROUP BY student ORDER BY student; -- counts cancelled exams as absent too, because their marks are also NULL.",
+      "SELECT student, SUM(CASE WHEN marks IS NULL AND max_marks > 0 THEN 1 ELSE 0 END) AS absent_count, ROUND(100.0 * SUM(marks) / NULLIF(SUM(max_marks), 0), 1) AS pct FROM attempts GROUP BY student ORDER BY student; -- SUM(marks) is NULL when every mark is NULL, so an all-absent student gets NULL instead of 0.0.",
+      "SELECT student, SUM(CASE WHEN marks IS NULL THEN 1 ELSE 0 END) AS absent_count, ROUND(100.0 * SUM(COALESCE(marks, 0)) / NULLIF(SUM(max_marks), 0), 1) AS pct FROM attempts WHERE max_marks > 0 GROUP BY student ORDER BY student; -- WHERE removes students whose exams were all cancelled, so their rows disappear.",
+      "SELECT student, SUM(CASE WHEN marks IS NULL AND max_marks > 0 THEN 1 ELSE 0 END) AS absent_count, ROUND(AVG(100.0 * COALESCE(marks, 0) / NULLIF(max_marks, 0)), 1) AS pct FROM attempts GROUP BY student ORDER BY student; -- averages each exam's percent instead of dividing total marks by total max marks."
+    ]
+  }
+]

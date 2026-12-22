@@ -1,0 +1,112 @@
+[
+  {
+    "key": "accessibility-basics",
+    "title": "Fix the coding club poster",
+    "statement": "This club poster page has five accessibility problems. Fix them in the HTML and CSS. Do not change what the page says, except the link text and the image description.",
+    "starter": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Meet</title>\n<style>\nbody{font-family:Arial;margin:20px}\np{color:#aaa}\na{color:#06c}\na:focus{outline:none}\n</style>\n</head>\n<body>\n<h1>Coding Club Meet</h1>\n<img src=\"poster.jpg\" width=\"200\" height=\"120\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<p>Bring your laptop.</p>\n<p>To register, click <a href=\"register.html\">here</a>.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Meet</title>\n<style>\nbody{font-family:Arial;margin:20px}\np{color:#333}\na{color:#06c}\n</style>\n</head>\n<body>\n<h1>Coding Club Meet</h1>\n<img src=\"poster.jpg\" width=\"200\" height=\"120\" alt=\"Students working on laptops in the coding lab\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<p>Bring your laptop.</p>\n<p>To register, <a href=\"register.html\">fill the registration form</a>.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The <html> tag has a lang attribute, such as lang=\"en\".",
+        "check": "lc(d.one(\"html\")?.getAttribute(\"lang\") ?? \"\").length >= 2"
+      },
+      {
+        "text": "The image has an alt text that describes it (not empty).",
+        "check": "d.all(\"img\").length > 0 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\").length > 0)"
+      },
+      {
+        "text": "The link text says where the link goes. Do not use \"here\" or \"click here\".",
+        "check": "d.all(\"a\").length > 0 && d.all(\"a\").every(a => lc(d.text(a)).split(/\\s+/).length >= 2 && ![\"here\",\"click here\",\"link\",\"click\",\"read more\"].includes(lc(d.text(a))))"
+      },
+      {
+        "text": "The CSS does not remove the focus outline (no outline: none or outline: 0).",
+        "check": "!/outline(-style)?\\s*:\\s*(none|0)\\b/i.test(d.source)"
+      },
+      {
+        "text": "The p rule uses dark text: black or a dark hex colour such as #333.",
+        "check": "(c => c === \"black\" || /^#[0-6][0-6][0-6]$/.test(c) || /^#([0-5][0-9a-f]){3}$/.test(c))(lc(d.style(\"p\", \"color\") ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Meet</title>\n<style>\nbody{font-family:Arial;margin:20px}\np{color:#aaa}\na{color:#06c}\na:focus{outline:none}\n</style>\n</head>\n<body>\n<h1>Coding Club Meet</h1>\n<img src=\"poster.jpg\" width=\"200\" height=\"120\" alt=\"Students working on laptops in the coding lab\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<p>Bring your laptop.</p>\n<p>To register, click <a href=\"register.html\">here</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Meet</title>\n<style>\nbody{font-family:Arial;margin:20px}\np{color:#333}\na{color:#06c}\n</style>\n</head>\n<body>\n<h1>Coding Club Meet</h1>\n<img src=\"poster.jpg\" width=\"200\" height=\"120\" alt=\"\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<p>Bring your laptop.</p>\n<p>To register, <a href=\"register.html\">click here</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Meet</title>\n<style>\nbody{font-family:Arial;margin:20px}\np{color:#999}\na{color:#06c;outline:0}\n</style>\n</head>\n<body>\n<h1>Coding Club Meet</h1>\n<img src=\"poster.jpg\" width=\"200\" height=\"120\" alt=\"Students working on laptops in the coding lab\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<p>Bring your laptop.</p>\n<p>To register, <a href=\"register.html\">fill the registration form</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Meet</title>\n<style>\nbody{font-family:Arial;margin:20px}\np{color:lightgray}\na{color:#06c}\na:focus{outline:none}\n</style>\n</head>\n<body>\n<h1>Coding Club Meet</h1>\n<img src=\"poster.jpg\" width=\"200\" height=\"120\" alt=\"Students working on laptops in the coding lab\">\n<p>Join us on Friday at 4 pm in Lab 2.</p>\n<p>Bring your laptop.</p>\n<p>To register, <a href=\"register.html\">link</a>.</p>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "accessibility-basics",
+    "title": "Fix the exam notice page",
+    "statement": "This college exam notice page is hard to use with a screen reader or a keyboard. Fix the HTML and CSS so that more people can use it. Do not break the page while you fix it.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody { font-family: Arial, sans-serif; color: #999; padding: 16px; }\na, input, button { outline: none; }\n</style>\n</head>\n<body>\n<div>\n<h1>Exam notice</h1>\n</div>\n<div>\n<img src=\"timetable.jpg\" width=\"120\" height=\"80\">\n<p>Semester exams begin on 10 March. Carry your ID card.</p>\n<p>The timetable is <a href=\"timetable.html\">here</a>.</p>\n<input type=\"email\" placeholder=\"Email\">\n<button>Subscribe</button>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody { font-family: Arial, sans-serif; color: #333; padding: 16px; }\na { color: #0645ad; }\n</style>\n</head>\n<body>\n<header>\n<h1>Exam notice</h1>\n</header>\n<main>\n<img src=\"timetable.jpg\" alt=\"Exam timetable on the notice board\" width=\"120\" height=\"80\">\n<p>Semester exams begin on 10 March. Carry your ID card.</p>\n<p>See the <a href=\"timetable.html\">full exam timetable</a>.</p>\n<form>\n<label for=\"email\">Email address</label>\n<input id=\"email\" type=\"email\">\n<button>Subscribe</button>\n</form>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Use a header element and a main element instead of plain divs.",
+        "check": "d.one(\"header\") !== null && d.one(\"main\") !== null"
+      },
+      {
+        "text": "Give the image alt text that describes it. It must not be empty.",
+        "check": "d.all(\"img\").length > 0 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\") !== \"\")"
+      },
+      {
+        "text": "Make the link text describe where it goes. Use at least 3 words. Do not use 'here'.",
+        "check": "d.all(\"a\").length > 0 && d.all(\"a\").every(a => d.text(a).trim().split(/\\s+/).length >= 3 && !/click here|read more/.test(lc(d.text(a))))"
+      },
+      {
+        "text": "Add a label with the word Email. It must point to the email input.",
+        "check": "labelled(d, \"email\") !== null"
+      },
+      {
+        "text": "Do not remove the focus outline. Delete the outline: none rule.",
+        "check": "!/outline\\s*:\\s*(none|0)\\b/.test(lc(d.source))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody { font-family: Arial, sans-serif; color: #333; padding: 16px; }\na { color: #0645ad; }\n</style>\n</head>\n<body>\n<div>\n<h1>Exam notice</h1>\n</div>\n<div>\n<img src=\"timetable.jpg\" alt=\"Exam timetable on the notice board\" width=\"120\" height=\"80\">\n<p>Semester exams begin on 10 March. Carry your ID card.</p>\n<p>See the <a href=\"timetable.html\">full exam timetable</a>.</p>\n<form>\n<label for=\"email\">Email address</label>\n<input id=\"email\" type=\"email\">\n<button>Subscribe</button>\n</form>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody { font-family: Arial, sans-serif; color: #333; padding: 16px; }\na { color: #0645ad; }\n</style>\n</head>\n<body>\n<header>\n<h1>Exam notice</h1>\n</header>\n<main>\n<img src=\"timetable.jpg\" alt=\"\" width=\"120\" height=\"80\">\n<p>Semester exams begin on 10 March. Carry your ID card.</p>\n<p>The timetable is <a href=\"timetable.html\">click here</a>.</p>\n<form>\n<label for=\"email\">Email address</label>\n<input id=\"email\" type=\"email\">\n<button>Subscribe</button>\n</form>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody { font-family: Arial, sans-serif; color: #333; padding: 16px; }\na { color: #0645ad; }\n</style>\n</head>\n<body>\n<header>\n<h1>Exam notice</h1>\n</header>\n<main>\n<img src=\"timetable.jpg\" alt=\"Exam timetable on the notice board\" width=\"120\" height=\"80\">\n<p>Semester exams begin on 10 March. Carry your ID card.</p>\n<p>See the <a href=\"timetable.html\">full exam timetable</a>.</p>\n<form>\n<label for=\"mail\">Email address</label>\n<input id=\"email\" type=\"email\">\n<button>Subscribe</button>\n</form>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody { font-family: Arial, sans-serif; color: #333; padding: 16px; }\na { color: #0645ad; }\na, input, button { outline: none; }\n</style>\n</head>\n<body>\n<header>\n<h1>Exam notice</h1>\n</header>\n<main>\n<img src=\"timetable.jpg\" alt=\"Exam timetable on the notice board\" width=\"120\" height=\"80\">\n<p>Semester exams begin on 10 March. Carry your ID card.</p>\n<p>See the <a href=\"timetable.html\">full exam timetable</a>.</p>\n<form>\n<label for=\"email\">Email address</label>\n<input id=\"email\" type=\"email\">\n<button>Subscribe</button>\n</form>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "accessibility-basics",
+    "title": "Make the Photo Club page accessible",
+    "statement": "The Photo Club page has six accessibility problems. Fix them in the HTML and CSS. Use clear link text, a real label, alt text and a visible focus outline. Do not mark \"required\" by colour alone. Make the text dark enough to read.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Walk</title>\n<style>\nbody{font-family:Arial;background:#fff}\np{color:#aaa}\na:focus,input:focus{outline:none}\n.req{color:red}\n</style>\n</head>\n<body>\n<h1>Photo Club Walk</h1>\n<img src=\"walk.jpg\" width=\"200\" height=\"120\">\n<p>Join us on Sunday at 7 am. We walk to the lake and take photos.</p>\n<p>See the walk plan: <a href=\"plan.html\">Click here</a></p>\n<form>\n<label class=\"req\">Email</label>\n<input type=\"email\" placeholder=\"Email\">\n<button>Join</button>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Walk</title>\n<style>\nbody{font-family:Arial;background:#fff}\np{color:#333}\na:focus,input:focus{outline:3px solid #0645ad}\n</style>\n</head>\n<body>\n<h1>Photo Club Walk</h1>\n<img src=\"walk.jpg\" width=\"200\" height=\"120\" alt=\"Club members taking photos at the lake\">\n<p>Join us on Sunday at 7 am. We walk to the lake and take photos.</p>\n<p>Read the <a href=\"plan.html\">Sunday walk plan</a></p>\n<form>\n<label for=\"em\">Email (required)</label>\n<input id=\"em\" name=\"email\" type=\"email\" required>\n<button>Join</button>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Every link has clear text that says where it goes (not \"here\" or \"click here\").",
+        "check": "d.all(\"a\").length >= 1 && d.all(\"a\").every(a => !/\\bhere\\b|^(read )?more$|^link$/.test(lc(d.text(a))) && lc(d.text(a)).split(/\\s+/).length >= 2)"
+      },
+      {
+        "text": "The email input has a label that is connected to it with for and id.",
+        "check": "labelled(d, \"email\") !== null"
+      },
+      {
+        "text": "The email field is marked required in words in its label, and the input has the required attribute.",
+        "check": "d.all(\"label\").some(l => /required/i.test(d.text(l))) && d.one(\"input[type=email]\") !== null && d.one(\"input[type=email]\").getAttribute(\"required\") !== null"
+      },
+      {
+        "text": "The image has alt text that describes the photo.",
+        "check": "d.all(\"img\").length > 0 && d.all(\"img\").every(i => (i.getAttribute(\"alt\") ?? \"\").trim().length >= 5)"
+      },
+      {
+        "text": "The focus outline is not removed. No rule sets outline to none or 0.",
+        "check": "!/outline\\s*:\\s*(none|0)\\b/i.test(d.source)"
+      },
+      {
+        "text": "Paragraph text is a dark colour, such as #333, so it is easy to read on white.",
+        "check": "(c => c === \"black\" || /^#[0-5][0-5][0-5]$/.test(c) || /^#[0-5][0-9a-f][0-5][0-9a-f][0-5][0-9a-f]$/.test(c))(lc(d.styleAny(\"p\", [\"color\"]) ?? d.styleAny(\"body\", [\"color\"]) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Walk</title>\n<style>\nbody{font-family:Arial;background:#fff}\np{color:#333}\na:focus,input:focus{outline:3px solid #0645ad}\n</style>\n</head>\n<body>\n<h1>Photo Club Walk</h1>\n<img src=\"walk.jpg\" width=\"200\" height=\"120\">\n<p>Join us on Sunday at 7 am. We walk to the lake and take photos.</p>\n<p>See the walk plan: <a href=\"plan.html\">Click here</a></p>\n<form>\n<label for=\"em\">Email (required)</label>\n<input id=\"em\" name=\"email\" type=\"email\" required>\n<button>Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Walk</title>\n<style>\nbody{font-family:Arial;background:#fff}\np{color:#333}\na:focus,input:focus{outline:3px solid #0645ad}\n</style>\n</head>\n<body>\n<h1>Photo Club Walk</h1>\n<img src=\"walk.jpg\" width=\"200\" height=\"120\" alt=\"Club members taking photos at the lake\">\n<p>Join us on Sunday at 7 am. We walk to the lake and take photos.</p>\n<p>Read the <a href=\"plan.html\">Sunday walk plan</a></p>\n<form>\n<label for=\"email\">Email (required)</label>\n<input id=\"em\" name=\"email\" type=\"email\" required>\n<button>Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Walk</title>\n<style>\nbody{font-family:Arial;background:#fff}\np{color:#333}\na:focus,input:focus{outline:3px solid #0645ad}\n.req{color:red}\n</style>\n</head>\n<body>\n<h1>Photo Club Walk</h1>\n<img src=\"walk.jpg\" width=\"200\" height=\"120\" alt=\"Club members taking photos at the lake\">\n<p>Join us on Sunday at 7 am. We walk to the lake and take photos.</p>\n<p>Read the <a href=\"plan.html\">Sunday walk plan</a></p>\n<form>\n<label for=\"em\" class=\"req\">Email</label>\n<input id=\"em\" name=\"email\" type=\"email\">\n<button>Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Walk</title>\n<style>\nbody{font-family:Arial;background:#fff}\np{color:#333}\na:focus,input:focus{outline:none}\n</style>\n</head>\n<body>\n<h1>Photo Club Walk</h1>\n<img src=\"walk.jpg\" width=\"200\" height=\"120\" alt=\"Club members taking photos at the lake\">\n<p>Join us on Sunday at 7 am. We walk to the lake and take photos.</p>\n<p>Read the <a href=\"plan.html\">Sunday walk plan</a></p>\n<form>\n<label for=\"em\">Email (required)</label>\n<input id=\"em\" name=\"email\" type=\"email\" required>\n<button>Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Walk</title>\n<style>\nbody{font-family:Arial;background:#fff}\np{color:#888}\na:focus,input:focus{outline:3px solid #0645ad}\n</style>\n</head>\n<body>\n<h1>Photo Club Walk</h1>\n<img src=\"walk.jpg\" width=\"200\" height=\"120\" alt=\"Club members taking photos at the lake\">\n<p>Join us on Sunday at 7 am. We walk to the lake and take photos.</p>\n<p>Read the <a href=\"plan.html\">Sunday walk plan</a></p>\n<form>\n<label for=\"em\">Email (required)</label>\n<input id=\"em\" name=\"email\" type=\"email\" required>\n<button>Join</button>\n</form>\n</body>\n</html>"
+    ]
+  }
+]

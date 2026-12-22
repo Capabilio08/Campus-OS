@@ -1,0 +1,865 @@
+[
+  {
+    "kind": "sql",
+    "title": "Second highest sales amount per store",
+    "statement": "The sales manager needs the second highest distinct sales amount for each store that recorded at least three non‑NULL sales. Return store_id and that amount, ordered by store_id ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "store_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              100
+            ],
+            [
+              2,
+              1,
+              200
+            ],
+            [
+              3,
+              1,
+              150
+            ],
+            [
+              4,
+              2,
+              300
+            ],
+            [
+              5,
+              2,
+              300
+            ],
+            [
+              6,
+              2,
+              250
+            ],
+            [
+              7,
+              3,
+              400
+            ],
+            [
+              8,
+              3,
+              350
+            ],
+            [
+              9,
+              3,
+              350
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "store_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              500
+            ],
+            [
+              2,
+              1,
+              500
+            ],
+            [
+              3,
+              1,
+              400
+            ],
+            [
+              4,
+              1,
+              null
+            ],
+            [
+              5,
+              2,
+              200
+            ],
+            [
+              6,
+              2,
+              200
+            ],
+            [
+              7,
+              2,
+              200
+            ],
+            [
+              8,
+              2,
+              150
+            ],
+            [
+              9,
+              3,
+              100
+            ],
+            [
+              10,
+              4,
+              300
+            ],
+            [
+              11,
+              4,
+              250
+            ],
+            [
+              12,
+              4,
+              250
+            ],
+            [
+              13,
+              5,
+              null
+            ],
+            [
+              14,
+              5,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "store_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              100
+            ],
+            [
+              2,
+              1,
+              200
+            ],
+            [
+              3,
+              1,
+              300
+            ],
+            [
+              4,
+              2,
+              400
+            ],
+            [
+              5,
+              2,
+              400
+            ],
+            [
+              6,
+              2,
+              400
+            ],
+            [
+              7,
+              3,
+              null
+            ],
+            [
+              8,
+              3,
+              null
+            ],
+            [
+              9,
+              3,
+              500
+            ],
+            [
+              10,
+              4,
+              600
+            ],
+            [
+              11,
+              4,
+              550
+            ],
+            [
+              12,
+              4,
+              550
+            ],
+            [
+              13,
+              5,
+              700
+            ],
+            [
+              14,
+              5,
+              650
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT store_id,\n       (SELECT DISTINCT amount\n        FROM sales s2\n        WHERE s2.store_id = s1.store_id AND amount IS NOT NULL\n        ORDER BY amount DESC\n        LIMIT 1 OFFSET 1) AS second_highest_amount\nFROM (SELECT store_id\n      FROM sales\n      GROUP BY store_id\n      HAVING COUNT(CASE WHEN amount IS NOT NULL THEN 1 END) >= 3) s1\nORDER BY store_id;",
+    "probes": [],
+    "starter": "-- Tables: sales(sale_id INTEGER, store_id INTEGER, amount NUMBER)\nSELECT ",
+    "commonMistakes": [
+      "SELECT store_id,\n       (SELECT amount FROM sales s2 WHERE s2.store_id = s1.store_id ORDER BY amount DESC LIMIT 1 OFFSET 1) AS second_highest_amount\nFROM sales s1\nGROUP BY store_id\nHAVING COUNT(*) >= 3\nORDER BY store_id;  -- missing DISTINCT, duplicates affect result",
+      "SELECT store_id,\n       (SELECT DISTINCT amount FROM sales s2 WHERE s2.store_id = s1.store_id ORDER BY amount DESC LIMIT 1 OFFSET 2) AS second_highest_amount\nFROM (SELECT store_id FROM sales GROUP BY store_id HAVING COUNT(CASE WHEN amount IS NOT NULL THEN 1 END) >= 3) s1\nORDER BY store_id;  -- OFFSET 2 gives third highest",
+      "SELECT store_id,\n       (SELECT DISTINCT amount FROM sales s2 WHERE s2.store_id = s1.store_id AND amount IS NOT NULL ORDER BY amount DESC LIMIT 1 OFFSET 1) AS second_highest_amount\nFROM sales s1\nGROUP BY store_id\nHAVING COUNT(*) >= 3\nORDER BY store_id;  -- COUNT(*) counts NULL rows, may include stores with insufficient non‑NULL sales",
+      "SELECT store_id,\n       (SELECT DISTINCT amount FROM sales s2 WHERE s2.store_id = s1.store_id AND amount IS NOT NULL ORDER BY amount DESC LIMIT 1) AS second_highest_amount\nFROM (SELECT store_id FROM sales GROUP BY store_id HAVING COUNT(CASE WHEN amount IS NOT NULL THEN 1 END) >= 3) s1\nORDER BY store_id;  -- LIMIT 1 returns highest, not second highest"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Second highest product sales per store",
+    "statement": "For each store, list the product(s) whose total sales amount is the second highest among that store's products. Return columns store_id, product_id, total_amount in that order. If multiple products tie for second place, include all of them. Ignore sales rows where amount is NULL. Order the result by store_id ascending then product_id ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "store_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              101,
+              100
+            ],
+            [
+              2,
+              1,
+              102,
+              200
+            ],
+            [
+              3,
+              1,
+              103,
+              120
+            ],
+            [
+              4,
+              2,
+              101,
+              300
+            ],
+            [
+              5,
+              2,
+              102,
+              300
+            ],
+            [
+              6,
+              2,
+              103,
+              100
+            ],
+            [
+              7,
+              2,
+              104,
+              50
+            ],
+            [
+              8,
+              1,
+              101,
+              50
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "store_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              101,
+              100
+            ],
+            [
+              2,
+              1,
+              102,
+              200
+            ],
+            [
+              3,
+              1,
+              103,
+              150
+            ],
+            [
+              4,
+              1,
+              103,
+              0
+            ],
+            [
+              5,
+              1,
+              104,
+              null
+            ],
+            [
+              6,
+              2,
+              101,
+              300
+            ],
+            [
+              7,
+              2,
+              102,
+              300
+            ],
+            [
+              8,
+              2,
+              103,
+              100
+            ],
+            [
+              9,
+              2,
+              104,
+              50
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "store_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              101,
+              500
+            ],
+            [
+              2,
+              2,
+              201,
+              0
+            ],
+            [
+              3,
+              2,
+              202,
+              null
+            ],
+            [
+              4,
+              3,
+              301,
+              250
+            ],
+            [
+              5,
+              3,
+              302,
+              250
+            ],
+            [
+              6,
+              3,
+              303,
+              100
+            ],
+            [
+              7,
+              4,
+              401,
+              400
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH totals AS (\n  SELECT store_id, product_id, SUM(amount) AS total_amount\n  FROM sales\n  WHERE amount IS NOT NULL\n  GROUP BY store_id, product_id\n),\nranked AS (\n  SELECT store_id, product_id, total_amount,\n         DENSE_RANK() OVER (PARTITION BY store_id ORDER BY total_amount DESC) AS rnk\n  FROM totals\n)\nSELECT store_id, product_id, total_amount\nFROM ranked\nWHERE rnk = 2\nORDER BY store_id, product_id;",
+    "probes": [],
+    "starter": "-- tables: sales(sale_id, store_id, product_id, amount)\nSELECT ...",
+    "commonMistakes": [
+      "Using WHERE total_amount = (SELECT MAX(total_amount) FROM totals WHERE store_id = t.store_id) which returns the highest, not the second highest.",
+      "Applying ROW_NUMBER() instead of DENSE_RANK(), causing ties for second place to be dropped.",
+      "Placing the amount IS NOT NULL filter after the GROUP BY, which does not remove NULLs from the SUM.",
+      "Using a correlated subquery with LIMIT 1 per store, which returns only one row and misses ties."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Find each driver’s second longest delivery distance",
+    "statement": "Return driver_id, driver_name, and the second longest distinct delivery distance (in km) for every driver. Ignore deliveries with NULL distance. If a driver has fewer than two distinct non‑NULL distances, show NULL for the second longest distance. Order the result by driver_id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "drivers",
+          "columns": [
+            {
+              "name": "driver_id",
+              "type": "number"
+            },
+            {
+              "name": "driver_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepak"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "driver_id",
+              "type": "number"
+            },
+            {
+              "name": "distance_km",
+              "type": "number"
+            },
+            {
+              "name": "delivery_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              12.5,
+              "2023-01-10"
+            ],
+            [
+              102,
+              1,
+              7,
+              "2023-01-12"
+            ],
+            [
+              103,
+              2,
+              15,
+              "2023-01-11"
+            ],
+            [
+              104,
+              2,
+              null,
+              "2023-01-13"
+            ],
+            [
+              105,
+              3,
+              9,
+              "2023-01-14"
+            ],
+            [
+              106,
+              3,
+              9,
+              "2023-01-15"
+            ],
+            [
+              107,
+              4,
+              20,
+              "2023-01-16"
+            ],
+            [
+              108,
+              5,
+              5,
+              "2023-01-17"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "drivers",
+          "columns": [
+            {
+              "name": "driver_id",
+              "type": "number"
+            },
+            {
+              "name": "driver_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepak"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "driver_id",
+              "type": "number"
+            },
+            {
+              "name": "distance_km",
+              "type": "number"
+            },
+            {
+              "name": "delivery_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              30,
+              "2023-02-01"
+            ],
+            [
+              202,
+              1,
+              25,
+              "2023-02-02"
+            ],
+            [
+              203,
+              1,
+              25,
+              "2023-02-03"
+            ],
+            [
+              204,
+              2,
+              10,
+              "2023-02-04"
+            ],
+            [
+              205,
+              2,
+              20,
+              "2023-02-05"
+            ],
+            [
+              206,
+              2,
+              null,
+              "2023-02-06"
+            ],
+            [
+              207,
+              3,
+              null,
+              "2023-02-07"
+            ],
+            [
+              208,
+              3,
+              null,
+              "2023-02-08"
+            ],
+            [
+              209,
+              4,
+              5,
+              "2023-02-09"
+            ],
+            [
+              210,
+              5,
+              12,
+              "2023-02-10"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "drivers",
+          "columns": [
+            {
+              "name": "driver_id",
+              "type": "number"
+            },
+            {
+              "name": "driver_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepak"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "driver_id",
+              "type": "number"
+            },
+            {
+              "name": "distance_km",
+              "type": "number"
+            },
+            {
+              "name": "delivery_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              8,
+              "2023-03-01"
+            ],
+            [
+              302,
+              1,
+              8,
+              "2023-03-02"
+            ],
+            [
+              303,
+              1,
+              15,
+              "2023-03-03"
+            ],
+            [
+              304,
+              2,
+              null,
+              "2023-03-04"
+            ],
+            [
+              305,
+              2,
+              null,
+              "2023-03-05"
+            ],
+            [
+              306,
+              3,
+              5,
+              "2023-03-06"
+            ],
+            [
+              307,
+              3,
+              10,
+              "2023-03-07"
+            ],
+            [
+              308,
+              3,
+              20,
+              "2023-03-08"
+            ],
+            [
+              309,
+              4,
+              null,
+              "2023-03-09"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH ranked AS (\n  SELECT driver_id,\n         distance_km,\n         DENSE_RANK() OVER (PARTITION BY driver_id ORDER BY distance_km DESC) AS rnk\n  FROM deliveries\n  WHERE distance_km IS NOT NULL\n)\nSELECT d.driver_id,\n       d.driver_name,\n       (SELECT distance_km FROM ranked r WHERE r.driver_id = d.driver_id AND r.rnk = 2) AS second_longest_distance\nFROM drivers d\nORDER BY d.driver_id;",
+    "probes": [],
+    "starter": "-- tables: drivers, deliveries\nSELECT d.driver_id, d.driver_name, ...",
+    "commonMistakes": [
+      "Use ROW_NUMBER() instead of DENSE_RANK(), which treats duplicate distances as separate ranks and returns the wrong second distance for drivers with equal longest deliveries.",
+      "Forget to filter out NULL distances in the CTE, so NULL values get the lowest rank and shift the second longest distance to the third position.",
+      "Group by driver_id and use HAVING COUNT(*) >= 2, then select MAX(distance_km) as the result; this returns the longest distance, not the second longest.",
+      "Order the whole deliveries table by distance DESC and apply LIMIT 1 OFFSET 1, which gives the second longest distance overall, not per driver."
+    ]
+  }
+]

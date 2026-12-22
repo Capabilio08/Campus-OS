@@ -1,0 +1,57 @@
+{
+  "key": "cs-collections-deep",
+  "title": "Word Count Ranking",
+  "statement": "You are given n words. Count how many times each distinct word appears. Print each distinct word and its count as \"word count\", one per line. Sort by count from high to low. If two words have the same count, put the one that comes first in alphabet order first.",
+  "inputFormat": "The first line has the integer n. The next line has n words separated by single spaces.",
+  "outputFormat": "One line for each distinct word: the word, a space, then its count. Lines follow the sorted order.",
+  "constraints": [
+    "1 <= n <= 1000",
+    "Each word has 1 to 20 lowercase English letters (a-z)",
+    "Words are compared letter by letter; a shorter word that is the start of a longer word comes first"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "apple appears 3 times, banana 2 times, cherry 1 time. Higher counts come first.",
+    "cat and dog both appear 2 times, so alphabet order puts cat before dog. bird appears once, so it is last."
+  ],
+  "reference": "import sys\n\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    words = data[1:1 + n]\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    items = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))\n    out = [w + \" \" + str(c) for w, c in items]\n    print(\"\\n\".join(out))\n\nmain()",
+  "tests": [
+    {
+      "input": "6\napple banana apple cherry banana apple\n",
+      "output": "apple 3\nbanana 2\ncherry 1\n"
+    },
+    {
+      "input": "5\ndog cat dog cat bird\n",
+      "output": "cat 2\ndog 2\nbird 1\n"
+    },
+    {
+      "input": "1\nzebra\n",
+      "output": "zebra 1\n"
+    },
+    {
+      "input": "4\nhello hello hello hello\n",
+      "output": "hello 4\n"
+    },
+    {
+      "input": "5\ne d c b a\n",
+      "output": "a 1\nb 1\nc 1\nd 1\ne 1\n"
+    },
+    {
+      "input": "6\nab abc ab abc a a\n",
+      "output": "a 2\nab 2\nabc 2\n"
+    },
+    {
+      "input": "7\nthe the cat sat on the mat\n",
+      "output": "the 3\ncat 1\nmat 1\non 1\nsat 1\n"
+    },
+    {
+      "input": "29\nz y x w v u t s r q p o n m l k j i h g f e d c b a z z y\n",
+      "output": "z 3\ny 2\na 1\nb 1\nc 1\nd 1\ne 1\nf 1\ng 1\nh 1\ni 1\nj 1\nk 1\nl 1\nm 1\nn 1\no 1\np 1\nq 1\nr 1\ns 1\nt 1\nu 1\nv 1\nw 1\nx 1\n"
+    },
+    {
+      "input": "3\naaaaaaaaaaaaaaaaaaaa aaaaaaaaaaaaaaaaaaab aaaaaaaaaaaaaaaaaaaa\n",
+      "output": "aaaaaaaaaaaaaaaaaaaa 2\naaaaaaaaaaaaaaaaaaab 1\n"
+    }
+  ],
+  "solution": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nclass Program\n{\n    static void Main()\n    {\n        var t = Console.In.ReadToEnd().Split((char[])null, StringSplitOptions.RemoveEmptyEntries);\n        int n = int.Parse(t[0]);\n        var d = new Dictionary<string, int>();\n        foreach (var w in t.Skip(1).Take(n))\n            d[w] = d.GetValueOrDefault(w) + 1;\n        foreach (var p in d.OrderByDescending(x => x.Value).ThenBy(x => x.Key, StringComparer.Ordinal))\n            Console.WriteLine(p.Key + \" \" + p.Value);\n    }\n}"
+}

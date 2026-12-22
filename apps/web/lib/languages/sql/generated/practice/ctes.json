@@ -1,0 +1,948 @@
+[
+  {
+    "kind": "sql",
+    "title": "Big paid customers with WITH",
+    "statement": "The table orders has one row per order. Use a WITH clause to name a step called paid_totals. It gives each customer's total amount for orders with status 'paid'. Then select customer and total from paid_totals, only where total is 500 or more. Sort by total from high to low, then by customer A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              300,
+              "paid"
+            ],
+            [
+              2,
+              "Asha",
+              250,
+              "paid"
+            ],
+            [
+              3,
+              "Ravi",
+              800,
+              "paid"
+            ],
+            [
+              4,
+              "Meena",
+              200,
+              "paid"
+            ],
+            [
+              5,
+              "Meena",
+              400,
+              "cancelled"
+            ],
+            [
+              6,
+              "Ravi",
+              100,
+              "cancelled"
+            ],
+            [
+              7,
+              "Kiran",
+              500,
+              "paid"
+            ],
+            [
+              8,
+              "Dev",
+              120,
+              "paid"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              600,
+              "paid"
+            ],
+            [
+              2,
+              "Neha",
+              null,
+              "paid"
+            ],
+            [
+              3,
+              "Omar",
+              300,
+              "paid"
+            ],
+            [
+              4,
+              "Omar",
+              300,
+              "paid"
+            ],
+            [
+              5,
+              "Pooja",
+              500,
+              "paid"
+            ],
+            [
+              6,
+              "Pooja",
+              100,
+              "cancelled"
+            ],
+            [
+              7,
+              "Qadir",
+              1000,
+              "cancelled"
+            ],
+            [
+              8,
+              "Rita",
+              450,
+              "paid"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Sunil",
+              500,
+              "paid"
+            ],
+            [
+              2,
+              "Tara",
+              700,
+              "paid"
+            ],
+            [
+              3,
+              "Tara",
+              50,
+              "cancelled"
+            ],
+            [
+              4,
+              "Uma",
+              499,
+              "paid"
+            ],
+            [
+              5,
+              "Uma",
+              1,
+              "paid"
+            ],
+            [
+              6,
+              "Vik",
+              90,
+              "paid"
+            ],
+            [
+              7,
+              "Vik",
+              450,
+              "cancelled"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH paid_totals AS (SELECT customer, SUM(amount) AS total FROM orders WHERE status = 'paid' GROUP BY customer) SELECT customer, total FROM paid_totals WHERE total >= 500 ORDER BY total DESC, customer;",
+    "probes": [],
+    "starter": "-- Table: orders(order_id, customer, amount, status)\nWITH paid_totals AS (\n  SELECT ",
+    "commonMistakes": [
+      "WITH paid_totals AS (SELECT customer, SUM(amount) AS total FROM orders GROUP BY customer) SELECT customer, total FROM paid_totals WHERE total >= 500 ORDER BY total DESC, customer;",
+      "WITH paid_totals AS (SELECT customer, SUM(amount) AS total FROM orders WHERE status = 'paid' GROUP BY customer) SELECT customer, total FROM paid_totals WHERE total > 500 ORDER BY total DESC, customer;",
+      "WITH paid_totals AS (SELECT customer, SUM(amount) AS total FROM orders WHERE status = 'paid' AND amount >= 500 GROUP BY customer) SELECT customer, total FROM paid_totals ORDER BY total DESC, customer;",
+      "WITH paid_totals AS (SELECT customer, SUM(amount) AS total FROM orders WHERE status = 'paid' GROUP BY customer) SELECT customer, total FROM paid_totals WHERE total >= 500 ORDER BY customer;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Students above their section average",
+    "statement": "Each student has marks in some subjects. A mark can be NULL (not entered). Find each student's average mark. Then find the average of those student averages in each section. Return name, section and avg_marks (the student's average, rounded to 1 decimal) only for students strictly above their section's value. Skip students with no marks. Sort by section, then name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "section",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "A"
+            ],
+            [
+              2,
+              "Bala",
+              "A"
+            ],
+            [
+              3,
+              "Chitra",
+              "A"
+            ],
+            [
+              4,
+              "Deepak",
+              "B"
+            ],
+            [
+              5,
+              "Esha",
+              "B"
+            ],
+            [
+              6,
+              "Farhan",
+              "B"
+            ],
+            [
+              7,
+              "Gita",
+              "C"
+            ]
+          ]
+        },
+        {
+          "name": "results",
+          "columns": [
+            {
+              "name": "result_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Maths",
+              90
+            ],
+            [
+              2,
+              1,
+              "Science",
+              80
+            ],
+            [
+              3,
+              2,
+              "Maths",
+              60
+            ],
+            [
+              4,
+              2,
+              "Science",
+              null
+            ],
+            [
+              5,
+              3,
+              "Maths",
+              70
+            ],
+            [
+              6,
+              4,
+              "Maths",
+              40
+            ],
+            [
+              7,
+              4,
+              "Science",
+              50
+            ],
+            [
+              8,
+              4,
+              "English",
+              60
+            ],
+            [
+              9,
+              5,
+              "Maths",
+              90
+            ],
+            [
+              10,
+              7,
+              "Maths",
+              75
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "section",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Meena",
+              "X"
+            ],
+            [
+              2,
+              "Nikhil",
+              "X"
+            ],
+            [
+              3,
+              "Omkar",
+              "X"
+            ],
+            [
+              4,
+              "Pooja",
+              "Y"
+            ],
+            [
+              5,
+              "Ravi",
+              "Y"
+            ],
+            [
+              6,
+              "Sana",
+              "Z"
+            ],
+            [
+              7,
+              "Tara",
+              "Y"
+            ]
+          ]
+        },
+        {
+          "name": "results",
+          "columns": [
+            {
+              "name": "result_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Maths",
+              50
+            ],
+            [
+              2,
+              1,
+              "Science",
+              50
+            ],
+            [
+              3,
+              1,
+              "English",
+              50
+            ],
+            [
+              4,
+              2,
+              "Maths",
+              80
+            ],
+            [
+              5,
+              3,
+              "Maths",
+              60
+            ],
+            [
+              6,
+              4,
+              "Maths",
+              70
+            ],
+            [
+              7,
+              4,
+              "Science",
+              90
+            ],
+            [
+              8,
+              5,
+              "Maths",
+              80
+            ],
+            [
+              9,
+              7,
+              "Maths",
+              null
+            ],
+            [
+              10,
+              7,
+              "Science",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "section",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Uma",
+              "M"
+            ],
+            [
+              2,
+              "Vikas",
+              "M"
+            ],
+            [
+              3,
+              "Wasim",
+              "N"
+            ],
+            [
+              4,
+              "Xena",
+              "N"
+            ],
+            [
+              5,
+              "Yash",
+              "N"
+            ],
+            [
+              6,
+              "Zoya",
+              "N"
+            ]
+          ]
+        },
+        {
+          "name": "results",
+          "columns": [
+            {
+              "name": "result_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Maths",
+              70
+            ],
+            [
+              2,
+              1,
+              "Science",
+              70
+            ],
+            [
+              3,
+              2,
+              "Maths",
+              70
+            ],
+            [
+              4,
+              3,
+              "Maths",
+              60
+            ],
+            [
+              5,
+              4,
+              "Maths",
+              90
+            ],
+            [
+              6,
+              5,
+              "Maths",
+              90
+            ],
+            [
+              7,
+              5,
+              "Science",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH student_avg AS (\n  SELECT s.student_id, s.name, s.section, AVG(r.marks) AS avg_marks\n  FROM students s\n  JOIN results r ON r.student_id = s.student_id\n  GROUP BY s.student_id, s.name, s.section\n),\nsection_avg AS (\n  SELECT section, AVG(avg_marks) AS sec_avg\n  FROM student_avg\n  GROUP BY section\n)\nSELECT a.name, a.section, ROUND(a.avg_marks, 1) AS avg_marks\nFROM student_avg a\nJOIN section_avg c ON c.section = a.section\nWHERE a.avg_marks > c.sec_avg\nORDER BY a.section, a.name;",
+    "probes": [],
+    "starter": "-- Tables: students(student_id, name, section), results(result_id, student_id, subject, marks)\nWITH student_avg AS (\n  SELECT ",
+    "commonMistakes": [
+      "WITH student_avg AS (SELECT s.student_id, s.name, s.section, AVG(r.marks) AS avg_marks FROM students s JOIN results r ON r.student_id = s.student_id GROUP BY s.student_id, s.name, s.section), section_avg AS (SELECT section, AVG(avg_marks) AS sec_avg FROM student_avg GROUP BY section) SELECT a.name, a.section, ROUND(a.avg_marks, 1) AS avg_marks FROM student_avg a JOIN section_avg c ON c.section = a.section WHERE a.avg_marks >= c.sec_avg ORDER BY a.section, a.name;",
+      "WITH student_avg AS (SELECT s.student_id, s.name, s.section, AVG(COALESCE(r.marks, 0)) AS avg_marks FROM students s JOIN results r ON r.student_id = s.student_id GROUP BY s.student_id, s.name, s.section), section_avg AS (SELECT section, AVG(avg_marks) AS sec_avg FROM student_avg GROUP BY section) SELECT a.name, a.section, ROUND(a.avg_marks, 1) AS avg_marks FROM student_avg a JOIN section_avg c ON c.section = a.section WHERE a.avg_marks > c.sec_avg ORDER BY a.section, a.name;",
+      "WITH student_avg AS (SELECT s.student_id, s.name, s.section, AVG(r.marks) AS avg_marks FROM students s JOIN results r ON r.student_id = s.student_id GROUP BY s.student_id, s.name, s.section), section_avg AS (SELECT s.section, AVG(r.marks) AS sec_avg FROM students s JOIN results r ON r.student_id = s.student_id GROUP BY s.section) SELECT a.name, a.section, ROUND(a.avg_marks, 1) AS avg_marks FROM student_avg a JOIN section_avg c ON c.section = a.section WHERE a.avg_marks > c.sec_avg ORDER BY a.section, a.name;",
+      "WITH student_avg AS (SELECT s.student_id, s.name, s.section, AVG(r.marks) AS avg_marks FROM students s JOIN results r ON r.student_id = s.student_id GROUP BY s.student_id, s.name, s.section) SELECT a.name, a.section, ROUND(a.avg_marks, 1) AS avg_marks FROM student_avg a WHERE a.avg_marks > (SELECT AVG(avg_marks) FROM student_avg) ORDER BY a.section, a.name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Customers above the average customer total",
+    "statement": "Tables: customers(customer_id, name, city) and orders(order_id, customer_id, amount). First find each customer's total amount. Then find the average of these totals. Only count customers with at least one order. Return name and total_spent for customers whose total is strictly above that average. Sort by total_spent descending, then name ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Delhi"
+            ],
+            [
+              3,
+              "Meena",
+              "Jaipur"
+            ],
+            [
+              4,
+              "Kiran",
+              "Patna"
+            ],
+            [
+              5,
+              "Sunil",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              500
+            ],
+            [
+              2,
+              1,
+              300
+            ],
+            [
+              3,
+              2,
+              200
+            ],
+            [
+              4,
+              3,
+              900
+            ],
+            [
+              5,
+              3,
+              100
+            ],
+            [
+              6,
+              4,
+              150
+            ],
+            [
+              7,
+              2,
+              250
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Delhi"
+            ],
+            [
+              3,
+              "Meena",
+              "Jaipur"
+            ],
+            [
+              4,
+              "Kiran",
+              "Patna"
+            ],
+            [
+              5,
+              "Sunil",
+              "Surat"
+            ],
+            [
+              6,
+              "Tara",
+              "Goa"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              60
+            ],
+            [
+              2,
+              1,
+              40
+            ],
+            [
+              3,
+              2,
+              200
+            ],
+            [
+              4,
+              3,
+              150
+            ],
+            [
+              5,
+              3,
+              150
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Asha",
+              "Delhi"
+            ],
+            [
+              3,
+              "Meena",
+              "Jaipur"
+            ],
+            [
+              4,
+              "Kiran",
+              "Patna"
+            ],
+            [
+              5,
+              "Sunil",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              400
+            ],
+            [
+              2,
+              2,
+              300
+            ],
+            [
+              3,
+              3,
+              500
+            ],
+            [
+              4,
+              4,
+              100
+            ],
+            [
+              5,
+              4,
+              200
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH totals AS (SELECT c.customer_id, c.name, SUM(o.amount) AS total_spent FROM customers c INNER JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name), avg_total AS (SELECT AVG(total_spent) AS avg_spent FROM totals) SELECT t.name, t.total_spent FROM totals t CROSS JOIN avg_total a WHERE t.total_spent > a.avg_spent ORDER BY t.total_spent DESC, t.name;",
+    "probes": [],
+    "starter": "-- customers(customer_id, name, city)\n-- orders(order_id, customer_id, amount)\nWITH totals AS (\n  SELECT ",
+    "commonMistakes": [
+      "WITH totals AS (SELECT c.customer_id, c.name, SUM(o.amount) AS total_spent FROM customers c INNER JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name) SELECT name, total_spent FROM totals WHERE total_spent > (SELECT AVG(amount) FROM orders) ORDER BY total_spent DESC, name;  -- compares totals with the average of single orders, not the average of customer totals",
+      "WITH totals AS (SELECT c.customer_id, c.name, COALESCE(SUM(o.amount), 0) AS total_spent FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name), avg_total AS (SELECT AVG(total_spent) AS avg_spent FROM totals) SELECT t.name, t.total_spent FROM totals t CROSS JOIN avg_total a WHERE t.total_spent > a.avg_spent ORDER BY t.total_spent DESC, t.name;  -- customers with no orders pull the average down",
+      "WITH totals AS (SELECT c.customer_id, c.name, SUM(o.amount) AS total_spent FROM customers c INNER JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name), avg_total AS (SELECT AVG(total_spent) AS avg_spent FROM totals) SELECT t.name, t.total_spent FROM totals t CROSS JOIN avg_total a WHERE t.total_spent >= a.avg_spent ORDER BY t.total_spent DESC, t.name;  -- >= keeps a customer who is exactly at the average",
+      "WITH totals AS (SELECT c.name, SUM(o.amount) AS total_spent FROM customers c INNER JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.name), avg_total AS (SELECT AVG(total_spent) AS avg_spent FROM totals) SELECT t.name, t.total_spent FROM totals t CROSS JOIN avg_total a WHERE t.total_spent > a.avg_spent ORDER BY t.total_spent DESC, t.name;  -- grouping by name merges two different customers with the same name"
+    ]
+  }
+]

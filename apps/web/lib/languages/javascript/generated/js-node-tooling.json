@@ -1,0 +1,53 @@
+{
+  "key": "js-node-tooling",
+  "title": "Minimum, Maximum and Average",
+  "statement": "You get n integers. Print the smallest, the largest and the average on one line, separated by single spaces. Print the average with exactly 2 decimals. Round half away from zero. So 0.125 becomes 0.13 and -0.125 becomes -0.13. Never print -0.00.",
+  "inputFormat": "Line 1: the integer n. Line 2: n integers separated by spaces.",
+  "outputFormat": "One line: min max average. The average has exactly 2 digits after the decimal point.",
+  "constraints": [
+    "1 <= n <= 1000",
+    "-10^9 <= each integer <= 10^9",
+    "Round the average half away from zero"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "The numbers are 3 1 4 1 5. The smallest is 1 and the largest is 5. The sum is 14, and 14 divided by 5 is 2.8, so we print 2.80.",
+    "The smallest is -5 and the largest is 10. The sum is 5, and 5 divided by 3 is 1.666..., which rounds to 1.67."
+  ],
+  "reference": "import sys\nfrom fractions import Fraction\nimport math\n\ndef main():\n    t = sys.stdin.read().split()\n    n = int(t[0])\n    a = [int(x) for x in t[1:1 + n]]\n    avg = Fraction(sum(a), n) * 100\n    q = math.floor(abs(avg) + Fraction(1, 2))\n    sign = \"-\" if avg < 0 and q > 0 else \"\"\n    print(\"%d %d %s%d.%02d\" % (min(a), max(a), sign, q // 100, q % 100))\n\nmain()",
+  "tests": [
+    {
+      "input": "5\n3 1 4 1 5\n",
+      "output": "1 5 2.80\n"
+    },
+    {
+      "input": "3\n-5 0 10\n",
+      "output": "-5 10 1.67\n"
+    },
+    {
+      "input": "1\n7\n",
+      "output": "7 7 7.00\n"
+    },
+    {
+      "input": "8\n0 0 0 0 0 0 0 1\n",
+      "output": "0 1 0.13\n"
+    },
+    {
+      "input": "8\n0 0 0 0 0 0 0 -1\n",
+      "output": "-1 0 -0.13\n"
+    },
+    {
+      "input": "4\n-1 -2 -3 -4\n",
+      "output": "-4 -1 -2.50\n"
+    },
+    {
+      "input": "5\n1000000000 1000000000 1000000000 1000000000 999999999\n",
+      "output": "999999999 1000000000 999999999.80\n"
+    },
+    {
+      "input": "3\n-1000000000 -1000000000 -999999999\n",
+      "output": "-1000000000 -999999999 -999999999.67\n"
+    }
+  ],
+  "solution": "const t = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(x => x).map(Number);\nconst n = t[0];\nconst a = t.slice(1, 1 + n);\nconst s = a.reduce((x, y) => x + y, 0);\nconst top = Math.abs(s) * 200 + n;\nconst d = 2 * n;\nconst q = (top - (top % d)) / d;\nconst sign = s < 0 && q > 0 ? '-' : '';\nconst frac = String(q % 100).padStart(2, '0');\nconsole.log(Math.min(...a) + ' ' + Math.max(...a) + ' ' + sign + Math.floor(q / 100) + '.' + frac);"
+}

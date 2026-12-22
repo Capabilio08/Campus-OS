@@ -1,0 +1,116 @@
+[
+  {
+    "key": "flex-navbar-cards",
+    "title": "Canteen menu: navbar and card row",
+    "statement": "A canteen page has a navbar and three menu cards, but they are stacked. Use Flexbox so the navbar has the brand on the left and Order on the right, and the cards sit in one row.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 0; }\nnav { padding: 12px; background: #1b4332; color: white; }\nnav a { color: white; }\n.cards { padding: 12px; }\n.card { border: 1px solid #999; padding: 12px; }\n/* Add your Flexbox CSS above this line */\n</style>\n</head>\n<body>\n<nav><strong>Canteen</strong> <a href=\"order.html\">Order</a></nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 35</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 0; }\nnav { display: flex; align-items: center; padding: 12px; background: #1b4332; color: white; }\nnav a { margin-left: auto; color: white; }\n.cards { display: flex; gap: 12px; padding: 12px; }\n.card { flex: 1; border: 1px solid #999; padding: 12px; }\n</style>\n</head>\n<body>\n<nav><strong>Canteen</strong> <a href=\"order.html\">Order</a></nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 35</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Make the nav a flex container with display: flex.",
+        "check": "/^(inline-)?flex$/.test(lc(d.style(\"nav\", \"display\") ?? \"\"))"
+      },
+      {
+        "text": "Push the Order link to the right end of the navbar (margin-left: auto, or justify-content: space-between on nav).",
+        "check": "lc(d.styleAny(\"nav a\", [\"margin-left\", \"margin-inline-start\"]) ?? \"\") === \"auto\" || lc(d.style(\"nav\", \"justify-content\") ?? \"\") === \"space-between\""
+      },
+      {
+        "text": "Make the .cards section (the parent of the cards) a flex container.",
+        "check": "/^(inline-)?flex$/.test(lc(d.style(\".cards\", \"display\") ?? \"\"))"
+      },
+      {
+        "text": "Let each .card share the row width equally with flex: 1.",
+        "check": "num(d.styleAny(\".card\", [\"flex\", \"flex-grow\"]) ?? \"\") >= 1 || lc(d.style(\".card\", \"flex\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Put a space between the cards using gap on .cards.",
+        "check": "isNonZeroLength(d.styleAny(\".cards\", [\"gap\", \"column-gap\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 0; }\nnav { display: flex; align-items: center; padding: 12px; background: #1b4332; color: white; }\nnav a { margin-left: auto; color: white; }\n.cards { gap: 12px; padding: 12px; }\n.card { display: flex; flex: 1; border: 1px solid #999; padding: 12px; }\n</style>\n</head>\n<body>\n<nav><strong>Canteen</strong> <a href=\"order.html\">Order</a></nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 35</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 0; }\nnav { align-items: center; padding: 12px; background: #1b4332; color: white; }\nnav a { margin-left: auto; color: white; }\n.cards { display: flex; gap: 12px; padding: 12px; }\n.card { flex: 1; border: 1px solid #999; padding: 12px; }\n</style>\n</head>\n<body>\n<nav><strong>Canteen</strong> <a href=\"order.html\">Order</a></nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 35</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 0; }\nnav { display: flex; align-items: center; padding: 12px; background: #1b4332; color: white; }\nnav a { color: white; }\n.cards { display: flex; gap: 12px; padding: 12px; }\n.card { flex: 1; border: 1px solid #999; padding: 12px; }\n</style>\n</head>\n<body>\n<nav><strong>Canteen</strong> <a href=\"order.html\">Order</a></nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 35</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; margin: 0; }\nnav { display: flex; align-items: center; padding: 12px; background: #1b4332; color: white; }\nnav a { margin-left: auto; color: white; }\n.cards { display: flex; padding: 12px; }\n.card { border: 1px solid #999; padding: 12px; }\n</style>\n</head>\n<body>\n<nav><strong>Canteen</strong> <a href=\"order.html\">Order</a></nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 35</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "flex-navbar-cards",
+    "title": "Canteen page: navbar and menu cards",
+    "statement": "Finish the canteen page. Make the links sit in one row with the Order link at the right end. Then lay out the three menu cards in a row that shares width and wraps on small screens.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nnav{background:#234;padding:12px}\nnav a{color:#fff;text-decoration:none}\n.order{background:#e8a317;color:#000;padding:6px 12px;border-radius:6px}\n.cards{padding:16px}\n.card{border:1px solid #999;border-radius:8px;padding:12px}\n/* Add your layout rules here */\n</style>\n</head>\n<body>\n<nav>\n<a href=\"#\" class=\"brand\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a href=\"#\" class=\"order\">Order</a>\n</nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Breakfast</h2><p>Idli and tea. Rs 30.</p></article>\n<article class=\"card\"><h2>Lunch</h2><p>Rice, dal and curry. Rs 60.</p></article>\n<article class=\"card\"><h2>Snacks</h2><p>Samosa and chai. Rs 25.</p></article>\n</section>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nnav{display:flex;align-items:center;gap:16px;background:#234;padding:12px}\nnav a{color:#fff;text-decoration:none}\n.order{margin-left:auto;background:#e8a317;color:#000;padding:6px 12px;border-radius:6px}\n.cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px}\n.card{flex:1;min-width:200px;border:1px solid #999;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<nav>\n<a href=\"#\" class=\"brand\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a href=\"#\" class=\"order\">Order</a>\n</nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Breakfast</h2><p>Idli and tea. Rs 30.</p></article>\n<article class=\"card\"><h2>Lunch</h2><p>Rice, dal and curry. Rs 60.</p></article>\n<article class=\"card\"><h2>Snacks</h2><p>Samosa and chai. Rs 25.</p></article>\n</section>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Make the nav a flex container so its links sit in one row.",
+        "check": "lc(d.style('nav', 'display') ?? '') === 'flex'"
+      },
+      {
+        "text": "Push the link with class order to the right end using an auto margin.",
+        "check": "lc(d.styleAny('.order', ['margin-left', 'margin-inline-start']) ?? '') === 'auto' || /^\\S+\\s+\\S+\\s+\\S+\\s+auto$/.test(lc(d.style('.order', 'margin') ?? ''))"
+      },
+      {
+        "text": "Make the section with class cards the flex container (the parent, not the cards).",
+        "check": "lc(d.style('.cards', 'display') ?? '') === 'flex'"
+      },
+      {
+        "text": "Let the cards wrap onto a new line when there is no room.",
+        "check": "/(^|\\s)wrap(\\s|$)/.test(lc(d.styleAny('.cards', ['flex-wrap', 'flex-flow']) ?? ''))"
+      },
+      {
+        "text": "Make each card share the row width equally with flex: 1 (or flex-grow: 1).",
+        "check": "/^[1-9]/.test(lc(d.styleAny('.card', ['flex', 'flex-grow']) ?? ''))"
+      },
+      {
+        "text": "Give each card a minimum width, so wrapping can happen.",
+        "check": "isNonZeroLength(d.style('.card', 'min-width')) || isNonZeroLength(d.style('.card', 'flex-basis')) || /\\s[1-9]\\d*(px|rem|em)$/.test(lc(d.style('.card', 'flex') ?? ''))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nnav{display:flex;align-items:center;gap:16px;background:#234;padding:12px}\nnav a{color:#fff;text-decoration:none}\n.order{margin-left:auto;background:#e8a317;color:#000;padding:6px 12px;border-radius:6px}\n.cards{flex-wrap:wrap;gap:16px;padding:16px}\n.card{display:flex;flex:1;min-width:200px;border:1px solid #999;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<nav>\n<a href=\"#\" class=\"brand\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a href=\"#\" class=\"order\">Order</a>\n</nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Breakfast</h2><p>Idli and tea. Rs 30.</p></article>\n<article class=\"card\"><h2>Lunch</h2><p>Rice, dal and curry. Rs 60.</p></article>\n<article class=\"card\"><h2>Snacks</h2><p>Samosa and chai. Rs 25.</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nnav{display:flex;align-items:center;gap:16px;background:#234;padding:12px}\nnav a{color:#fff;text-decoration:none}\n.order{margin-left:auto;background:#e8a317;color:#000;padding:6px 12px;border-radius:6px}\n.cards{display:flex;gap:16px;padding:16px}\n.card{flex:1;border:1px solid #999;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<nav>\n<a href=\"#\" class=\"brand\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a href=\"#\" class=\"order\">Order</a>\n</nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Breakfast</h2><p>Idli and tea. Rs 30.</p></article>\n<article class=\"card\"><h2>Lunch</h2><p>Rice, dal and curry. Rs 60.</p></article>\n<article class=\"card\"><h2>Snacks</h2><p>Samosa and chai. Rs 25.</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nnav{display:flex;align-items:center;gap:16px;background:#234;padding:12px}\nnav a{color:#fff;text-decoration:none}\n.order{margin-right:auto;background:#e8a317;color:#000;padding:6px 12px;border-radius:6px}\n.cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px}\n.card{flex:1;min-width:200px;border:1px solid #999;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<nav>\n<a href=\"#\" class=\"brand\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a href=\"#\" class=\"order\">Order</a>\n</nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Breakfast</h2><p>Idli and tea. Rs 30.</p></article>\n<article class=\"card\"><h2>Lunch</h2><p>Rice, dal and curry. Rs 60.</p></article>\n<article class=\"card\"><h2>Snacks</h2><p>Samosa and chai. Rs 25.</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\n.nav{display:flex;align-items:center;gap:16px;background:#234;padding:12px}\nnav a{color:#fff;text-decoration:none}\n.order{margin-left:auto;background:#e8a317;color:#000;padding:6px 12px;border-radius:6px}\n.cards{display:flex;flex-wrap:wrap;gap:16px;padding:16px}\n.card{min-width:200px;border:1px solid #999;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<nav>\n<a href=\"#\" class=\"brand\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a href=\"#\" class=\"order\">Order</a>\n</nav>\n<section class=\"cards\">\n<article class=\"card\"><h2>Breakfast</h2><p>Idli and tea. Rs 30.</p></article>\n<article class=\"card\"><h2>Lunch</h2><p>Rice, dal and curry. Rs 60.</p></article>\n<article class=\"card\"><h2>Snacks</h2><p>Samosa and chai. Rs 25.</p></article>\n</section>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "flex-navbar-cards",
+    "title": "Canteen menu: navbar and card row",
+    "statement": "Style the canteen page. Make the navbar a flex row with \"Login\" pushed to the right. Then make the four dish cards share one row, and wrap onto new lines when the screen is narrow.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nnav{padding:12px;background:#234}\nnav a{color:#fff;text-decoration:none;padding:0 8px}\n.cards{padding:12px}\n.card{border:1px solid #999;padding:10px;margin-bottom:12px}\n/* Add your flex CSS here */\n</style>\n</head>\n<body>\n<nav>\n<a class=\"brand\" href=\"#\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a class=\"login\" href=\"#\">Login</a>\n</nav>\n<main>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nnav{display:flex;align-items:center;gap:16px;padding:12px;background:#234}\nnav a{color:#fff;text-decoration:none}\n.login{margin-left:auto}\n.cards{display:flex;flex-wrap:wrap;gap:12px;padding:12px}\n.card{flex:1 1 200px;border:1px solid #999;padding:10px}\n</style>\n</head>\n<body>\n<nav>\n<a class=\"brand\" href=\"#\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a class=\"login\" href=\"#\">Login</a>\n</nav>\n<main>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The nav is a flex container and its items are centred up and down (align-items: center).",
+        "check": "/^(inline-)?flex$/.test(lc(d.style('nav','display') ?? '')) && lc(d.style('nav','align-items') ?? '') === 'center'"
+      },
+      {
+        "text": "The Login link (class login) is pushed to the right end with an auto left margin.",
+        "check": "lc(d.styleAny('.login', ['margin-left','margin-inline-start']) ?? '') === 'auto' || /^\\S+\\s+\\S+\\s+\\S+\\s+auto$/.test(lc(d.style('.login','margin') ?? ''))"
+      },
+      {
+        "text": "The .cards box (the parent of the cards) is a flex container that wraps its items.",
+        "check": "/^(inline-)?flex$/.test(lc(d.style('.cards','display') ?? '')) && lc(d.styleAny('.cards', ['flex-wrap']) ?? '') === 'wrap'"
+      },
+      {
+        "text": "Each .card can grow to share the row (flex-grow of 1 or more).",
+        "check": "num(d.styleAny('.card', ['flex','flex-grow']) ?? '') >= 1"
+      },
+      {
+        "text": "Each .card has a starting width such as 200px, so cards wrap instead of shrinking too far.",
+        "check": "isNonZeroLength(d.styleAny('.card', ['min-width','flex-basis','width'])) || /\\s\\d*\\.?\\d+(px|rem|em)\\b/.test(d.style('.card','flex') ?? '')"
+      },
+      {
+        "text": "The .cards box has a gap between the cards.",
+        "check": "isNonZeroLength(d.styleAny('.cards', ['gap','column-gap','row-gap']))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nnav{display:flex;align-items:center;gap:16px;padding:12px;background:#234}\nnav a{color:#fff;text-decoration:none}\n.login{margin-left:auto}\n.cards{flex-wrap:wrap;gap:12px;padding:12px}\n.card{display:flex;flex:1 1 200px;border:1px solid #999;padding:10px}\n</style>\n</head>\n<body>\n<nav>\n<a class=\"brand\" href=\"#\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a class=\"login\" href=\"#\">Login</a>\n</nav>\n<main>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nnav{display:flex;justify-content:space-between;gap:16px;padding:12px;background:#234}\nnav a{color:#fff;text-decoration:none}\n.cards{display:flex;flex-wrap:wrap;gap:12px;padding:12px}\n.card{flex:1 1 200px;border:1px solid #999;padding:10px}\n</style>\n</head>\n<body>\n<nav>\n<a class=\"brand\" href=\"#\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a class=\"login\" href=\"#\">Login</a>\n</nav>\n<main>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nnav{display:flex;align-items:center;gap:16px;padding:12px;background:#234}\nnav a{color:#fff;text-decoration:none}\n.login{margin-left:auto}\n.cards{display:flex;gap:12px;padding:12px}\n.card{flex:1;border:1px solid #999;padding:10px}\n</style>\n</head>\n<body>\n<nav>\n<a class=\"brand\" href=\"#\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a class=\"login\" href=\"#\">Login</a>\n</nav>\n<main>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nnav{display:flex;align-items:center;gap:16px;padding:12px;background:#234}\nnav a{color:#fff;text-decoration:none}\n.login{margin-left:auto}\n.cards{display:flex;flex-wrap:wrap;padding:12px}\n.card{width:200px;border:1px solid #999;padding:10px}\n</style>\n</head>\n<body>\n<nav>\n<a class=\"brand\" href=\"#\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a class=\"login\" href=\"#\">Login</a>\n</nav>\n<main>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nnav a{display:flex;color:#fff;text-decoration:none}\nnav{padding:12px;background:#234}\n.login{margin:0 auto}\n.cards{display:flex;flex-wrap:wrap;gap:12px;padding:12px}\n.card{flex:1 1 200px;border:1px solid #999;padding:10px}\n</style>\n</head>\n<body>\n<nav>\n<a class=\"brand\" href=\"#\">Canteen</a>\n<a href=\"#\">Menu</a>\n<a href=\"#\">Timings</a>\n<a class=\"login\" href=\"#\">Login</a>\n</nav>\n<main>\n<section class=\"cards\">\n<article class=\"card\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"card\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</main>\n</body>\n</html>"
+    ]
+  }
+]

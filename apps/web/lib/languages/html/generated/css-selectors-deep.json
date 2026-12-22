@@ -1,0 +1,53 @@
+{
+  "key": "css-selectors-deep",
+  "title": "Cards and a file list with selectors",
+  "statement": "The page has three cards and a list of files. Write CSS in the style element. Use selectors only: descendant and child combinators, a class and an id, :hover, :first-child, :nth-child(even), an attribute selector and ::before. The id rule must beat the class rule by specificity. Do not use !important.",
+  "starter": "<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n<title>Cards and files</title>\n<style>\n/* Write your CSS here */\n</style>\n</head>\n<body>\n<div class='cards'>\n<div class='card'><h2>HTML</h2><p>Page structure.</p></div>\n<div class='card'><h2>CSS</h2><p>Page style.</p></div>\n<div class='card' id='featured'><h2>Selectors</h2><p>Pick the right element.</p></div>\n</div>\n<ul class='files'>\n<li><a href='notes.pdf'>Notes</a></li>\n<li><a href='lab.html'>Lab</a></li>\n<li><a href='quiz.pdf'>Quiz</a></li>\n<li><a href='help.html'>Help</a></li>\n</ul>\n</body>\n</html>",
+  "reference": "<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n<title>Cards and files</title>\n<style>\n.cards > .card{border:1px solid #888;padding:10px;margin:8px 0}\n.card h2{color:navy}\n.card h2::before{content:'* '}\n#featured p{color:crimson}\n.card p{color:gray}\n.card:hover{background:#eef}\n.files li:first-child{font-weight:bold}\n.files li:nth-child(even){background:#eee}\na[href$='.pdf']{color:green}\n</style>\n</head>\n<body>\n<div class='cards'>\n<div class='card'><h2>HTML</h2><p>Page structure.</p></div>\n<div class='card'><h2>CSS</h2><p>Page style.</p></div>\n<div class='card' id='featured'><h2>Selectors</h2><p>Pick the right element.</p></div>\n</div>\n<ul class='files'>\n<li><a href='notes.pdf'>Notes</a></li>\n<li><a href='lab.html'>Lab</a></li>\n<li><a href='quiz.pdf'>Quiz</a></li>\n<li><a href='help.html'>Help</a></li>\n</ul>\n</body>\n</html>",
+  "requirements": [
+    {
+      "text": "Use a descendant selector: write .card h2 and give it a color.",
+      "check": "/\\.card\\s+h2\\s*\\{/.test(d.source) && d.style('.card h2', 'color') !== null"
+    },
+    {
+      "text": "Use the child combinator: write .cards > .card and give each card some padding.",
+      "check": "/\\.cards\\s*>\\s*\\.card\\s*\\{/.test(d.source) && isNonZeroLength(d.styleAny('.card', ['padding', 'padding-top']))"
+    },
+    {
+      "text": "Use :hover on .card to change its background, border, shadow or transform.",
+      "check": "/\\.card:hover\\s*\\{[^}]*(background|box-shadow|border|transform)/.test(d.source)"
+    },
+    {
+      "text": "Use li:first-child to make the first list item bold, coloured or shaded.",
+      "check": "/li:first-child\\s*\\{[^}]*(background|font-weight|color)/.test(d.source)"
+    },
+    {
+      "text": "Use li:nth-child(even) to give every even list item a background color.",
+      "check": "/li:nth-child\\(\\s*(even|2n)\\s*\\)\\s*\\{[^}]*background/.test(d.source)"
+    },
+    {
+      "text": "Use an attribute selector on links whose href ends with pdf, and set a color.",
+      "check": "/a\\[\\s*href\\s*[$*]=\\s*['\"]?\\.?pdf['\"]?\\s*\\]\\s*\\{[^}]*color/i.test(d.source)"
+    },
+    {
+      "text": "Use ::before with a content text that is not empty.",
+      "check": "/::?before\\s*\\{[^}]*content\\s*:\\s*[\"'][^\"']+[\"']/.test(d.source)"
+    },
+    {
+      "text": "Write the #featured p rule first and the .card p rule later. Use no !important.",
+      "check": "d.source.search(/#featured\\s+p\\s*\\{/) >= 0 && d.source.search(/#featured\\s+p\\s*\\{/) < d.source.search(/\\.card\\s+p\\s*\\{/) && !/!important/i.test(d.source)"
+    },
+    {
+      "text": "The p in #featured must have a different color from the p in the first card.",
+      "check": "d.style('#featured p', 'color') !== null && d.style('.card p', 'color') !== null && lc(d.style('#featured p', 'color')) !== lc(d.style('.card p', 'color'))"
+    }
+  ],
+  "commonMistakes": [
+    "<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n<title>Cards and files</title>\n<style>\n.cards .card{border:1px solid #888;padding:10px;margin:8px 0}\n.card h2{color:navy}\n.card h2::before{content:'* '}\n#featured p{color:crimson}\n.card p{color:gray}\n.card:hover{background:#eef}\n.files li:first-child{font-weight:bold}\n.files li:nth-child(even){background:#eee}\na[href$='.pdf']{color:green}\n</style>\n</head>\n<body>\n<div class='cards'>\n<div class='card'><h2>HTML</h2><p>Page structure.</p></div>\n<div class='card'><h2>CSS</h2><p>Page style.</p></div>\n<div class='card' id='featured'><h2>Selectors</h2><p>Pick the right element.</p></div>\n</div>\n<ul class='files'>\n<li><a href='notes.pdf'>Notes</a></li>\n<li><a href='lab.html'>Lab</a></li>\n<li><a href='quiz.pdf'>Quiz</a></li>\n<li><a href='help.html'>Help</a></li>\n</ul>\n</body>\n</html>",
+    "<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n<title>Cards and files</title>\n<style>\n.cards > .card{border:1px solid #888;padding:10px;margin:8px 0}\n.card h2{color:navy}\n.card h2::before{content:'* '}\n.card p{color:gray}\n#featured p{color:crimson}\n.card:hover{background:#eef}\n.files li:first-child{font-weight:bold}\n.files li:nth-child(even){background:#eee}\na[href$='.pdf']{color:green}\n</style>\n</head>\n<body>\n<div class='cards'>\n<div class='card'><h2>HTML</h2><p>Page structure.</p></div>\n<div class='card'><h2>CSS</h2><p>Page style.</p></div>\n<div class='card' id='featured'><h2>Selectors</h2><p>Pick the right element.</p></div>\n</div>\n<ul class='files'>\n<li><a href='notes.pdf'>Notes</a></li>\n<li><a href='lab.html'>Lab</a></li>\n<li><a href='quiz.pdf'>Quiz</a></li>\n<li><a href='help.html'>Help</a></li>\n</ul>\n</body>\n</html>",
+    "<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n<title>Cards and files</title>\n<style>\n.cards > .card{border:1px solid #888;padding:10px;margin:8px 0}\n.card h2{color:navy}\n.card h2::before{content:'* '}\n.card p{color:gray !important}\n.card:hover{background:#eef}\n.files li:first-child{font-weight:bold}\n.files li:nth-child(even){background:#eee}\na[href$='.pdf']{color:green}\n</style>\n</head>\n<body>\n<div class='cards'>\n<div class='card'><h2>HTML</h2><p>Page structure.</p></div>\n<div class='card'><h2>CSS</h2><p>Page style.</p></div>\n<div class='card' id='featured'><h2>Selectors</h2><p>Pick the right element.</p></div>\n</div>\n<ul class='files'>\n<li><a href='notes.pdf'>Notes</a></li>\n<li><a href='lab.html'>Lab</a></li>\n<li><a href='quiz.pdf'>Quiz</a></li>\n<li><a href='help.html'>Help</a></li>\n</ul>\n</body>\n</html>",
+    "<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n<title>Cards and files</title>\n<style>\n.cards > .card{border:1px solid #888;padding:10px;margin:8px 0}\n.card h2{color:navy}\n.card h2::before{content:''}\n#featured p{color:crimson}\n.card p{color:gray}\n.card::hover{background:#eef}\n.files li:first-child{font-weight:bold}\n.files li:nth-child(even){background:#eee}\na[href$='.pdf']{color:green}\n</style>\n</head>\n<body>\n<div class='cards'>\n<div class='card'><h2>HTML</h2><p>Page structure.</p></div>\n<div class='card'><h2>CSS</h2><p>Page style.</p></div>\n<div class='card' id='featured'><h2>Selectors</h2><p>Pick the right element.</p></div>\n</div>\n<ul class='files'>\n<li><a href='notes.pdf'>Notes</a></li>\n<li><a href='lab.html'>Lab</a></li>\n<li><a href='quiz.pdf'>Quiz</a></li>\n<li><a href='help.html'>Help</a></li>\n</ul>\n</body>\n</html>",
+    "<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n<title>Cards and files</title>\n<style>\n.cards > .card{border:1px solid #888;padding:10px;margin:8px 0}\n.card h2{color:navy}\n.card h2::before{content:'* '}\n#featured p{color:crimson}\n.card p{color:gray}\n.card:hover{background:#eef}\n.files:first-child li{font-weight:bold}\n.files li:nth-child(even){background:#eee}\na[href='.pdf']{color:green}\n</style>\n</head>\n<body>\n<div class='cards'>\n<div class='card'><h2>HTML</h2><p>Page structure.</p></div>\n<div class='card'><h2>CSS</h2><p>Page style.</p></div>\n<div class='card' id='featured'><h2>Selectors</h2><p>Pick the right element.</p></div>\n</div>\n<ul class='files'>\n<li><a href='notes.pdf'>Notes</a></li>\n<li><a href='lab.html'>Lab</a></li>\n<li><a href='quiz.pdf'>Quiz</a></li>\n<li><a href='help.html'>Help</a></li>\n</ul>\n</body>\n</html>",
+    "<!doctype html>\n<html lang='en'>\n<head>\n<meta charset='utf-8'>\n<title>Cards and files</title>\n<style>\n.cards > .card{border:1px solid #888;padding:10px;margin:8px 0}\n.card > h2{color:navy}\n.card h2::before{content:'* '}\n#featured p{color:crimson}\n.card p{color:gray}\n.card:hover{background:#eef}\n.files li:first-child{font-weight:bold}\n.files li:nth-child(2){background:#eee}\na[href$='.pdf']{color:green}\n</style>\n</head>\n<body>\n<div class='cards'>\n<div class='card'><h2>HTML</h2><p>Page structure.</p></div>\n<div class='card'><h2>CSS</h2><p>Page style.</p></div>\n<div class='card' id='featured'><h2>Selectors</h2><p>Pick the right element.</p></div>\n</div>\n<ul class='files'>\n<li><a href='notes.pdf'>Notes</a></li>\n<li><a href='lab.html'>Lab</a></li>\n<li><a href='quiz.pdf'>Quiz</a></li>\n<li><a href='help.html'>Help</a></li>\n</ul>\n</body>\n</html>"
+  ]
+}

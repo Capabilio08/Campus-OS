@@ -1,0 +1,1056 @@
+[
+  {
+    "kind": "sql",
+    "title": "Students who never submitted",
+    "statement": "A trainer keeps two tables: students, and submissions (one row per assignment handed in). Return student_id and name for every student who has no row in submissions. Sort by student_id, smallest first. Some submissions may have a NULL student_id or NULL marks.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "batch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "A"
+            ],
+            [
+              2,
+              "Bilal",
+              "B"
+            ],
+            [
+              3,
+              "Chitra",
+              "A"
+            ],
+            [
+              4,
+              "Deepak",
+              "B"
+            ],
+            [
+              5,
+              "Esha",
+              "A"
+            ],
+            [
+              6,
+              "Farhan",
+              "B"
+            ]
+          ]
+        },
+        {
+          "name": "submissions",
+          "columns": [
+            {
+              "name": "submission_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "assignment",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "SQL basics",
+              78
+            ],
+            [
+              102,
+              1,
+              "Joins",
+              65
+            ],
+            [
+              103,
+              3,
+              "SQL basics",
+              82
+            ],
+            [
+              104,
+              4,
+              "SQL basics",
+              55
+            ],
+            [
+              105,
+              6,
+              "Joins",
+              90
+            ],
+            [
+              106,
+              3,
+              "Joins",
+              71
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "batch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "A"
+            ],
+            [
+              2,
+              "Harsh",
+              "B"
+            ],
+            [
+              3,
+              "Imran",
+              "A"
+            ],
+            [
+              4,
+              "Jaya",
+              "B"
+            ],
+            [
+              5,
+              "Kiran",
+              "A"
+            ]
+          ]
+        },
+        {
+          "name": "submissions",
+          "columns": [
+            {
+              "name": "submission_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "assignment",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              "SQL basics",
+              60
+            ],
+            [
+              202,
+              null,
+              "Joins",
+              45
+            ],
+            [
+              203,
+              3,
+              "Joins",
+              null
+            ],
+            [
+              204,
+              3,
+              "SQL basics",
+              70
+            ],
+            [
+              205,
+              5,
+              "Joins",
+              88
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "batch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "A"
+            ],
+            [
+              2,
+              "Manoj",
+              "B"
+            ],
+            [
+              3,
+              "Neha",
+              "A"
+            ],
+            [
+              4,
+              "Om",
+              "B"
+            ],
+            [
+              5,
+              "Pooja",
+              "A"
+            ],
+            [
+              6,
+              "Ravi",
+              "B"
+            ],
+            [
+              7,
+              "Sita",
+              "A"
+            ]
+          ]
+        },
+        {
+          "name": "submissions",
+          "columns": [
+            {
+              "name": "submission_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "assignment",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              "SQL basics",
+              52
+            ],
+            [
+              302,
+              2,
+              "Joins",
+              null
+            ],
+            [
+              303,
+              3,
+              "SQL basics",
+              74
+            ],
+            [
+              304,
+              4,
+              "SQL basics",
+              66
+            ],
+            [
+              305,
+              4,
+              "Joins",
+              59
+            ],
+            [
+              306,
+              6,
+              "Joins",
+              80
+            ],
+            [
+              307,
+              7,
+              "SQL basics",
+              91
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT s.student_id, s.name FROM students s WHERE NOT EXISTS (SELECT 1 FROM submissions x WHERE x.student_id = s.student_id) ORDER BY s.student_id;",
+    "probes": [],
+    "starter": "-- Tables: students(student_id, name, batch), submissions(submission_id, student_id, assignment, marks)\nSELECT s.student_id, s.name\nFROM students s",
+    "commonMistakes": [
+      "SELECT student_id, name FROM students WHERE student_id NOT IN (SELECT student_id FROM submissions) ORDER BY student_id;",
+      "SELECT s.student_id, s.name FROM students s INNER JOIN submissions x ON x.student_id = s.student_id WHERE x.student_id IS NULL ORDER BY s.student_id;",
+      "SELECT s.student_id, s.name FROM students s LEFT JOIN submissions x ON x.student_id = s.student_id WHERE x.marks IS NULL ORDER BY s.student_id;",
+      "SELECT s.student_id, s.name FROM students s LEFT JOIN submissions x ON x.submission_id = s.student_id WHERE x.submission_id IS NULL ORDER BY s.student_id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Members with no loan in 2024",
+    "statement": "A library keeps members and loans. Find members who have no loan dated on or after '2024-01-01'. A member with only old loans, or no loans at all, must be included. Return name and city. Sort by city, then name. Loans with a missing member_id can exist. Do not let them break your answer.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Delhi"
+            ],
+            [
+              3,
+              "Chitra",
+              "Pune"
+            ],
+            [
+              4,
+              "Deepak",
+              "Nagpur"
+            ],
+            [
+              5,
+              "Esha",
+              "Delhi"
+            ],
+            [
+              6,
+              "Farid",
+              "Pune"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_title",
+              "type": "text"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "Godan",
+              "2024-02-10"
+            ],
+            [
+              102,
+              1,
+              "Gitanjali",
+              "2023-05-01"
+            ],
+            [
+              103,
+              2,
+              "Malgudi Days",
+              "2023-11-20"
+            ],
+            [
+              104,
+              3,
+              "Godan",
+              "2024-03-15"
+            ],
+            [
+              105,
+              3,
+              "Train to Pakistan",
+              "2024-04-02"
+            ],
+            [
+              106,
+              5,
+              "Gitanjali",
+              "2022-08-09"
+            ],
+            [
+              107,
+              6,
+              "Godan",
+              "2024-01-01"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Ravi",
+              "Mumbai"
+            ],
+            [
+              2,
+              "Sana",
+              "Mumbai"
+            ],
+            [
+              3,
+              "Tarun",
+              "Kochi"
+            ],
+            [
+              4,
+              "Uma",
+              "Kochi"
+            ],
+            [
+              5,
+              "Vikram",
+              "Mumbai"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_title",
+              "type": "text"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              null,
+              "Godan",
+              "2024-06-01"
+            ],
+            [
+              202,
+              1,
+              "Gitanjali",
+              "2024-07-07"
+            ],
+            [
+              203,
+              2,
+              "Godan",
+              "2023-12-31"
+            ],
+            [
+              204,
+              4,
+              "Malgudi Days",
+              "2025-01-15"
+            ],
+            [
+              205,
+              null,
+              "Godan",
+              "2023-01-01"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran",
+              "Delhi"
+            ],
+            [
+              2,
+              "Lata",
+              "Delhi"
+            ],
+            [
+              3,
+              "Manoj",
+              "Surat"
+            ],
+            [
+              4,
+              "Nisha",
+              "Surat"
+            ],
+            [
+              5,
+              "Omkar",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_title",
+              "type": "text"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              "Godan",
+              "2024-05-05"
+            ],
+            [
+              302,
+              1,
+              "Godan",
+              "2024-05-06"
+            ],
+            [
+              303,
+              2,
+              "Gitanjali",
+              "2024-09-09"
+            ],
+            [
+              304,
+              3,
+              "Godan",
+              "2024-12-31"
+            ],
+            [
+              305,
+              4,
+              "Godan",
+              "2024-01-01"
+            ],
+            [
+              306,
+              5,
+              "Godan",
+              "2023-12-31"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT m.name, m.city FROM members m WHERE NOT EXISTS (SELECT 1 FROM loans l WHERE l.member_id = m.member_id AND l.loan_date >= '2024-01-01') ORDER BY m.city, m.name;",
+    "probes": [],
+    "starter": "-- Tables: members(member_id, name, city), loans(loan_id, member_id, book_title, loan_date)\nSELECT m.name, m.city\nFROM members m\nWHERE ",
+    "commonMistakes": [
+      "SELECT name, city FROM members WHERE member_id NOT IN (SELECT member_id FROM loans WHERE loan_date >= '2024-01-01') ORDER BY city, name; -- NOT IN returns no rows when the list holds a NULL member_id.",
+      "SELECT m.name, m.city FROM members m LEFT JOIN loans l ON l.member_id = m.member_id WHERE l.loan_id IS NULL ORDER BY m.city, m.name; -- This finds only members with no loans at all. It misses members who have only old loans.",
+      "SELECT m.name, m.city FROM members m LEFT JOIN loans l ON l.member_id = m.member_id WHERE l.loan_id IS NULL AND l.loan_date >= '2024-01-01' ORDER BY m.city, m.name; -- The date test on the right table removes the NULL rows. The result is always empty.",
+      "SELECT m.name, m.city FROM members m JOIN loans l ON l.member_id = m.member_id WHERE l.loan_date < '2024-01-01' ORDER BY m.city, m.name; -- An inner join drops members with no loans. It also keeps members who have a 2024 loan as well as an old one, and can repeat rows."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Members who returned every book they borrowed",
+    "statement": "A library keeps members and loans. A loan with return_date NULL is not returned yet. Return member_id and name of members who have at least one loan and no unreturned loan. Show each member once. Sort by member_id ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Delhi"
+            ],
+            [
+              3,
+              "Chitra",
+              "Patna"
+            ],
+            [
+              4,
+              "Deepak",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Esha",
+              "Surat"
+            ],
+            [
+              6,
+              "Farhan",
+              "Bhopal"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_id",
+              "type": "number"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            },
+            {
+              "name": "return_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              101,
+              "2024-01-05",
+              "2024-01-12"
+            ],
+            [
+              2,
+              1,
+              102,
+              "2024-02-01",
+              "2024-02-09"
+            ],
+            [
+              3,
+              2,
+              103,
+              "2024-01-10",
+              null
+            ],
+            [
+              4,
+              2,
+              101,
+              "2024-02-03",
+              "2024-02-10"
+            ],
+            [
+              5,
+              3,
+              104,
+              "2024-03-01",
+              "2024-03-08"
+            ],
+            [
+              6,
+              4,
+              105,
+              "2024-03-02",
+              null
+            ],
+            [
+              7,
+              5,
+              102,
+              "2024-03-05",
+              "2024-03-15"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "Mumbai"
+            ],
+            [
+              2,
+              "Hari",
+              "Nagpur"
+            ],
+            [
+              3,
+              "Isha",
+              "Indore"
+            ],
+            [
+              4,
+              "Jai",
+              "Kanpur"
+            ],
+            [
+              5,
+              "Kiran",
+              "Ranchi"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_id",
+              "type": "number"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            },
+            {
+              "name": "return_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              201,
+              "2024-01-04",
+              null
+            ],
+            [
+              2,
+              2,
+              202,
+              "2024-01-06",
+              "2024-01-20"
+            ],
+            [
+              3,
+              3,
+              203,
+              "2024-02-01",
+              null
+            ],
+            [
+              4,
+              3,
+              204,
+              "2024-02-02",
+              "2024-02-10"
+            ],
+            [
+              5,
+              4,
+              201,
+              "2024-02-15",
+              "2024-02-25"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Kochi"
+            ],
+            [
+              2,
+              "Manoj",
+              "Mysore"
+            ],
+            [
+              3,
+              "Neha",
+              "Raipur"
+            ],
+            [
+              4,
+              "Omar",
+              "Lucknow"
+            ],
+            [
+              5,
+              "Pooja",
+              "Guwahati"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_id",
+              "type": "number"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            },
+            {
+              "name": "return_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              301,
+              "2024-03-01",
+              null
+            ],
+            [
+              2,
+              2,
+              302,
+              "2024-03-03",
+              null
+            ],
+            [
+              3,
+              2,
+              303,
+              "2024-03-04",
+              "2024-03-11"
+            ],
+            [
+              4,
+              3,
+              304,
+              "2024-03-06",
+              "2024-03-16"
+            ],
+            [
+              5,
+              4,
+              301,
+              "2024-03-08",
+              null
+            ],
+            [
+              6,
+              null,
+              305,
+              "2024-04-01",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT m.member_id, m.name FROM members m WHERE EXISTS (SELECT 1 FROM loans l WHERE l.member_id = m.member_id) AND NOT EXISTS (SELECT 1 FROM loans l WHERE l.member_id = m.member_id AND l.return_date IS NULL) ORDER BY m.member_id;",
+    "probes": [],
+    "starter": "-- Tables: members(member_id, name, city), loans(loan_id, member_id, book_id, loan_date, return_date)\nSELECT m.member_id, m.name\nFROM members m\nWHERE ",
+    "commonMistakes": [
+      "SELECT m.member_id, m.name FROM members m LEFT JOIN loans l ON l.member_id = m.member_id WHERE l.loan_id IS NULL ORDER BY m.member_id;",
+      "SELECT DISTINCT m.member_id, m.name FROM members m JOIN loans l ON l.member_id = m.member_id WHERE l.return_date IS NOT NULL ORDER BY m.member_id;",
+      "SELECT m.member_id, m.name FROM members m WHERE m.member_id NOT IN (SELECT member_id FROM loans WHERE return_date IS NULL) ORDER BY m.member_id;",
+      "SELECT m.member_id, m.name FROM members m JOIN loans l ON l.member_id = m.member_id WHERE NOT EXISTS (SELECT 1 FROM loans x WHERE x.member_id = m.member_id AND x.return_date IS NULL) ORDER BY m.member_id;"
+    ]
+  }
+]

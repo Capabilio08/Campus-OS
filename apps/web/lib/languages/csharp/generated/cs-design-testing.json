@@ -1,0 +1,58 @@
+{
+  "key": "cs-design-testing",
+  "title": "Shop Bill With Discount",
+  "statement": "A shop bill has n lines. Each line is \"item price qty\". The total cost is the sum of price times qty over all lines. If the total is at least 1000, give a 10 percent discount. Print only the final amount with exactly 2 decimals. If the discounted amount has more than 2 decimals, round half up to the nearest paisa (0.01).",
+  "inputFormat": "First line: integer n. Then n lines, each with item name, price and qty, separated by spaces.",
+  "outputFormat": "One line: the final amount with exactly 2 digits after the decimal point.",
+  "constraints": [
+    "1 <= n <= 20",
+    "Item name is one word with no spaces, 1 to 10 letters",
+    "Price has at most 2 decimals, from 0.01 to 10000",
+    "qty is an integer from 1 to 1000"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "Totals: 10.50*3 = 31.50 and 99.99*2 = 199.98. Sum is 231.50. This is below 1000, so there is no discount.",
+    "Sum is 800 + 501.00 + 99.99 = 1400.99. It is at least 1000, so multiply by 0.9. That gives 1260.891, which rounds to 1260.89."
+  ],
+  "reference": "import sys\nt = sys.stdin.read().split()\nn = int(t[0])\ntotal = 0\nfor i in range(n):\n    p = t[1 + 3 * i + 1]\n    q = int(t[1 + 3 * i + 2])\n    if '.' in p:\n        a, b = p.split('.')\n    else:\n        a, b = p, ''\n    cents = int(a) * 100 + int(b.ljust(2, '0')[:2] or '0')\n    total += cents * q\nif total >= 100000:\n    total = (total * 9 + 5) // 10\nprint(\"%d.%02d\" % (total // 100, total % 100))",
+  "tests": [
+    {
+      "input": "2\npen 10.50 3\nbook 99.99 2\n",
+      "output": "231.48\n"
+    },
+    {
+      "input": "3\nlaptop 800 1\nmouse 250.50 2\ncable 99.99 1\n",
+      "output": "1260.89\n"
+    },
+    {
+      "input": "1\nitem 100 10\n",
+      "output": "900.00\n"
+    },
+    {
+      "input": "1\nx 999.99 1\n",
+      "output": "999.99\n"
+    },
+    {
+      "input": "1\nx 1000.05 1\n",
+      "output": "900.05\n"
+    },
+    {
+      "input": "1\na 0.01 1\n",
+      "output": "0.01\n"
+    },
+    {
+      "input": "3\ntea 5.5 100\nsugar 45 2\nmilk 24.5 10\n",
+      "output": "885.00\n"
+    },
+    {
+      "input": "20\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\na 10000 1000\n",
+      "output": "180000000.00\n"
+    },
+    {
+      "input": "2\nx 333.33 2\ny 333.34 1\n",
+      "output": "900.00\n"
+    }
+  ],
+  "solution": "using System;\nclass Program\n{\n    static void Main()\n    {\n        var t = Console.In.ReadToEnd().Split((char[])null, StringSplitOptions.RemoveEmptyEntries);\n        int n = int.Parse(t[0]);\n        long sum = 0;\n        for (int i = 0; i < n; i++)\n        {\n            string p = t[1 + 3 * i + 1];\n            long q = long.Parse(t[1 + 3 * i + 2]);\n            string[] a = p.Split('.');\n            long c = long.Parse(a[0]) * 100;\n            if (a.Length > 1) c += long.Parse(a[1].PadRight(2, '0'));\n            sum += c * q;\n        }\n        if (sum >= 100000) sum = (sum * 9 + 5) / 10;\n        Console.WriteLine((sum / 100) + \".\" + (sum % 100).ToString(\"00\"));\n    }\n}"
+}

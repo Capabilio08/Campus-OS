@@ -1,0 +1,105 @@
+[
+  {
+    "key": "colour-contrast",
+    "title": "College notice with a safe palette",
+    "statement": "Fix the colours on a college notice page. Put the colours in CSS variables, use dark text on a light background, and make the alert say its meaning in words, not only in colour.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\n  /* 1. Add --ink, --paper and --alert here, as hex colours. */\n  :root {\n  }\n  body {\n    font: 18px Arial, sans-serif;\n    margin: 20px;\n    color: #bbbbbb;\n    background: #ffffff;\n  }\n  .alert {\n    border-left: 6px solid #cc0000;\n    padding: 10px;\n  }\n</style>\n</head>\n<body>\n  <h1>Exam Fee Notice</h1>\n  <p>Fees are paid at the college office.</p>\n  <p class=\"alert\">Last date for the fee is 30 June.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\n  :root {\n    --ink: #222222;\n    --paper: #f5f5f5;\n    --alert: #b00020;\n  }\n  body {\n    font: 18px Arial, sans-serif;\n    margin: 20px;\n    color: var(--ink);\n    background: var(--paper);\n  }\n  .alert {\n    border-left: 6px solid var(--alert);\n    padding: 10px;\n  }\n</style>\n</head>\n<body>\n  <h1>Exam Fee Notice</h1>\n  <p>Fees are paid at the college office.</p>\n  <p class=\"alert\">Warning: last date for the fee is 30 June.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "In :root, define three custom properties: --ink, --paper and --alert.",
+        "check": "d.customProp(\"--ink\") !== null && d.customProp(\"--paper\") !== null && d.customProp(\"--alert\") !== null"
+      },
+      {
+        "text": "Write --ink as a dark hex colour and --paper as a light hex colour (each channel of --ink starts with 0 to 3; of --paper with c to f).",
+        "check": "/^#([0-3][0-9a-f]){3}$|^#[0-3]{3}$/i.test(lc(d.customProp(\"--ink\") ?? \"\")) && /^#([c-f][0-9a-f]){3}$|^#[c-f]{3}$/i.test(lc(d.customProp(\"--paper\") ?? \"\"))"
+      },
+      {
+        "text": "Style body so its text colour is var(--ink) and its background is var(--paper).",
+        "check": "lc(d.style(\"body\", \"color\") ?? \"\").includes(\"var(--ink)\") && lc(d.styleAny(\"body\", [\"background-color\", \"background\"]) ?? \"\").includes(\"var(--paper)\")"
+      },
+      {
+        "text": "Make the left border of .alert use var(--alert) for its colour.",
+        "check": "lc(d.styleAny(\".alert\", [\"border-left\", \"border-left-color\", \"border\", \"border-color\"]) ?? \"\").includes(\"var(--alert)\")"
+      },
+      {
+        "text": "Change the text of the .alert paragraph so it has a word such as Warning, Important or Notice.",
+        "check": "d.one(\".alert\") !== null && /\\b(warning|important|notice|alert|attention)\\b/i.test(d.text(d.one(\".alert\")))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\n  :root {\n    --ink: #bbbbbb;\n    --paper: #f5f5f5;\n    --alert: #b00020;\n  }\n  body {\n    font: 18px Arial, sans-serif;\n    margin: 20px;\n    color: var(--ink);\n    background: var(--paper);\n  }\n  .alert {\n    border-left: 6px solid var(--alert);\n    padding: 10px;\n  }\n</style>\n</head>\n<body>\n  <h1>Exam Fee Notice</h1>\n  <p>Fees are paid at the college office.</p>\n  <p class=\"alert\">Warning: last date for the fee is 30 June.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\n  body {\n    font: 18px Arial, sans-serif;\n    margin: 20px;\n    color: #222222;\n    background: #f5f5f5;\n  }\n  .alert {\n    border-left: 6px solid #b00020;\n    padding: 10px;\n  }\n</style>\n</head>\n<body>\n  <h1>Exam Fee Notice</h1>\n  <p>Fees are paid at the college office.</p>\n  <p class=\"alert\">Warning: last date for the fee is 30 June.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\n  :root {\n    --ink: #222222;\n    --paper: #f5f5f5;\n    --alert: #b00020;\n  }\n  body {\n    font: 18px Arial, sans-serif;\n    margin: 20px;\n    color: var(--ink);\n    background: var(--paper);\n  }\n  .alert {\n    border-left: 6px solid var(--alert);\n    padding: 10px;\n  }\n</style>\n</head>\n<body>\n  <h1>Exam Fee Notice</h1>\n  <p>Fees are paid at the college office.</p>\n  <p class=\"alert\">Last date for the fee is 30 June.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\n  :root {\n    --ink: #222222;\n    --paper: #f5f5f5;\n    --alert: #b00020;\n  }\n  body {\n    font: 18px Arial, sans-serif;\n    margin: 20px;\n    color: var(--ink);\n    background: var(--paper);\n  }\n  .alert {\n    border-left: 6px solid #b00020;\n    padding: 10px;\n  }\n</style>\n</head>\n<body>\n  <h1>Exam Fee Notice</h1>\n  <p>Fees are paid at the college office.</p>\n  <p class=\"alert\">Warning: last date for the fee is 30 June.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\n  :root {\n    --ink: #222222;\n    --paper: #f5f5f5;\n    --alert: #b00020;\n  }\n  body {\n    font: 18px Arial, sans-serif;\n    margin: 20px;\n    color: var(--text);\n    background: var(--paper);\n  }\n  .alert {\n    border-left: 6px solid var(--alert);\n    padding: 10px;\n  }\n</style>\n</head>\n<body>\n  <h1>Exam Fee Notice</h1>\n  <p>Fees are paid at the college office.</p>\n  <p class=\"alert\">Warning: last date for the fee is 30 June.</p>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "colour-contrast",
+    "title": "Fix a result card",
+    "statement": "A result card shows a Pass and a Fail. The text is pale grey, the Pass and Fail show only as colour, and the colours are typed by hand. Fix the page with CSS variables, dark text, words, and one see-through colour.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n/* TODO: add :root variables --ink, --pass, --fail */\nbody{font-family:Arial,sans-serif;background:#fff;color:#aaa}\n.pass{color:#0a5c36}\n.fail{color:#b00020}\n/* TODO: style .note with a see-through background */\n</style>\n</head>\n<body>\n<h1>Result card</h1>\n<ul>\n<li>Maths: 72 <span class=\"pass\"></span></li>\n<li>Physics: 28 <span class=\"fail\"></span></li>\n</ul>\n<p class=\"note\">Pass mark is 35.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n:root{--ink:#222;--pass:#0a5c36;--fail:#b00020}\nbody{font-family:Arial,sans-serif;background:#fff;color:var(--ink)}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{background:rgba(10,92,54,.12);padding:.5em}\n</style>\n</head>\n<body>\n<h1>Result card</h1>\n<ul>\n<li>Maths: 72 <span class=\"pass\">Pass</span></li>\n<li>Physics: 28 <span class=\"fail\">Fail</span></li>\n</ul>\n<p class=\"note\">Pass mark is 35.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "In :root, define three variables: --ink, --pass and --fail.",
+        "check": "d.customProp(\"--ink\") !== null && d.customProp(\"--pass\") !== null && d.customProp(\"--fail\") !== null"
+      },
+      {
+        "text": "Set body text colour with var(--ink). Write --ink as a dark hex or rgb() colour, not pale grey.",
+        "check": "lc(d.style(\"body\",\"color\")??\"\").includes(\"var(--ink)\")&&((v)=>!/^hsl/.test(v)&&(v[0]==\"#\"?v.replace(/^#(.)(.)(.)$/,\"#$1$1$2$2$3$3\").slice(1).match(/../g).map(h=>parseInt(h,16)):(v.match(/\\d+/g)??[255]).map(Number)).slice(0,3).every(n=>n<=100))(lc(d.styleResolved(\"body\",\"color\")??\"\"))"
+      },
+      {
+        "text": "Make .pass use var(--pass) and .fail use var(--fail) for their text colour.",
+        "check": "lc(d.style(\".pass\",\"color\")??\"\").includes(\"var(--pass)\") && lc(d.style(\".fail\",\"color\")??\"\").includes(\"var(--fail)\")"
+      },
+      {
+        "text": "Write the word Pass inside each .pass span and Fail inside each .fail span, so colour is not the only clue.",
+        "check": "d.all(\"li .pass\").length>0 && d.all(\"li .fail\").length>0 && d.all(\"li .pass\").every(s=>/pass/i.test(d.text(s))) && d.all(\"li .fail\").every(s=>/fail/i.test(d.text(s)))"
+      },
+      {
+        "text": "Give .note a see-through background using alpha, such as rgba() or hsla().",
+        "check": "((v)=>/(rgb|hsl)a?\\(.*(,|\\/)\\s*(0?\\.\\d+|\\d{1,3}%)\\s*\\)$/.test(v)||/^#([0-9a-f]{4}|[0-9a-f]{8})$/.test(v))(lc(d.styleAny(\".note\",[\"background\",\"background-color\"])??\"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n:root{--ink:#222;--pass:#0a5c36;--fail:#b00020}\nbody{font-family:Arial,sans-serif;background:#fff;color:#aaa}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{background:rgba(10,92,54,.12);padding:.5em}\n</style>\n</head>\n<body>\n<h1>Result card</h1>\n<ul>\n<li>Maths: 72 <span class=\"pass\">Pass</span></li>\n<li>Physics: 28 <span class=\"fail\">Fail</span></li>\n</ul>\n<p class=\"note\">Pass mark is 35.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{--ink:#222;--pass:#0a5c36;--fail:#b00020;font-family:Arial,sans-serif;background:#fff;color:var(--ink)}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{background:rgba(10,92,54,.12);padding:.5em}\n</style>\n</head>\n<body>\n<h1>Result card</h1>\n<ul>\n<li>Maths: 72 <span class=\"pass\">Pass</span></li>\n<li>Physics: 28 <span class=\"fail\">Fail</span></li>\n</ul>\n<p class=\"note\">Pass mark is 35.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n:root{--ink:#222;--pass:#0a5c36;--fail:#b00020}\nbody{font-family:Arial,sans-serif;background:#fff;color:var(--ink)}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{background:rgba(10,92,54,.12);padding:.5em}\n</style>\n</head>\n<body>\n<h1>Result card</h1>\n<ul>\n<li>Maths: 72 <span class=\"pass\"></span></li>\n<li>Physics: 28 <span class=\"fail\"></span></li>\n</ul>\n<p class=\"note\">Pass mark is 35.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n:root{--ink:#222;--pass:#0a5c36;--fail:#b00020}\nbody{font-family:Arial,sans-serif;background:#fff;color:var(--ink)}\n.pass{color:#0a5c36}\n.fail{color:#b00020}\n.note{background:rgba(10,92,54,.12);padding:.5em}\n</style>\n</head>\n<body>\n<h1>Result card</h1>\n<ul>\n<li>Maths: 72 <span class=\"pass\">Pass</span></li>\n<li>Physics: 28 <span class=\"fail\">Fail</span></li>\n</ul>\n<p class=\"note\">Pass mark is 35.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n:root{--ink:#222;--pass:#0a5c36;--fail:#b00020}\nbody{font-family:Arial,sans-serif;background:#fff;color:var(--ink)}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{background:#e3eee8;padding:.5em}\n</style>\n</head>\n<body>\n<h1>Result card</h1>\n<ul>\n<li>Maths: 72 <span class=\"pass\">Pass</span></li>\n<li>Physics: 28 <span class=\"fail\">Fail</span></li>\n</ul>\n<p class=\"note\">Pass mark is 35.</p>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "colour-contrast",
+    "title": "Result card colours",
+    "statement": "Fix the colours on this semester result card. Move the colours into CSS variables. Make all text easy to read on white. Pass and fail must not depend on colour alone: add the words Pass and Fail to the rows. Write colours as 6-digit hex, like #222222.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;color:#aaaaaa;background:#ffffff;padding:16px}\n.pass{color:#66cc66}\n.fail{color:#ff9999}\n.note{color:#bbbbbb;font-size:14px}\n</style>\n</head>\n<body>\n<h1>Semester 1 result</h1>\n<ul>\n<li class=\"pass\">Maths: 72</li>\n<li class=\"fail\">Physics: 28</li>\n<li class=\"pass\">English: 64</li>\n</ul>\n<p class=\"note\">The pass mark is 35.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n:root{--ink:#222222;--pass:#146c2e;--fail:#b00020}\nbody{font-family:Arial,sans-serif;color:var(--ink);background:#ffffff;padding:16px}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{color:var(--ink);font-size:14px}\n</style>\n</head>\n<body>\n<h1>Semester 1 result</h1>\n<ul>\n<li class=\"pass\">Maths: 72 - Pass</li>\n<li class=\"fail\">Physics: 28 - Fail</li>\n<li class=\"pass\">English: 64 - Pass</li>\n</ul>\n<p class=\"note\">The pass mark is 35.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define three variables on :root: --ink, --pass and --fail.",
+        "check": "d.customProp(\"--ink\") !== null && d.customProp(\"--pass\") !== null && d.customProp(\"--fail\") !== null"
+      },
+      {
+        "text": "The text colour of body, .note, .pass and .fail is set with var(...), not a written hex code.",
+        "check": "[\"body\",\".note\",\".pass\",\".fail\"].every(s => /^var\\(\\s*--/.test(lc(d.style(s, \"color\") ?? \"\")))"
+      },
+      {
+        "text": "Body, .note, .pass and .fail text each have 4.5:1 contrast or more on white. Use 6-digit hex values.",
+        "check": "[\"body\",\".note\",\".pass\",\".fail\"].every(s => (h => (f => 1.05/(.05+.2126*f(h>>16&255)+.7152*f(h>>8&255)+.0722*f(h&255)))(v => ((v/255+.055)/1.055)**2.4) >= 4.5)(parseInt((d.styleResolved(s, \"color\") ?? \"\").slice(1), 16)))"
+      },
+      {
+        "text": "Every .pass row says the word Pass. Every .fail row says the word Fail. Keep at least one of each.",
+        "check": "d.all(\".pass\").length > 0 && d.all(\".fail\").length > 0 && d.all(\".pass\").every(e => /pass/i.test(d.text(e))) && d.all(\".fail\").every(e => /fail/i.test(d.text(e)))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n:root{--ink:#aaaaaa;--pass:#66cc66;--fail:#ff9999}\nbody{font-family:Arial,sans-serif;color:var(--ink);background:#ffffff;padding:16px}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{color:var(--ink);font-size:14px}\n</style>\n</head>\n<body>\n<h1>Semester 1 result</h1>\n<ul>\n<li class=\"pass\">Maths: 72 - Pass</li>\n<li class=\"fail\">Physics: 28 - Fail</li>\n<li class=\"pass\">English: 64 - Pass</li>\n</ul>\n<p class=\"note\">The pass mark is 35.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nbody{font-family:Arial,sans-serif;color:#222222;background:#ffffff;padding:16px}\n.pass{color:#146c2e}\n.fail{color:#b00020}\n.note{color:#222222;font-size:14px}\n</style>\n</head>\n<body>\n<h1>Semester 1 result</h1>\n<ul>\n<li class=\"pass\">Maths: 72 - Pass</li>\n<li class=\"fail\">Physics: 28 - Fail</li>\n<li class=\"pass\">English: 64 - Pass</li>\n</ul>\n<p class=\"note\">The pass mark is 35.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\n:root{--ink:#222222;--pass:#146c2e;--fail:#b00020}\nbody{font-family:Arial,sans-serif;color:var(--ink);background:#ffffff;padding:16px}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{color:var(--ink);font-size:14px}\n</style>\n</head>\n<body>\n<h1>Semester 1 result</h1>\n<ul>\n<li class=\"pass\">Maths: 72</li>\n<li class=\"fail\">Physics: 28</li>\n<li class=\"pass\">English: 64</li>\n</ul>\n<p class=\"note\">The pass mark is 35.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\nroot{--ink:#222222;--pass:#146c2e;--fail:#b00020}\nbody{font-family:Arial,sans-serif;color:var(--ink);background:#ffffff;padding:16px}\n.pass{color:var(--pass)}\n.fail{color:var(--fail)}\n.note{color:#bbbbbb;font-size:14px}\n</style>\n</head>\n<body>\n<h1>Semester 1 result</h1>\n<ul>\n<li class=\"pass\">Maths: 72 - Pass</li>\n<li class=\"fail\">Physics: 28 - Fail</li>\n<li class=\"pass\">English: 64 - Pass</li>\n</ul>\n<p class=\"note\">The pass mark is 35.</p>\n</body>\n</html>"
+    ]
+  }
+]

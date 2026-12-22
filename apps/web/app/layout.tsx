@@ -1,43 +1,52 @@
-import type { Metadata } from 'next';
-import { Atkinson_Hyperlegible, Bricolage_Grotesque, Inter, Source_Serif_4 } from 'next/font/google';
-import { cookies } from 'next/headers';
-import Script from 'next/script';
-import './globals.css';
-
-const display = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-display',
-  axes: ['wdth'],
-});
-const body = Inter({
-  subsets: ['latin'],
-  variable: '--font-body',
-});
-
-const atkinson = Atkinson_Hyperlegible({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-atkinson' });
-const serif = Source_Serif_4({ subsets: ['latin'], variable: '--font-serif' });
-const logo = Source_Serif_4({ subsets: ['latin'], weight: ['700', '800'], variable: '--font-logo' });
-
-/** Applies the saved theme before first paint so there is no flash. */
-const THEME_BOOT = `try{var h=document.documentElement;if(h.dataset.theme==='system'){h.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}}catch(e){}`;
+import type { Metadata } from "next";
+import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  title: 'Campus OS',
+  title: "Capabilio AI — The Career Operating System Where Proof Beats Resume",
   description:
-    'Campus OS runs every office from a single record, so nothing is typed twice. See how to move from ECAP one office at a time.',
+    "Capabilio AI is the career operating system for India and the rest of the world. Build skills, practice on real challenges, and carry a Skill Passport anyone can verify.",
+  // Transparent "C." mark: dark letter on light browser chrome, white on dark chrome
+  icons: {
+    icon: [
+      {
+        url: "/brand/icon-light.png",
+        type: "image/png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/brand/icon-dark.png",
+        type: "image/png",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+    apple: "/brand/icon-light.png",
+  },
 };
 
-const pick = <T extends string>(v: unknown, allowed: readonly T[], fallback: T): T => (allowed.includes(v as T) ? (v as T) : fallback);
-
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  let prefs: Record<string, unknown> = {};
-  try { prefs = JSON.parse((await cookies()).get('cap_prefs')?.value ?? '{}') as Record<string, unknown>; } catch { prefs = {}; }
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${body.variable} ${atkinson.variable} ${serif.variable} ${logo.variable}`}
-      data-theme={pick(prefs.theme, ['light', 'dark', 'system'], 'light')} data-font={pick(prefs.font, ['inter', 'atkinson', 'serif'], 'inter')}
-      data-size={pick(String(prefs.textSize ?? '100'), ['90', '100', '112', '125'], '100')} data-accent={pick(prefs.accent, ['orange', 'indigo', 'teal', 'rose'], 'orange')}
-      data-motion={prefs.reduceMotion === true ? 'reduce' : 'full'} suppressHydrationWarning>
-      <body><Script id="theme-boot" strategy="beforeInteractive">{THEME_BOOT}</Script>{children}</body>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full bg-lp-background text-lp-text-ink antialiased">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

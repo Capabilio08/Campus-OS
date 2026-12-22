@@ -1,0 +1,54 @@
+{
+  "key": "html-tables-media",
+  "title": "College timetable page",
+  "statement": "Complete the timetable page. Build a table with a caption, a header row, and 3 body rows. One cell must span two columns. Then add a figure with an image and a caption. Last, add a video with controls and a text fallback.",
+  "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<!-- Fix this table: add a caption, a thead with th cells (with scope), and a tbody with 3 rows. -->\n<table>\n<tr><td>Time</td><td>Monday</td><td>Tuesday</td></tr>\n</table>\n<!-- Add a figure with an img (alt, width, height) and a figcaption. Use the file name room.jpg. -->\n\n<!-- Add a video with controls, a source (intro.mp4) and fallback text. -->\n\n</body>\n</html>",
+  "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th scope=\"col\">Time</th><th scope=\"col\">Monday</th><th scope=\"col\">Tuesday</th></tr>\n</thead>\n<tbody>\n<tr><td>9:00</td><td>Maths</td><td>Physics</td></tr>\n<tr><td>10:00</td><td colspan=\"2\">Computer lab (both days)</td></tr>\n<tr><td>11:00</td><td>English</td><td>Chemistry</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"room.jpg\" alt=\"Classroom 12 with wooden desks\" width=\"300\" height=\"200\">\n<figcaption>Classroom 12, where the lab class starts.</figcaption>\n</figure>\n<video controls width=\"320\">\n<source src=\"intro.mp4\" type=\"video/mp4\">\nYour browser cannot play this video.\n</video>\n</body>\n</html>",
+  "requirements": [
+    {
+      "text": "The table has a caption element with some text, placed inside the table.",
+      "check": "d.one(\"table > caption\") !== null && lc(d.text(d.one(\"table > caption\"))).length > 0"
+    },
+    {
+      "text": "The header row is inside a thead and has at least 2 th cells.",
+      "check": "d.all(\"thead tr th\").length >= 2"
+    },
+    {
+      "text": "Every th cell has a scope attribute set to col or row.",
+      "check": "d.all(\"th\").length >= 2 && d.all(\"th\").every(t => [\"col\", \"row\"].includes(lc(t.getAttribute(\"scope\") ?? \"\")))"
+    },
+    {
+      "text": "The tbody has exactly 3 rows.",
+      "check": "d.all(\"tbody tr\").length === 3"
+    },
+    {
+      "text": "One body cell uses colspan=\"2\" to span two columns.",
+      "check": "d.all(\"tbody td[colspan], tbody th[colspan]\").some(c => num(c.getAttribute(\"colspan\")) === 2)"
+    },
+    {
+      "text": "Inside a figure, the img has alt text, a width and a height.",
+      "check": "d.one(\"figure img\") !== null && lc(d.one(\"figure img\").getAttribute(\"alt\") ?? \"\").length > 0 && num(d.one(\"figure img\").getAttribute(\"width\") ?? \"\") > 0 && num(d.one(\"figure img\").getAttribute(\"height\") ?? \"\") > 0"
+    },
+    {
+      "text": "The figure has a figcaption with some text.",
+      "check": "d.one(\"figure > figcaption\") !== null && lc(d.text(d.one(\"figure > figcaption\"))).length > 0"
+    },
+    {
+      "text": "The video element has the controls attribute.",
+      "check": "d.one(\"video[controls]\") !== null"
+    },
+    {
+      "text": "The video has fallback text written inside it.",
+      "check": "d.one(\"video\") !== null && lc(d.text(d.one(\"video\"))).length > 0"
+    }
+  ],
+  "commonMistakes": [
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<h2>Timetable for Monday and Tuesday</h2>\n<table>\n<thead>\n<tr><th scope=\"col\">Time</th><th scope=\"col\">Monday</th><th scope=\"col\">Tuesday</th></tr>\n</thead>\n<tbody>\n<tr><td>9:00</td><td>Maths</td><td>Physics</td></tr>\n<tr><td>10:00</td><td colspan=\"2\">Computer lab (both days)</td></tr>\n<tr><td>11:00</td><td>English</td><td>Chemistry</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"room.jpg\" alt=\"Classroom 12 with wooden desks\" width=\"300\" height=\"200\">\n<figcaption>Classroom 12, where the lab class starts.</figcaption>\n</figure>\n<video controls width=\"320\">\n<source src=\"intro.mp4\" type=\"video/mp4\">\nYour browser cannot play this video.\n</video>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<tbody>\n<tr><td>Time</td><td>Monday</td><td>Tuesday</td></tr>\n<tr><td>9:00</td><td>Maths</td><td>Physics</td></tr>\n<tr><td>10:00</td><td colspan=\"2\">Computer lab (both days)</td></tr>\n<tr><td>11:00</td><td>English</td><td>Chemistry</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"room.jpg\" alt=\"Classroom 12 with wooden desks\" width=\"300\" height=\"200\">\n<figcaption>Classroom 12, where the lab class starts.</figcaption>\n</figure>\n<video controls width=\"320\">\n<source src=\"intro.mp4\" type=\"video/mp4\">\nYour browser cannot play this video.\n</video>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th>Time</th><th scope=\"column\">Monday</th><th scope=\"col\">Tuesday</th></tr>\n</thead>\n<tbody>\n<tr><td>9:00</td><td>Maths</td><td>Physics</td></tr>\n<tr><td>10:00</td><td colspan=\"2\">Computer lab (both days)</td></tr>\n<tr><td>11:00</td><td>English</td><td>Chemistry</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"room.jpg\" alt=\"Classroom 12 with wooden desks\" width=\"300\" height=\"200\">\n<figcaption>Classroom 12, where the lab class starts.</figcaption>\n</figure>\n<video controls width=\"320\">\n<source src=\"intro.mp4\" type=\"video/mp4\">\nYour browser cannot play this video.\n</video>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th scope=\"col\">Time</th><th scope=\"col\">Monday</th><th scope=\"col\">Tuesday</th></tr>\n</thead>\n<tbody>\n<tr><td>9:00</td><td>Maths</td><td>Physics</td></tr>\n<tr><td rowspan=\"2\">10:00</td><td>Computer lab</td><td>Computer lab</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"room.jpg\" alt=\"Classroom 12 with wooden desks\" width=\"300\" height=\"200\">\n<figcaption>Classroom 12, where the lab class starts.</figcaption>\n</figure>\n<video controls width=\"320\">\n<source src=\"intro.mp4\" type=\"video/mp4\">\nYour browser cannot play this video.\n</video>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th scope=\"col\">Time</th><th scope=\"col\">Monday</th><th scope=\"col\">Tuesday</th></tr>\n</thead>\n<tbody>\n<tr><td>9:00</td><td>Maths</td><td>Physics</td></tr>\n<tr><td>10:00</td><td colspan=\"2\">Computer lab (both days)</td></tr>\n<tr><td>11:00</td><td>English</td><td>Chemistry</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"room.jpg\" alt=\"Classroom 12 with wooden desks\">\n</figure>\n<p>Classroom 12, where the lab class starts.</p>\n<video controls width=\"320\">\n<source src=\"intro.mp4\" type=\"video/mp4\">\nYour browser cannot play this video.\n</video>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th scope=\"col\">Time</th><th scope=\"col\">Monday</th><th scope=\"col\">Tuesday</th></tr>\n</thead>\n<tbody>\n<tr><td>9:00</td><td>Maths</td><td>Physics</td></tr>\n<tr><td>10:00</td><td colspan=\"2\">Computer lab (both days)</td></tr>\n<tr><td>11:00</td><td>English</td><td>Chemistry</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"room.jpg\" alt=\"Classroom 12 with wooden desks\" width=\"300\" height=\"200\">\n<figcaption>Classroom 12, where the lab class starts.</figcaption>\n</figure>\n<video width=\"320\">\n<source src=\"intro.mp4\" type=\"video/mp4\">\nYour browser cannot play this video.\n</video>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Timetable</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #333;padding:6px}\n</style>\n</head>\n<body>\n<h1>Class Timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th scope=\"col\">Time</th><th scope=\"col\">Monday</th><th scope=\"col\">Tuesday</th></tr>\n</thead>\n<tbody>\n<tr><td>9:00</td><td>Maths</td><td>Physics</td></tr>\n<tr><td>10:00</td><td colspan=\"2\">Computer lab (both days)</td></tr>\n<tr><td>11:00</td><td>English</td><td>Chemistry</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"room.jpg\" alt=\"Classroom 12 with wooden desks\" width=\"300\" height=\"200\">\n<figcaption>Classroom 12, where the lab class starts.</figcaption>\n</figure>\n<video controls width=\"320\">\n<source src=\"intro.mp4\" type=\"video/mp4\">\n</video>\n</body>\n</html>"
+  ]
+}

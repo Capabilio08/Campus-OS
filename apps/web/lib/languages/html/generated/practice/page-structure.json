@@ -1,0 +1,116 @@
+[
+  {
+    "key": "page-structure",
+    "title": "Build a canteen menu page",
+    "statement": "The canteen menu page below has no proper skeleton. Add the doctype, a language on html, meta charset and a title. Then put a heading and a list of three items in the body.",
+    "starter": "<html>\n<head>\n</head>\n<body>\n<!-- Add an h1 and a list with 3 items here -->\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n<li>Veg Thali - ₹60</li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page starts with a doctype.",
+        "check": "d.hasDoctype"
+      },
+      {
+        "text": "The html element has a lang attribute, such as lang=\"en\".",
+        "check": "d.one(\"html\") !== null && lc(d.one(\"html\").getAttribute(\"lang\") ?? \"\") !== \"\""
+      },
+      {
+        "text": "The head has a meta tag with charset set to utf-8.",
+        "check": "d.one(\"head meta[charset]\") !== null && lc(d.one(\"head meta[charset]\").getAttribute(\"charset\") ?? \"\") === \"utf-8\""
+      },
+      {
+        "text": "The head has a title that is not empty.",
+        "check": "d.one(\"head > title\") !== null && d.text(d.one(\"head > title\")).trim().length > 0"
+      },
+      {
+        "text": "The body has one h1 with text, and a list with at least 3 li items.",
+        "check": "d.all(\"body h1\").length === 1 && d.text(d.one(\"body h1\")).trim().length > 0 && d.all(\"body li\").length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n<li>Veg Thali - ₹60</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html>\n<head>\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n<li>Veg Thali - ₹60</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title></title>\n</head>\n<body>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n<li>Veg Thali - ₹60</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n</ul>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "page-structure",
+    "title": "Fix the canteen menu page",
+    "statement": "The canteen menu page is missing parts of the HTML skeleton. Complete it so it has a proper skeleton, a real heading, and three priced items. The rupee sign ₹ must show correctly.",
+    "starter": "<html>\n<head>\n<title></title>\n</head>\n<body>\n<p>Canteen Menu</p>\n<p>Prices in ₹</p>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n</ul>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Prices in ₹</p>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n<li>Poha - ₹25</li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page starts with the doctype.",
+        "check": "d.hasDoctype"
+      },
+      {
+        "text": "The html element has a lang attribute, such as en.",
+        "check": "lc(d.one(\"html\")?.getAttribute(\"lang\") ?? \"\").length > 0"
+      },
+      {
+        "text": "The head has a meta tag that sets the charset to UTF-8.",
+        "check": "d.one(\"head meta[charset]\") !== null && lc(d.one(\"head meta[charset]\").getAttribute(\"charset\")) === \"utf-8\""
+      },
+      {
+        "text": "The head has a title that is not empty.",
+        "check": "d.one(\"head title\") !== null && d.text(d.one(\"head title\")).trim().length > 0"
+      },
+      {
+        "text": "The body has an h1 heading with text, followed by a ul list.",
+        "check": "d.one(\"body h1\") !== null && d.text(d.one(\"body h1\")).trim().length > 0 && d.one(\"body ul\") !== null"
+      },
+      {
+        "text": "The list has at least three li items, and each one shows a price with ₹.",
+        "check": "d.all(\"body ul li\").filter(li => d.text(li).includes(\"₹\")).length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Prices in ₹</p>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n<li>Poha - ₹25</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n</head>\n<body>\n<title></title>\n<meta charset=\"utf-8\">\n<h1>Canteen Menu</h1>\n<p>Prices in ₹</p>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n<li>Poha - ₹25</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<p>Canteen Menu</p>\n<p>Prices in ₹</p>\n<ul>\n<li>Tea - ₹10</li>\n<li>Samosa - ₹15</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html>\n<head>\n<meta charset=\"iso-8859-1\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Prices in Rs</p>\n<ul>\n<li>Tea - Rs 10</li>\n<li>Samosa - Rs 15</li>\n<li>Poha - Rs 25</li>\n</ul>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "page-structure",
+    "title": "Fix the canteen menu page",
+    "statement": "This canteen menu page has a broken skeleton. The rupee sign may show as strange symbols. Fix the page so it has a full, correct structure. Do not delete the menu content.",
+    "starter": "<html>\n<head>\n<title></title>\n<h1>Canteen Menu</h1>\n<p><b>Open 8 am to 5 pm</p></b>\n<ul>\n<li>Samosa ₹15</li>\n<li>Idli ₹30</li>\n<li>Chai ₹10</li>\n</ul>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p><b>Open 8 am to 5 pm</b></p>\n<ul>\n<li>Samosa ₹15</li>\n<li>Idli ₹30</li>\n<li>Chai ₹10</li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page starts with a doctype.",
+        "check": "d.hasDoctype"
+      },
+      {
+        "text": "The html element has a lang attribute, such as lang=\"en\".",
+        "check": "((d.one(\"html\") ? d.one(\"html\").getAttribute(\"lang\") : null) ?? \"\").trim().length >= 2"
+      },
+      {
+        "text": "The head has a meta tag that sets the charset to utf-8.",
+        "check": "d.one(\"head meta[charset]\") !== null && /utf-?8/i.test(d.one(\"head meta[charset]\").getAttribute(\"charset\"))"
+      },
+      {
+        "text": "The head has a title with some text in it.",
+        "check": "d.one(\"head title\") !== null && d.text(d.one(\"head title\")).trim().length > 0"
+      },
+      {
+        "text": "You close the head, then open the body. You close the body, then close html.",
+        "check": "/<\\/head>\\s*<body[\\s>]/i.test(d.source) && /<\\/body>\\s*<\\/html>/i.test(d.source)"
+      },
+      {
+        "text": "The b element sits inside the p, and the tags close in the right order. The three menu items stay.",
+        "check": "d.all(\"p b\").length > 0 && !/<\\/p>\\s*<\\/b>/i.test(d.source) && d.all(\"body li\").length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p><b>Open 8 am to 5 pm</b></p>\n<ul>\n<li>Samosa ₹15</li>\n<li>Idli ₹30</li>\n<li>Chai ₹10</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<title></title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p><b>Open 8 am to 5 pm</b></p>\n<ul>\n<li>Samosa ₹15</li>\n<li>Idli ₹30</li>\n<li>Chai ₹10</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<body>\n<h1>Canteen Menu</h1>\n<p><b>Open 8 am to 5 pm</b></p>\n<ul>\n<li>Samosa ₹15</li>\n<li>Idli ₹30</li>\n<li>Chai ₹10</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p><b>Open 8 am to 5 pm</p></b>\n<ul>\n<li>Samosa ₹15</li>\n<li>Idli ₹30</li>\n<li>Chai ₹10</li>\n</ul>\n</html>\n</body>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Canteen Menu</title>\n</head>\n<body>\n<meta charset=\"utf-8\">\n<h1>Canteen Menu</h1>\n<p><b>Open 8 am to 5 pm</b></p>\n<ul>\n<li>Samosa ₹15</li>\n<li>Idli ₹30</li>\n<li>Chai ₹10</li>\n</ul>\n</body>\n</html>"
+    ]
+  }
+]
