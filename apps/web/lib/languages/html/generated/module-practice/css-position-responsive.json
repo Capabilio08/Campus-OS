@@ -1,0 +1,105 @@
+[
+  {
+    "key": "css-position-responsive",
+    "title": "Responsive Clinic Header and Footer Layout",
+    "statement": "Your clinic needs a simple web page. The header must be blue on phones and turn green on tablets or desktops (768 px and up). The page must not scroll horizontally, the main image must resize with the screen, the footer must stay at the bottom, and a highlighted card must appear above the background using positioning and z‑index.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Page</title>\n<style>\n/* Add your CSS here */\n</style>\n</head>\n<body>\n<header>\n<h1>Health Clinic</h1>\n</header>\n<main>\n<img src=\"clinic.jpg\" alt=\"Clinic building\">\n<div class=\"card\">Open 9am‑5pm</div>\n</main>\n<footer>\n<p>Contact: 1234567890</p>\n</footer>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Page</title>\n<style>\nbody{margin:0;overflow:hidden;display:flex;flex-direction:column;min-height:100vh;}\nheader{background-color:blue;padding:1rem;color:white;}\n@media (min-width:768px){header{background-color:green;}}\nmain{flex:1;padding:1rem;}\nimg{width:100%;max-width:400px;height:auto;display:block;margin:auto;}\n.card{position:relative;z-index:10;background:#ff0;padding:0.5rem;margin-top:1rem;}\nfooter{background:#333;color:#fff;text-align:center;padding:0.5rem;margin-top:auto;}\n</style>\n</head>\n<body>\n<header>\n<h1>Health Clinic</h1>\n</header>\n<main>\n<img src=\"clinic.jpg\" alt=\"Clinic building\">\n<div class=\"card\">Open 9am‑5pm</div>\n</main>\n<footer>\n<p>Contact: 1234567890</p>\n</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Header background is blue on screens narrower than 768 px and green on screens 768 px wide or more.",
+        "check": "d.style(\"header\",\"background-color\")===\"blue\" && d.style(\"header\",\"background-color\",{media:/min-width:\\s*768px/})===\"green\""
+      },
+      {
+        "text": "Body must hide overflow so no scrollbars appear.",
+        "check": "d.style(\"body\",\"overflow\")===\"hidden\""
+      },
+      {
+        "text": "Main image must fill its container width and keep aspect ratio.",
+        "check": "d.one(\"img\") && /%/.test(d.style(\"img\",\"width\")??\"\") && d.style(\"img\",\"height\")===\"auto\""
+      },
+      {
+        "text": "Footer must stay at the bottom of the viewport even when content is short.",
+        "check": "d.style(\"footer\",\"margin-top\")===\"auto\""
+      },
+      {
+        "text": "The card element must be positioned relative with a positive z-index.",
+        "check": "d.style(\".card\",\"position\")===\"relative\" && num(d.style(\".card\",\"z-index\"))>0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Page</title>\n<style>\nbody{margin:0;overflow:hidden;display:flex;flex-direction:column;min-height:100vh;}\n/* Missing default blue background */\n@media (min-width:768px){header{background-color:green;}}\nmain{flex:1;padding:1rem;}\nimg{width:100%;max-width:400px;height:auto;display:block;margin:auto;}\n.card{position:relative;z-index:10;background:#ff0;padding:0.5rem;margin-top:1rem;}\nfooter{background:#333;color:#fff;text-align:center;padding:0.5rem;margin-top:auto;}\n</style>\n</head>\n<body>\n<header><h1>Health Clinic</h1></header>\n<main><img src=\"clinic.jpg\" alt=\"Clinic building\"><div class=\"card\">Open 9am‑5pm</div></main>\n<footer><p>Contact: 1234567890</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Page</title>\n<style>\nbody{margin:0;/* overflow not hidden */display:flex;flex-direction:column;min-height:100vh;}\nheader{background-color:blue;padding:1rem;color:white;}\n@media (min-width:768px){header{background-color:green;}}\nmain{flex:1;padding:1rem;}\nimg{width:100%;max-width:400px;height:auto;display:block;margin:auto;}\n.card{position:relative;z-index:10;background:#ff0;padding:0.5rem;margin-top:1rem;}\nfooter{background:#333;color:#fff;text-align:center;padding:0.5rem;margin-top:auto;}\n</style>\n</head>\n<body>\n<header><h1>Health Clinic</h1></header>\n<main><img src=\"clinic.jpg\" alt=\"Clinic building\"><div class=\"card\">Open 9am‑5pm</div></main>\n<footer><p>Contact: 1234567890</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Page</title>\n<style>\nbody{margin:0;overflow:hidden;display:flex;flex-direction:column;min-height:100vh;}\nheader{background-color:blue;padding:1rem;color:white;}\n@media (min-width:768px){header{background-color:green;}}\nmain{flex:1;padding:1rem;}\n/* Image width fixed in px, not fluid */\nimg{width:300px;height:auto;display:block;margin:auto;}\n.card{position:relative;z-index:10;background:#ff0;padding:0.5rem;margin-top:1rem;}\nfooter{background:#333;color:#fff;text-align:center;padding:0.5rem;margin-top:auto;}\n</style>\n</head>\n<body>\n<header><h1>Health Clinic</h1></header>\n<main><img src=\"clinic.jpg\" alt=\"Clinic building\"><div class=\"card\">Open 9am‑5pm</div></main>\n<footer><p>Contact: 1234567890</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Page</title>\n<style>\nbody{margin:0;overflow:hidden;display:flex;flex-direction:column;min-height:100vh;}\nheader{background-color:blue;padding:1rem;color:white;}\n@media (min-width:768px){header{background-color:green;}}\nmain{flex:1;padding:1rem;}\nimg{width:100%;max-width:400px;height:auto;display:block;margin:auto;}\n.card{position:relative;z-index:10;background:#ff0;padding:0.5rem;margin-top:1rem;}\n/* Footer missing margin-top:auto, so not sticky */\nfooter{background:#333;color:#fff;text-align:center;padding:0.5rem;}\n</style>\n</head>\n<body>\n<header><h1>Health Clinic</h1></header>\n<main><img src=\"clinic.jpg\" alt=\"Clinic building\"><div class=\"card\">Open 9am‑5pm</div></main>\n<footer><p>Contact: 1234567890</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Page</title>\n<style>\nbody{margin:0;overflow:hidden;display:flex;flex-direction:column;min-height:100vh;}\nheader{background-color:blue;padding:1rem;color:white;}\n@media (min-width:768px){header{background-color:green;}}\nmain{flex:1;padding:1rem;}\nimg{width:100%;max-width:400px;height:auto;display:block;margin:auto;}\n/* Card missing positioning and z-index */\n.card{background:#ff0;padding:0.5rem;margin-top:1rem;}\nfooter{background:#333;color:#fff;text-align:center;padding:0.5rem;margin-top:auto;}\n</style>\n</head>\n<body>\n<header><h1>Health Clinic</h1></header>\n<main><img src=\"clinic.jpg\" alt=\"Clinic building\"><div class=\"card\">Open 9am‑5pm</div></main>\n<footer><p>Contact: 1234567890</p></footer>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "css-position-responsive",
+    "title": "Sticky Header & Footer with Responsive Image",
+    "statement": "Your clinic manager asks you to build a quick info page. The header must stay visible while the user scrolls, the footer must always stick to the bottom of the screen, the main picture must shrink on small devices, and a sidebar with opening hours should appear only on tablets and larger screens.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Info</title>\n<style>\n/* TODO: make header sticky, footer fixed, image fluid, add media query */\nbody{margin:0;font-family:sans-serif;}\n.header{background:#4caf50;color:#fff;padding:1rem;}\n.main{padding:1rem;}\n.footer{background:#333;color:#fff;padding:1rem;text-align:center;}\nimg{width:300px;}\n</style>\n</head>\n<body>\n<header class=\"header\">Clinic Name</header>\n<main class=\"main\">\n<p>Welcome to our clinic.</p>\n<img src=\"clinic.jpg\" alt=\"Clinic building\">\n</main>\n<footer class=\"footer\">© 2024 Clinic</footer>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Info</title>\n<style>\n:root{--bg:#4caf50;--ft:#333;}\nbody{margin:0;font-family:sans-serif;line-height:1.5;}\n.header{background:var(--bg);color:#fff;padding:1rem;position:sticky;top:0;z-index:10;}\n.footer{background:var(--ft);color:#fff;padding:1rem;text-align:center;position:fixed;bottom:0;width:100%;}\n.main{padding:1rem;margin-bottom:4rem;}\nimg{max-width:100%;height:auto;display:block;margin:1rem 0;}\n.sidebar{display:none;background:#f0f0f0;padding:1rem;}\n@media (min-width:768px){\n  .sidebar{display:block;position:fixed;right:0;top:4rem;width:200px;}\n}\n</style>\n</head>\n<body>\n<header class=\"header\">Clinic Name</header>\n<div class=\"sidebar\">Hours<br>Mon-Fri 9am-5pm</div>\n<main class=\"main\">\n<p>Welcome to our clinic. We offer many services.</p>\n<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus.</p>\n<img src=\"clinic.jpg\" alt=\"Clinic building\">\n<p>More text to enable scrolling...</p>\n<p>Even more content to scroll down the page.</p>\n</main>\n<footer class=\"footer\">© 2024 Clinic</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Header with class .header must stay at the top while scrolling",
+        "check": "/sticky|fixed/.test(d.style('.header','position')||'')"
+      },
+      {
+        "text": "Footer with class .footer must stay at the bottom of the viewport",
+        "check": "d.style('.footer','position')==='fixed' && /^0/.test(d.style('.footer','bottom')||'')"
+      },
+      {
+        "text": "Main image must be fluid (max‑width 100% and height auto)",
+        "check": "/100%/.test(d.style('img','max-width')||'') && d.style('img','height')==='auto'"
+      },
+      {
+        "text": "Sidebar with class .sidebar must become visible on screens 768px and wider",
+        "check": "d.style('.sidebar','display',{media:/min-width:\\s*768px/}) && d.style('.sidebar','display',{media:/min-width:\\s*768px/})!=='none'"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Clinic</title><style>\nbody{margin:0;font-family:sans-serif;}\n.header{background:#4caf50;color:#fff;padding:1rem;position:relative;top:0;}\n.footer{background:#333;color:#fff;padding:1rem;position:fixed;bottom:0;width:100%;}\nimg{max-width:100%;height:auto;}\n.sidebar{display:none;}\n@media (min-width:768px){.sidebar{display:block;}}\n</style></head><body>\n<header class=\"header\">Clinic</header>\n<div class=\"sidebar\">Info</div>\n<main><img src=\"clinic.jpg\" alt=\"Clinic\"></main>\n<footer class=\"footer\">©</footer>\n</body></html>",
+      "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Clinic</title><style>\n.header{background:#4caf50;color:#fff;padding:1rem;position:sticky;top:0;}\n.footer{background:#333;color:#fff;padding:1rem;position:absolute;bottom:0;width:100%;}\nimg{max-width:100%;height:auto;}\n.sidebar{display:none;}\n@media (min-width:768px){.sidebar{display:block;}}\n</style></head><body>\n<header class=\"header\">Clinic</header>\n<div class=\"sidebar\">Info</div>\n<main><img src=\"clinic.jpg\" alt=\"Clinic\"></main>\n<footer class=\"footer\">©</footer>\n</body></html>",
+      "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Clinic</title><style>\n.header{background:#4caf50;color:#fff;padding:1rem;position:sticky;top:0;}\n.footer{background:#333;color:#fff;padding:1rem;position:fixed;bottom:0;width:100%;}\nimg{width:300px;}\n.sidebar{display:none;}\n@media (min-width:768px){.sidebar{display:block;}}\n</style></head><body>\n<header class=\"header\">Clinic</header>\n<div class=\"sidebar\">Info</div>\n<main><img src=\"clinic.jpg\" alt=\"Clinic\"></main>\n<footer class=\"footer\">©</footer>\n</body></html>",
+      "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><title>Clinic</title><style>\n.header{background:#4caf50;color:#fff;padding:1rem;position:sticky;top:0;}\n.footer{background:#333;color:#fff;padding:1rem;position:fixed;bottom:0;width:100%;}\nimg{max-width:100%;height:auto;}\n.sidebar{display:none;}\n@media (min-width:600px){.sidebar{display:block;}} /* wrong breakpoint */\n</style></head><body>\n<header class=\"header\">Clinic</header>\n<div class=\"sidebar\">Info</div>\n<main><img src=\"clinic.jpg\" alt=\"Clinic\"></main>\n<footer class=\"footer\">©</footer>\n</body></html>"
+    ]
+  },
+  {
+    "key": "css-position-responsive",
+    "title": "Responsive Doctor Card Grid with Fixed Contact Button",
+    "statement": "Your clinic needs a doctor‑list page. On phones show one card per row, on tablets show two cards. A Contact button must stay at the bottom‑right of the screen, above all cards. Build the page using only HTML and CSS.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n</head>\n<body>\n<h1>Our Doctors</h1>\n<div class=\"cards\">\n  <div class=\"card\"><img src=\"doc1.jpg\" alt=\"Dr A\"><p>Dr A</p></div>\n  <div class=\"card\"><img src=\"doc2.jpg\" alt=\"Dr B\"><p>Dr B</p></div>\n</div>\n<button class=\"contact-btn\">Contact</button>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Doctors</title>\n<style>\n  .cards{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem;}\n  @media (min-width:600px){.cards{grid-template-columns:repeat(2,1fr);}}\n  .cards img{max-width:100%;height:auto;display:block;}\n  .contact-btn{position:fixed;bottom:1rem;right:1rem;z-index:10;background:#0066cc;color:#fff;padding:0.5rem 1rem;border:none;border-radius:4px;}\n</style>\n</head>\n<body>\n<h1>Our Doctors</h1>\n<div class=\"cards\">\n  <div class=\"card\"><img src=\"doc1.jpg\" alt=\"Dr A\"><p>Dr A</p></div>\n  <div class=\"card\"><img src=\"doc2.jpg\" alt=\"Dr B\"><p>Dr B</p></div>\n</div>\n<button class=\"contact-btn\" aria-label=\"Contact us\">Contact</button>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page must start with a proper HTML5 doctype.",
+        "check": "d.hasDoctype"
+      },
+      {
+        "text": "The container with class \"cards\" must use CSS Grid with one column by default (mobile‑first).",
+        "check": "/repeat\\(1/.test(lc(d.style('.cards','grid-template-columns')??''))"
+      },
+      {
+        "text": "At viewport widths 600px or wider, a media query must change the grid to two columns.",
+        "check": "/repeat\\(2/.test(lc(d.style('.cards','grid-template-columns',{media:/min-width:\\s*600px/})??''))"
+      },
+      {
+        "text": "The Contact button must be fixed at the bottom‑right, stay above content, and have a positive z‑index.",
+        "check": "d.style('.contact-btn','position')==='fixed' && isNonZeroLength(d.style('.contact-btn','bottom')) && isNonZeroLength(d.style('.contact-btn','right')) && isNonZeroLength(d.style('.contact-btn','z-index'))"
+      },
+      {
+        "text": "Images inside the cards must be fluid and not exceed their container width.",
+        "check": "/100%/.test(lc(d.style('.cards img','max-width')??''))"
+      }
+    ],
+    "commonMistakes": [
+      "<!html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<style>\n  .cards{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem;}\n  @media (min-width:600px){.cards{grid-template-columns:repeat(2,1fr);}}\n  .cards img{max-width:100%;height:auto;display:block;}\n  .contact-btn{position:fixed;bottom:1rem;right:1rem;z-index:10;}\n</style>\n</head>\n<body>\n<h1>Our Doctors</h1>\n<div class=\"cards\">\n  <div class=\"card\"><img src=\"doc1.jpg\" alt=\"Dr A\"><p>Dr A</p></div>\n</div>\n<button class=\"contact-btn\" aria-label=\"Contact us\">Contact</button>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<style>\n  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}\n  @media (min-width:600px){.cards{grid-template-columns:repeat(2,1fr);}}\n  .cards img{max-width:100%;height:auto;display:block;}\n  .contact-btn{position:fixed;bottom:1rem;right:1rem;z-index:10;}\n</style>\n</head>\n<body>\n<h1>Our Doctors</h1>\n<div class=\"cards\">\n  <div class=\"card\"><img src=\"doc1.jpg\" alt=\"Dr A\"><p>Dr A</p></div>\n</div>\n<button class=\"contact-btn\" aria-label=\"Contact us\">Contact</button>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<style>\n  .cards{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem;}\n  @media (min-width:500px){.cards{grid-template-columns:repeat(2,1fr);}}\n  .cards img{max-width:100%;height:auto;display:block;}\n  .contact-btn{position:fixed;bottom:1rem;right:1rem;z-index:10;}\n</style>\n</head>\n<body>\n<h1>Our Doctors</h1>\n<div class=\"cards\">\n  <div class=\"card\"><img src=\"doc1.jpg\" alt=\"Dr A\"><p>Dr A</p></div>\n</div>\n<button class=\"contact-btn\" aria-label=\"Contact us\">Contact</button>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<style>\n  .cards{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem;}\n  @media (min-width:600px){.cards{grid-template-columns:repeat(2,1fr);}}\n  .cards img{max-width:100%;height:auto;display:block;}\n  .contact-btn{position:absolute;bottom:1rem;right:1rem;z-index:10;}\n</style>\n</head>\n<body>\n<h1>Our Doctors</h1>\n<div class=\"cards\">\n  <div class=\"card\"><img src=\"doc1.jpg\" alt=\"Dr A\"><p>Dr A</p></div>\n</div>\n<button class=\"contact-btn\" aria-label=\"Contact us\">Contact</button>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<style>\n  .cards{display:grid;grid-template-columns:repeat(1,1fr);gap:1rem;}\n  @media (min-width:600px){.cards{grid-template-columns:repeat(2,1fr);}}\n  .cards img{width:200px;height:auto;}\n  .contact-btn{position:fixed;bottom:1rem;right:1rem;z-index:10;}\n</style>\n</head>\n<body>\n<h1>Our Doctors</h1>\n<div class=\"cards\">\n  <div class=\"card\"><img src=\"doc1.jpg\" alt=\"Dr A\"><p>Dr A</p></div>\n</div>\n<button class=\"contact-btn\" aria-label=\"Contact us\">Contact</button>\n</body>\n</html>"
+    ]
+  }
+]

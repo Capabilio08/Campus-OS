@@ -1,0 +1,53 @@
+{
+  "key": "cs-strings-text",
+  "title": "Count, Longest and Capitalise",
+  "statement": "Read one line of text. Words are groups of letters separated by one or more spaces. The line may start or end with spaces. Print three lines: the number of words; the longest word exactly as written (if several have the same length, the first one); and the line with every word capitalised (first letter upper case, other letters lower case), words joined by one single space.",
+  "inputFormat": "One line with letters (a-z, A-Z) and spaces. It has at least one word.",
+  "outputFormat": "Line 1: the number of words. Line 2: the longest word as written. Line 3: the capitalised words separated by single spaces.",
+  "constraints": [
+    "1 <= length of the line <= 200",
+    "The line has only English letters and spaces",
+    "The line has at least one letter"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "There are 4 words. The word csharp has 6 letters, more than any other. Each word then gets a capital first letter.",
+    "There are 4 words. Quick and brown both have 5 letters, so the first one, quick, is printed."
+  ],
+  "reference": "import sys\ns = sys.stdin.readline()\nw = s.split()\nprint(len(w))\nprint(max(w, key=len))\nprint(\" \".join(x[:1].upper() + x[1:].lower() for x in w))",
+  "tests": [
+    {
+      "input": "hello world from csharp\n",
+      "output": "4\ncsharp\nHello World From Csharp\n"
+    },
+    {
+      "input": "the quick brown fox\n",
+      "output": "4\nquick\nThe Quick Brown Fox\n"
+    },
+    {
+      "input": "a\n",
+      "output": "1\na\nA\n"
+    },
+    {
+      "input": "   MANY    spaces   HERE  \n",
+      "output": "3\nspaces\nMany Spaces Here\n"
+    },
+    {
+      "input": "tie TIE Tie\n",
+      "output": "3\ntie\nTie Tie Tie\n"
+    },
+    {
+      "input": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ\n",
+      "output": "2\nQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ\nZzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz Qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq\n"
+    },
+    {
+      "input": "ALL CAPS SHOUT\n",
+      "output": "3\nSHOUT\nAll Caps Shout\n"
+    },
+    {
+      "input": "mIxEd cAsE wOrDs\n",
+      "output": "3\nmIxEd\nMixed Case Words\n"
+    }
+  ],
+  "solution": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        string line = Console.ReadLine() ?? \"\";\n        string[] w = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);\n        string best = w[0];\n        for (int i = 1; i < w.Length; i++)\n            if (w[i].Length > best.Length) best = w[i];\n        for (int i = 0; i < w.Length; i++)\n            w[i] = char.ToUpperInvariant(w[i][0]) + w[i].Substring(1).ToLowerInvariant();\n        Console.WriteLine(w.Length);\n        Console.WriteLine(best);\n        Console.WriteLine(string.Join(\" \", w));\n    }\n}"
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "key": "motion-accessibility",
+    "title": "Safe motion on an exam notice",
+    "statement": "This exam notice has a pulsing \"New\" badge and links with no focus outline. Make the page safer: add a skip link, a visible focus style, and turn off the pulse for users who ask for reduced motion.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:16px}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:6px}\na:focus{outline:none}\n.badge{display:inline-block;background:#c62828;color:#fff;padding:4px 10px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.2)}}\n/* TODO: reduced-motion rule and focus-visible rule */\n</style>\n</head>\n<body>\n<!-- TODO: skip link goes here -->\n<header>\n<h1>Exam Notice</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"results.html\">Results</a></nav>\n</header>\n<main>\n<span class=\"badge\">New</span>\n<p>Semester exams start on 10 March. Collect hall tickets from the office.</p>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:16px}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:6px}\na:focus-visible{outline:3px solid #0d47a1;outline-offset:2px}\n.badge{display:inline-block;background:#c62828;color:#fff;padding:4px 10px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.2)}}\n@media (prefers-reduced-motion:reduce){.badge{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to notice</a>\n<header>\n<h1>Exam Notice</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"results.html\">Results</a></nav>\n</header>\n<main id=\"main\">\n<span class=\"badge\">New</span>\n<p>Semester exams start on 10 March. Collect hall tickets from the office.</p>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The first link on the page is a skip link with the word \"skip\" in its text and href=\"#main\".",
+        "check": "d.all(\"a\").length > 0 && d.all(\"a\")[0].getAttribute(\"href\") === \"#main\" && /skip/.test(lc(d.text(d.all(\"a\")[0])))"
+      },
+      {
+        "text": "One element has id=\"main\", so the skip link has a place to jump to.",
+        "check": "d.one(\"#main\") !== null"
+      },
+      {
+        "text": "Inside @media (prefers-reduced-motion: reduce), the .badge animation is set to none.",
+        "check": "lc(d.style(\".badge\", \"animation\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? d.style(\".badge\", \"animation-name\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? \"\") === \"none\""
+      },
+      {
+        "text": "A :focus-visible rule gives a visible outline, for example 3px solid.",
+        "check": "/:focus-visible\\s*\\{[^}]*outline(-width)?\\s*:\\s*[^;}]*[1-9]/.test(d.source)"
+      },
+      {
+        "text": "No :focus rule removes the outline with outline:none or outline:0.",
+        "check": "!/:focus\\s*\\{[^}]*outline(-style|-width)?\\s*:\\s*(none|0)/.test(d.source)"
+      },
+      {
+        "text": "The .badge still has its normal pulse animation outside the reduced-motion rule.",
+        "check": "d.styleAny(\".badge\", [\"animation\", \"animation-name\"]) !== null && lc(d.styleAny(\".badge\", [\"animation\", \"animation-name\"])) !== \"none\""
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:16px}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:6px}\na:focus-visible{outline:3px solid #0d47a1;outline-offset:2px}\n.badge{display:inline-block;background:#c62828;color:#fff;padding:4px 10px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.2)}}\n@media (prefers-reduced-motion:reduce){.badge{animation:none}}\n</style>\n</head>\n<body>\n<header>\n<h1>Exam Notice</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"results.html\">Results</a></nav>\n</header>\n<a class=\"skip\" href=\"#top\">Go</a>\n<main id=\"main\">\n<span class=\"badge\">New</span>\n<p>Semester exams start on 10 March. Collect hall tickets from the office.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:16px}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:6px}\na:focus-visible{outline:3px solid #0d47a1;outline-offset:2px}\n.badge{display:inline-block;background:#c62828;color:#fff;padding:4px 10px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.2)}}\n@media (prefers-reduced-motion:reduce){.badge{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to notice</a>\n<header>\n<h1>Exam Notice</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"results.html\">Results</a></nav>\n</header>\n<main>\n<span class=\"badge\">New</span>\n<p>Semester exams start on 10 March. Collect hall tickets from the office.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:16px}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:6px}\na:focus-visible{outline:3px solid #0d47a1;outline-offset:2px}\n.badge{display:inline-block;background:#c62828;color:#fff;padding:4px 10px}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to notice</a>\n<header>\n<h1>Exam Notice</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"results.html\">Results</a></nav>\n</header>\n<main id=\"main\">\n<span class=\"badge\">New</span>\n<p>Semester exams start on 10 March. Collect hall tickets from the office.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:16px}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:6px}\na:focus{outline:none}\n.badge{display:inline-block;background:#c62828;color:#fff;padding:4px 10px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.2)}}\n@media (prefers-reduced-motion:reduce){.badge{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to notice</a>\n<header>\n<h1>Exam Notice</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"results.html\">Results</a></nav>\n</header>\n<main id=\"main\">\n<span class=\"badge\">New</span>\n<p>Semester exams start on 10 March. Collect hall tickets from the office.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:16px}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:6px}\na:focus-visible{outline:none}\n.badge{display:inline-block;background:#c62828;color:#fff;padding:4px 10px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.2)}}\n@media (prefers-reduced-motion:reduce){.badge{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to notice</a>\n<header>\n<h1>Exam Notice</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"results.html\">Results</a></nav>\n</header>\n<main id=\"main\">\n<span class=\"badge\">New</span>\n<p>Semester exams start on 10 March. Collect hall tickets from the office.</p>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "motion-accessibility",
+    "title": "Safe canteen menu",
+    "statement": "Fix this canteen menu page so it is safe for keyboard users and for people who dislike motion. Add a skip link, keep a visible focus style, and stop the pulse when reduced motion is on.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n*:focus{outline:none}\n.notice{background:#fde68a;padding:8px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.03)}}\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Contact</a></nav>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<main>\n<h1>Canteen Menu</h1>\n<ul><li>Idli - Rs 20</li><li>Samosa - Rs 15</li><li>Tea - Rs 10</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px}\n.skip:focus{left:8px}\na:focus-visible,button:focus-visible{outline:3px solid #c2410c;outline-offset:2px}\n.notice{background:#fde68a;padding:8px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.03)}}\n@media (prefers-reduced-motion:reduce){.notice{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#menu\">Skip to menu</a>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Contact</a></nav>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<main id=\"menu\">\n<h1>Canteen Menu</h1>\n<ul><li>Idli - Rs 20</li><li>Samosa - Rs 15</li><li>Tea - Rs 10</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The first link in the body says \"Skip\" and its href points to an id that exists on the page.",
+        "check": "((a) => a !== null && /skip/.test(lc(d.text(a))) && /^#.+/.test(a.getAttribute(\"href\") || \"\") && d.one(a.getAttribute(\"href\")) !== null)(d.one(\"body a\"))"
+      },
+      {
+        "text": "Give the skip link class \"skip\". Do not hide it with display:none or visibility:hidden.",
+        "check": "d.one(\"a.skip\") !== null && d.one(\"body a\") === d.one(\"a.skip\") && lc(d.style(\"a.skip\", \"display\") ?? \"\") !== \"none\" && lc(d.style(\"a.skip\", \"visibility\") ?? \"\") !== \"hidden\""
+      },
+      {
+        "text": "No :focus rule removes the outline (no outline:none or outline:0).",
+        "check": "!/:focus\\s*[,{][^}]*outline(-style)?\\s*:\\s*(none|0)/.test(d.source)"
+      },
+      {
+        "text": "A :focus-visible rule gives a clear outline or box-shadow.",
+        "check": "/:focus-visible[^{]*\\{[^}]*(outline|box-shadow)\\s*:\\s*(?!none|0\\s*[;}])/.test(d.source)"
+      },
+      {
+        "text": "Inside prefers-reduced-motion: reduce, the .notice animation is turned off.",
+        "check": "/^none\\b/.test(lc(d.style(\".notice\", \"animation\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? \"\")) || lc(d.style(\".notice\", \"animation-name\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? \"\") === \"none\" || num(d.style(\".notice\", \"animation-duration\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? \"\") === 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n*:focus{outline:none}\n.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px}\n.skip:focus{left:8px}\n.notice{background:#fde68a;padding:8px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.03)}}\n@media (prefers-reduced-motion:reduce){.notice{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#menu\">Skip to menu</a>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Contact</a></nav>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<main id=\"menu\">\n<h1>Canteen Menu</h1>\n<ul><li>Idli - Rs 20</li><li>Samosa - Rs 15</li><li>Tea - Rs 10</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px}\n.skip:focus{left:8px}\na:focus-visible,button:focus-visible{outline:3px solid #c2410c;outline-offset:2px}\n.notice{background:#fde68a;padding:8px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.03)}}\n@media (prefers-reduced-motion:reduce){.notice{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#content\">Skip to menu</a>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Contact</a></nav>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<main id=\"menu\">\n<h1>Canteen Menu</h1>\n<ul><li>Idli - Rs 20</li><li>Samosa - Rs 15</li><li>Tea - Rs 10</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.skip{display:none}\na:focus-visible,button:focus-visible{outline:3px solid #c2410c;outline-offset:2px}\n.notice{background:#fde68a;padding:8px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.03)}}\n@media (prefers-reduced-motion:reduce){.notice{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#menu\">Skip to menu</a>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Contact</a></nav>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<main id=\"menu\">\n<h1>Canteen Menu</h1>\n<ul><li>Idli - Rs 20</li><li>Samosa - Rs 15</li><li>Tea - Rs 10</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px}\n.skip:focus{left:8px}\na:focus-visible,button:focus-visible{outline:3px solid #c2410c;outline-offset:2px}\n.notice{background:#fde68a;padding:8px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.03)}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#menu\">Skip to menu</a>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Contact</a></nav>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<main id=\"menu\">\n<h1>Canteen Menu</h1>\n<ul><li>Idli - Rs 20</li><li>Samosa - Rs 15</li><li>Tea - Rs 10</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.skip{position:absolute;left:-999px;top:8px;background:#fff;padding:8px}\n.skip:focus{left:8px}\na:focus-visible,button:focus-visible{outline:none}\n.notice{background:#fde68a;padding:8px;animation:pulse 1s infinite}\n@keyframes pulse{50%{transform:scale(1.03)}}\n@media (prefers-reduced-motion:reduce){.notice{animation:none}}\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Contact</a></nav>\n<a class=\"skip\" href=\"#menu\">Skip to menu</a>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<main id=\"menu\">\n<h1>Canteen Menu</h1>\n<ul><li>Idli - Rs 20</li><li>Samosa - Rs 15</li><li>Tea - Rs 10</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "motion-accessibility",
+    "title": "Canteen menu: safe motion and focus",
+    "statement": "Fix the canteen menu page so it is safe for all users. Add a working skip link, bring back a visible keyboard focus style, slow the flashing badge, and switch the badge animation off for users who ask for reduced motion.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n*:focus{outline:none}\n.special{animation:blink .25s infinite}\n@keyframes blink{from{opacity:1}to{opacity:0}}\n/* TODO 1: style the skip link so it shows only on focus (not display:none) */\n/* TODO 2: add a clear :focus-visible outline for links and buttons */\n/* TODO 3: turn off the animation when the user prefers reduced motion */\n</style>\n</head>\n<body>\n<!-- TODO: add a skip link here, class=\"skip\", pointing to the main content -->\n<header>\n<h1>Canteen Menu</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"menu.html\">Menu</a></nav>\n</header>\n<main>\n<h2>Today</h2>\n<p class=\"special\">Special: Veg thali</p>\n<ul><li>Samosa</li><li>Idli</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:4px}\na:focus-visible,button:focus-visible{outline:3px solid #c00;outline-offset:2px}\n.special{animation:pulse 1.5s infinite alternate}\n@keyframes pulse{from{opacity:1}to{opacity:.5}}\n@media (prefers-reduced-motion:reduce){.special{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header>\n<h1>Canteen Menu</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"menu.html\">Menu</a></nav>\n</header>\n<main id=\"main\">\n<h2>Today</h2>\n<p class=\"special\">Special: Veg thali</p>\n<ul><li>Samosa</li><li>Idli</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The first link in the page is a skip link with class \"skip\", its text has the word Skip, and it is not hidden with display:none.",
+        "check": "d.one(\"a.skip\") !== null && d.one(\"a.skip\") === d.one(\"body a\") && /skip/.test(lc(d.text(d.one(\"a.skip\")))) && lc(d.style(\"a.skip\", \"display\") ?? \"\") !== \"none\" && lc(d.style(\"a.skip\", \"visibility\") ?? \"\") !== \"hidden\""
+      },
+      {
+        "text": "The skip link points to an id that really exists on the page, such as the main element.",
+        "check": "/^#./.test(d.one(\"a.skip\")?.getAttribute(\"href\") ?? \"\") && d.one(d.one(\"a.skip\").getAttribute(\"href\")) !== null"
+      },
+      {
+        "text": "No :focus rule removes the outline (no outline:none or outline:0 on :focus).",
+        "check": "!/:focus\\s*\\{[^}]*outline\\s*:\\s*(none|0(?![.\\d]))/i.test(d.source)"
+      },
+      {
+        "text": "A :focus-visible rule gives links or buttons a visible outline, such as 3px solid.",
+        "check": "/:focus-visible\\s*\\{[^}]*outline(-width)?\\s*:\\s*[^;}]*[1-9]/i.test(d.source)"
+      },
+      {
+        "text": "The .special animation takes at least 1 second for one cycle, so it does not flash fast.",
+        "check": "(m => m !== null && (m[2] === \"ms\" ? m[1] / 1000 : +m[1]) >= 1)(/(\\d*\\.?\\d+)(ms|s)\\b/.exec(d.styleAny(\".special\", [\"animation-duration\", \"animation\"]) ?? \"\"))"
+      },
+      {
+        "text": "Inside @media (prefers-reduced-motion: reduce), the .special animation is set to none.",
+        "check": "/none/.test(lc(d.style(\".special\", \"animation\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? \"\")) || /none/.test(lc(d.style(\".special\", \"animation-name\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n.skip{display:none}\na:focus-visible,button:focus-visible{outline:3px solid #c00;outline-offset:2px}\n.special{animation:pulse 1.5s infinite alternate}\n@keyframes pulse{from{opacity:1}to{opacity:.5}}\n@media (prefers-reduced-motion:reduce){.special{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header>\n<h1>Canteen Menu</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"menu.html\">Menu</a></nav>\n</header>\n<main>\n<h2>Today</h2>\n<p class=\"special\">Special: Veg thali</p>\n<ul><li>Samosa</li><li>Idli</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n*:focus{outline:none}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:4px}\n.special{animation:pulse 1.5s infinite alternate}\n@keyframes pulse{from{opacity:1}to{opacity:.5}}\n@media (prefers-reduced-motion:reduce){.special{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header>\n<h1>Canteen Menu</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"menu.html\">Menu</a></nav>\n</header>\n<main id=\"main\">\n<h2>Today</h2>\n<p class=\"special\">Special: Veg thali</p>\n<ul><li>Samosa</li><li>Idli</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:4px}\na:focus-visible,button:focus-visible{outline:3px solid #c00;outline-offset:2px}\n.special{animation:blink .25s infinite}\n@keyframes blink{from{opacity:1}to{opacity:0}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header>\n<h1>Canteen Menu</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"menu.html\">Menu</a></nav>\n</header>\n<main id=\"main\">\n<h2>Today</h2>\n<p class=\"special\">Special: Veg thali</p>\n<ul><li>Samosa</li><li>Idli</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:4px}\na:focus-visible,button:focus-visible{outline:3px solid #c00;outline-offset:2px}\n.special{animation:pulse 1.5s infinite alternate}\n@keyframes pulse{from{opacity:1}to{opacity:.5}}\n@media (prefers-reduced-motion:no-preference){.special{animation:none}}\n</style>\n</head>\n<body>\n<header>\n<h1>Canteen Menu</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"menu.html\">Menu</a></nav>\n</header>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<main id=\"main\">\n<h2>Today</h2>\n<p class=\"special\">Special: Veg thali</p>\n<ul><li>Samosa</li><li>Idli</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#fff;padding:4px}\na:focus-visible,button:focus-visible{outline:none;background:#ffd}\n.special{animation:pulse .3s infinite alternate}\n@keyframes pulse{from{opacity:1}to{opacity:.5}}\n@media (prefers-reduced-motion:reduce){.special{animation:none}}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header>\n<h1>Canteen Menu</h1>\n<nav><a href=\"home.html\">Home</a> <a href=\"menu.html\">Menu</a></nav>\n</header>\n<main id=\"main\">\n<h2>Today</h2>\n<p class=\"special\">Special: Veg thali</p>\n<ul><li>Samosa</li><li>Idli</li></ul>\n<button>Order</button>\n</main>\n</body>\n</html>"
+    ]
+  }
+]

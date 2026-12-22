@@ -1,0 +1,1455 @@
+[
+  {
+    "kind": "sql",
+    "title": "Top customers by total order amount (fast query)",
+    "statement": "List each customer's id, name, total order amount, and number of orders. Include only customers who placed at least two orders. Sort by total amount descending, then by customer_id ascending. Return only the first three rows.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Alice",
+              "Delhi"
+            ],
+            [
+              2,
+              "Bob",
+              "Mumbai"
+            ],
+            [
+              3,
+              "Charlie",
+              "Bangalore"
+            ],
+            [
+              4,
+              "Diana",
+              "Chennai"
+            ],
+            [
+              5,
+              "Evan",
+              "Kolkata"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "2023-01-10",
+              120.5
+            ],
+            [
+              102,
+              1,
+              "2023-02-15",
+              80
+            ],
+            [
+              103,
+              2,
+              "2023-01-20",
+              200
+            ],
+            [
+              104,
+              2,
+              "2023-03-05",
+              150
+            ],
+            [
+              105,
+              3,
+              "2023-02-25",
+              null
+            ],
+            [
+              106,
+              3,
+              "2023-03-10",
+              50
+            ],
+            [
+              107,
+              4,
+              "2023-01-30",
+              300
+            ],
+            [
+              108,
+              5,
+              "2023-02-14",
+              90
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Alice",
+              "Delhi"
+            ],
+            [
+              2,
+              "Bob",
+              "Mumbai"
+            ],
+            [
+              3,
+              "Charlie",
+              "Bangalore"
+            ],
+            [
+              4,
+              "Diana",
+              "Chennai"
+            ],
+            [
+              5,
+              "Evan",
+              "Kolkata"
+            ],
+            [
+              6,
+              "Fiona",
+              "Hyderabad"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "2023-01-10",
+              100
+            ],
+            [
+              102,
+              1,
+              "2023-02-15",
+              200
+            ],
+            [
+              103,
+              2,
+              "2023-01-20",
+              150
+            ],
+            [
+              104,
+              2,
+              "2023-03-05",
+              150
+            ],
+            [
+              105,
+              3,
+              "2023-02-25",
+              null
+            ],
+            [
+              106,
+              3,
+              "2023-03-10",
+              null
+            ],
+            [
+              107,
+              4,
+              "2023-01-30",
+              300
+            ],
+            [
+              108,
+              4,
+              "2023-02-10",
+              0
+            ],
+            [
+              109,
+              5,
+              "2023-02-14",
+              250
+            ],
+            [
+              110,
+              5,
+              "2023-03-01",
+              250
+            ],
+            [
+              111,
+              6,
+              "2023-03-05",
+              400
+            ],
+            [
+              112,
+              6,
+              "2023-03-10",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Alice",
+              "Delhi"
+            ],
+            [
+              2,
+              "Bob",
+              "Mumbai"
+            ],
+            [
+              3,
+              "Charlie",
+              "Bangalore"
+            ],
+            [
+              4,
+              "Diana",
+              "Chennai"
+            ],
+            [
+              5,
+              "Evan",
+              "Kolkata"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "2023-01-10",
+              null
+            ],
+            [
+              102,
+              1,
+              "2023-02-15",
+              null
+            ],
+            [
+              103,
+              2,
+              "2023-01-20",
+              100
+            ],
+            [
+              104,
+              2,
+              "2023-03-05",
+              null
+            ],
+            [
+              105,
+              3,
+              "2023-02-25",
+              200
+            ],
+            [
+              106,
+              3,
+              "2023-03-10",
+              null
+            ],
+            [
+              107,
+              4,
+              "2023-01-30",
+              300
+            ],
+            [
+              108,
+              5,
+              "2023-02-14",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT c.customer_id, c.name, SUM(COALESCE(o.amount,0)) AS total_amount, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.name HAVING COUNT(o.order_id) >= 2 ORDER BY total_amount DESC, c.customer_id ASC LIMIT 3;",
+    "probes": [],
+    "starter": "-- tables: customers, orders\nSELECT ",
+    "commonMistakes": [
+      "SELECT c.customer_id, c.name, SUM(o.amount) AS total_amount, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id WHERE o.amount IS NOT NULL GROUP BY c.customer_id, c.name HAVING COUNT(o.order_id) >= 2 ORDER BY total_amount DESC, c.customer_id ASC LIMIT 3;",
+      "SELECT c.customer_id, c.name, SUM(COALESCE(o.amount,0)) AS total_amount, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.name HAVING SUM(COALESCE(o.amount,0)) >= 2 ORDER BY total_amount DESC, c.customer_id ASC LIMIT 3;",
+      "SELECT c.customer_id, c.name, SUM(COALESCE(o.amount,0)) AS total_amount, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.name HAVING COUNT(o.order_id) >= 2 ORDER BY total_amount DESC, c.customer_id ASC;",
+      "SELECT c.customer_id, c.name, SUM(COALESCE(o.amount,0)) AS total_amount, COUNT(o.order_id) AS order_count FROM customers c JOIN orders o ON c.customer_id = o.customer_id GROUP BY c.customer_id, c.name HAVING COUNT(o.order_id) >= 2 ORDER BY c.customer_id ASC LIMIT 3;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Category sales summary with top product",
+    "statement": "For each product category, list the category name, total quantity sold, number of distinct products that recorded sales, and the name of the best‑selling product in that category (choose the product with smallest ID when quantities tie). Order the result by total quantity sold descending, then by category name alphabetically.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "categories",
+          "columns": [
+            {
+              "name": "category_id",
+              "type": "number"
+            },
+            {
+              "name": "category_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Beverages"
+            ],
+            [
+              2,
+              "Snacks"
+            ],
+            [
+              3,
+              "Stationery"
+            ],
+            [
+              4,
+              "Cleaning"
+            ],
+            [
+              5,
+              "Personal Care"
+            ]
+          ]
+        },
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Tea",
+              1
+            ],
+            [
+              2,
+              "Coffee",
+              1
+            ],
+            [
+              3,
+              "Chips",
+              2
+            ],
+            [
+              4,
+              "Soda",
+              2
+            ],
+            [
+              5,
+              "Pen",
+              3
+            ],
+            [
+              6,
+              "Detergent",
+              4
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            },
+            {
+              "name": "sale_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              30,
+              "2023-01-05"
+            ],
+            [
+              2,
+              2,
+              20,
+              "2023-01-06"
+            ],
+            [
+              3,
+              3,
+              50,
+              "2023-01-07"
+            ],
+            [
+              4,
+              4,
+              10,
+              "2023-01-08"
+            ],
+            [
+              5,
+              5,
+              15,
+              "2023-01-09"
+            ],
+            [
+              6,
+              1,
+              10,
+              "2023-01-10"
+            ],
+            [
+              7,
+              3,
+              20,
+              "2023-01-11"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "categories",
+          "columns": [
+            {
+              "name": "category_id",
+              "type": "number"
+            },
+            {
+              "name": "category_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Electronics"
+            ],
+            [
+              2,
+              "Furniture"
+            ],
+            [
+              3,
+              "Books"
+            ],
+            [
+              4,
+              "Garden"
+            ],
+            [
+              5,
+              "Toys"
+            ]
+          ]
+        },
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Phone",
+              1
+            ],
+            [
+              2,
+              "Laptop",
+              1
+            ],
+            [
+              3,
+              "Chair",
+              2
+            ],
+            [
+              4,
+              "Table",
+              2
+            ],
+            [
+              5,
+              "Novel",
+              3
+            ],
+            [
+              6,
+              "Puzzle",
+              5
+            ],
+            [
+              7,
+              "Shovel",
+              4
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            },
+            {
+              "name": "sale_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              40,
+              "2023-02-01"
+            ],
+            [
+              2,
+              2,
+              40,
+              "2023-02-02"
+            ],
+            [
+              3,
+              3,
+              5,
+              "2023-02-03"
+            ],
+            [
+              4,
+              5,
+              0,
+              "2023-02-04"
+            ],
+            [
+              5,
+              6,
+              15,
+              "2023-02-05"
+            ],
+            [
+              6,
+              6,
+              15,
+              "2023-02-06"
+            ],
+            [
+              7,
+              7,
+              null,
+              "2023-02-07"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "categories",
+          "columns": [
+            {
+              "name": "category_id",
+              "type": "number"
+            },
+            {
+              "name": "category_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Clothing"
+            ],
+            [
+              2,
+              "Footwear"
+            ],
+            [
+              3,
+              "Accessories"
+            ],
+            [
+              4,
+              "Sports"
+            ],
+            [
+              5,
+              "Health"
+            ]
+          ]
+        },
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Shirt",
+              1
+            ],
+            [
+              2,
+              "Jeans",
+              1
+            ],
+            [
+              3,
+              "Sneakers",
+              2
+            ],
+            [
+              4,
+              "Boots",
+              2
+            ],
+            [
+              5,
+              "Watch",
+              3
+            ],
+            [
+              6,
+              "Ball",
+              4
+            ],
+            [
+              7,
+              "Yoga Mat",
+              4
+            ],
+            [
+              8,
+              "Vitamins",
+              5
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            },
+            {
+              "name": "sale_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              0,
+              "2023-03-01"
+            ],
+            [
+              2,
+              2,
+              0,
+              "2023-03-02"
+            ],
+            [
+              3,
+              3,
+              0,
+              "2023-03-03"
+            ],
+            [
+              4,
+              4,
+              0,
+              "2023-03-04"
+            ],
+            [
+              5,
+              5,
+              0,
+              "2023-03-05"
+            ],
+            [
+              6,
+              6,
+              0,
+              "2023-03-06"
+            ],
+            [
+              7,
+              7,
+              0,
+              "2023-03-07"
+            ],
+            [
+              8,
+              8,
+              0,
+              "2023-03-08"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH prod_sales AS (\n  SELECT product_id, SUM(quantity) AS qty\n  FROM sales\n  GROUP BY product_id\n),\nprod_cat AS (\n  SELECT c.category_id,\n         c.category_name,\n         p.product_id,\n         p.product_name,\n         COALESCE(ps.qty, 0) AS qty\n  FROM categories c\n  LEFT JOIN products p ON p.category_id = c.category_id\n  LEFT JOIN prod_sales ps ON ps.product_id = p.product_id\n),\nranked AS (\n  SELECT category_id,\n         category_name,\n         SUM(qty) AS total_quantity,\n         COUNT(CASE WHEN qty > 0 THEN 1 END) AS product_count,\n         product_name,\n         ROW_NUMBER() OVER (PARTITION BY category_id ORDER BY qty DESC, product_id ASC) AS rn\n  FROM prod_cat\n  GROUP BY category_id, category_name, product_name, product_id, qty\n)\nSELECT category_name,\n       total_quantity,\n       product_count,\n       CASE WHEN total_quantity = 0 THEN NULL ELSE product_name END AS top_product_name\nFROM ranked\nWHERE rn = 1\nORDER BY total_quantity DESC, category_name ASC;",
+    "probes": [],
+    "starter": "-- tables: categories, products, sales\nSELECT",
+    "commonMistakes": [
+      "SELECT c.category_name,\n       SUM(ps.qty) AS total_quantity,\n       COUNT(DISTINCT p.product_id) AS product_count,\n       MAX(p.product_name) AS top_product_name\nFROM categories c\nJOIN products p ON p.category_id = c.category_id\nJOIN (SELECT product_id, SUM(quantity) AS qty FROM sales GROUP BY product_id) ps ON ps.product_id = p.product_id\nGROUP BY c.category_name\nORDER BY total_quantity DESC, c.category_name;",
+      "SELECT c.category_name,\n       COALESCE(SUM(ps.qty),0) AS total_quantity,\n       COUNT(DISTINCT p.product_id) AS product_count,\n       p.product_name AS top_product_name\nFROM categories c\nLEFT JOIN products p ON p.category_id = c.category_id\nLEFT JOIN (SELECT product_id, SUM(quantity) AS qty FROM sales GROUP BY product_id) ps ON ps.product_id = p.product_id\nWHERE ps.qty IS NOT NULL\nGROUP BY c.category_name, p.product_name\nORDER BY total_quantity DESC, c.category_name;",
+      "WITH prod_sales AS (\n  SELECT product_id, SUM(quantity) AS qty\n  FROM sales\n  GROUP BY product_id\n)\nSELECT c.category_name,\n       COALESCE(SUM(ps.qty),0) AS total_quantity,\n       COUNT(DISTINCT p.product_id) AS product_count,\n       (SELECT product_name FROM products WHERE product_id = (SELECT product_id FROM prod_sales WHERE qty = MAX(ps.qty))) AS top_product_name\nFROM categories c\nLEFT JOIN products p ON p.category_id = c.category_id\nLEFT JOIN prod_sales ps ON ps.product_id = p.product_id\nGROUP BY c.category_name\nORDER BY total_quantity DESC, c.category_name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Top 3 patients per doctor by total visit cost",
+    "statement": "List each doctor with the three patients who have the highest total visit cost. Show doctor_id, doctor_name, patient_id, patient_name, total_cost, and rank (1 = highest). Order the result by doctor_id then rank.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. Rao"
+            ],
+            [
+              2,
+              "Dr. Singh"
+            ],
+            [
+              3,
+              "Dr. Patel"
+            ],
+            [
+              4,
+              "Dr. Kumar"
+            ],
+            [
+              5,
+              "Dr. Iyer"
+            ]
+          ]
+        },
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepa"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "cost",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              1,
+              "2023-01-10",
+              200
+            ],
+            [
+              2,
+              1,
+              2,
+              "2023-01-12",
+              150
+            ],
+            [
+              3,
+              1,
+              3,
+              "2023-01-15",
+              300
+            ],
+            [
+              4,
+              1,
+              1,
+              "2023-02-10",
+              250
+            ],
+            [
+              5,
+              2,
+              2,
+              "2023-01-20",
+              400
+            ],
+            [
+              6,
+              2,
+              3,
+              "2023-01-22",
+              100
+            ],
+            [
+              7,
+              2,
+              4,
+              "2023-01-25",
+              200
+            ],
+            [
+              8,
+              2,
+              5,
+              "2023-02-01",
+              300
+            ],
+            [
+              9,
+              3,
+              5,
+              "2023-01-30",
+              500
+            ],
+            [
+              10,
+              3,
+              4,
+              "2023-02-05",
+              150
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. Rao"
+            ],
+            [
+              2,
+              "Dr. Singh"
+            ],
+            [
+              3,
+              "Dr. Patel"
+            ],
+            [
+              4,
+              "Dr. Kumar"
+            ],
+            [
+              5,
+              "Dr. Iyer"
+            ]
+          ]
+        },
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepa"
+            ],
+            [
+              5,
+              "Esha"
+            ],
+            [
+              6,
+              "Firoz"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "cost",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              1,
+              "2023-01-10",
+              200
+            ],
+            [
+              2,
+              1,
+              2,
+              "2023-01-12",
+              200
+            ],
+            [
+              3,
+              1,
+              3,
+              "2023-01-15",
+              150
+            ],
+            [
+              4,
+              2,
+              2,
+              "2023-01-20",
+              300
+            ],
+            [
+              5,
+              2,
+              3,
+              "2023-01-22",
+              300
+            ],
+            [
+              6,
+              2,
+              4,
+              "2023-01-25",
+              100
+            ],
+            [
+              7,
+              3,
+              5,
+              "2023-01-30",
+              null
+            ],
+            [
+              8,
+              3,
+              5,
+              "2023-02-01",
+              400
+            ],
+            [
+              9,
+              3,
+              6,
+              "2023-02-03",
+              400
+            ],
+            [
+              10,
+              5,
+              1,
+              "2023-02-05",
+              250
+            ],
+            [
+              11,
+              5,
+              2,
+              "2023-02-07",
+              150
+            ],
+            [
+              12,
+              5,
+              3,
+              "2023-02-09",
+              100
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. Rao"
+            ],
+            [
+              2,
+              "Dr. Singh"
+            ],
+            [
+              3,
+              "Dr. Patel"
+            ],
+            [
+              4,
+              "Dr. Kumar"
+            ],
+            [
+              5,
+              "Dr. Iyer"
+            ]
+          ]
+        },
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepa"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "cost",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              1,
+              "2023-01-10",
+              100
+            ],
+            [
+              2,
+              1,
+              1,
+              "2023-01-15",
+              150
+            ],
+            [
+              3,
+              1,
+              2,
+              "2023-01-20",
+              250
+            ],
+            [
+              4,
+              1,
+              3,
+              "2023-01-25",
+              200
+            ],
+            [
+              5,
+              1,
+              4,
+              "2023-01-30",
+              50
+            ],
+            [
+              6,
+              2,
+              2,
+              "2023-02-01",
+              300
+            ],
+            [
+              7,
+              2,
+              3,
+              "2023-02-05",
+              300
+            ],
+            [
+              8,
+              2,
+              4,
+              "2023-02-10",
+              100
+            ],
+            [
+              9,
+              2,
+              5,
+              "2023-02-12",
+              200
+            ],
+            [
+              10,
+              3,
+              5,
+              "2023-02-15",
+              400
+            ],
+            [
+              11,
+              3,
+              5,
+              "2023-02-18",
+              100
+            ],
+            [
+              12,
+              3,
+              4,
+              "2023-02-20",
+              500
+            ],
+            [
+              13,
+              3,
+              1,
+              "2023-02-22",
+              50
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH total AS (SELECT d.doctor_id, d.doctor_name, p.patient_id, p.patient_name, SUM(v.cost) AS total_cost FROM doctors d JOIN visits v ON d.doctor_id = v.doctor_id JOIN patients p ON p.patient_id = v.patient_id GROUP BY d.doctor_id, d.doctor_name, p.patient_id, p.patient_name), ranked AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY doctor_id ORDER BY total_cost DESC, patient_name) AS rn FROM total) SELECT doctor_id, doctor_name, patient_id, patient_name, total_cost, rn AS rank FROM ranked WHERE rn <= 3 ORDER BY doctor_id, rn;",
+    "probes": [],
+    "starter": "/* Tables: doctors(doctor_id,doctor_name), patients(patient_id,patient_name), visits(visit_id,doctor_id,patient_id,visit_date,cost) */ SELECT ",
+    "commonMistakes": [
+      "SELECT d.doctor_id, d.doctor_name, p.patient_id, p.patient_name, SUM(v.cost) AS total_cost FROM doctors d JOIN visits v ON d.doctor_id = v.doctor_id JOIN patients p ON p.patient_id = v.patient_id GROUP BY d.doctor_id, p.patient_id ORDER BY total_cost DESC LIMIT 3;",
+      "WITH total AS (SELECT d.doctor_id, d.doctor_name, p.patient_id, p.patient_name, SUM(v.cost) AS total_cost FROM doctors d JOIN visits v ON d.doctor_id = v.doctor_id JOIN patients p ON p.patient_id = v.patient_id GROUP BY d.doctor_id, d.doctor_name, p.patient_id, p.patient_name) SELECT doctor_id, doctor_name, patient_id, patient_name, total_cost FROM total WHERE total_cost > 300 ORDER BY doctor_id, total_cost DESC;",
+      "SELECT d.doctor_id, d.doctor_name, p.patient_id, p.patient_name, SUM(v.cost) AS total_cost FROM doctors d LEFT JOIN visits v ON d.doctor_id = v.doctor_id LEFT JOIN patients p ON p.patient_id = v.patient_id GROUP BY d.doctor_id, d.doctor_name, p.patient_id, p.patient_name ORDER BY d.doctor_id, total_cost DESC;",
+      "WITH total AS (SELECT d.doctor_id, d.doctor_name, p.patient_id, p.patient_name, SUM(v.cost) AS total_cost FROM doctors d JOIN visits v ON d.doctor_id = v.doctor_id JOIN patients p ON p.patient_id = v.patient_id GROUP BY d.doctor_id, d.doctor_name, p.patient_id, p.patient_name) SELECT doctor_id, doctor_name, patient_id, patient_name, total_cost, ROW_NUMBER() OVER (ORDER BY total_cost DESC) AS rank FROM total WHERE rank <= 3 ORDER BY doctor_id, rank;"
+    ]
+  }
+]

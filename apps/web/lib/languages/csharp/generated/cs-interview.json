@@ -1,0 +1,57 @@
+{
+  "key": "cs-interview",
+  "title": "Longest Substring Without Repeating Characters",
+  "statement": "You are given a string. A substring is a block of characters that sit next to each other in the string. Find the longest substring in which no character appears twice. Print its length.",
+  "inputFormat": "One line with a string S made of lowercase English letters and digits. It has no spaces.",
+  "outputFormat": "One integer: the length of the longest substring of S with all different characters.",
+  "constraints": [
+    "1 <= length of S <= 1000",
+    "S has only characters a-z and 0-9",
+    "S has no spaces"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "In abcabcbb, the best block is abc. It has 3 different characters, and no longer block has all different ones.",
+    "In bbbbb, every character is b. Any block of 2 or more repeats b, so the answer is 1."
+  ],
+  "reference": "import sys\n\ns = sys.stdin.readline().strip()\nseen = {}\nstart = 0\nbest = 0\nfor i, c in enumerate(s):\n    if c in seen and seen[c] >= start:\n        start = seen[c] + 1\n    seen[c] = i\n    best = max(best, i - start + 1)\nprint(best)\n",
+  "tests": [
+    {
+      "input": "abcabcbb\n",
+      "output": "3\n"
+    },
+    {
+      "input": "bbbbb\n",
+      "output": "1\n"
+    },
+    {
+      "input": "pwwkew\n",
+      "output": "3\n"
+    },
+    {
+      "input": "a\n",
+      "output": "1\n"
+    },
+    {
+      "input": "abba\n",
+      "output": "2\n"
+    },
+    {
+      "input": "abcdefghijklmnopqrstuvwxyz0123456789\n",
+      "output": "36\n"
+    },
+    {
+      "input": "tmmzuxt\n",
+      "output": "5\n"
+    },
+    {
+      "input": "dvdf\n",
+      "output": "3\n"
+    },
+    {
+      "input": "abababababababababababababababababababababababababababababababababababababababababababab\n",
+      "output": "2\n"
+    }
+  ],
+  "solution": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        string s = Console.ReadLine().Trim();\n        int[] last = new int[256];\n        int start = 0, best = 0;\n        for (int i = 0; i < s.Length; i++)\n        {\n            int c = s[i];\n            if (last[c] > start) start = last[c];\n            last[c] = i + 1;\n            best = Math.Max(best, i + 1 - start);\n        }\n        Console.WriteLine(best);\n    }\n}\n"
+}

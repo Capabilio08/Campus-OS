@@ -1,0 +1,555 @@
+[
+  {
+    "kind": "sql",
+    "title": "Clean names of students from Pune",
+    "statement": "The table students has messy text. Names may have extra spaces at the start or end. City may use any case and extra spaces. Return student_id and clean_name. clean_name is full_name with outer spaces removed, in upper case. Keep only students whose city is Pune, ignoring case and outer spaces. Sort by student_id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "full_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "  asha rao ",
+              "Pune"
+            ],
+            [
+              2,
+              "Vikram Shah",
+              "pune"
+            ],
+            [
+              3,
+              " meena  iyer",
+              "Nagpur"
+            ],
+            [
+              4,
+              "ravi kumar  ",
+              " Pune "
+            ],
+            [
+              5,
+              "Sana Khan",
+              "Mumbai"
+            ],
+            [
+              6,
+              "  john dsouza",
+              "PUNE"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "full_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran Patil",
+              "Pune"
+            ],
+            [
+              2,
+              "  divya nair  ",
+              "Nashik"
+            ],
+            [
+              3,
+              "Om Joshi",
+              null
+            ],
+            [
+              4,
+              "  Farah Ali",
+              "pune "
+            ],
+            [
+              5,
+              "tara sen",
+              "Punjab"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "full_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "  Neha Gupta ",
+              "Delhi"
+            ],
+            [
+              2,
+              "ARUN Das",
+              "  pune"
+            ],
+            [
+              3,
+              "lata mohan",
+              "Pune"
+            ],
+            [
+              4,
+              "Zoya Khan",
+              "Kolkata"
+            ],
+            [
+              5,
+              "  Imran  Sheikh",
+              "PUNE"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT student_id, UPPER(TRIM(full_name)) AS clean_name FROM students WHERE LOWER(TRIM(city)) = 'pune' ORDER BY student_id;",
+    "probes": [],
+    "starter": "-- students(student_id, full_name, city)\nSELECT student_id, ",
+    "commonMistakes": [
+      "SELECT student_id, UPPER(TRIM(full_name)) AS clean_name FROM students WHERE city = 'Pune' ORDER BY student_id;",
+      "SELECT student_id, UPPER(full_name) AS clean_name FROM students WHERE LOWER(TRIM(city)) = 'pune' ORDER BY student_id;",
+      "SELECT student_id, UPPER(TRIM(full_name)) AS clean_name FROM students WHERE LOWER(city) = 'pune' ORDER BY student_id;",
+      "SELECT student_id, TRIM(full_name) AS clean_name FROM students WHERE LOWER(TRIM(city)) = 'pune' ORDER BY student_id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Email domains with at least two members",
+    "statement": "Table members has messy emails: extra spaces and mixed case. Ignore members with a NULL email. Return domain (the text after @, trimmed, in lowercase) and member_count. Keep only domains with 2 or more members. Sort by member_count descending, then domain ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "full_name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha Rao",
+              " asha@Gmail.com "
+            ],
+            [
+              2,
+              "Ravi Kumar",
+              "ravi@gmail.com"
+            ],
+            [
+              3,
+              "Meena Singh",
+              "meena@college.edu.in"
+            ],
+            [
+              4,
+              "Imran Khan",
+              "IMRAN@GMAIL.COM"
+            ],
+            [
+              5,
+              "Kiran Das",
+              null
+            ],
+            [
+              6,
+              "Sita Devi",
+              "sita@college.edu.in "
+            ],
+            [
+              7,
+              "Joy Paul",
+              "joy@yahoo.com"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "full_name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Anil Verma",
+              "a@mail.com"
+            ],
+            [
+              2,
+              "Bela Nair",
+              "b@MAIL.com "
+            ],
+            [
+              3,
+              "Chetan Rao",
+              " c@work.org"
+            ],
+            [
+              4,
+              "Divya Roy",
+              "d@work.org"
+            ],
+            [
+              5,
+              "Esha Jain",
+              null
+            ],
+            [
+              6,
+              "Farhan Ali",
+              null
+            ],
+            [
+              7,
+              "Gita Bose",
+              "e@solo.in"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "full_name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pooja Shah",
+              "p@x.in"
+            ],
+            [
+              2,
+              "Qasim Ali",
+              " q@X.IN"
+            ],
+            [
+              3,
+              "Rohit Sen",
+              null
+            ],
+            [
+              4,
+              "Rina Paul",
+              "r@y.in"
+            ],
+            [
+              5,
+              "Sunil Gupta",
+              "s@x.in "
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) AS domain, COUNT(*) AS member_count FROM members WHERE email IS NOT NULL GROUP BY LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) HAVING COUNT(*) >= 2 ORDER BY member_count DESC, domain ASC;",
+    "probes": [],
+    "starter": "-- Table: members(member_id, full_name, email)\nSELECT ",
+    "commonMistakes": [
+      "SELECT LOWER(SUBSTR(email, INSTR(email, '@') + 1)) AS domain, COUNT(*) AS member_count FROM members WHERE email IS NOT NULL GROUP BY LOWER(SUBSTR(email, INSTR(email, '@') + 1)) HAVING COUNT(*) >= 2 ORDER BY member_count DESC, domain ASC; -- forgot TRIM, so 'gmail.com ' with a trailing space is a different group",
+      "SELECT TRIM(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) AS domain, COUNT(*) AS member_count FROM members WHERE email IS NOT NULL GROUP BY TRIM(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) HAVING COUNT(*) >= 2 ORDER BY member_count DESC, domain ASC; -- forgot LOWER, so Gmail.com and gmail.com are split",
+      "SELECT LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) AS domain, COUNT(*) AS member_count FROM members WHERE email IS NOT NULL GROUP BY LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) ORDER BY member_count DESC, domain ASC; -- no HAVING, so domains with one member stay",
+      "SELECT LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) AS domain, COUNT(*) AS member_count FROM members GROUP BY LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) HAVING COUNT(*) >= 2 ORDER BY member_count DESC, domain ASC; -- NULL emails form their own group"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Busiest email domains in open tickets",
+    "statement": "Table tickets has messy emails. Use only tickets with status 'open' and an email that contains '@'. Ignore spaces at the ends and letter case. Take the text after '@' as domain, in lower case. Return domain and tickets (the count). Keep domains with at least 2 tickets. Sort by tickets high to low, then domain A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              " Ravi@Gmail.com ",
+              "open"
+            ],
+            [
+              2,
+              "asha@gmail.com",
+              "open"
+            ],
+            [
+              3,
+              "meena@college.edu",
+              "open"
+            ],
+            [
+              4,
+              "nomail",
+              "open"
+            ],
+            [
+              5,
+              "kiran@COLLEGE.edu",
+              "open"
+            ],
+            [
+              6,
+              "john@gmail.com",
+              "closed"
+            ],
+            [
+              7,
+              null,
+              "open"
+            ],
+            [
+              8,
+              "sam@yahoo.com",
+              "open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "a@x.in ",
+              "open"
+            ],
+            [
+              2,
+              " b@X.IN",
+              "open"
+            ],
+            [
+              3,
+              "c@x.in",
+              "open"
+            ],
+            [
+              4,
+              "d@y.in",
+              "open"
+            ],
+            [
+              5,
+              "e@y.in",
+              "open"
+            ],
+            [
+              6,
+              null,
+              "open"
+            ],
+            [
+              7,
+              null,
+              "open"
+            ],
+            [
+              8,
+              "bad.address",
+              "open"
+            ],
+            [
+              9,
+              "f@z.in",
+              "closed"
+            ],
+            [
+              10,
+              "g@z.in",
+              "closed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "p@mail.com",
+              "open"
+            ],
+            [
+              2,
+              "q@MAIL.com",
+              "open"
+            ],
+            [
+              3,
+              "r@mail.com ",
+              "open"
+            ],
+            [
+              4,
+              "lone@solo.org",
+              "open"
+            ],
+            [
+              5,
+              null,
+              "open"
+            ],
+            [
+              6,
+              "noatsign",
+              "open"
+            ],
+            [
+              7,
+              "s@mail.com",
+              "closed"
+            ],
+            [
+              8,
+              "u@a.org",
+              "open"
+            ],
+            [
+              9,
+              "v@A.org",
+              "open"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) AS domain, COUNT(*) AS tickets FROM tickets WHERE status = 'open' AND INSTR(TRIM(email), '@') > 0 GROUP BY LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) HAVING COUNT(*) >= 2 ORDER BY tickets DESC, domain;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, email, status)\nSELECT LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) AS domain, COUNT(*) AS tickets\nFROM tickets",
+    "commonMistakes": [
+      "SELECT LOWER(SUBSTR(email, INSTR(email, '@') + 1)) AS domain, COUNT(*) AS tickets FROM tickets WHERE status = 'open' AND INSTR(email, '@') > 0 GROUP BY LOWER(SUBSTR(email, INSTR(email, '@') + 1)) HAVING COUNT(*) >= 2 ORDER BY tickets DESC, domain;",
+      "SELECT LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) AS domain, COUNT(*) AS tickets FROM tickets WHERE INSTR(TRIM(email), '@') > 0 GROUP BY LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) HAVING COUNT(*) >= 2 ORDER BY tickets DESC, domain;",
+      "SELECT LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@'))) AS domain, COUNT(*) AS tickets FROM tickets WHERE status = 'open' AND INSTR(TRIM(email), '@') > 0 GROUP BY LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@'))) HAVING COUNT(*) >= 2 ORDER BY tickets DESC, domain;",
+      "SELECT LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) AS domain, COUNT(*) AS tickets FROM tickets WHERE status = 'open' AND INSTR(TRIM(email), '@') > 0 GROUP BY LOWER(SUBSTR(TRIM(email), INSTR(TRIM(email), '@') + 1)) ORDER BY tickets DESC, domain;"
+    ]
+  }
+]

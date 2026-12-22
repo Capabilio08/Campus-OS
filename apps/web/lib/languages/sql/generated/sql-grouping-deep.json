@@ -1,0 +1,274 @@
+{
+  "key": "sql-grouping-deep",
+  "kind": "sql",
+  "title": "Busy departments: count, top pay, average pay",
+  "statement": "Use table employees. Keep only departments with at least 2 employees. Count every employee, even if salary is NULL. Return dept, employee_count, max_salary, avg_salary (average salary rounded to 0 decimals). Sort by avg_salary from high to low, then by dept A to Z.",
+  "mode": "query",
+  "datasets": [
+    [
+      {
+        "name": "employees",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "dept",
+            "type": "text"
+          },
+          {
+            "name": "salary",
+            "type": "number"
+          },
+          {
+            "name": "hire_year",
+            "type": "number"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Asha",
+            "IT",
+            50000,
+            2018
+          ],
+          [
+            2,
+            "Ravi",
+            "IT",
+            70000,
+            2020
+          ],
+          [
+            3,
+            "Meena",
+            "HR",
+            40000,
+            2019
+          ],
+          [
+            4,
+            "Suresh",
+            "HR",
+            45000,
+            2021
+          ],
+          [
+            5,
+            "Kiran",
+            "Sales",
+            30000,
+            2022
+          ],
+          [
+            6,
+            "Latha",
+            "IT",
+            61000,
+            2017
+          ],
+          [
+            7,
+            "Farah",
+            "Sales",
+            35000,
+            2016
+          ],
+          [
+            8,
+            "Dev",
+            "Admin",
+            52000,
+            2015
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "employees",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "dept",
+            "type": "text"
+          },
+          {
+            "name": "salary",
+            "type": "number"
+          },
+          {
+            "name": "hire_year",
+            "type": "number"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Anil",
+            "Ops",
+            40000,
+            2018
+          ],
+          [
+            2,
+            "Binu",
+            "Ops",
+            50000,
+            2019
+          ],
+          [
+            3,
+            "Charu",
+            "Dev",
+            45000,
+            2020
+          ],
+          [
+            4,
+            "Deepa",
+            "Dev",
+            45000,
+            2021
+          ],
+          [
+            5,
+            "Esha",
+            "Legal",
+            null,
+            2017
+          ],
+          [
+            6,
+            "Farid",
+            "Legal",
+            55000,
+            2016
+          ],
+          [
+            7,
+            "Gita",
+            "Audit",
+            90000,
+            2015
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "employees",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "dept",
+            "type": "text"
+          },
+          {
+            "name": "salary",
+            "type": "number"
+          },
+          {
+            "name": "hire_year",
+            "type": "number"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Isha",
+            "Tech",
+            80000,
+            2015
+          ],
+          [
+            2,
+            "Jay",
+            "Tech",
+            80000,
+            2016
+          ],
+          [
+            3,
+            "Kavya",
+            "Tech",
+            81000,
+            2018
+          ],
+          [
+            4,
+            "Lalit",
+            "Care",
+            30000,
+            2019
+          ],
+          [
+            5,
+            "Mohan",
+            "Care",
+            30001,
+            2020
+          ],
+          [
+            6,
+            "Nisha",
+            "Care",
+            30002,
+            2021
+          ],
+          [
+            7,
+            "Om",
+            "Solo",
+            99999,
+            2014
+          ],
+          [
+            8,
+            "Pria",
+            "Fin",
+            null,
+            2022
+          ],
+          [
+            9,
+            "Qadir",
+            "Fin",
+            41000,
+            2020
+          ]
+        ]
+      }
+    ]
+  ],
+  "ordered": true,
+  "reference": "SELECT dept, COUNT(*) AS employee_count, MAX(salary) AS max_salary, ROUND(AVG(salary), 0) AS avg_salary FROM employees GROUP BY dept HAVING COUNT(*) >= 2 ORDER BY avg_salary DESC, dept;",
+  "probes": [],
+  "starter": "-- employees(id, name, dept, salary, hire_year)\nSELECT dept, COUNT(*) AS employee_count\nFROM employees\nGROUP BY dept",
+  "commonMistakes": [
+    "SELECT dept, COUNT(*) AS employee_count, MAX(salary) AS max_salary, ROUND(AVG(salary), 0) AS avg_salary FROM employees GROUP BY dept ORDER BY avg_salary DESC, dept;",
+    "SELECT dept, COUNT(salary) AS employee_count, MAX(salary) AS max_salary, ROUND(AVG(salary), 0) AS avg_salary FROM employees GROUP BY dept HAVING COUNT(salary) >= 2 ORDER BY avg_salary DESC, dept;",
+    "SELECT dept, COUNT(*) AS employee_count, MAX(salary) AS max_salary, AVG(salary) AS avg_salary FROM employees GROUP BY dept HAVING COUNT(*) >= 2 ORDER BY avg_salary DESC, dept;",
+    "SELECT dept, COUNT(*) AS employee_count, MAX(salary) AS max_salary, ROUND(AVG(salary), 0) AS avg_salary FROM employees GROUP BY dept HAVING COUNT(*) >= 2 ORDER BY avg_salary, dept;"
+  ]
+}

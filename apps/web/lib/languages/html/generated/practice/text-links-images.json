@@ -1,0 +1,114 @@
+[
+  {
+    "key": "text-links-images",
+    "title": "Fix the canteen menu page",
+    "statement": "The canteen menu page works, but its structure is poor. Fix the headings, use real paragraphs, give the link clear text, and give the image a useful alt. Change only the HTML. No CSS is needed.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h4>Today's menu</h4>\n<div>Idli with sambar, Rs 20.</div>\n<div>Veg thali, Rs 50.</div>\n<img src=\"thali.jpg\" alt=\"\" width=\"200\" height=\"150\">\n<h1>Timings</h1>\n<div>Open 8 am to 5 pm.</div>\n<a href=\"timings.html\">Click here</a>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Today's menu</h2>\n<p>Idli with sambar, Rs 20.</p>\n<p>Veg thali, Rs 50.</p>\n<img src=\"thali.jpg\" alt=\"Steel plate with rice, dal and two vegetables\" width=\"200\" height=\"150\">\n<h2>Timings</h2>\n<p>Open 8 am to 5 pm.</p>\n<a href=\"timings.html\">See the full canteen timings</a>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page has exactly one h1.",
+        "check": "d.all(\"h1\").length === 1"
+      },
+      {
+        "text": "Headings go in order. After the h1 comes h2, and no level is skipped.",
+        "check": "d.all(\"h1,h2,h3,h4,h5,h6\").every((h, i, hs) => i === 0 ? lc(h.tagName) === \"h1\" : num(h.tagName.slice(1)) <= num(hs[i - 1].tagName.slice(1)) + 1)"
+      },
+      {
+        "text": "The menu and timing lines are in at least two p elements.",
+        "check": "d.all(\"p\").length >= 2"
+      },
+      {
+        "text": "The link text says where the link goes. It is not 'click here' or 'here'.",
+        "check": "d.all(\"a[href]\").length >= 1 && d.all(\"a[href]\").every(a => lc(d.text(a)).length > 8 && !/^(click here|here|click|read more|link)$/.test(lc(d.text(a))))"
+      },
+      {
+        "text": "The image has an alt text that describes the food.",
+        "check": "d.all(\"img\").length >= 1 && d.all(\"img\").every(i => (i.getAttribute(\"alt\") ?? \"\").trim().length >= 3)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Today's menu</h2>\n<p>Idli with sambar, Rs 20.</p>\n<p>Veg thali, Rs 50.</p>\n<img src=\"thali.jpg\" alt=\"Steel plate with rice, dal and two vegetables\" width=\"200\" height=\"150\">\n<h1>Timings</h1>\n<p>Open 8 am to 5 pm.</p>\n<a href=\"timings.html\">See the full canteen timings</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h4>Today's menu</h4>\n<p>Idli with sambar, Rs 20.</p>\n<p>Veg thali, Rs 50.</p>\n<img src=\"thali.jpg\" alt=\"Steel plate with rice, dal and two vegetables\" width=\"200\" height=\"150\">\n<h4>Timings</h4>\n<p>Open 8 am to 5 pm.</p>\n<a href=\"timings.html\">See the full canteen timings</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Today's menu</h2>\n<div>Idli with sambar, Rs 20.</div>\n<div>Veg thali, Rs 50.</div>\n<img src=\"thali.jpg\" alt=\"Steel plate with rice, dal and two vegetables\" width=\"200\" height=\"150\">\n<h2>Timings</h2>\n<div>Open 8 am to 5 pm.</div>\n<a href=\"timings.html\">See the full canteen timings</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Today's menu</h2>\n<p>Idli with sambar, Rs 20.</p>\n<p>Veg thali, Rs 50.</p>\n<img src=\"thali.jpg\" alt=\"Steel plate with rice, dal and two vegetables\" width=\"200\" height=\"150\">\n<h2>Timings</h2>\n<p>Open 8 am to 5 pm.</p>\n<a href=\"timings.html\">Click here</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen</h1>\n<h2>Today's menu</h2>\n<p>Idli with sambar, Rs 20.</p>\n<p>Veg thali, Rs 50.</p>\n<img src=\"thali.jpg\" alt=\"\" width=\"200\" height=\"150\">\n<h2>Timings</h2>\n<p>Open 8 am to 5 pm.</p>\n<a href=\"timings.html\">See the full canteen timings</a>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "text-links-images",
+    "title": "Fix the canteen menu page",
+    "statement": "The college canteen menu page is half done. Fix its page setup, headings, link text and image so browsers, search engines and screen readers can understand it. Edit the starter page.",
+    "starter": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"\">\n<h4>Today's snacks</h4>\n<p>Samosa, idli and tea.</p>\n<h4>Prices</h4>\n<p>Most items cost 10 to 30 rupees.</p>\n<p><a href=\"menu.pdf\">Click here</a> for the full menu.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students waiting at the college canteen counter\" width=\"300\" height=\"200\">\n<h2>Today's snacks</h2>\n<p>Samosa, idli and tea.</p>\n<h2>Prices</h2>\n<p>Most items cost 10 to 30 rupees.</p>\n<p>Read the <a href=\"menu.pdf\">full canteen menu (PDF)</a>.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page starts with a doctype and the html tag has a lang attribute, such as lang=\"en\".",
+        "check": "d.hasDoctype && lc(d.one(\"html\")?.getAttribute(\"lang\") ?? \"\").length >= 2"
+      },
+      {
+        "text": "The head has a title that is not empty.",
+        "check": "d.one(\"title\") !== null && lc(d.text(d.one(\"title\")) ?? \"\").length > 0"
+      },
+      {
+        "text": "The page has exactly one h1. The section headings are h2, and no h4, h5 or h6 is used.",
+        "check": "d.all(\"h1\").length === 1 && d.all(\"h2\").length >= 2 && d.all(\"h4,h5,h6\").length === 0"
+      },
+      {
+        "text": "The page has a link with a real href. Its text says where it goes, not just \"click here\" or \"here\".",
+        "check": "d.all(\"a[href]\").length >= 1 && d.all(\"a\").every(a => lc(d.text(a)).length >= 8 && !/^(click here|here|read more|more|link)$/.test(lc(d.text(a))))"
+      },
+      {
+        "text": "The image has a useful alt text that describes it. It is not empty and not just \"image\" or \"photo\".",
+        "check": "d.all(\"img\").length >= 1 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\").length >= 5 && !/^(image|photo|picture|img)$/.test(lc(i.getAttribute(\"alt\") ?? \"\")))"
+      },
+      {
+        "text": "Every image has width and height attributes.",
+        "check": "d.all(\"img\").length >= 1 && d.all(\"img\").every(i => num(i.getAttribute(\"width\") ?? \"\") > 0 && num(i.getAttribute(\"height\") ?? \"\") > 0)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>College Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students waiting at the college canteen counter\" width=\"300\" height=\"200\">\n<h2>Today's snacks</h2>\n<p>Samosa, idli and tea.</p>\n<h2>Prices</h2>\n<p>Most items cost 10 to 30 rupees.</p>\n<p>Read the <a href=\"menu.pdf\">full canteen menu (PDF)</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students waiting at the college canteen counter\" width=\"300\" height=\"200\">\n<h4>Today's snacks</h4>\n<p>Samosa, idli and tea.</p>\n<h4>Prices</h4>\n<p>Most items cost 10 to 30 rupees.</p>\n<p>Read the <a href=\"menu.pdf\">full canteen menu (PDF)</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"\" width=\"300\" height=\"200\">\n<h2>Today's snacks</h2>\n<p>Samosa, idli and tea.</p>\n<h2>Prices</h2>\n<p>Most items cost 10 to 30 rupees.</p>\n<p><a href=\"menu.pdf\">Click here</a> for the full menu.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"image\">\n<h2>Today's snacks</h2>\n<p>Samosa, idli and tea.</p>\n<h2>Prices</h2>\n<p>Most items cost 10 to 30 rupees.</p>\n<p>Read the <a href=\"menu.pdf\">full canteen menu (PDF)</a>.</p>\n</body>\n</html>",
+      "<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Canteen Menu</title>\n</head>\n<body>\n<h1>College Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students waiting at the college canteen counter\" width=\"300\" height=\"200\">\n<h1>Today's snacks</h1>\n<p>Samosa, idli and tea.</p>\n<h2>Prices</h2>\n<p>Most items cost 10 to 30 rupees.</p>\n<p>Read the <a href=\"menu.pdf\">full canteen menu (PDF)</a>.</p>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "text-links-images",
+    "title": "Fix the Library Notice",
+    "statement": "This library notice looks fine but is built badly. Fix the heading levels, the link text and the image alt. Keep every link's href and the single h1.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library Notice</title>\n</head>\n<body>\n<h1>City College Library</h1>\n<img src=\"library.jpg\" width=\"200\" height=\"120\">\n<h4>New timings</h4>\n<p>From Monday the library opens at 9 am.</p>\n<h4>Book return</h4>\n<p>Return all books by 30 June. <a href=\"return-form.html\">Click here</a> to get the form.</p>\n<p>Read the rules <a href=\"rules.pdf\">here</a>.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library Notice</title>\n</head>\n<body>\n<h1>City College Library</h1>\n<img src=\"library.jpg\" width=\"200\" height=\"120\" alt=\"Students reading books at the library tables\">\n<h2>New timings</h2>\n<p>From Monday the library opens at 9 am.</p>\n<h2>Book return</h2>\n<p>Return all books by 30 June. Get the <a href=\"return-form.html\">book return form</a>.</p>\n<p>Read the <a href=\"rules.pdf\">library rules</a>.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page has exactly one h1.",
+        "check": "d.all(\"h1\").length === 1"
+      },
+      {
+        "text": "Headings go in order: h1 first, then no level is skipped (no h1 followed by h4).",
+        "check": "d.all(\"h1,h2,h3,h4,h5,h6\").length >= 3 && d.all(\"h1,h2,h3,h4,h5,h6\")[0].tagName === \"H1\" && d.all(\"h1,h2,h3,h4,h5,h6\").every((h, i, arr) => i === 0 || num(h.tagName.slice(1)) <= num(arr[i - 1].tagName.slice(1)) + 1)"
+      },
+      {
+        "text": "Every link text has at least two words and says where it goes. No \"click here\" or \"here\".",
+        "check": "d.all(\"a\").length >= 2 && d.all(\"a\").every(a => !/click here|^here$|^link$|^read more$/.test(lc(d.text(a))) && lc(d.text(a)).split(/\\s+/).length >= 2)"
+      },
+      {
+        "text": "The image has an alt that describes it in a few words, not a file name.",
+        "check": "d.all(\"img\").length > 0 && d.all(\"img\").every(i => (i.getAttribute(\"alt\") ?? \"\").trim().length >= 10 && !/\\.(jpg|png|jpeg)/.test(lc(i.getAttribute(\"alt\"))))"
+      },
+      {
+        "text": "Both links still point to return-form.html and rules.pdf.",
+        "check": "d.one(\"a[href='return-form.html']\") !== null && d.one(\"a[href='rules.pdf']\") !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library Notice</title>\n</head>\n<body>\n<h1>City College Library</h1>\n<img src=\"library.jpg\" width=\"200\" height=\"120\" alt=\"Students reading books at the library tables\">\n<h4>New timings</h4>\n<p>From Monday the library opens at 9 am.</p>\n<h4>Book return</h4>\n<p>Return all books by 30 June. Get the <a href=\"return-form.html\">book return form</a>.</p>\n<p>Read the <a href=\"rules.pdf\">library rules</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library Notice</title>\n</head>\n<body>\n<h1>City College Library</h1>\n<img src=\"library.jpg\" width=\"200\" height=\"120\" alt=\"Students reading books at the library tables\">\n<h1>New timings</h1>\n<p>From Monday the library opens at 9 am.</p>\n<h1>Book return</h1>\n<p>Return all books by 30 June. Get the <a href=\"return-form.html\">book return form</a>.</p>\n<p>Read the <a href=\"rules.pdf\">library rules</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library Notice</title>\n</head>\n<body>\n<h1>City College Library</h1>\n<img src=\"library.jpg\" width=\"200\" height=\"120\" alt=\"Students reading books at the library tables\">\n<h2>New timings</h2>\n<p>From Monday the library opens at 9 am.</p>\n<h2>Book return</h2>\n<p>Return all books by 30 June. <a href=\"return-form.html\">Click here</a> to get the form.</p>\n<p>Read the rules <a href=\"rules.pdf\">here</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library Notice</title>\n</head>\n<body>\n<h1>City College Library</h1>\n<img src=\"library.jpg\" width=\"200\" height=\"120\" alt=\"\">\n<h2>New timings</h2>\n<p>From Monday the library opens at 9 am.</p>\n<h2>Book return</h2>\n<p>Return all books by 30 June. Get the <a href=\"return-form.html\">book return form</a>.</p>\n<p>Read the <a href=\"rules.pdf\">library rules</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Library Notice</title>\n</head>\n<body>\n<h1>City College Library</h1>\n<img src=\"library.jpg\" width=\"200\" height=\"120\" alt=\"library.jpg\">\n<h2>New timings</h2>\n<p>From Monday the library opens at 9 am.</p>\n<h2>Book return</h2>\n<p>Return all books by 30 June. Get the <a href=\"#\">book return form</a>.</p>\n<p>Read the <a href=\"#\">library rules</a>.</p>\n</body>\n</html>"
+    ]
+  }
+]

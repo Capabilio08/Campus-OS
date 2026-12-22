@@ -1,0 +1,52 @@
+{
+  "key": "css-motion-modern",
+  "title": "Polish a page with motion and dark mode",
+  "statement": "Add polish to this page. Give the button a smooth transition, a hover style and a visible focus style. Fade the card in. Turn motion off for people who ask for less motion. Add a dark-mode colour set.",
+  "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Polish</title>\n<style>\nbody{background:#f5f5f5;color:#222;font-family:sans-serif;padding:20px}\n.btn{background-color:#0a58ca;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-size:1rem}\n.card{background:#fff;padding:16px;margin-top:20px;border-radius:8px}\n/* 1. Put colours in variables on :root and use them in body and .card */\n/* 2. Add transition, :hover and :focus-visible to .btn */\n/* 3. Add @keyframes fade-in and use it on .card */\n/* 4. Add the reduced-motion block */\n/* 5. Add the dark-mode block */\n</style>\n</head>\n<body>\n<button class=\"btn\">Save</button>\n<div class=\"card\"><h2>Welcome</h2><p>This card fades in.</p></div>\n</body>\n</html>",
+  "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Polish</title>\n<style>\n:root{--bg:#f5f5f5;--text:#222;--card:#fff}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:20px}\n.btn{background-color:#0a58ca;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-size:1rem;transition:background-color .3s ease,transform .3s ease}\n.btn:hover{background-color:#084298;transform:translateY(-2px)}\n.btn:focus-visible{outline:3px solid #ff9800;outline-offset:3px}\n.card{background:var(--card);padding:16px;margin-top:20px;border-radius:8px;animation:fade-in .8s ease both}\n@keyframes fade-in{from{opacity:0}to{opacity:1}}\n@media (prefers-reduced-motion:reduce){.btn,.card{transition:none;animation:none}}\n@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#eee;--card:#1e1e1e}}\n</style>\n</head>\n<body>\n<button class=\"btn\">Save</button>\n<div class=\"card\"><h2>Welcome</h2><p>This card fades in.</p></div>\n</body>\n</html>",
+  "requirements": [
+    {
+      "text": "The .btn rule has a transition that covers background-color and transform.",
+      "check": "/background|all/.test(lc(d.styleAny(\".btn\", [\"transition\", \"transition-property\"]) ?? \"\")) && /transform|all/.test(lc(d.styleAny(\".btn\", [\"transition\", \"transition-property\"]) ?? \"\"))"
+    },
+    {
+      "text": "The button transition has a duration longer than zero, such as 0.3s.",
+      "check": "/\\d*\\.?\\d*[1-9]\\d*m?s/.test(lc(d.styleAny(\".btn\", [\"transition\", \"transition-duration\"]) ?? \"\"))"
+    },
+    {
+      "text": "A :hover rule changes both the background colour and the transform.",
+      "check": "/:hover\\s*\\{[^}]*background(-color)?\\s*:/.test(d.source) && /:hover\\s*\\{[^}]*transform\\s*:/.test(d.source)"
+    },
+    {
+      "text": "A :focus-visible rule gives the button a visible outline (not none or 0).",
+      "check": "/:focus-visible\\s*\\{[^}]*(outline|box-shadow)(-width)?\\s*:[^;}]*[1-9]/.test(d.source)"
+    },
+    {
+      "text": "Write a @keyframes rule named fade-in that changes opacity.",
+      "check": "/@keyframes\\s+fade-in\\s*\\{[^]*?opacity/.test(d.source)"
+    },
+    {
+      "text": "The .card rule uses the fade-in animation.",
+      "check": "lc(d.styleAny(\".card\", [\"animation\", \"animation-name\"]) ?? \"\").includes(\"fade-in\")"
+    },
+    {
+      "text": "A @media (prefers-reduced-motion: reduce) block turns off both animation and transition.",
+      "check": "/@media\\s*\\(\\s*prefers-reduced-motion\\s*:\\s*reduce\\s*\\)[^]*?animation(-name|-duration)?\\s*:\\s*(none|0)/.test(d.source) && /@media\\s*\\(\\s*prefers-reduced-motion\\s*:\\s*reduce\\s*\\)[^]*?transition(-property|-duration)?\\s*:\\s*(none|0)/.test(d.source)"
+    },
+    {
+      "text": "Define a custom property on :root, then set the same name again inside @media (prefers-color-scheme: dark).",
+      "check": "/:root\\s*\\{[^}]*--([\\w-]+)\\s*:[^}]*\\}[^]*@media\\s*\\(\\s*prefers-color-scheme\\s*:\\s*dark\\s*\\)\\s*\\{[^{}]*\\{[^}]*--\\1\\s*:/.test(d.source)"
+    },
+    {
+      "text": "The body background uses a variable with var(...).",
+      "check": "lc(d.styleAny(\"body\", [\"background\", \"background-color\"]) ?? \"\").includes(\"var(\")"
+    }
+  ],
+  "commonMistakes": [
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Polish</title>\n<style>\n:root{--bg:#f5f5f5;--text:#222;--card:#fff}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:20px}\n.btn{background-color:#0a58ca;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-size:1rem;transition:background-color .3s ease}\n.btn:hover{background-color:#084298}\n.btn:focus-visible{outline:3px solid #ff9800;outline-offset:3px}\n.card{background:var(--card);padding:16px;margin-top:20px;border-radius:8px;animation:fade-in .8s ease both}\n@keyframes fade-in{from{opacity:0}to{opacity:1}}\n@media (prefers-reduced-motion:reduce){.btn,.card{transition:none;animation:none}}\n@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#eee;--card:#1e1e1e}}\n</style>\n</head>\n<body>\n<button class=\"btn\">Save</button>\n<div class=\"card\"><h2>Welcome</h2><p>This card fades in.</p></div>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Polish</title>\n<style>\n:root{--bg:#f5f5f5;--text:#222;--card:#fff}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:20px}\n.btn{background-color:#0a58ca;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-size:1rem;transition-property:background-color,transform}\n.btn:hover{background-color:#084298;transform:translateY(-2px)}\n.btn:focus-visible{outline:none}\n.card{background:var(--card);padding:16px;margin-top:20px;border-radius:8px;animation:fade-in .8s ease both}\n@keyframes fade-in{from{opacity:0}to{opacity:1}}\n@media (prefers-reduced-motion:reduce){.btn,.card{transition:none;animation:none}}\n@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#eee;--card:#1e1e1e}}\n</style>\n</head>\n<body>\n<button class=\"btn\">Save</button>\n<div class=\"card\"><h2>Welcome</h2><p>This card fades in.</p></div>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Polish</title>\n<style>\n:root{--bg:#f5f5f5;--text:#222;--card:#fff}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:20px}\n.btn{background-color:#0a58ca;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-size:1rem;transition:background-color .3s ease,transform .3s ease}\n.btn:hover{background-color:#084298;transform:translateY(-2px)}\n.btn:focus-visible{outline:3px solid #ff9800;outline-offset:3px}\n.card{background:var(--card);padding:16px;margin-top:20px;border-radius:8px;animation:fade-in .8s ease both}\n@keyframes fadeIn{from{opacity:0}to{opacity:1}}\n@media (prefers-reduced-motion:reduce){.btn,.card{transition:none;animation:none}}\n@media (prefers-color-scheme:dark){body{background:#121212;color:#eee}}\n</style>\n</head>\n<body>\n<button class=\"btn\">Save</button>\n<div class=\"card\"><h2>Welcome</h2><p>This card fades in.</p></div>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Polish</title>\n<style>\n:root{--bg:#f5f5f5;--text:#222;--card:#fff}\nbody{background:#f5f5f5;color:#222;font-family:sans-serif;padding:20px}\n.btn{background-color:#0a58ca;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-size:1rem;transition:background-color .3s ease,transform .3s ease}\n.btn:hover{background-color:#084298;transform:translateY(-2px)}\n.btn:focus-visible{outline:3px solid #ff9800;outline-offset:3px}\n.card{background:var(--card);padding:16px;margin-top:20px;border-radius:8px}\n@keyframes fade-in{from{opacity:0}to{opacity:1}}\n@media (prefers-reduced-motion:reduce){.btn,.card{transition:none;animation:none}}\n@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#eee;--card:#1e1e1e}}\n</style>\n</head>\n<body>\n<button class=\"btn\">Save</button>\n<div class=\"card\"><h2>Welcome</h2><p>This card fades in.</p></div>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Polish</title>\n<style>\n:root{--bg:#f5f5f5;--text:#222;--card:#fff}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:20px}\n.btn{background-color:#0a58ca;color:#fff;border:0;padding:10px 20px;border-radius:6px;font-size:1rem;transition:background-color .3s ease,transform .3s ease}\n.btn:hover{background-color:#084298;transform:translateY(-2px)}\n.btn:focus-visible{outline:3px solid #ff9800;outline-offset:3px}\n.card{background:var(--card);padding:16px;margin-top:20px;border-radius:8px;animation:fade-in .8s ease both}\n@keyframes fade-in{from{opacity:0}to{opacity:1}}\n@media (prefers-reduced-motion:reduce){.btn{transition:none}}\n@media (prefers-color-scheme:dark){:root{--bg:#121212;--text:#eee;--card:#1e1e1e}}\n</style>\n</head>\n<body>\n<button class=\"btn\">Save</button>\n<div class=\"card\"><h2>Welcome</h2><p>This card fades in.</p></div>\n</body>\n</html>"
+  ]
+}

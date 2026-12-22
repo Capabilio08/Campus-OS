@@ -1,0 +1,1048 @@
+[
+  {
+    "kind": "sql",
+    "title": "Orders per customer, including zero",
+    "statement": "Return one row per customer with three columns, in this order: customer_id, name, order_count. order_count is the number of orders the customer placed. Customers with no orders must show 0. Count an order even if its amount is NULL. Sort by order_count from high to low, then by customer_id from low to high.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Delhi"
+            ],
+            [
+              3,
+              "Meena",
+              "Patna"
+            ],
+            [
+              4,
+              "Imran",
+              "Pune"
+            ],
+            [
+              5,
+              "Kiran",
+              "Jaipur"
+            ],
+            [
+              6,
+              "Divya",
+              "Delhi"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              500
+            ],
+            [
+              102,
+              1,
+              250
+            ],
+            [
+              103,
+              2,
+              400
+            ],
+            [
+              104,
+              4,
+              null
+            ],
+            [
+              105,
+              1,
+              100
+            ],
+            [
+              106,
+              2,
+              300
+            ],
+            [
+              107,
+              4,
+              150
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Delhi"
+            ],
+            [
+              3,
+              "Meena",
+              "Patna"
+            ],
+            [
+              4,
+              "Kiran",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Ravi",
+              "Surat"
+            ],
+            [
+              6,
+              "Sana",
+              "Delhi"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              2,
+              300
+            ],
+            [
+              202,
+              5,
+              200
+            ],
+            [
+              203,
+              5,
+              null
+            ],
+            [
+              204,
+              1,
+              150
+            ],
+            [
+              205,
+              3,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              "Mysuru"
+            ],
+            [
+              2,
+              "Arun",
+              "Salem"
+            ],
+            [
+              3,
+              "Pooja",
+              "Mysuru"
+            ],
+            [
+              4,
+              "Vikram",
+              "Madurai"
+            ],
+            [
+              5,
+              "Neha",
+              "Salem"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              null
+            ],
+            [
+              302,
+              1,
+              null
+            ],
+            [
+              303,
+              1,
+              120
+            ],
+            [
+              304,
+              3,
+              80
+            ],
+            [
+              305,
+              1,
+              90
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT c.customer_id, c.name, COUNT(o.order_id) AS order_count FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name ORDER BY order_count DESC, c.customer_id;",
+    "probes": [],
+    "starter": "-- tables: customers(customer_id, name, city), orders(order_id, customer_id, amount)\n-- grain: one row per customer\nSELECT c.customer_id, c.name",
+    "commonMistakes": [
+      "SELECT c.customer_id, c.name, COUNT(*) AS order_count FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name ORDER BY order_count DESC, c.customer_id; -- COUNT(*) counts the one empty joined row, so a customer with no orders shows 1, not 0.",
+      "SELECT c.customer_id, c.name, COUNT(o.order_id) AS order_count FROM customers c INNER JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name ORDER BY order_count DESC, c.customer_id; -- INNER JOIN removes customers with no orders. They should appear with 0.",
+      "SELECT c.customer_id, c.name, COUNT(o.amount) AS order_count FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name ORDER BY order_count DESC, c.customer_id; -- COUNT(amount) skips NULL amounts, so orders with no amount are not counted.",
+      "SELECT c.customer_id, c.name, COUNT(o.order_id) AS order_count FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.name ORDER BY order_count DESC, c.customer_id; -- Grouping by name alone merges two different customers who share a name. The grain is the customer, not the name."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "March gym visits for every member",
+    "statement": "A gym keeps members and their visits. For every member, show visits made in March 2024 (2024-03-01 to 2024-03-31, both days included). Return member_id, name, visit_count, total_minutes. Members with no March visit show 0 and 0. A NULL minutes value counts as a visit but adds 0 minutes. Sort by visit_count high to low, then member_id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha"
+            ],
+            [
+              2,
+              "Ravi"
+            ],
+            [
+              3,
+              "Meena"
+            ],
+            [
+              4,
+              "Imran"
+            ],
+            [
+              5,
+              "Pooja"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "minutes",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2024-03-02",
+              45
+            ],
+            [
+              2,
+              1,
+              "2024-03-15",
+              30
+            ],
+            [
+              3,
+              2,
+              "2024-03-31",
+              60
+            ],
+            [
+              4,
+              2,
+              "2024-04-01",
+              50
+            ],
+            [
+              5,
+              3,
+              "2024-02-29",
+              40
+            ],
+            [
+              6,
+              4,
+              "2024-03-10",
+              null
+            ],
+            [
+              7,
+              1,
+              "2024-03-20",
+              35
+            ],
+            [
+              8,
+              4,
+              "2024-03-12",
+              25
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran"
+            ],
+            [
+              2,
+              "Latha"
+            ],
+            [
+              3,
+              "Mohan"
+            ],
+            [
+              4,
+              "Neha"
+            ],
+            [
+              5,
+              "Omar"
+            ],
+            [
+              6,
+              "Priya"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "minutes",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2024-03-01",
+              20
+            ],
+            [
+              2,
+              1,
+              "2024-03-31",
+              null
+            ],
+            [
+              3,
+              2,
+              "2024-03-05",
+              null
+            ],
+            [
+              4,
+              3,
+              "2024-03-05",
+              30
+            ],
+            [
+              5,
+              3,
+              "2024-03-06",
+              30
+            ],
+            [
+              6,
+              4,
+              "2024-01-10",
+              15
+            ],
+            [
+              7,
+              5,
+              "2024-03-31",
+              45
+            ],
+            [
+              8,
+              2,
+              "2024-03-31",
+              10
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Sana"
+            ],
+            [
+              2,
+              "Tarun"
+            ],
+            [
+              3,
+              "Uma"
+            ],
+            [
+              4,
+              "Vikram"
+            ],
+            [
+              5,
+              "Wasim"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "minutes",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2024-02-28",
+              30
+            ],
+            [
+              2,
+              2,
+              "2024-04-02",
+              40
+            ],
+            [
+              3,
+              2,
+              "2024-02-10",
+              null
+            ],
+            [
+              4,
+              4,
+              "2024-04-30",
+              20
+            ],
+            [
+              5,
+              5,
+              "2024-01-15",
+              25
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH march AS (\n  SELECT member_id, COUNT(*) AS cnt, SUM(minutes) AS mins\n  FROM visits\n  WHERE visit_date >= '2024-03-01' AND visit_date < '2024-04-01'\n  GROUP BY member_id\n)\nSELECT m.member_id, m.name,\n       COALESCE(march.cnt, 0) AS visit_count,\n       COALESCE(march.mins, 0) AS total_minutes\nFROM members m\nLEFT JOIN march ON march.member_id = m.member_id\nORDER BY visit_count DESC, m.member_id;",
+    "probes": [],
+    "starter": "-- Tables: members(member_id, name), visits(visit_id, member_id, visit_date, minutes)\n-- Step 1: one row per member for March. Step 2: join to members.\nWITH march AS (\n  SELECT member_id, COUNT(*) AS cnt\n  FROM visits\n  GROUP BY member_id\n)\nSELECT ",
+    "commonMistakes": [
+      "SELECT m.member_id, m.name, COUNT(v.visit_id) AS visit_count, COALESCE(SUM(v.minutes), 0) AS total_minutes FROM members m LEFT JOIN visits v ON v.member_id = m.member_id WHERE v.visit_date >= '2024-03-01' AND v.visit_date < '2024-04-01' GROUP BY m.member_id, m.name ORDER BY visit_count DESC, m.member_id;  -- WHERE on the right table removes members with no March visit, so the LEFT JOIN acts like an INNER JOIN.",
+      "SELECT m.member_id, m.name, COUNT(*) AS visit_count, COALESCE(SUM(v.minutes), 0) AS total_minutes FROM members m LEFT JOIN visits v ON v.member_id = m.member_id AND v.visit_date >= '2024-03-01' AND v.visit_date < '2024-04-01' GROUP BY m.member_id, m.name ORDER BY visit_count DESC, m.member_id;  -- COUNT(*) counts the empty joined row, so a member with no visit shows 1, not 0.",
+      "WITH march AS (SELECT member_id, COUNT(*) AS cnt, SUM(minutes) AS mins FROM visits WHERE visit_date >= '2024-03-01' AND visit_date < '2024-04-01' GROUP BY member_id) SELECT m.member_id, m.name, march.cnt AS visit_count, march.mins AS total_minutes FROM members m LEFT JOIN march ON march.member_id = m.member_id ORDER BY march.cnt DESC, m.member_id;  -- No COALESCE: members with no visit, or only NULL minutes, show NULL instead of 0.",
+      "WITH march AS (SELECT member_id, COUNT(*) AS cnt, SUM(minutes) AS mins FROM visits WHERE visit_date BETWEEN '2024-03-01' AND '2024-03-30' GROUP BY member_id) SELECT m.member_id, m.name, COALESCE(march.cnt, 0) AS visit_count, COALESCE(march.mins, 0) AS total_minutes FROM members m LEFT JOIN march ON march.member_id = m.member_id ORDER BY visit_count DESC, m.member_id;  -- The end date 2024-03-30 misses visits on 2024-03-31."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Agents with no open high-priority ticket",
+    "statement": "A ticket is open when resolved_on is NULL. Return agents who have no open ticket with priority 'high'. Include agents with no tickets at all. Columns: agent_id, name, resolved_count (number of tickets that agent has resolved, 0 if none). Sort by resolved_count from high to low, then by agent_id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Support"
+            ],
+            [
+              2,
+              "Bilal",
+              "Support"
+            ],
+            [
+              3,
+              "Chitra",
+              "Billing"
+            ],
+            [
+              4,
+              "Deepak",
+              "Billing"
+            ],
+            [
+              5,
+              "Esha",
+              "Billing"
+            ],
+            [
+              6,
+              "Farhan",
+              "Support"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "high",
+              "2024-03-01",
+              "2024-03-02"
+            ],
+            [
+              102,
+              1,
+              "low",
+              "2024-03-02",
+              "2024-03-05"
+            ],
+            [
+              103,
+              1,
+              "low",
+              "2024-03-04",
+              null
+            ],
+            [
+              104,
+              2,
+              "high",
+              "2024-03-03",
+              null
+            ],
+            [
+              105,
+              2,
+              "low",
+              "2024-03-03",
+              "2024-03-04"
+            ],
+            [
+              106,
+              3,
+              "high",
+              "2024-03-05",
+              "2024-03-06"
+            ],
+            [
+              107,
+              3,
+              "low",
+              "2024-03-06",
+              "2024-03-08"
+            ],
+            [
+              108,
+              5,
+              "low",
+              "2024-03-07",
+              null
+            ],
+            [
+              109,
+              6,
+              "high",
+              "2024-03-08",
+              "2024-03-09"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "Support"
+            ],
+            [
+              2,
+              "Hari",
+              "Support"
+            ],
+            [
+              3,
+              "Isha",
+              "Billing"
+            ],
+            [
+              4,
+              "Jai",
+              "Billing"
+            ],
+            [
+              5,
+              "Kiran",
+              "Support"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              "low",
+              "2024-04-01",
+              "2024-04-03"
+            ],
+            [
+              202,
+              null,
+              "high",
+              "2024-04-01",
+              null
+            ],
+            [
+              203,
+              2,
+              "high",
+              "2024-04-02",
+              null
+            ],
+            [
+              204,
+              3,
+              "low",
+              "2024-04-02",
+              "2024-04-04"
+            ],
+            [
+              205,
+              3,
+              "low",
+              "2024-04-03",
+              "2024-04-05"
+            ],
+            [
+              206,
+              3,
+              "high",
+              "2024-04-03",
+              "2024-04-06"
+            ],
+            [
+              207,
+              null,
+              "low",
+              "2024-04-04",
+              "2024-04-05"
+            ],
+            [
+              208,
+              5,
+              "low",
+              "2024-04-05",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Billing"
+            ],
+            [
+              2,
+              "Manoj",
+              "Support"
+            ],
+            [
+              3,
+              "Neha",
+              "Support"
+            ],
+            [
+              4,
+              "Omar",
+              "Billing"
+            ],
+            [
+              5,
+              "Pooja",
+              "Support"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              "low",
+              "2024-05-01",
+              "2024-05-02"
+            ],
+            [
+              302,
+              1,
+              "low",
+              "2024-05-02",
+              "2024-05-03"
+            ],
+            [
+              303,
+              2,
+              "low",
+              "2024-05-02",
+              "2024-05-04"
+            ],
+            [
+              304,
+              2,
+              "low",
+              "2024-05-03",
+              "2024-05-04"
+            ],
+            [
+              305,
+              4,
+              "high",
+              "2024-05-03",
+              null
+            ],
+            [
+              306,
+              5,
+              "high",
+              "2024-05-04",
+              "2024-05-06"
+            ],
+            [
+              307,
+              5,
+              "low",
+              "2024-05-05",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH resolved AS (\n  SELECT agent_id, COUNT(*) AS n\n  FROM tickets\n  WHERE resolved_on IS NOT NULL\n  GROUP BY agent_id\n)\nSELECT a.agent_id, a.name, COALESCE(r.n, 0) AS resolved_count\nFROM agents a\nLEFT JOIN resolved r ON r.agent_id = a.agent_id\nWHERE NOT EXISTS (\n  SELECT 1 FROM tickets h\n  WHERE h.agent_id = a.agent_id\n    AND h.priority = 'high'\n    AND h.resolved_on IS NULL\n)\nORDER BY resolved_count DESC, a.agent_id;",
+    "probes": [],
+    "starter": "-- Tables: agents(agent_id, name, team)\n--         tickets(ticket_id, agent_id, priority, opened_on, resolved_on)\n-- Step 1: count resolved tickets per agent in a CTE.\nWITH resolved AS (\n  SELECT agent_id, COUNT(*) AS n\n  FROM tickets\n  -- your code\n",
+    "commonMistakes": [
+      "SELECT a.agent_id, a.name, COUNT(*) AS resolved_count\nFROM agents a\nLEFT JOIN tickets t ON t.agent_id = a.agent_id AND t.resolved_on IS NOT NULL\nWHERE NOT EXISTS (SELECT 1 FROM tickets h WHERE h.agent_id = a.agent_id AND h.priority = 'high' AND h.resolved_on IS NULL)\nGROUP BY a.agent_id, a.name\nORDER BY resolved_count DESC, a.agent_id;\n-- COUNT(*) counts the NULL-extended row, so an agent with no resolved tickets shows 1, not 0.",
+      "SELECT a.agent_id, a.name, COUNT(t.ticket_id) AS resolved_count\nFROM agents a\nJOIN tickets t ON t.agent_id = a.agent_id\nWHERE t.resolved_on IS NOT NULL\n  AND NOT EXISTS (SELECT 1 FROM tickets h WHERE h.agent_id = a.agent_id AND h.priority = 'high' AND h.resolved_on IS NULL)\nGROUP BY a.agent_id, a.name\nORDER BY resolved_count DESC, a.agent_id;\n-- INNER JOIN plus the WHERE filter drops agents with no resolved tickets. They should show 0.",
+      "SELECT a.agent_id, a.name, COUNT(t.ticket_id) AS resolved_count\nFROM agents a\nLEFT JOIN tickets t ON t.agent_id = a.agent_id AND t.resolved_on IS NOT NULL\nWHERE a.agent_id NOT IN (SELECT agent_id FROM tickets WHERE priority = 'high' AND resolved_on IS NULL)\nGROUP BY a.agent_id, a.name\nORDER BY resolved_count DESC, a.agent_id;\n-- NOT IN fails when the subquery returns a NULL agent_id. The result becomes empty.",
+      "SELECT a.agent_id, a.name, COUNT(t.ticket_id) AS resolved_count\nFROM agents a\nLEFT JOIN tickets t ON t.agent_id = a.agent_id AND t.resolved_on IS NOT NULL\nWHERE NOT EXISTS (SELECT 1 FROM tickets h WHERE h.agent_id = a.agent_id AND h.priority = 'high')\nGROUP BY a.agent_id, a.name\nORDER BY resolved_count DESC, a.agent_id;\n-- This removes agents who ever had a high ticket. It forgets that only OPEN high tickets count."
+    ]
+  }
+]

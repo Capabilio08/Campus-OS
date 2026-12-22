@@ -1,0 +1,102 @@
+[
+  {
+    "key": "html-tables-media",
+    "title": "Clinic services page – tables, images, video, and link",
+    "statement": "Your manager at the local health clinic asks you to create a web page that lists the clinic’s services in a table, shows a photo of the clinic, includes a link to the doctor’s profile, and embeds a short introductory video. The page must follow the accessibility rules taught in the module.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Services</title>\n</head>\n<body>\n<h1>Health Clinic</h1>\n<table>\n<tr><th>Service</th><th>Price</th></tr>\n<tr><td>Check‑up</td><td>$20</td></tr>\n<tr><td>Vaccination</td><td>$15</td></tr>\n</table>\n<img src=\"clinic.jpg\" alt=\"\">\n<a class=\"doctor\" href=\"dr.html\"></a>\n<video src=\"intro.mp4\"></video>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Services</title>\n<style>\ntable{border-collapse:collapse;width:100%}\nth,td{border:1px solid #333;padding:4px}\nfigure{margin:0}\n</style>\n</head>\n<body>\n<h1>Health Clinic</h1>\n<table>\n<thead>\n<tr><th>Service</th><th>Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Check‑up</td><td>$20</td></tr>\n<tr><td>Vaccination</td><td>$15</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"clinic.jpg\" alt=\"Clinic front view\" width=\"200\" height=\"150\">\n<figcaption>Our clinic building</figcaption>\n</figure>\n<p>Doctor: <a class=\"doctor\" href=\"dr.html\">Dr. Rao</a></p>\n<video src=\"intro.mp4\" controls width=\"320\" height=\"240\"></video>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Table must have a <thead> with at least two header cells.",
+        "check": "d.one(\"table thead th\") !== null && d.all(\"table thead th\").length >= 2"
+      },
+      {
+        "text": "Every image must be inside a <figure> that contains a <figcaption>.",
+        "check": "d.all(\"img\").every(i => i.closest(\"figure\") && i.closest(\"figure\").querySelector(\"figcaption\") !== null)"
+      },
+      {
+        "text": "Doctor name must be a link (<a>) with non‑empty visible text.",
+        "check": "d.one(\"a.doctor\") !== null && d.text(d.one(\"a.doctor\")).trim().length > 0"
+      },
+      {
+        "text": "Video element must have the controls attribute.",
+        "check": "d.one(\"video\")?.hasAttribute(\"controls\") === true"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Clinic</title></head><body><h1>Health Clinic</h1><table><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody><tr><td>Check‑up</td><td>$20</td></tr></tbody></table><figure><img src=\"clinic.jpg\" alt=\"Clinic front view\"></figure><a class=\"doctor\" href=\"dr.html\"></a><video src=\"intro.mp4\" controls></video></body></html>",
+      "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Clinic</title></head><body><h1>Health Clinic</h1><table><tbody><tr><td>Service</td><td>Price</td></tr><tr><td>Check‑up</td><td>$20</td></tr></tbody></table><img src=\"clinic.jpg\" alt=\"Clinic front view\"><a class=\"doctor\" href=\"dr.html\">Dr. Rao</a><video src=\"intro.mp4\" controls></video></body></html>",
+      "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>Clinic</title></head><body><h1>Health Clinic</h1><table><thead><tr><th>Service</th><th>Price</th></tr></thead><tbody><tr><td>Check‑up</td><td>$20</td></tr></tbody></table><figure><img src=\"clinic.jpg\" alt=\"Clinic front view\"><figcaption>Clinic</figcaption></figure><a class=\"doctor\" href=\"dr.html\"></a><video src=\"intro.mp4\"></video></body></html>"
+    ]
+  },
+  {
+    "key": "html-tables-media",
+    "title": "Create a Clinic Services Page with Table, Images, and Media",
+    "statement": "Your boss at a small health clinic asks you to build a web page that lists the services offered. The page must show a clear table of services, include photos of each service, and embed a short audio description and a video tour. The page should be accessible and work on phones. Fix the starter page so it meets all the requirements.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Services</title>\n<style>\n/* add your styles */\n</style>\n</head>\n<body>\n<h1>Our Services</h1>\n<table>\n<tr><td>Service</td><td>Price</td></tr>\n<tr><td>General Checkup</td><td>₹500</td></tr>\n<tr><td>Blood Test</td><td>₹300</td></tr>\n</table>\n<img src=\"checkup.jpg\" alt=\"\">\n<a href=\"services.html\">click here</a>\n<audio src=\"intro.mp3\"></audio>\n<video src=\"tour.mp4\"></video>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Services</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nimg{max-width:100%;height:auto;display:block;margin:auto;}\n</style>\n</head>\n<body>\n<h1>Our Services</h1>\n<table>\n<caption>Price list of clinic services</caption>\n<tr><th>Service</th><th>Price</th></tr>\n<tr><td>General Checkup</td><td>₹500</td></tr>\n<tr><td>Blood Test</td><td>₹300</td></tr>\n</table>\n<figure>\n<img src=\"checkup.jpg\" srcset=\"checkup-400.jpg 400w, checkup-800.jpg 800w\" alt=\"Doctor examining a patient\">\n<figcaption>General Checkup</figcaption>\n</figure>\n<p>Listen to a brief description:</p>\n<audio controls src=\"intro.mp3\"></audio>\n<p>Watch our clinic tour:</p>\n<video controls width=\"320\" src=\"tour.mp4\"></video>\n<p>Read more about each service <a href=\"services.html\">on the services page</a>.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The table must have a caption describing its content.",
+        "check": "d.one('table caption')!==null && d.text(d.one('table caption')).trim().length>0"
+      },
+      {
+        "text": "Header cells of the table must use <th> elements.",
+        "check": "d.all('table th').length>0"
+      },
+      {
+        "text": "Every image must be inside a <figure> with a matching <figcaption>.",
+        "check": "d.all('figure img').length>0 && d.all('figure figcaption').length===d.all('figure img').length"
+      },
+      {
+        "text": "Images must be responsive (width or max‑width set to a percentage).",
+        "check": "isNonZeroLength(d.styleAny('img',['width','max-width'])) && /%/.test(d.styleAny('img',['width','max-width']))"
+      },
+      {
+        "text": "Audio and video elements must have the controls attribute.",
+        "check": "d.one('audio')?.hasAttribute('controls') && d.one('video')?.hasAttribute('controls')"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Clinic Services</title></head>\n<body>\n<h1>Our Services</h1>\n<table>\n<tr><td>Service</td><td>Price</td></tr>\n<tr><td>General Checkup</td><td>₹500</td></tr>\n</table>\n<img src=\"checkup.jpg\" alt=\"\">\n<a href=\"services.html\">click here</a>\n<audio src=\"intro.mp3\"></audio>\n<video src=\"tour.mp4\"></video>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Clinic Services</title></head>\n<body>\n<h1>Our Services</h1>\n<table>\n<caption>Price list</caption>\n<tr><th>Service</th><th>Price</th></tr>\n<tr><td>General Checkup</td><td>₹500</td></tr>\n</table>\n<img src=\"checkup.jpg\" alt=\"Doctor\">\n<p>Listen: <audio controls src=\"intro.mp3\"></audio></p>\n<p>Watch: <video src=\"tour.mp4\" controls></video></p>\n<p>More info <a href=\"services.html\">click here</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Clinic Services</title></head>\n<body>\n<h1>Our Services</h1>\n<table>\n<caption>Price list of services</caption>\n<tr><th>Service</th><th>Price</th></tr>\n<tr><td>General Checkup</td><td>₹500</td></tr>\n</table>\n<figure>\n<img src=\"checkup.jpg\" alt=\"Doctor examining patient\">\n</figure>\n<audio src=\"intro.mp3\"></audio>\n<video src=\"tour.mp4\"></video>\n<a href=\"services.html\">Read more</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Clinic Services</title></head>\n<body>\n<h1>Our Services</h1>\n<table>\n<caption></caption>\n<tr><th>Service</th><th>Price</th></tr>\n<tr><td>General Checkup</td><td>₹500</td></tr>\n</table>\n<figure>\n<img src=\"checkup.jpg\" alt=\"Doctor\">\n<figcaption>General Checkup</figcaption>\n</figure>\n<audio controls src=\"intro.mp3\"></audio>\n<video controls src=\"tour.mp4\"></video>\n<a href=\"services.html\">click here</a>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "html-tables-media",
+    "title": "Create a responsive shop catalog page",
+    "statement": "Your manager at the local grocery store asks you to build a single web page that lists a few products in a table, shows each product image with a caption, includes a short shop‑tour video, and provides a link to the contact page. The page must work on phones and tablets, follow accessibility rules, and use proper HTML structures for tables, images, and media.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shop Catalog</title>\n</head>\n<body>\n<h1>Local Shop</h1>\n<table>\n<tr><th>Product</th><th>Price</th></tr>\n<tr><td>Tea</td><td>₹20</td></tr>\n<tr><td>Coffee</td><td>₹30</td></tr>\n</table>\n<figure>\n<img src=\"tea.jpg\" alt=\"Tea\">\n<figcaption>Tea Pack</figcaption>\n</figure>\n<video src=\"tour.mp4\"></video>\n<p>Contact us <a href=\"contact.html\">here</a>.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shop Catalog</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\ntable{border-collapse:collapse;width:100%;}\nth,td{border:1px solid #ddd;padding:8px;}\nfigure{margin:0;}\n</style>\n</head>\n<body>\n<h1>Local Shop</h1>\n<table>\n<thead>\n<tr><th scope=\"col\">Product</th><th scope=\"col\">Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Tea</td><td>₹20</td></tr>\n<tr><td>Coffee</td><td>₹30</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"tea.jpg\" srcset=\"tea.jpg 1x, tea@2x.jpg 2x\" alt=\"Tea\">\n<figcaption>Tea Pack</figcaption>\n</figure>\n<video controls>\nYour browser does not support video.\n</video>\n<p>Contact us <a href=\"contact.html\" title=\"Contact page of the shop\">here</a>.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The table must have a <thead> with column headings and a <tbody> with rows. Each heading uses scope=\"col\".",
+        "check": "d.one(\"table thead th\")!==null && d.one(\"table tbody tr\")!==null && d.one(\"table th[scope='col']\")!==null"
+      },
+      {
+        "text": "Each product image is inside a <figure> with a <figcaption> and uses srcset for responsive sizes.",
+        "check": "d.one(\"figure img\")!==null && d.one(\"figure img\").hasAttribute(\"srcset\") && d.one(\"figure figcaption\")!==null"
+      },
+      {
+        "text": "The video element includes the controls attribute and provides fallback text inside the tag.",
+        "check": "d.one(\"video[controls]\")!==null && d.one(\"video\").textContent.trim().length>0"
+      },
+      {
+        "text": "Every link has visible text and a title attribute describing its destination.",
+        "check": "d.all(\"a\").every(a=>a.textContent.trim().length>0 && a.getAttribute('title')!==null)"
+      },
+      {
+        "text": "The page contains a viewport meta tag for mobile responsiveness.",
+        "check": "d.one(\"meta[name=viewport]\")!==null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shop Catalog</title>\n</head>\n<body>\n<h1>Local Shop</h1>\n<table>\n<tr><th>Product</th><th>Price</th></tr>\n<tr><td>Tea</td><td>₹20</td></tr>\n</table>\n<figure>\n<img src=\"tea.jpg\" alt=\"Tea\">\n<figcaption>Tea Pack</figcaption>\n</figure>\n<video src=\"tour.mp4\"></video>\n<p>Contact us <a href=\"contact.html\">here</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shop Catalog</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n</head>\n<body>\n<h1>Local Shop</h1>\n<table>\n<thead>\n<tr><th scope=\"col\">Product</th><th scope=\"col\">Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Tea</td><td>₹20</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"tea.jpg\" alt=\"Tea\">\n<figcaption>Tea Pack</figcaption>\n</figure>\n<video controls>\nYour browser does not support video.\n</video>\n<p>Contact us <a href=\"contact.html\" title=\"Contact page\">here</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shop Catalog</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n</head>\n<body>\n<h1>Local Shop</h1>\n<table>\n<thead>\n<tr><th scope=\"col\">Product</th><th scope=\"col\">Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Tea</td><td>₹20</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"tea.jpg\" srcset=\"tea.jpg 1x, tea@2x.jpg 2x\" alt=\"Tea\">\n<figcaption>Tea Pack</figcaption>\n</figure>\n<video src=\"tour.mp4\"></video>\n<p>Contact us <a href=\"contact.html\" title=\"Contact page\">here</a>.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shop Catalog</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n</head>\n<body>\n<h1>Local Shop</h1>\n<table>\n<thead>\n<tr><th scope=\"col\">Product</th><th scope=\"col\">Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Tea</td><td>₹20</td></tr>\n</tbody>\n</table>\n<figure>\n<img src=\"tea.jpg\" srcset=\"tea.jpg 1x, tea@2x.jpg 2x\" alt=\"Tea\">\n<figcaption>Tea Pack</figcaption>\n</figure>\n<video controls>\nYour browser does not support video.\n</video>\n<p>Contact us <a href=\"contact.html\">here</a>.</p>\n</body>\n</html>"
+    ]
+  }
+]

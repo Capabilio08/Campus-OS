@@ -1,0 +1,1169 @@
+[
+  {
+    "kind": "sql",
+    "title": "Close the old low-priority tickets",
+    "statement": "The table tickets holds support tickets. Write one UPDATE that sets status to 'closed' for every ticket that is open (status = 'open') and has priority 'low'. Do not change any other ticket. Do not change any other column.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "assigned_to",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Login page slow",
+              "open",
+              "low",
+              "Asha"
+            ],
+            [
+              2,
+              "Printer error",
+              "open",
+              "high",
+              "Ravi"
+            ],
+            [
+              3,
+              "Typo on form",
+              "open",
+              "low",
+              "Asha"
+            ],
+            [
+              4,
+              "Mail not sent",
+              "in_progress",
+              "low",
+              "Meena"
+            ],
+            [
+              5,
+              "Reset password",
+              "closed",
+              "low",
+              "Ravi"
+            ],
+            [
+              6,
+              "Screen flicker",
+              "open",
+              "medium",
+              "Meena"
+            ],
+            [
+              7,
+              "Wi-Fi drops",
+              "in_progress",
+              "high",
+              "Asha"
+            ],
+            [
+              8,
+              "Update logo",
+              "open",
+              "low",
+              "Ravi"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "assigned_to",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Slow report",
+              "open",
+              "low",
+              "Meena"
+            ],
+            [
+              2,
+              "Wrong date format",
+              "open",
+              null,
+              "Asha"
+            ],
+            [
+              3,
+              "Broken link",
+              "open",
+              "medium",
+              "Ravi"
+            ],
+            [
+              4,
+              "Old banner",
+              "closed",
+              "low",
+              "Asha"
+            ],
+            [
+              5,
+              "Mail delay",
+              "in_progress",
+              "low",
+              "Ravi"
+            ],
+            [
+              6,
+              "Font too small",
+              "open",
+              "low",
+              "Meena"
+            ],
+            [
+              7,
+              "Server down",
+              "open",
+              "high",
+              "Asha"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "assigned_to",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Payment fails",
+              "open",
+              "high",
+              "Ravi"
+            ],
+            [
+              2,
+              "Slow search",
+              "in_progress",
+              "low",
+              "Asha"
+            ],
+            [
+              3,
+              "Old page",
+              "closed",
+              "low",
+              "Meena"
+            ],
+            [
+              4,
+              "Colour change",
+              "open",
+              "medium",
+              "Ravi"
+            ],
+            [
+              5,
+              "App crash",
+              "open",
+              "high",
+              "Asha"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "UPDATE tickets SET status = 'closed' WHERE status = 'open' AND priority = 'low';",
+    "probes": [
+      "SELECT id, status, priority FROM tickets ORDER BY id;",
+      "SELECT status, COUNT(*) AS n FROM tickets GROUP BY status ORDER BY status;"
+    ],
+    "starter": "-- Table: tickets(id, title, status, priority, assigned_to)\nUPDATE tickets\nSET status = 'closed'",
+    "commonMistakes": [
+      "UPDATE tickets SET status = 'closed';\n-- No WHERE, so every ticket is closed, not only the open low ones.",
+      "UPDATE tickets SET status = 'closed' WHERE priority = 'low';\n-- Forgets the status check. It also changes low tickets that are in_progress.",
+      "UPDATE tickets SET status = 'closed' WHERE status = 'open' OR priority = 'low';\n-- OR closes every open ticket and every low ticket. The task needs AND.",
+      "UPDATE tickets SET status = 'closed' WHERE status = 'open' AND priority <> 'high';\n-- This also closes medium tickets. A NULL priority is skipped, but medium is not low."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Clean up support tickets safely",
+    "statement": "Tables: agents and tickets. Write a script with four steps, in this order. (1) Insert agent 99, named 'Desk', team 'Shared'. (2) Give agent 99 to every open ticket that has no agent (agent_id is NULL). (3) Set priority to 1 for every ticket whose priority is NULL. (4) Delete closed tickets whose agent is in team 'Night'. Do not change other rows.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Night"
+            ],
+            [
+              2,
+              "Ravi",
+              "Day"
+            ],
+            [
+              3,
+              "Meena",
+              "Night"
+            ],
+            [
+              4,
+              "Joseph",
+              "Day"
+            ],
+            [
+              5,
+              "Kiran",
+              "Night"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Anil",
+              "open",
+              3,
+              1,
+              "2024-03-01"
+            ],
+            [
+              2,
+              "Bhavna",
+              "closed",
+              2,
+              1,
+              "2024-03-02"
+            ],
+            [
+              3,
+              "Chitra",
+              "open",
+              null,
+              null,
+              "2024-03-03"
+            ],
+            [
+              4,
+              "Deepak",
+              "closed",
+              null,
+              2,
+              "2024-03-03"
+            ],
+            [
+              5,
+              "Esha",
+              "open",
+              1,
+              null,
+              "2024-03-04"
+            ],
+            [
+              6,
+              "Farhan",
+              "closed",
+              2,
+              3,
+              "2024-03-05"
+            ],
+            [
+              7,
+              "Gita",
+              "pending",
+              4,
+              null,
+              "2024-03-06"
+            ],
+            [
+              8,
+              "Hari",
+              "open",
+              2,
+              4,
+              "2024-03-07"
+            ],
+            [
+              9,
+              "Isha",
+              "closed",
+              1,
+              null,
+              "2024-03-08"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Night"
+            ],
+            [
+              2,
+              "Ravi",
+              "Day"
+            ],
+            [
+              3,
+              "Meena",
+              "Day"
+            ],
+            [
+              4,
+              "Joseph",
+              "Night"
+            ],
+            [
+              5,
+              "Kiran",
+              "Day"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Jaya",
+              "open",
+              2,
+              2,
+              "2024-04-01"
+            ],
+            [
+              2,
+              "Karan",
+              "closed",
+              3,
+              3,
+              "2024-04-02"
+            ],
+            [
+              3,
+              "Lata",
+              "pending",
+              1,
+              2,
+              "2024-04-02"
+            ],
+            [
+              4,
+              "Manoj",
+              "open",
+              4,
+              1,
+              "2024-04-03"
+            ],
+            [
+              5,
+              "Nisha",
+              "closed",
+              null,
+              4,
+              "2024-04-04"
+            ],
+            [
+              6,
+              "Omkar",
+              "open",
+              1,
+              5,
+              "2024-04-05"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Day"
+            ],
+            [
+              2,
+              "Ravi",
+              "Day"
+            ],
+            [
+              3,
+              "Meena",
+              "Day"
+            ],
+            [
+              4,
+              "Joseph",
+              "Day"
+            ],
+            [
+              5,
+              "Kiran",
+              "Night"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "opened_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pooja",
+              "open",
+              null,
+              null,
+              "2024-05-01"
+            ],
+            [
+              2,
+              "Qadir",
+              "open",
+              null,
+              null,
+              "2024-05-02"
+            ],
+            [
+              3,
+              "Rani",
+              "closed",
+              1,
+              null,
+              "2024-05-02"
+            ],
+            [
+              4,
+              "Sunil",
+              "closed",
+              2,
+              5,
+              "2024-05-03"
+            ],
+            [
+              5,
+              "Tara",
+              "pending",
+              null,
+              null,
+              "2024-05-04"
+            ],
+            [
+              6,
+              "Uma",
+              "closed",
+              3,
+              2,
+              "2024-05-05"
+            ],
+            [
+              7,
+              "Vikram",
+              "open",
+              5,
+              3,
+              "2024-05-06"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "INSERT INTO agents (agent_id, agent_name, team) VALUES (99, 'Desk', 'Shared');\nUPDATE tickets SET agent_id = 99 WHERE agent_id IS NULL AND status = 'open';\nUPDATE tickets SET priority = 1 WHERE priority IS NULL;\nDELETE FROM tickets WHERE status = 'closed' AND agent_id IN (SELECT agent_id FROM agents WHERE team = 'Night');",
+    "probes": [
+      "SELECT ticket_id, status, priority, agent_id FROM tickets ORDER BY ticket_id;",
+      "SELECT agent_id, agent_name, team FROM agents ORDER BY agent_id;",
+      "SELECT a.team, COUNT(*) AS n FROM tickets t JOIN agents a ON a.agent_id = t.agent_id GROUP BY a.team ORDER BY a.team;"
+    ],
+    "starter": "-- Tables: agents(agent_id, agent_name, team), tickets(ticket_id, customer, status, priority, agent_id, opened_on)\nINSERT INTO agents (agent_id, agent_name, team) VALUES (99, 'Desk', 'Shared');",
+    "commonMistakes": [
+      "INSERT INTO agents (agent_id, agent_name, team) VALUES (99, 'Desk', 'Shared');\nUPDATE tickets SET agent_id = 99 WHERE agent_id IS NULL AND status = 'open';\nUPDATE tickets SET priority = 1 WHERE priority = NULL;\nDELETE FROM tickets WHERE status = 'closed' AND agent_id IN (SELECT agent_id FROM agents WHERE team = 'Night');\n-- priority = NULL is never true, so no NULL priority changes.",
+      "INSERT INTO agents (agent_id, agent_name, team) VALUES (99, 'Desk', 'Shared');\nUPDATE tickets SET agent_id = 99 WHERE agent_id IS NULL AND status = 'open';\nUPDATE tickets SET priority = 1 WHERE priority IS NULL;\nDELETE FROM tickets WHERE status = 'closed';\n-- Missing team condition: this deletes closed tickets of every team.",
+      "INSERT INTO agents (agent_id, agent_name, team) VALUES (99, 'Desk', 'Shared');\nUPDATE tickets SET agent_id = 99 WHERE status = 'open';\nUPDATE tickets SET priority = 1 WHERE priority IS NULL;\nDELETE FROM tickets WHERE status = 'closed' AND agent_id IN (SELECT agent_id FROM agents WHERE team = 'Night');\n-- Missing IS NULL check: open tickets that already have an agent are moved to agent 99.",
+      "INSERT INTO agents (agent_id, agent_name, team) VALUES (99, 'Desk', 'Shared');\nUPDATE tickets SET agent_id = 99 WHERE agent_id IS NULL;\nUPDATE tickets SET priority = 1 WHERE priority IS NULL;\nDELETE FROM tickets WHERE status = 'closed' AND agent_id IN (SELECT agent_id FROM agents WHERE team = 'Night');\n-- Missing status = 'open': closed and pending tickets with no agent also get agent 99, and closed ones are then not matched correctly."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Apply pending transfers, then log low balances",
+    "statement": "Write a script with three steps, in this order. (1) Change accounts.balance: each account loses the amount of its pending outgoing transfers and gains the amount of its pending incoming transfers. Accounts with none keep their balance. (2) Set status to 'done' for pending transfers only. (3) Insert into low_balance_log one row (acct_id, balance, '2024-06-30') for every account whose new balance is below 500.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "acct_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              2000
+            ],
+            [
+              2,
+              "Ravi",
+              800
+            ],
+            [
+              3,
+              "Meena",
+              450
+            ],
+            [
+              4,
+              "Imran",
+              1500
+            ],
+            [
+              5,
+              "Neha",
+              600
+            ],
+            [
+              6,
+              "Karan",
+              300
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_acct",
+              "type": "number"
+            },
+            {
+              "name": "to_acct",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              2,
+              500,
+              "pending"
+            ],
+            [
+              102,
+              2,
+              3,
+              400,
+              "pending"
+            ],
+            [
+              103,
+              4,
+              1,
+              300,
+              "cancelled"
+            ],
+            [
+              104,
+              5,
+              4,
+              200,
+              "pending"
+            ],
+            [
+              105,
+              1,
+              5,
+              100,
+              "done"
+            ],
+            [
+              106,
+              2,
+              4,
+              350,
+              "pending"
+            ]
+          ]
+        },
+        {
+          "name": "low_balance_log",
+          "columns": [
+            {
+              "name": "acct_id",
+              "type": "number"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            },
+            {
+              "name": "logged_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              3,
+              480,
+              "2024-05-31"
+            ],
+            [
+              6,
+              320,
+              "2024-05-31"
+            ],
+            [
+              6,
+              310,
+              "2024-04-30"
+            ],
+            [
+              2,
+              450,
+              "2024-04-30"
+            ],
+            [
+              5,
+              490,
+              "2024-03-31"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "acct_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Divya",
+              1000
+            ],
+            [
+              2,
+              "Farhan",
+              500
+            ],
+            [
+              3,
+              "Gita",
+              200
+            ],
+            [
+              4,
+              "Harsh",
+              700
+            ],
+            [
+              5,
+              "Isha",
+              500
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_acct",
+              "type": "number"
+            },
+            {
+              "name": "to_acct",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              2,
+              500,
+              "pending"
+            ],
+            [
+              202,
+              1,
+              3,
+              500,
+              "pending"
+            ],
+            [
+              203,
+              4,
+              2,
+              700,
+              "pending"
+            ],
+            [
+              204,
+              2,
+              3,
+              100,
+              "cancelled"
+            ],
+            [
+              205,
+              3,
+              1,
+              50,
+              "failed"
+            ]
+          ]
+        },
+        {
+          "name": "low_balance_log",
+          "columns": [
+            {
+              "name": "acct_id",
+              "type": "number"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            },
+            {
+              "name": "logged_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              3,
+              150,
+              "2024-05-31"
+            ],
+            [
+              3,
+              180,
+              "2024-04-30"
+            ],
+            [
+              1,
+              490,
+              "2024-03-31"
+            ],
+            [
+              4,
+              400,
+              "2024-03-31"
+            ],
+            [
+              5,
+              499,
+              "2024-02-29"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "acct_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Jyoti",
+              450
+            ],
+            [
+              2,
+              "Kabir",
+              5000
+            ],
+            [
+              3,
+              "Lata",
+              499
+            ],
+            [
+              4,
+              "Mohan",
+              1200
+            ],
+            [
+              5,
+              "Nikhil",
+              100
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_acct",
+              "type": "number"
+            },
+            {
+              "name": "to_acct",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              2,
+              50,
+              "cancelled"
+            ],
+            [
+              302,
+              2,
+              4,
+              1000,
+              "done"
+            ],
+            [
+              303,
+              3,
+              1,
+              20,
+              "failed"
+            ],
+            [
+              304,
+              4,
+              3,
+              10,
+              "done"
+            ],
+            [
+              305,
+              5,
+              2,
+              100,
+              "cancelled"
+            ]
+          ]
+        },
+        {
+          "name": "low_balance_log",
+          "columns": [
+            {
+              "name": "acct_id",
+              "type": "number"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            },
+            {
+              "name": "logged_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              5,
+              120,
+              "2024-05-31"
+            ],
+            [
+              5,
+              140,
+              "2024-04-30"
+            ],
+            [
+              1,
+              455,
+              "2024-05-31"
+            ],
+            [
+              3,
+              505,
+              "2024-04-30"
+            ],
+            [
+              2,
+              450,
+              "2024-03-31"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": false,
+    "reference": "UPDATE accounts SET balance = balance - COALESCE((SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.acct_id AND status = 'pending'), 0) + COALESCE((SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.acct_id AND status = 'pending'), 0);\nUPDATE transfers SET status = 'done' WHERE status = 'pending';\nINSERT INTO low_balance_log (acct_id, balance, logged_on) SELECT acct_id, balance, '2024-06-30' FROM accounts WHERE balance < 500;",
+    "probes": [
+      "SELECT acct_id, balance FROM accounts ORDER BY acct_id;",
+      "SELECT transfer_id, status FROM transfers ORDER BY transfer_id;",
+      "SELECT acct_id, balance, logged_on FROM low_balance_log ORDER BY logged_on, acct_id;"
+    ],
+    "starter": "-- Tables: accounts(acct_id, owner, balance), transfers(transfer_id, from_acct, to_acct, amount, status), low_balance_log(acct_id, balance, logged_on)\n-- Step 1: update balances. Do this before changing any status.\nUPDATE accounts SET balance = balance",
+    "commonMistakes": [
+      "Marks the transfers 'done' first. After that, no transfer is pending, so the balance update changes nothing:\nUPDATE transfers SET status = 'done' WHERE status = 'pending';\nUPDATE accounts SET balance = balance - COALESCE((SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.acct_id AND status = 'pending'), 0) + COALESCE((SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.acct_id AND status = 'pending'), 0);\nINSERT INTO low_balance_log (acct_id, balance, logged_on) SELECT acct_id, balance, '2024-06-30' FROM accounts WHERE balance < 500;",
+      "Forgets COALESCE. A sum over no rows is NULL, so accounts with no pending transfer get a NULL balance:\nUPDATE accounts SET balance = balance - (SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.acct_id AND status = 'pending') + (SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.acct_id AND status = 'pending');\nUPDATE transfers SET status = 'done' WHERE status = 'pending';\nINSERT INTO low_balance_log (acct_id, balance, logged_on) SELECT acct_id, balance, '2024-06-30' FROM accounts WHERE balance < 500;",
+      "Writes the log before the balances change, so it holds the old balances:\nINSERT INTO low_balance_log (acct_id, balance, logged_on) SELECT acct_id, balance, '2024-06-30' FROM accounts WHERE balance < 500;\nUPDATE accounts SET balance = balance - COALESCE((SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.acct_id AND status = 'pending'), 0) + COALESCE((SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.acct_id AND status = 'pending'), 0);\nUPDATE transfers SET status = 'done' WHERE status = 'pending';",
+      "UPDATE on transfers has no WHERE, so cancelled and failed transfers also become 'done':\nUPDATE accounts SET balance = balance - COALESCE((SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.acct_id AND status = 'pending'), 0) + COALESCE((SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.acct_id AND status = 'pending'), 0);\nUPDATE transfers SET status = 'done';\nINSERT INTO low_balance_log (acct_id, balance, logged_on) SELECT acct_id, balance, '2024-06-30' FROM accounts WHERE balance < 500;"
+    ]
+  }
+]

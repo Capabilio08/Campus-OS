@@ -1,0 +1,1065 @@
+[
+  {
+    "kind": "sql",
+    "title": "Loans per library member",
+    "statement": "A library keeps two tables: members and loans. Return every member with the number of books they have borrowed. Show two columns: name and loan_count. Members with no loans must appear with 0. Sort by loan_count from high to low, then by name from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Delhi"
+            ],
+            [
+              3,
+              "Chitra",
+              "Pune"
+            ],
+            [
+              4,
+              "Deepak",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Esha",
+              "Delhi"
+            ],
+            [
+              6,
+              "Farhan",
+              "Pune"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_title",
+              "type": "text"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "Godan",
+              "2024-01-05"
+            ],
+            [
+              102,
+              1,
+              "Malgudi Days",
+              "2024-01-09"
+            ],
+            [
+              103,
+              1,
+              "Wings of Fire",
+              "2024-02-01"
+            ],
+            [
+              104,
+              2,
+              "Gitanjali",
+              "2024-01-12"
+            ],
+            [
+              105,
+              2,
+              "Godan",
+              "2024-02-03"
+            ],
+            [
+              106,
+              4,
+              "Train to Pakistan",
+              "2024-02-10"
+            ],
+            [
+              107,
+              5,
+              "Wings of Fire",
+              "2024-02-15"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gopal",
+              "Jaipur"
+            ],
+            [
+              2,
+              "Hema",
+              "Pune"
+            ],
+            [
+              3,
+              "Imran",
+              "Delhi"
+            ],
+            [
+              4,
+              "Jaya",
+              "Pune"
+            ],
+            [
+              5,
+              "Kiran",
+              "Delhi"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_title",
+              "type": "text"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              4,
+              "Godan",
+              "2024-03-01"
+            ],
+            [
+              202,
+              2,
+              "Gitanjali",
+              "2024-03-02"
+            ],
+            [
+              203,
+              2,
+              "Malgudi Days",
+              "2024-03-05"
+            ],
+            [
+              204,
+              4,
+              "Wings of Fire",
+              "2024-03-07"
+            ],
+            [
+              205,
+              5,
+              "Godan",
+              "2024-03-09"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Zoya",
+              "Delhi"
+            ],
+            [
+              2,
+              "Ravi",
+              "Pune"
+            ],
+            [
+              3,
+              "Meena",
+              "Jaipur"
+            ],
+            [
+              4,
+              "Tarun",
+              "Pune"
+            ],
+            [
+              5,
+              "Ajay",
+              "Delhi"
+            ]
+          ]
+        },
+        {
+          "name": "loans",
+          "columns": [
+            {
+              "name": "loan_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "book_title",
+              "type": "text"
+            },
+            {
+              "name": "loan_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              3,
+              "Godan",
+              "2024-04-01"
+            ],
+            [
+              302,
+              3,
+              "Gitanjali",
+              "2024-04-02"
+            ],
+            [
+              303,
+              3,
+              "Malgudi Days",
+              "2024-04-03"
+            ],
+            [
+              304,
+              3,
+              "Wings of Fire",
+              "2024-04-04"
+            ],
+            [
+              305,
+              3,
+              "Train to Pakistan",
+              "2024-04-05"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT m.name, COUNT(l.loan_id) AS loan_count\nFROM members m\nLEFT JOIN loans l ON l.member_id = m.member_id\nGROUP BY m.member_id, m.name\nORDER BY loan_count DESC, m.name;",
+    "probes": [],
+    "starter": "-- tables: members(member_id, name, city), loans(loan_id, member_id, book_title, loan_date)\nSELECT m.name, COUNT(",
+    "commonMistakes": [
+      "SELECT m.name, COUNT(l.loan_id) AS loan_count\nFROM members m\nINNER JOIN loans l ON l.member_id = m.member_id\nGROUP BY m.member_id, m.name\nORDER BY loan_count DESC, m.name;\n-- INNER JOIN drops members with no loans, so the 0 rows are missing.",
+      "SELECT m.name, COUNT(*) AS loan_count\nFROM members m\nLEFT JOIN loans l ON l.member_id = m.member_id\nGROUP BY m.member_id, m.name\nORDER BY loan_count DESC, m.name;\n-- COUNT(*) counts the NULL row from the LEFT JOIN, so members with no loans show 1 instead of 0.",
+      "SELECT m.name, COUNT(l.loan_id) AS loan_count\nFROM loans l\nLEFT JOIN members m ON l.member_id = m.member_id\nGROUP BY m.member_id, m.name\nORDER BY loan_count DESC, m.name;\n-- The tables are the wrong way round. LEFT JOIN keeps all loans, not all members, so members with no loans are lost.",
+      "SELECT m.name, COUNT(l.loan_id) AS loan_count\nFROM members m\nLEFT JOIN loans l ON l.member_id = m.member_id\nGROUP BY m.member_id, m.name\nORDER BY m.name;\n-- The sort is wrong. The statement asks for loan_count from high to low first."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "High-priority tickets per agent",
+    "statement": "A support team has agents and tickets. Return every agent, even an agent with no high-priority ticket. Columns in order: agent_name, high_tickets (number of tickets with priority 'high'), open_high (how many of those have status 'open'). Show 0, not NULL, when there are none. Sort by high_tickets from largest to smallest, then by agent_name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Billing"
+            ],
+            [
+              2,
+              "Bilal",
+              "Billing"
+            ],
+            [
+              3,
+              "Chitra",
+              "Network"
+            ],
+            [
+              4,
+              "Deepak",
+              "Network"
+            ],
+            [
+              5,
+              "Esha",
+              "Billing"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "high",
+              "open"
+            ],
+            [
+              102,
+              1,
+              "high",
+              "closed"
+            ],
+            [
+              103,
+              1,
+              "low",
+              "open"
+            ],
+            [
+              104,
+              2,
+              "high",
+              "open"
+            ],
+            [
+              105,
+              2,
+              "low",
+              "closed"
+            ],
+            [
+              106,
+              3,
+              "low",
+              "open"
+            ],
+            [
+              107,
+              3,
+              "medium",
+              "closed"
+            ],
+            [
+              108,
+              1,
+              "high",
+              "open"
+            ],
+            [
+              109,
+              5,
+              "high",
+              "closed"
+            ],
+            [
+              110,
+              2,
+              "medium",
+              "open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Farah",
+              "Billing"
+            ],
+            [
+              2,
+              "Gopal",
+              "Network"
+            ],
+            [
+              3,
+              "Hari",
+              "Network"
+            ],
+            [
+              4,
+              "Indu",
+              "Billing"
+            ],
+            [
+              5,
+              "Jaya",
+              "Billing"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              "high",
+              "closed"
+            ],
+            [
+              202,
+              1,
+              "high",
+              "closed"
+            ],
+            [
+              203,
+              2,
+              "high",
+              "open"
+            ],
+            [
+              204,
+              2,
+              "high",
+              "open"
+            ],
+            [
+              205,
+              3,
+              "low",
+              "open"
+            ],
+            [
+              206,
+              3,
+              "low",
+              "closed"
+            ],
+            [
+              207,
+              5,
+              "high",
+              "open"
+            ],
+            [
+              208,
+              5,
+              "high",
+              "closed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran",
+              "Network"
+            ],
+            [
+              2,
+              "Lata",
+              "Billing"
+            ],
+            [
+              3,
+              "Mohan",
+              "Billing"
+            ],
+            [
+              4,
+              "Neha",
+              "Network"
+            ],
+            [
+              5,
+              "Om",
+              "Billing"
+            ],
+            [
+              6,
+              "Pooja",
+              "Network"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              4,
+              "high",
+              "open"
+            ],
+            [
+              302,
+              4,
+              "high",
+              "open"
+            ],
+            [
+              303,
+              4,
+              "low",
+              "closed"
+            ],
+            [
+              304,
+              2,
+              "medium",
+              "open"
+            ],
+            [
+              305,
+              2,
+              "low",
+              "open"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT a.agent_name, COUNT(t.ticket_id) AS high_tickets, SUM(CASE WHEN t.status = 'open' THEN 1 ELSE 0 END) AS open_high FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id AND t.priority = 'high' GROUP BY a.agent_id, a.agent_name ORDER BY high_tickets DESC, a.agent_name;",
+    "probes": [],
+    "starter": "-- tables: agents(agent_id, agent_name, team), tickets(ticket_id, agent_id, priority, status)\nSELECT a.agent_name\nFROM agents a\nLEFT JOIN tickets t ON ",
+    "commonMistakes": [
+      "SELECT a.agent_name, COUNT(t.ticket_id) AS high_tickets, SUM(CASE WHEN t.status = 'open' THEN 1 ELSE 0 END) AS open_high FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id WHERE t.priority = 'high' GROUP BY a.agent_id, a.agent_name ORDER BY high_tickets DESC, a.agent_name;  -- WHERE on the right table removes agents with no high ticket",
+      "SELECT a.agent_name, COUNT(*) AS high_tickets, SUM(CASE WHEN t.status = 'open' THEN 1 ELSE 0 END) AS open_high FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id AND t.priority = 'high' GROUP BY a.agent_id, a.agent_name ORDER BY high_tickets DESC, a.agent_name;  -- COUNT(*) counts the NULL row as 1",
+      "SELECT a.agent_name, COUNT(t.ticket_id) AS high_tickets, SUM(CASE WHEN t.status = 'open' THEN 1 ELSE 0 END) AS open_high FROM agents a INNER JOIN tickets t ON t.agent_id = a.agent_id AND t.priority = 'high' GROUP BY a.agent_id, a.agent_name ORDER BY high_tickets DESC, a.agent_name;  -- INNER JOIN drops agents with no match",
+      "SELECT a.agent_name, COUNT(t.ticket_id) AS high_tickets, SUM(CASE WHEN t.status = 'open' THEN 1 ELSE 0 END) AS open_high FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name ORDER BY high_tickets DESC, a.agent_name;  -- no priority filter, so low and medium tickets are counted too"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Revenue per bus route, including empty routes",
+    "statement": "A bus company has a routes table and a bookings table. Show every route, even a route with no confirmed booking. Return route_name, confirmed_bookings (count of bookings with status 'confirmed'), and revenue (confirmed seats multiplied by the route fare, or 0 if none). Sort by revenue from high to low, then by route_name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "routes",
+          "columns": [
+            {
+              "name": "route_id",
+              "type": "number"
+            },
+            {
+              "name": "route_name",
+              "type": "text"
+            },
+            {
+              "name": "fare",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pune-Mumbai",
+              400
+            ],
+            [
+              2,
+              "Delhi-Jaipur",
+              350
+            ],
+            [
+              3,
+              "Patna-Ranchi",
+              300
+            ],
+            [
+              4,
+              "Indore-Bhopal",
+              250
+            ],
+            [
+              5,
+              "Surat-Vadodara",
+              200
+            ]
+          ]
+        },
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "route_id",
+              "type": "number"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              2,
+              "confirmed"
+            ],
+            [
+              102,
+              1,
+              1,
+              "cancelled"
+            ],
+            [
+              103,
+              2,
+              3,
+              "confirmed"
+            ],
+            [
+              104,
+              2,
+              2,
+              "confirmed"
+            ],
+            [
+              105,
+              3,
+              4,
+              "cancelled"
+            ],
+            [
+              106,
+              3,
+              1,
+              "waiting"
+            ],
+            [
+              107,
+              1,
+              3,
+              "confirmed"
+            ],
+            [
+              108,
+              4,
+              2,
+              "confirmed"
+            ],
+            [
+              109,
+              2,
+              1,
+              "cancelled"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "routes",
+          "columns": [
+            {
+              "name": "route_id",
+              "type": "number"
+            },
+            {
+              "name": "route_name",
+              "type": "text"
+            },
+            {
+              "name": "fare",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Chennai-Madurai",
+              300
+            ],
+            [
+              2,
+              "Kochi-Thrissur",
+              150
+            ],
+            [
+              3,
+              "Nagpur-Raipur",
+              300
+            ],
+            [
+              4,
+              "Jaipur-Ajmer",
+              100
+            ],
+            [
+              5,
+              "Agra-Gwalior",
+              200
+            ]
+          ]
+        },
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "route_id",
+              "type": "number"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              2,
+              "confirmed"
+            ],
+            [
+              202,
+              3,
+              2,
+              "confirmed"
+            ],
+            [
+              203,
+              2,
+              4,
+              "cancelled"
+            ],
+            [
+              204,
+              2,
+              1,
+              "waiting"
+            ],
+            [
+              205,
+              4,
+              6,
+              "confirmed"
+            ],
+            [
+              206,
+              4,
+              1,
+              "cancelled"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "routes",
+          "columns": [
+            {
+              "name": "route_id",
+              "type": "number"
+            },
+            {
+              "name": "route_name",
+              "type": "text"
+            },
+            {
+              "name": "fare",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Mysuru-Hassan",
+              120
+            ],
+            [
+              2,
+              "Vizag-Vijayawada",
+              280
+            ],
+            [
+              3,
+              "Ranchi-Dhanbad",
+              180
+            ],
+            [
+              4,
+              "Lucknow-Kanpur",
+              160
+            ],
+            [
+              5,
+              "Madurai-Theni",
+              140
+            ]
+          ]
+        },
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "route_id",
+              "type": "number"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              5,
+              "confirmed"
+            ],
+            [
+              302,
+              1,
+              3,
+              "confirmed"
+            ],
+            [
+              303,
+              2,
+              2,
+              "cancelled"
+            ],
+            [
+              304,
+              3,
+              1,
+              "confirmed"
+            ],
+            [
+              305,
+              9,
+              4,
+              "confirmed"
+            ],
+            [
+              306,
+              4,
+              2,
+              "waiting"
+            ],
+            [
+              307,
+              3,
+              2,
+              "confirmed"
+            ],
+            [
+              308,
+              5,
+              3,
+              "cancelled"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT r.route_name, COUNT(b.booking_id) AS confirmed_bookings, COALESCE(SUM(b.seats * r.fare), 0) AS revenue FROM routes r LEFT JOIN bookings b ON b.route_id = r.route_id AND b.status = 'confirmed' GROUP BY r.route_id, r.route_name, r.fare ORDER BY revenue DESC, r.route_name;",
+    "probes": [],
+    "starter": "-- routes(route_id, route_name, fare)\n-- bookings(booking_id, route_id, seats, status)\nSELECT r.route_name\nFROM routes r",
+    "commonMistakes": [
+      "SELECT r.route_name, COUNT(b.booking_id) AS confirmed_bookings, COALESCE(SUM(b.seats * r.fare), 0) AS revenue FROM routes r LEFT JOIN bookings b ON b.route_id = r.route_id WHERE b.status = 'confirmed' GROUP BY r.route_id, r.route_name, r.fare ORDER BY revenue DESC, r.route_name;  -- The WHERE filter removes the NULL rows, so routes with no confirmed booking disappear.",
+      "SELECT r.route_name, COUNT(*) AS confirmed_bookings, COALESCE(SUM(b.seats * r.fare), 0) AS revenue FROM routes r LEFT JOIN bookings b ON b.route_id = r.route_id AND b.status = 'confirmed' GROUP BY r.route_id, r.route_name, r.fare ORDER BY revenue DESC, r.route_name;  -- COUNT(*) counts the NULL row as 1, so empty routes show 1 instead of 0.",
+      "SELECT r.route_name, COUNT(b.booking_id) AS confirmed_bookings, SUM(b.seats * r.fare) AS revenue FROM routes r LEFT JOIN bookings b ON b.route_id = r.route_id AND b.status = 'confirmed' GROUP BY r.route_id, r.route_name, r.fare ORDER BY revenue DESC, r.route_name;  -- Without COALESCE, empty routes get NULL revenue, not 0, and sort in the wrong place.",
+      "SELECT r.route_name, COUNT(b.booking_id) AS confirmed_bookings, COALESCE(SUM(b.seats * r.fare), 0) AS revenue FROM routes r LEFT JOIN bookings b ON b.route_id = r.route_id GROUP BY r.route_id, r.route_name, r.fare ORDER BY revenue DESC, r.route_name;  -- The status condition is missing, so cancelled and waiting bookings are counted too."
+    ]
+  }
+]

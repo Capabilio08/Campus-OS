@@ -1,0 +1,1171 @@
+[
+  {
+    "kind": "sql",
+    "title": "Latest Sale vs Category Average Report",
+    "statement": "The store manager asks for a list of items whose most recent sale amount is higher than the average sale amount of all items in the same category. Return the item name, the latest sale date, the latest sale amount, and the category average amount. Sort the result by item name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              10
+            ],
+            [
+              2,
+              "Pencil",
+              10
+            ],
+            [
+              3,
+              "Notebook",
+              20
+            ],
+            [
+              4,
+              "Eraser",
+              10
+            ],
+            [
+              5,
+              "Marker",
+              20
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "sale_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-01-05",
+              5
+            ],
+            [
+              2,
+              1,
+              "2023-02-10",
+              7
+            ],
+            [
+              3,
+              2,
+              "2023-01-20",
+              3
+            ],
+            [
+              4,
+              3,
+              "2023-03-01",
+              10
+            ],
+            [
+              5,
+              3,
+              "2023-02-15",
+              8
+            ],
+            [
+              6,
+              4,
+              "2023-01-25",
+              2
+            ],
+            [
+              7,
+              5,
+              "2023-02-20",
+              12
+            ],
+            [
+              8,
+              5,
+              "2023-03-05",
+              9
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              10
+            ],
+            [
+              2,
+              "Pencil",
+              10
+            ],
+            [
+              3,
+              "Notebook",
+              20
+            ],
+            [
+              4,
+              "Eraser",
+              10
+            ],
+            [
+              5,
+              "Marker",
+              20
+            ],
+            [
+              6,
+              "Ruler",
+              30
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "sale_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-01-05",
+              5
+            ],
+            [
+              2,
+              1,
+              "2023-02-10",
+              7
+            ],
+            [
+              3,
+              2,
+              "2023-01-20",
+              3
+            ],
+            [
+              4,
+              3,
+              "2023-03-01",
+              10
+            ],
+            [
+              5,
+              3,
+              "2023-02-15",
+              8
+            ],
+            [
+              6,
+              4,
+              "2023-01-25",
+              2
+            ],
+            [
+              7,
+              5,
+              "2023-02-20",
+              12
+            ],
+            [
+              8,
+              5,
+              "2023-03-05",
+              9
+            ],
+            [
+              9,
+              6,
+              "2023-01-10",
+              null
+            ],
+            [
+              10,
+              6,
+              "2023-02-15",
+              4
+            ],
+            [
+              11,
+              2,
+              "2023-03-10",
+              3
+            ],
+            [
+              12,
+              1,
+              "2023-02-10",
+              7
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              10
+            ],
+            [
+              2,
+              "Pencil",
+              10
+            ],
+            [
+              3,
+              "Notebook",
+              20
+            ],
+            [
+              4,
+              "Eraser",
+              10
+            ],
+            [
+              5,
+              "Marker",
+              20
+            ],
+            [
+              6,
+              "Stapler",
+              40
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "sale_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-01-05",
+              5
+            ],
+            [
+              2,
+              1,
+              "2023-02-10",
+              5
+            ],
+            [
+              3,
+              2,
+              "2023-01-20",
+              5
+            ],
+            [
+              4,
+              3,
+              "2023-03-01",
+              10
+            ],
+            [
+              5,
+              3,
+              "2023-02-15",
+              10
+            ],
+            [
+              6,
+              4,
+              "2023-01-25",
+              2
+            ],
+            [
+              7,
+              5,
+              "2023-02-20",
+              12
+            ],
+            [
+              8,
+              5,
+              "2023-03-05",
+              12
+            ],
+            [
+              9,
+              2,
+              "2023-03-10",
+              6
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH latest AS (\n  SELECT product_id, MAX(sale_date) AS latest_date\n  FROM sales\n  GROUP BY product_id\n),\nlatest_sales AS (\n  SELECT s.product_id, s.sale_date, s.amount\n  FROM sales s\n  JOIN latest l ON s.product_id = l.product_id AND s.sale_date = l.latest_date\n),\ncat_avg AS (\n  SELECT p.category_id, AVG(s.amount) AS cat_avg_amount\n  FROM products p\n  JOIN sales s ON p.product_id = s.product_id\n  GROUP BY p.category_id\n)\nSELECT p.name,\n       ls.sale_date,\n       ls.amount,\n       ca.cat_avg_amount\nFROM products p\nJOIN latest_sales ls ON p.product_id = ls.product_id\nJOIN cat_avg ca ON p.category_id = ca.category_id\nWHERE ls.amount > ca.cat_avg_amount\nORDER BY p.name;",
+    "probes": [],
+    "starter": "-- tables: products, sales\nSELECT ...",
+    "commonMistakes": [
+      "-- Mistake 1: Join sales directly, not picking latest sale\nSELECT p.name, s.sale_date, s.amount, ca.cat_avg_amount\nFROM products p\nJOIN sales s ON p.product_id = s.product_id\nJOIN (\n  SELECT p.category_id, AVG(s.amount) AS cat_avg_amount\n  FROM products p\n  JOIN sales s ON p.product_id = s.product_id\n  GROUP BY p.category_id\n) ca ON p.category_id = ca.category_id\nWHERE s.amount > ca.cat_avg_amount\nORDER BY p.name;",
+      "-- Mistake 2: Compute category average using only latest sales\nWITH latest AS (\n  SELECT product_id, MAX(sale_date) AS latest_date\n  FROM sales\n  GROUP BY product_id\n),\nlatest_sales AS (\n  SELECT s.product_id, s.sale_date, s.amount\n  FROM sales s\n  JOIN latest l ON s.product_id = l.product_id AND s.sale_date = l.latest_date\n),\ncat_avg AS (\n  SELECT p.category_id, AVG(ls.amount) AS cat_avg_amount\n  FROM products p\n  JOIN latest_sales ls ON p.product_id = ls.product_id\n  GROUP BY p.category_id\n)\nSELECT p.name, ls.sale_date, ls.amount, ca.cat_avg_amount\nFROM products p\nJOIN latest_sales ls ON p.product_id = ls.product_id\nJOIN cat_avg ca ON p.category_id = ca.category_id\nWHERE ls.amount > ca.cat_avg_amount\nORDER BY p.name;",
+      "-- Mistake 3: Use WHERE with aggregate instead of HAVING (will error)\nSELECT p.name, MAX(s.sale_date) AS latest_date, s.amount, AVG(s.amount) OVER (PARTITION BY p.category_id) AS cat_avg_amount\nFROM products p\nJOIN sales s ON p.product_id = s.product_id\nWHERE s.amount > AVG(s.amount) OVER (PARTITION BY p.category_id)\nGROUP BY p.name\nORDER BY p.name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Doctors with Above-Average Ratings",
+    "statement": "Return each doctor's id, name, and average rating (rounded to two decimals) for doctors who have at least two rated visits and whose average rating is greater than the clinic's overall average rating (ignoring NULLs). Order the result by average rating descending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. A"
+            ],
+            [
+              2,
+              "Dr. B"
+            ],
+            [
+              3,
+              "Dr. C"
+            ],
+            [
+              4,
+              "Dr. D"
+            ],
+            [
+              5,
+              "Dr. E"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "rating",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              201,
+              5
+            ],
+            [
+              102,
+              1,
+              202,
+              4
+            ],
+            [
+              103,
+              2,
+              203,
+              3
+            ],
+            [
+              104,
+              2,
+              204,
+              null
+            ],
+            [
+              105,
+              2,
+              205,
+              3
+            ],
+            [
+              106,
+              3,
+              206,
+              5
+            ],
+            [
+              107,
+              3,
+              207,
+              5
+            ],
+            [
+              108,
+              4,
+              208,
+              2
+            ],
+            [
+              109,
+              4,
+              209,
+              null
+            ],
+            [
+              110,
+              1,
+              210,
+              5
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. A"
+            ],
+            [
+              2,
+              "Dr. B"
+            ],
+            [
+              3,
+              "Dr. C"
+            ],
+            [
+              4,
+              "Dr. D"
+            ],
+            [
+              5,
+              "Dr. E"
+            ],
+            [
+              6,
+              "Dr. F"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "rating",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              301,
+              4
+            ],
+            [
+              202,
+              1,
+              302,
+              4
+            ],
+            [
+              203,
+              2,
+              303,
+              5
+            ],
+            [
+              204,
+              2,
+              304,
+              5
+            ],
+            [
+              205,
+              3,
+              305,
+              null
+            ],
+            [
+              206,
+              3,
+              306,
+              null
+            ],
+            [
+              207,
+              4,
+              307,
+              3
+            ],
+            [
+              208,
+              5,
+              308,
+              2
+            ],
+            [
+              209,
+              5,
+              309,
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. A"
+            ],
+            [
+              2,
+              "Dr. B"
+            ],
+            [
+              3,
+              "Dr. C"
+            ],
+            [
+              4,
+              "Dr. D"
+            ],
+            [
+              5,
+              "Dr. E"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "rating",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              401,
+              5
+            ],
+            [
+              302,
+              1,
+              402,
+              5
+            ],
+            [
+              303,
+              2,
+              403,
+              4
+            ],
+            [
+              304,
+              2,
+              404,
+              4
+            ],
+            [
+              305,
+              3,
+              405,
+              null
+            ],
+            [
+              306,
+              3,
+              406,
+              null
+            ],
+            [
+              307,
+              4,
+              407,
+              4
+            ],
+            [
+              308,
+              4,
+              408,
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH overall AS (\n  SELECT AVG(rating) AS clinic_avg\n  FROM visits\n  WHERE rating IS NOT NULL\n),\ndoc_avg AS (\n  SELECT doctor_id,\n         ROUND(AVG(rating), 2) AS avg_rating,\n         COUNT(rating) AS cnt\n  FROM visits\n  WHERE rating IS NOT NULL\n  GROUP BY doctor_id\n  HAVING COUNT(rating) >= 2\n)\nSELECT d.doctor_id, d.name, da.avg_rating\nFROM doctors d\nJOIN doc_avg da ON d.doctor_id = da.doctor_id\nWHERE da.avg_rating > (SELECT clinic_avg FROM overall)\nORDER BY da.avg_rating DESC;",
+    "probes": [],
+    "starter": "-- Tables: doctors, visits\nWITH overall AS (",
+    "commonMistakes": [
+      "WITH overall AS (\n  SELECT AVG(rating) AS clinic_avg FROM visits\n),\ndoc_avg AS (\n  SELECT doctor_id, ROUND(AVG(rating),2) AS avg_rating\n  FROM visits\n  WHERE rating IS NOT NULL\n  GROUP BY doctor_id\n)\nSELECT d.doctor_id, d.name, da.avg_rating\nFROM doctors d\nJOIN doc_avg da ON d.doctor_id = da.doctor_id\nWHERE da.avg_rating > (SELECT clinic_avg FROM overall)\nORDER BY da.avg_rating DESC;  -- missing HAVING, includes doctors with only one rating",
+      "WITH overall AS (\n  SELECT AVG(rating) AS clinic_avg FROM visits WHERE rating IS NOT NULL\n),\ndoc_avg AS (\n  SELECT doctor_id, ROUND(AVG(rating),2) AS avg_rating, COUNT(rating) AS cnt\n  FROM visits\n  GROUP BY doctor_id\n  HAVING COUNT(rating) >= 2\n)\nSELECT d.doctor_id, d.name, da.avg_rating\nFROM doctors d\nJOIN doc_avg da ON d.doctor_id = da.doctor_id\nWHERE da.avg_rating >= (SELECT clinic_avg FROM overall)\nORDER BY da.avg_rating DESC;  -- uses >=, includes ties",
+      "WITH overall AS (\n  SELECT AVG(rating) AS clinic_avg FROM visits WHERE rating IS NOT NULL\n),\ndoc_avg AS (\n  SELECT doctor_id, ROUND(AVG(rating),2) AS avg_rating, COUNT(rating) AS cnt\n  FROM visits\n  WHERE rating IS NOT NULL\n  GROUP BY doctor_id\n  HAVING COUNT(rating) >= 2\n)\nSELECT d.doctor_id, d.name, da.avg_rating\nFROM doctors d\nLEFT JOIN doc_avg da ON d.doctor_id = da.doctor_id\nWHERE da.avg_rating > (SELECT clinic_avg FROM overall)\nORDER BY da.avg_rating DESC;  -- LEFT JOIN may produce NULL avg_rating rows"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Recent Order Above Customer Average",
+    "statement": "List each customer's ID, name, date of their most recent order, and the amount of that order, but only for customers whose most recent order amount is greater than their average order amount. Sort the result by the recent order amount descending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bala"
+            ],
+            [
+              3,
+              "Chitra"
+            ],
+            [
+              4,
+              "Deepak"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-01-10",
+              100
+            ],
+            [
+              2,
+              1,
+              "2023-02-15",
+              200
+            ],
+            [
+              3,
+              1,
+              "2023-03-20",
+              150
+            ],
+            [
+              4,
+              2,
+              "2023-01-05",
+              80
+            ],
+            [
+              5,
+              2,
+              "2023-04-10",
+              120
+            ],
+            [
+              6,
+              3,
+              "2023-02-20",
+              300
+            ],
+            [
+              7,
+              3,
+              "2023-05-01",
+              300
+            ],
+            [
+              8,
+              4,
+              "2023-03-15",
+              50
+            ],
+            [
+              9,
+              5,
+              "2023-01-01",
+              400
+            ],
+            [
+              10,
+              5,
+              "2023-06-01",
+              200
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bala"
+            ],
+            [
+              3,
+              "Chitra"
+            ],
+            [
+              4,
+              "Deepak"
+            ],
+            [
+              5,
+              "Esha"
+            ],
+            [
+              6,
+              "Firoz"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-01-10",
+              100
+            ],
+            [
+              2,
+              1,
+              "2023-02-15",
+              200
+            ],
+            [
+              3,
+              1,
+              "2023-03-20",
+              150
+            ],
+            [
+              4,
+              2,
+              "2023-01-05",
+              80
+            ],
+            [
+              5,
+              2,
+              "2023-04-10",
+              120
+            ],
+            [
+              6,
+              3,
+              "2023-02-20",
+              300
+            ],
+            [
+              7,
+              3,
+              "2023-05-01",
+              300
+            ],
+            [
+              8,
+              4,
+              "2023-03-15",
+              50
+            ],
+            [
+              9,
+              5,
+              "2023-01-01",
+              400
+            ],
+            [
+              10,
+              5,
+              "2023-06-01",
+              200
+            ],
+            [
+              11,
+              6,
+              "2023-02-01",
+              null
+            ],
+            [
+              12,
+              6,
+              "2023-03-01",
+              100
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bala"
+            ],
+            [
+              3,
+              "Chitra"
+            ],
+            [
+              4,
+              "Deepak"
+            ],
+            [
+              5,
+              "Esha"
+            ],
+            [
+              6,
+              "Firoz"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-01-01",
+              50
+            ],
+            [
+              2,
+              1,
+              "2023-04-01",
+              200
+            ],
+            [
+              3,
+              2,
+              "2023-02-01",
+              300
+            ],
+            [
+              4,
+              3,
+              "2023-01-15",
+              100
+            ],
+            [
+              5,
+              3,
+              "2023-03-15",
+              150
+            ],
+            [
+              6,
+              3,
+              "2023-05-20",
+              250
+            ],
+            [
+              7,
+              5,
+              "2023-02-10",
+              400
+            ],
+            [
+              8,
+              5,
+              "2023-06-10",
+              100
+            ],
+            [
+              9,
+              6,
+              "2023-01-05",
+              0
+            ],
+            [
+              10,
+              6,
+              "2023-04-05",
+              0
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH latest AS (\n  SELECT o.customer_id,\n         MAX(o.order_date) AS latest_date\n  FROM orders o\n  GROUP BY o.customer_id\n),\nlatest_orders AS (\n  SELECT o.customer_id,\n         o.order_date,\n         o.amount\n  FROM orders o\n  JOIN latest l ON o.customer_id = l.customer_id AND o.order_date = l.latest_date\n)\nSELECT c.customer_id,\n       c.name,\n       lo.order_date AS latest_order_date,\n       lo.amount AS latest_order_amount\nFROM customers c\nJOIN latest_orders lo ON c.customer_id = lo.customer_id\nWHERE lo.amount > (\n    SELECT AVG(o2.amount)\n    FROM orders o2\n    WHERE o2.customer_id = c.customer_id\n)\nORDER BY lo.amount DESC;",
+    "probes": [],
+    "starter": "-- tables: customers, orders\nSELECT ",
+    "commonMistakes": [
+      "SELECT c.customer_id, c.name, o.order_date, o.amount\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.amount > (\n    SELECT AVG(amount) FROM orders WHERE customer_id = c.customer_id\n)\nORDER BY o.amount DESC;",
+      "SELECT c.customer_id, c.name, MAX(o.order_date) AS latest_order_date, MAX(o.amount) AS latest_order_amount\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nGROUP BY c.customer_id\nHAVING MAX(o.amount) > AVG(o.amount)\nORDER BY latest_order_amount DESC;",
+      "SELECT c.customer_id, c.name, o.order_date, o.amount\nFROM customers c\nLEFT JOIN orders o ON c.customer_id = o.customer_id\nWHERE o.amount > (\n    SELECT AVG(amount) FROM orders WHERE customer_id = c.customer_id\n)\nORDER BY o.amount DESC;",
+      "SELECT c.customer_id, c.name, o.order_date, o.amount\nFROM customers c\nJOIN orders o ON c.customer_id = o.customer_id\nWHERE o.amount > (SELECT AVG(amount) FROM orders)\nORDER BY o.amount DESC;"
+    ]
+  }
+]

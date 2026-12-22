@@ -1,0 +1,325 @@
+{
+  "key": "sql-sets-ctes",
+  "kind": "sql",
+  "title": "Customers above the average total",
+  "statement": "Use a CTE. First find each customer's total of paid orders (status = 'paid'). Then return name and total for customers whose total is above the average of these customer totals. Sort by total highest first, then by name A to Z.",
+  "mode": "query",
+  "datasets": [
+    [
+      {
+        "name": "customers",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Asha"
+          ],
+          [
+            2,
+            "Ravi"
+          ],
+          [
+            3,
+            "Meena"
+          ],
+          [
+            4,
+            "Kiran"
+          ],
+          [
+            5,
+            "Jaya"
+          ]
+        ]
+      },
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "customer_id",
+            "type": "number"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            500,
+            "paid"
+          ],
+          [
+            2,
+            1,
+            300,
+            "paid"
+          ],
+          [
+            3,
+            2,
+            200,
+            "paid"
+          ],
+          [
+            4,
+            2,
+            400,
+            "cancelled"
+          ],
+          [
+            5,
+            3,
+            100,
+            "paid"
+          ],
+          [
+            6,
+            3,
+            150,
+            "paid"
+          ],
+          [
+            7,
+            4,
+            900,
+            "pending"
+          ],
+          [
+            8,
+            5,
+            1000,
+            "paid"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "customers",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Neha"
+          ],
+          [
+            2,
+            "Omar"
+          ],
+          [
+            3,
+            "Pooja"
+          ],
+          [
+            4,
+            "Qadir"
+          ],
+          [
+            5,
+            "Rita"
+          ]
+        ]
+      },
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "customer_id",
+            "type": "number"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            100,
+            "paid"
+          ],
+          [
+            2,
+            2,
+            200,
+            "paid"
+          ],
+          [
+            3,
+            3,
+            300,
+            "paid"
+          ],
+          [
+            4,
+            3,
+            50,
+            "refunded"
+          ],
+          [
+            5,
+            5,
+            700,
+            "cancelled"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "customers",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Sunil"
+          ],
+          [
+            2,
+            "Tara"
+          ],
+          [
+            3,
+            "Uma"
+          ],
+          [
+            4,
+            "Vikas"
+          ],
+          [
+            5,
+            "Zoya"
+          ]
+        ]
+      },
+      {
+        "name": "orders",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "customer_id",
+            "type": "number"
+          },
+          {
+            "name": "amount",
+            "type": "number"
+          },
+          {
+            "name": "status",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            1,
+            1000,
+            "paid"
+          ],
+          [
+            2,
+            1,
+            null,
+            "paid"
+          ],
+          [
+            3,
+            2,
+            100,
+            "paid"
+          ],
+          [
+            4,
+            2,
+            100,
+            "paid"
+          ],
+          [
+            5,
+            2,
+            100,
+            "paid"
+          ],
+          [
+            6,
+            3,
+            400,
+            "paid"
+          ],
+          [
+            7,
+            4,
+            null,
+            "paid"
+          ],
+          [
+            8,
+            2,
+            900,
+            "cancelled"
+          ]
+        ]
+      }
+    ]
+  ],
+  "ordered": true,
+  "reference": "WITH totals AS (SELECT c.id, c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.id, c.name) SELECT name, total FROM totals WHERE total > (SELECT AVG(total) FROM totals) ORDER BY total DESC, name;",
+  "probes": [],
+  "starter": "-- tables: customers(id, name), orders(id, customer_id, amount, status)\nWITH totals AS (\n  SELECT ",
+  "commonMistakes": [
+    "WITH totals AS (SELECT c.id, c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id GROUP BY c.id, c.name) SELECT name, total FROM totals WHERE total > (SELECT AVG(total) FROM totals) ORDER BY total DESC, name;  -- forgot the status = 'paid' filter, so cancelled and pending orders are counted",
+    "WITH totals AS (SELECT c.id, c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.id, c.name) SELECT name, total FROM totals WHERE total > (SELECT AVG(amount) FROM orders WHERE status = 'paid') ORDER BY total DESC, name;  -- compares with the average single order, not the average customer total",
+    "WITH totals AS (SELECT c.id, c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.id, c.name) SELECT name, total FROM totals WHERE total >= (SELECT AVG(total) FROM totals) ORDER BY total DESC, name;  -- >= keeps a customer whose total is exactly the average",
+    "WITH totals AS (SELECT c.id, c.name, SUM(o.amount) AS total FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.id, c.name) SELECT name, total FROM totals WHERE total > (SELECT SUM(amount) * 1.0 / (SELECT COUNT(*) FROM customers) FROM orders WHERE status = 'paid') ORDER BY total DESC, name;  -- divides by all customers, including those with no paid orders"
+  ]
+}

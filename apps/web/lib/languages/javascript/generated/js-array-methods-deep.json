@@ -1,0 +1,58 @@
+{
+  "key": "js-array-methods-deep",
+  "title": "Above the Class Average",
+  "statement": "A teacher has the marks of n students. The class average is the sum of all marks divided by n. Print the names of students whose marks are strictly above the average. Sort by marks, highest first. If marks are equal, sort names in plain alphabetical order, where all capital letters come before small letters. Print one name per line. If no student is above the average, print NONE.",
+  "inputFormat": "First line: integer n. Then n lines, each with a name and the marks, separated by one space.",
+  "outputFormat": "The selected names, one per line, in the required order. Print NONE if there are no such students.",
+  "constraints": [
+    "1 <= n <= 30",
+    "Name has 1 to 10 English letters, no spaces",
+    "Marks is an integer from 0 to 100",
+    "Two students can have the same name"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "Total is 300, so the average is 75. Only Meena (90) and Asha (80) are above 75. Higher marks come first.",
+    "Total is 350, so the average is 70. Chetan has exactly 70, so he is not above. Amit and Zoya tie at 90, so the names are sorted."
+  ],
+  "reference": "import sys\ndata = sys.stdin.read().split()\nn = int(data[0])\nrows = [(data[1 + 2 * i], int(data[2 + 2 * i])) for i in range(n)]\ntotal = sum(m for _, m in rows)\nres = sorted([r for r in rows if r[1] * n > total], key=lambda r: (-r[1], r[0]))\nif res:\n    print(\"\\n\".join(r[0] for r in res))\nelse:\n    print(\"NONE\")\n",
+  "tests": [
+    {
+      "input": "4\nAsha 80\nRavi 60\nMeena 90\nKiran 70\n",
+      "output": "Meena\nAsha\n"
+    },
+    {
+      "input": "5\nZoya 90\nAmit 90\nBeena 50\nChetan 70\nDev 50\n",
+      "output": "Amit\nZoya\n"
+    },
+    {
+      "input": "1\nAsha 75\n",
+      "output": "NONE\n"
+    },
+    {
+      "input": "3\nA 50\nB 50\nC 50\n",
+      "output": "NONE\n"
+    },
+    {
+      "input": "4\nbob 80\nAlice 80\nZed 80\nCy 10\n",
+      "output": "Alice\nZed\nbob\n"
+    },
+    {
+      "input": "3\nRiya 71\nTom 70\nUma 71\n",
+      "output": "Riya\nUma\n"
+    },
+    {
+      "input": "2\nA 0\nB 100\n",
+      "output": "B\n"
+    },
+    {
+      "input": "4\nRam 90\nRam 90\nRam 20\nSam 40\n",
+      "output": "Ram\nRam\n"
+    },
+    {
+      "input": "30\nz 100\ny 100\nx 100\nw 100\nv 100\nu 100\nt 100\ns 100\nr 100\nq 100\np 100\no 100\nn 100\nm 100\nl 100\nk 100\nj 100\ni 100\nh 100\ng 100\nf 100\ne 100\nd 100\nc 100\nb 100\na 100\nad 100\nac 100\nab 100\naa 0\n",
+      "output": "a\nab\nac\nad\nb\nc\nd\ne\nf\ng\nh\ni\nj\nk\nl\nm\nn\no\np\nq\nr\ns\nt\nu\nv\nw\nx\ny\nz\n"
+    }
+  ],
+  "solution": "const data = require('fs').readFileSync(0, 'utf8').split(/\\s+/).filter(x => x.length);\nconst n = parseInt(data[0], 10);\nconst rows = [];\nlet total = 0;\nfor (let i = 0; i < n; i++) {\n  const m = parseInt(data[2 + 2 * i], 10);\n  rows.push([data[1 + 2 * i], m]);\n  total += m;\n}\nconst res = rows.filter(r => r[1] * n > total);\nres.sort((a, b) => {\n  if (a[1] !== b[1]) return b[1] - a[1];\n  return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0;\n});\nif (res.length === 0) {\n  console.log('NONE');\n} else {\n  console.log(res.map(r => r[0]).join('\\n'));\n}\n"
+}

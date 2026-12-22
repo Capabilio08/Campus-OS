@@ -1,0 +1,114 @@
+[
+  {
+    "key": "organising-css",
+    "title": "Canteen menu: reset, BEM and utility",
+    "statement": "Style a small canteen menu in the order reset, components, utilities. Add border-box sizing, BEM class names, one modifier and one utility class. Mark each part with a short comment.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* Write your CSS here */\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<ul>\n<li>Idli - Rs 20</li>\n<li>Dosa - Rs 40</li>\n<li>Samosa - Rs 15 (sold out)</li>\n</ul>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n\n/* components */\n.menu { list-style: none; padding: 0; width: 300px; }\n.menu__item { padding: 8px; border: 1px solid #999; }\n.menu__item--sold { color: #888; text-decoration: line-through; }\n\n/* utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main>\n<h1 class=\"text-center\">Canteen menu</h1>\n<ul class=\"menu\">\n<li class=\"menu__item\">Idli - Rs 20</li>\n<li class=\"menu__item\">Dosa - Rs 40</li>\n<li class=\"menu__item menu__item--sold\">Samosa - Rs 15 (sold out)</li>\n</ul>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Reset: set box-sizing to border-box for all elements (for example with the * selector).",
+        "check": "[\"body\", \".menu__item\", \"html\"].some(s => lc(d.style(s, \"box-sizing\") ?? \"\") === \"border-box\")"
+      },
+      {
+        "text": "Make the list class menu. Give all three li the class menu__item. Add padding to .menu__item.",
+        "check": "d.one(\"ul.menu\") !== null && d.all(\"li.menu__item\").length >= 3 && isNonZeroLength(d.styleAny(\".menu__item\", [\"padding\", \"padding-top\"]))"
+      },
+      {
+        "text": "Give the sold out li the modifier class menu__item--sold too, and write a rule that changes its look.",
+        "check": "d.all(\".menu__item.menu__item--sold\").length >= 1 && d.styleAny(\".menu__item--sold\", [\"color\", \"text-decoration\", \"opacity\", \"background-color\"]) !== null"
+      },
+      {
+        "text": "Write a utility class .text-center with text-align: center. Use it on the h1.",
+        "check": "d.one(\"h1.text-center\") !== null && lc(d.style(\".text-center\", \"text-align\") ?? \"\") === \"center\""
+      },
+      {
+        "text": "In the CSS, write the .text-center rule after the .menu__item rule.",
+        "check": "d.source.search(/\\.menu__item\\s*\\{/) >= 0 && d.source.search(/\\.text-center\\s*\\{/) > d.source.search(/\\.menu__item\\s*\\{/)"
+      },
+      {
+        "text": "Add at least three CSS comments that mark the reset, the components and the utilities.",
+        "check": "(d.source.match(/\\/\\*/g) ?? []).length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n\n/* utilities */\n.text-center { text-align: center; }\n\n/* components */\n.menu { list-style: none; padding: 0; width: 300px; }\n.menu__item { padding: 8px; border: 1px solid #999; }\n.menu__item--sold { color: #888; text-decoration: line-through; }\n</style>\n</head>\n<body>\n<main>\n<h1 class=\"text-center\">Canteen menu</h1>\n<ul class=\"menu\">\n<li class=\"menu__item\">Idli - Rs 20</li>\n<li class=\"menu__item\">Dosa - Rs 40</li>\n<li class=\"menu__item menu__item--sold\">Samosa - Rs 15 (sold out)</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\nbody { margin: 0; font-family: sans-serif; box-sizing: content-box; }\n\n/* components */\n.menu { list-style: none; padding: 0; width: 300px; }\n.menu__item { padding: 8px; border: 1px solid #999; }\n.menu__item--sold { color: #888; text-decoration: line-through; }\n\n/* utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main>\n<h1 class=\"text-center\">Canteen menu</h1>\n<ul class=\"menu\">\n<li class=\"menu__item\">Idli - Rs 20</li>\n<li class=\"menu__item\">Dosa - Rs 40</li>\n<li class=\"menu__item menu__item--sold\">Samosa - Rs 15 (sold out)</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n\n/* components */\n.menu { list-style: none; padding: 0; width: 300px; }\n.menu li { padding: 8px; border: 1px solid #999; }\n.menu li.sold { color: #888; text-decoration: line-through; }\n\n/* utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main>\n<h1 class=\"text-center\">Canteen menu</h1>\n<ul class=\"menu\">\n<li>Idli - Rs 20</li>\n<li>Dosa - Rs 40</li>\n<li class=\"sold\">Samosa - Rs 15 (sold out)</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n\n/* components */\n.menu { list-style: none; padding: 0; width: 300px; }\n.menu__item { padding: 8px; border: 1px solid #999; }\n\n/* utilities */\nh1 { text-align: center; }\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<ul class=\"menu\">\n<li class=\"menu__item\">Idli - Rs 20</li>\n<li class=\"menu__item\">Dosa - Rs 40</li>\n<li class=\"menu__item menu__item--sold\">Samosa - Rs 15 (sold out)</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n.menu { list-style: none; padding: 0; width: 300px; }\n.menu__item { padding: 8px; border: 1px solid #999; }\n.menu__item--sold { color: #888; text-decoration: line-through; }\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main>\n<h1 class=\"text-center\">Canteen menu</h1>\n<ul class=\"menu\">\n<li class=\"menu__item\">Idli - Rs 20</li>\n<li class=\"menu__item\">Dosa - Rs 40</li>\n<li class=\"menu__item menu__item--sold\">Samosa - Rs 15 (sold out)</li>\n</ul>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "organising-css",
+    "title": "Canteen menu: tidy the CSS",
+    "statement": "This canteen menu works, but its CSS is messy. Clean it up: add a reset with border-box, use short flat class names, keep the focus outline, and put the utility class after the components.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n.text-center { text-align: center; }\n.menu ul li a { color: #0645ad; }\n.menu ul li { padding: 8px 0; }\na:focus { outline: none; }\n.menu { width: 300px; padding: 16px; border: 2px solid #333; }\n.menu h1 { margin: 0 0 8px; text-align: left; }\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1>Canteen menu</h1>\n<ul>\n<li><a href=\"idli.html\">Idli</a> ₹30</li>\n<li><a href=\"dosa.html\">Dosa</a> ₹50</li>\n<li><a href=\"tea.html\">Tea</a> ₹10</li>\n</ul>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n/* components */\n.menu { width: 300px; padding: 16px; border: 2px solid #333; }\n.menu__title { margin: 0 0 8px; text-align: left; }\n.menu__item { padding: 8px 0; }\n.menu__link { color: #0645ad; }\n.menu__link:focus { outline: 2px solid #c60; }\n/* utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<ul>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"idli.html\">Idli</a> ₹30</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"dosa.html\">Dosa</a> ₹50</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"tea.html\">Tea</a> ₹10</li>\n</ul>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a reset rule that sets box-sizing: border-box on all elements (the * selector).",
+        "check": "/(^|[\\s}])(\\*|html)\\s*(,[^{}]*)?\\{[^}]*box-sizing:\\s*border-box/.test(d.source)"
+      },
+      {
+        "text": "Use flat selectors. Give every li the class menu__item and every link the class menu__link. No rule like .menu ul li a.",
+        "check": "d.all(\"li\").length >= 3 && d.all(\"li\").every(li => /(^|\\s)menu__item(\\s|$)/.test(li.getAttribute(\"class\") ?? \"\")) && d.all(\"a\").every(a => /(^|\\s)menu__link(\\s|$)/.test(a.getAttribute(\"class\") ?? \"\")) && d.style(\".menu__link\", \"color\") !== null && !/\\.menu\\s+[.a-z]/i.test(d.source) && !/\\b(ul|ol)\\s+li\\b/i.test(d.source)"
+      },
+      {
+        "text": "Do not remove the focus outline. Add a :focus rule with an outline for the links.",
+        "check": "/:focus[^{]*\\{[^}]*outline/.test(d.source) && !/outline(-style)?:\\s*(none|0)\\b/.test(lc(d.source))"
+      },
+      {
+        "text": "Give the h1 the classes menu__title and text-center. The title must show centred text, so put the utility after the components.",
+        "check": "d.one(\".menu__title.text-center\") !== null && lc(d.style(\".menu__title.text-center\", \"text-align\") ?? \"\") === \"center\""
+      },
+      {
+        "text": "Mark the three parts of the CSS with comments that say reset, components and utilities.",
+        "check": "/\\/\\*[^*]*reset[^*]*\\*\\//i.test(d.source) && /\\/\\*[^*]*component[^*]*\\*\\//i.test(d.source) && /\\/\\*[^*]*utilit[^*]*\\*\\//i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\nbody { margin: 0; font-family: sans-serif; }\n/* components */\n.menu { box-sizing: border-box; width: 300px; padding: 16px; border: 2px solid #333; }\n.menu__title { margin: 0 0 8px; text-align: left; }\n.menu__item { padding: 8px 0; }\n.menu__link { color: #0645ad; }\n.menu__link:focus { outline: 2px solid #c60; }\n/* utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<ul>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"idli.html\">Idli</a> ₹30</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"dosa.html\">Dosa</a> ₹50</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"tea.html\">Tea</a> ₹10</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n/* components */\n.menu { width: 300px; padding: 16px; border: 2px solid #333; }\n.menu__title { margin: 0 0 8px; text-align: left; }\n.menu__item { padding: 8px 0; }\n.menu .menu__link { color: #0645ad; }\n.menu__link:focus { outline: 2px solid #c60; }\n/* utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<ul>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"idli.html\">Idli</a> ₹30</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"dosa.html\">Dosa</a> ₹50</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"tea.html\">Tea</a> ₹10</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\na:focus { outline: none; }\n/* components */\n.menu { width: 300px; padding: 16px; border: 2px solid #333; }\n.menu__title { margin: 0 0 8px; text-align: left; }\n.menu__item { padding: 8px 0; }\n.menu__link { color: #0645ad; }\n/* utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<ul>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"idli.html\">Idli</a> ₹30</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"dosa.html\">Dosa</a> ₹50</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"tea.html\">Tea</a> ₹10</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* reset */\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n/* utilities */\n.text-center { text-align: center; }\n/* components */\n.menu { width: 300px; padding: 16px; border: 2px solid #333; }\n.menu__title { margin: 0 0 8px; text-align: left; }\n.menu__item { padding: 8px 0; }\n.menu__link { color: #0645ad; }\n.menu__link:focus { outline: 2px solid #c60; }\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<ul>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"idli.html\">Idli</a> ₹30</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"dosa.html\">Dosa</a> ₹50</li>\n<li class=\"menu__item\"><a class=\"menu__link\" href=\"tea.html\">Tea</a> ₹10</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font-family: sans-serif; }\n.menu { width: 300px; padding: 16px; border: 2px solid #333; }\n.menu__title { margin: 0 0 8px; text-align: left; }\n.menu__item { padding: 8px 0; }\n.menu__link { color: #0645ad; }\n.menu__link:focus { outline: 2px solid #c60; }\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<ul>\n<li><a class=\"menu__link\" href=\"idli.html\">Idli</a> ₹30</li>\n<li><a class=\"menu__link\" href=\"dosa.html\">Dosa</a> ₹50</li>\n<li><a class=\"menu__link\" href=\"tea.html\">Tea</a> ₹10</li>\n</ul>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "organising-css",
+    "title": "Tidy the canteen menu CSS",
+    "statement": "This canteen menu page has messy CSS. Fix it in three steps: add a small reset, use a flat class for the links, and put the utility class last. Add short comments to mark each part.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n.text-center { text-align: center; }\n.menu__title { text-align: left; }\n.menu__card { width: 300px; padding: 20px; border: 2px solid #333; }\n.menu ul li a { color: #0645ad; }\na:focus { outline: none; }\n</style>\n</head>\n<body>\n<div class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<div class=\"menu__card\">\n<ul>\n<li><a href=\"tea.html\">Tea ₹10</a></li>\n<li><a href=\"samosa.html\">Samosa ₹15</a></li>\n</ul>\n</div>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* Reset */\n*, *::before, *::after { box-sizing: border-box; }\n/* Components */\n.menu__title { text-align: left; }\n.menu__card { width: 300px; padding: 20px; border: 2px solid #333; }\n.menu__link { color: #0645ad; }\n/* Utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<div class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<div class=\"menu__card\">\n<ul>\n<li><a class=\"menu__link\" href=\"tea.html\">Tea ₹10</a></li>\n<li><a class=\"menu__link\" href=\"samosa.html\">Samosa ₹15</a></li>\n</ul>\n</div>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a reset rule that sets box-sizing: border-box on all elements, so the card width includes padding and border.",
+        "check": "/box-sizing\\s*:\\s*border-box/.test(d.source) && lc(d.style(\".menu__card\", \"box-sizing\") ?? \"\") === \"border-box\""
+      },
+      {
+        "text": "Do not remove the focus outline. No rule may set outline to none or 0.",
+        "check": "!/outline\\s*:\\s*(none|0)\\b/i.test(d.source)"
+      },
+      {
+        "text": "Give every link inside .menu the class menu__link and set its colour with a rule on .menu__link only. Remove the long selector.",
+        "check": "d.all(\".menu a\").length >= 2 && d.all(\".menu a\").every(a => (a.getAttribute(\"class\") ?? \"\").split(/\\s+/).includes(\"menu__link\")) && d.style(\".menu__link\", \"color\") !== null && !/\\.menu\\s+ul/.test(d.source)"
+      },
+      {
+        "text": "Put the .text-center rule after the .menu__title rule, so the heading is really centred.",
+        "check": "d.source.search(/\\.menu__title\\s*\\{/) >= 0 && d.source.search(/\\.text-center\\s*\\{/) > d.source.search(/\\.menu__title\\s*\\{/) && lc(d.style(\"h1\", \"text-align\") ?? \"\") === \"center\""
+      },
+      {
+        "text": "Add at least three CSS comments to mark the parts, such as reset, components and utilities.",
+        "check": "(d.source.match(/\\/\\*[\\s\\S]*?\\*\\//g) ?? []).length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* Reset */\n/* Components */\n.menu__title { text-align: left; }\n.menu__card { width: 300px; padding: 20px; border: 2px solid #333; }\n.menu__link { color: #0645ad; }\n/* Utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<div class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<div class=\"menu__card\">\n<ul>\n<li><a class=\"menu__link\" href=\"tea.html\">Tea ₹10</a></li>\n<li><a class=\"menu__link\" href=\"samosa.html\">Samosa ₹15</a></li>\n</ul>\n</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* Reset */\n*, *::before, *::after { box-sizing: border-box; }\na:focus { outline: none; }\n/* Components */\n.menu__title { text-align: left; }\n.menu__card { width: 300px; padding: 20px; border: 2px solid #333; }\n.menu__link { color: #0645ad; }\n/* Utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<div class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<div class=\"menu__card\">\n<ul>\n<li><a class=\"menu__link\" href=\"tea.html\">Tea ₹10</a></li>\n<li><a class=\"menu__link\" href=\"samosa.html\">Samosa ₹15</a></li>\n</ul>\n</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* Reset */\n*, *::before, *::after { box-sizing: border-box; }\n/* Components */\n.menu__title { text-align: left; }\n.menu__card { width: 300px; padding: 20px; border: 2px solid #333; }\n.menu ul li a { color: #0645ad; }\n/* Utilities */\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<div class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<div class=\"menu__card\">\n<ul>\n<li><a href=\"tea.html\">Tea ₹10</a></li>\n<li><a href=\"samosa.html\">Samosa ₹15</a></li>\n</ul>\n</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* Reset */\n*, *::before, *::after { box-sizing: border-box; }\n/* Utilities */\n.text-center { text-align: center; }\n/* Components */\n.menu__title { text-align: left; }\n.menu__card { width: 300px; padding: 20px; border: 2px solid #333; }\n.menu__link { color: #0645ad; }\n</style>\n</head>\n<body>\n<div class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<div class=\"menu__card\">\n<ul>\n<li><a class=\"menu__link\" href=\"tea.html\">Tea ₹10</a></li>\n<li><a class=\"menu__link\" href=\"samosa.html\">Samosa ₹15</a></li>\n</ul>\n</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n*, *::before, *::after { box-sizing: border-box; }\n.menu__title { text-align: left; }\n.menu__card { width: 300px; padding: 20px; border: 2px solid #333; }\n.menu__link { color: #0645ad; }\n.text-center { text-align: center; }\n</style>\n</head>\n<body>\n<div class=\"menu\">\n<h1 class=\"menu__title text-center\">Canteen menu</h1>\n<div class=\"menu__card\">\n<ul>\n<li><a class=\"menu__link\" href=\"tea.html\">Tea ₹10</a></li>\n<li><a class=\"menu__link\" href=\"samosa.html\">Samosa ₹15</a></li>\n</ul>\n</div>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

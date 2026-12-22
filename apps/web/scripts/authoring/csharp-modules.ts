@@ -1,0 +1,86 @@
+// The blueprint for the C# modules added after the first four. Programs: C# on .NET 10 (compiled with plain csc, no implicit usings), one file, class Program with static void Main.
+// No input, deterministic, standard library only. See c-modules.ts for the shape.
+import type { ModuleSpec } from "./c-modules";
+
+export const CSHARP_MODULES: ModuleSpec[] = [
+  { key: "cs-control-methods", file: "m3-control-methods", export: "controlMethods", title: "Control flow and methods in depth", summary: "Switch, loops, method parameters, recursion and the numeric rules that cause real bugs.",
+    challengeBrief: "Read n and then print the multiplication table of n from 1 to 10, one line per row in the form 'n x i = result'.",
+    lessons: [
+      { key: "switch-expressions", title: "switch statements and switch expressions", minutes: 12, brief: "classic switch with break, switch expression with =>, patterns with when, the discard _ default, why a missing case throws." },
+      { key: "loops-in-depth", title: "for, foreach, while and do-while", minutes: 12, brief: "choosing the loop, break and continue, nested loops for patterns, foreach over a string and a list, off-by-one traps, infinite loop causes." },
+      { key: "method-parameters", title: "Method parameters: ref, out, optional and named", minutes: 13, brief: "value vs reference passing, ref and out, int.TryParse with out, optional parameters, named arguments, params array, method overloading." },
+      { key: "numbers-conversions", title: "Numbers, casting and overflow", minutes: 12, brief: "int vs long vs double vs decimal, integer division, casts, checked overflow, decimal for money, Math methods, double comparison with a tolerance." },
+    ] },
+  { key: "cs-strings-text", file: "m4-strings-text", export: "stringsText", title: "Strings, text and formatting", summary: "Build, search, format and compare text correctly.",
+    challengeBrief: "Read a line of text and print the number of words, the longest word and the line with each word capitalised, on three lines.",
+    lessons: [
+      { key: "string-methods-cs", title: "String methods and immutability", minutes: 12, brief: "Length, Substring, IndexOf, Replace, Split, Trim, Contains, StartsWith, string.Join, strings are immutable, comparing with == and string.Equals ordinal vs ignore case." },
+      { key: "stringbuilder-cs", title: "StringBuilder and building text", minutes: 12, brief: "why += in a loop is slow, Append, AppendLine, Insert, Remove, ToString, when to use it." },
+      { key: "interpolation-formatting", title: "Interpolation and number formatting", minutes: 12, brief: "$\"{x}\", alignment {x,10}, format specifiers :F2 :N0 :D5, padding, invariant culture so output is the same everywhere, verbatim and raw string literals." },
+      { key: "regex-cs", title: "Regular expressions with Regex", minutes: 14, brief: "Regex.IsMatch, Match and Groups, Matches, Replace, named groups, @ strings for backslashes, anchors, a simple email or phone check and its limits." },
+    ] },
+  { key: "cs-collections-deep", file: "m5-collections", export: "collectionsDeep", title: "Collections in depth", summary: "Choose and use List, Dictionary, HashSet, Queue, Stack and sorting.",
+    challengeBrief: "Read n words and print each distinct word with how many times it appeared, sorted by count descending then alphabetically, one per line as 'word count'.",
+    lessons: [
+      { key: "list-array-deep", title: "Arrays and List<T> in depth", minutes: 13, brief: "arrays are fixed size, List Add Insert Remove RemoveAt, Contains and IndexOf cost, Sort and Reverse, Array.Resize, 2D arrays, Span-free basics, copying vs referencing." },
+      { key: "dictionary-hashset", title: "Dictionary and HashSet", minutes: 14, brief: "Add vs indexer, TryGetValue, ContainsKey, iterating KeyValuePair, counting words, HashSet for uniqueness and set operations UnionWith IntersectWith, missing key exception." },
+      { key: "queue-stack-sorted", title: "Queue, Stack and sorted collections", minutes: 13, brief: "Enqueue Dequeue, Push Pop Peek, SortedDictionary, SortedSet, LinkedList idea, when order matters, BFS style example." },
+      { key: "sorting-comparison", title: "Sorting and comparing", minutes: 13, brief: "List.Sort with a lambda, IComparable<T>, IComparer, sorting by two keys with OrderBy ThenBy, stability, StringComparer." },
+    ] },
+  { key: "cs-oop-design", file: "m6-oop-design", export: "oopDesign", title: "Object-oriented design", summary: "Use abstraction, interfaces, generics and good object design.",
+    challengeBrief: "Read n lines of 'name amount' and print the total per name, sorted by name, one per line as 'name total'.",
+    lessons: [
+      { key: "abstract-polymorphism", title: "Abstract classes and polymorphism", minutes: 14, brief: "abstract class and abstract method, virtual and override, calling through the base type in a list, sealed, base keyword, why polymorphism removes if-else chains." },
+      { key: "interfaces-default-cs", title: "Interfaces in practice", minutes: 13, brief: "interface contracts, implementing several interfaces, programming to an interface, explicit implementation idea, IComparable and IEnumerable as real interfaces, default interface methods." },
+      { key: "generics-cs", title: "Generics and constraints", minutes: 14, brief: "a generic Box<T> and Pair<T,U>, generic methods, where T : struct / class / IComparable<T>, why generics beat object, List<T> as an example." },
+      { key: "equality-immutability", title: "Equality, ToString and immutability", minutes: 13, brief: "reference vs value equality, overriding Equals and GetHashCode, ToString, readonly and init properties, records give value equality, why immutable is safer." },
+    ] },
+  { key: "cs-linq-deep", file: "m7-linq", export: "linqDeep", title: "LINQ in depth", summary: "Query collections with Where, Select, GroupBy, Join and friends.",
+    challengeBrief: "Read n lines of 'student marks' and print the students whose marks are above the class average (average of all, as a decimal), sorted by marks descending then name, one per line.",
+    lessons: [
+      { key: "linq-where-select", title: "Where, Select, OrderBy and First", minutes: 13, brief: "method syntax, Where, Select, OrderBy, ThenBy, First vs FirstOrDefault, Any, All, Count, Take, Skip, deferred execution." },
+      { key: "linq-group-aggregate", title: "GroupBy, aggregates and ToDictionary", minutes: 14, brief: "GroupBy with Key, Sum Average Min Max, Count per group, ToDictionary, ToLookup idea, Distinct, grouped report." },
+      { key: "linq-join-zip", title: "Join, Zip, SelectMany and sets", minutes: 14, brief: "Join two lists on a key, GroupJoin idea, SelectMany to flatten, Zip, Union Intersect Except, Concat, Aggregate." },
+      { key: "linq-pitfalls", title: "Deferred execution and LINQ traps", minutes: 12, brief: "deferred vs immediate (ToList), enumerating twice, modifying a list while querying, First throws on empty, Single vs First, readable queries, query syntax shown once." },
+    ] },
+  { key: "cs-async-tasks", file: "m8-async-tasks", export: "asyncTasks", title: "Async, tasks and threads", summary: "Run work concurrently with Task, await and thread-safe code.",
+    challengeBrief: "Read n tasks as 'name delay' and print the names in the order they would finish if all started together (shortest delay first, ties by input order), one per line.",
+    lessons: [
+      { key: "task-basics", title: "Task, async and await in detail", minutes: 14, brief: "async Task Main, what await does, Task<T> results, Task.Delay with short delays, async all the way, never block with .Result." },
+      { key: "task-whenall", title: "Running tasks together: WhenAll and WhenAny", minutes: 14, brief: "start several tasks then await them, Task.WhenAll with results, WhenAny, sequential vs parallel timing idea shown with fixed delays but deterministic output." },
+      { key: "exceptions-cancellation", title: "Errors and cancellation in async code", minutes: 13, brief: "try/catch around await, exceptions in WhenAll, CancellationTokenSource, ThrowIfCancellationRequested, finally." },
+      { key: "locks-threads", title: "Threads, lock and shared data", minutes: 14, brief: "Thread and Join, a race condition on a shared counter, lock fixes it, Interlocked.Increment, ConcurrentDictionary idea, deterministic output after Join." },
+    ] },
+  { key: "cs-errors-io", file: "m9-errors-io", export: "errorsIo", title: "Errors, files and JSON", summary: "Handle failure, work with text streams and read and write JSON.",
+    challengeBrief: "Read n then n integers on one line and print the minimum, maximum and average (2 decimals) on one line separated by spaces.",
+    lessons: [
+      { key: "exceptions-deep", title: "Exceptions in depth", minutes: 13, brief: "try catch finally, catching specific types, throw vs throw ex, custom exception class, exception filters with when, using for cleanup, validate instead of catching." },
+      { key: "streams-readers", title: "Reading and writing text with streams", minutes: 13, brief: "StringReader and StringWriter instead of files so the output is deterministic, using, ReadLine loop, reading input with Console.In, File API shape explained in text." },
+      { key: "json-text", title: "JSON with System.Text.Json", minutes: 13, brief: "JsonSerializer.Serialize and Deserialize for a class and a list, JsonSerializerOptions WriteIndented, property names, handling bad JSON with try/catch, JsonDocument to read a field." },
+      { key: "nullable-defensive", title: "Null safety and defensive code", minutes: 12, brief: "nullable reference types ideas, ?. ?? ??=, ArgumentNullException.ThrowIfNull, guard clauses, Try-pattern methods, never return null for a collection." },
+    ] },
+  { key: "cs-algorithms", file: "m10-algorithms", export: "algorithms", title: "Algorithms and data structures", summary: "Write the searches, sorts and structures that interviews ask for.",
+    challengeBrief: "Read n and a sorted list of n integers then q queries; for each query print the index of the first occurrence or -1, using binary search.",
+    lessons: [
+      { key: "complexity-cs", title: "Counting work: Big-O", minutes: 12, brief: "O(1), O(n), O(n^2), O(log n), why List.Contains in a loop is O(n^2), HashSet makes it O(n), counting steps with a counter not a stopwatch." },
+      { key: "search-sort-cs", title: "Binary search and merge sort", minutes: 15, brief: "binary search with lo/hi/mid and overflow-safe mid, first occurrence, merge sort with recursion, merge two sorted arrays, comparing with Array.Sort." },
+      { key: "linked-structures", title: "Linked lists, stacks and queues from scratch", minutes: 15, brief: "a Node class, a singly linked list, reverse it, a stack and a queue built on it, balanced brackets with Stack<char>." },
+      { key: "recursion-dp-cs", title: "Recursion, memoization and dynamic programming", minutes: 15, brief: "base case, fibonacci naive vs memoized with Dictionary, climbing stairs, coin change bottom-up, recursion depth limit." },
+    ] },
+  { key: "cs-design-testing", file: "m11-design-testing", export: "designTesting", title: "Clean design and testing", summary: "Write code that is easy to change and prove it works with tests.",
+    challengeBrief: "Read n lines of 'item price qty' and print the total cost with 2 decimals, applying a 10 percent discount when the total is at least 1000 (print the final amount only).",
+    lessons: [
+      { key: "solid-principles", title: "SOLID in plain words", minutes: 14, brief: "single responsibility, open closed with an interface, Liskov idea, interface segregation, dependency inversion; each with a small before and after example." },
+      { key: "dependency-injection", title: "Dependency injection by hand", minutes: 14, brief: "constructor injection, an interface for a clock or a notifier, swapping a fake in a test, why new inside a class hurts, what a DI container does (concept)." },
+      { key: "unit-testing-cs", title: "Unit tests without a framework", minutes: 13, brief: "Arrange Act Assert, a tiny Assert helper that prints PASS or FAIL, testing edge cases, what xUnit adds [Fact] and Assert.Equal (shown as text), test names that explain behaviour." },
+      { key: "patterns-cs", title: "Useful patterns: strategy, factory, builder", minutes: 14, brief: "strategy with an interface or Func, a factory method, a builder with chained methods, the observer idea with events and delegates, when a pattern is too much." },
+    ] },
+  { key: "cs-interview", file: "m12-interview", export: "interviewCs", title: "Interview problems in C#", summary: "Solve the patterns that appear again and again in coding rounds and .NET interviews.",
+    challengeBrief: "Read a string and print the length of the longest substring without repeating characters.",
+    lessons: [
+      { key: "hash-two-pointers-cs", title: "Hash maps and two pointers", minutes: 14, brief: "two-sum with Dictionary, anagram check, two pointers on a sorted array, remove duplicates in place, palindrome check, why each beats nested loops." },
+      { key: "sliding-window-cs", title: "Sliding window and prefix sums", minutes: 14, brief: "maximum sum of k items, longest substring without repeats with a HashSet or dictionary, prefix sum array, range sum in O(1)." },
+      { key: "dotnet-concepts", title: ".NET concept questions with proof", minutes: 14, brief: "value vs reference types shown with a struct and a class, boxing, string interning vs ==, IEnumerable vs IList, == vs Equals, readonly vs const, each proved by a small program." },
+      { key: "output-questions-cs", title: "Predict the output questions", minutes: 14, brief: "typical traps: integer division, closures capturing a loop variable, string immutability, static constructors order, finally with return, deferred LINQ, async order; each shown and explained." },
+    ] },
+];

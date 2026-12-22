@@ -1,0 +1,947 @@
+[
+  {
+    "kind": "sql",
+    "title": "Products priced above the average",
+    "statement": "The table products has product_id, name and price. Return name and price of every product whose price is higher than the average price of all products. Sort by price from high to low, then by name from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              10
+            ],
+            [
+              2,
+              "Notebook",
+              40
+            ],
+            [
+              3,
+              "Bag",
+              900
+            ],
+            [
+              4,
+              "Lamp",
+              450
+            ],
+            [
+              5,
+              "Bottle",
+              120
+            ],
+            [
+              6,
+              "Ruler",
+              15
+            ],
+            [
+              7,
+              "Diary",
+              60
+            ],
+            [
+              8,
+              "Marker",
+              25
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Alpha",
+              50
+            ],
+            [
+              2,
+              "Bravo",
+              100
+            ],
+            [
+              3,
+              "Charlie",
+              150
+            ],
+            [
+              4,
+              "Delta",
+              100
+            ],
+            [
+              5,
+              "Echo",
+              null
+            ],
+            [
+              6,
+              "Foxtrot",
+              100
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Cable",
+              300
+            ],
+            [
+              2,
+              "Charger",
+              300
+            ],
+            [
+              3,
+              "Case",
+              80
+            ],
+            [
+              4,
+              "Clip",
+              20
+            ],
+            [
+              5,
+              "Cord",
+              20
+            ],
+            [
+              6,
+              "Stand",
+              null
+            ],
+            [
+              7,
+              "Hub",
+              130
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products) ORDER BY price DESC, name ASC;",
+    "probes": [],
+    "starter": "-- products(product_id, name, price)\nSELECT name, price\nFROM products\nWHERE price > ",
+    "commonMistakes": [
+      "SELECT name, price FROM products WHERE price >= (SELECT AVG(price) FROM products) ORDER BY price DESC, name ASC;",
+      "SELECT name, price FROM products WHERE price > (SELECT AVG(COALESCE(price, 0)) FROM products) ORDER BY price DESC, name ASC;",
+      "SELECT name, price FROM products WHERE price > 100 ORDER BY price DESC, name ASC;",
+      "SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products) ORDER BY price ASC, name ASC;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Students with no failing mark",
+    "statement": "Return students who have no exam with marks below 40. Show two columns: name and scored_exams. scored_exams is the number of that student's exams that have marks (NULL marks are not counted). A NULL mark is not below 40. Students with no exams must appear, with 0. Sort by name, A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bala",
+              "Madurai"
+            ],
+            [
+              3,
+              "Chitra",
+              "Nashik"
+            ],
+            [
+              4,
+              "Deepak",
+              "Patna"
+            ],
+            [
+              5,
+              "Esha",
+              "Kota"
+            ],
+            [
+              6,
+              "Farhan",
+              "Agra"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Maths",
+              72
+            ],
+            [
+              2,
+              1,
+              "Physics",
+              55
+            ],
+            [
+              3,
+              2,
+              "Maths",
+              35
+            ],
+            [
+              4,
+              2,
+              "Physics",
+              60
+            ],
+            [
+              5,
+              3,
+              "Maths",
+              null
+            ],
+            [
+              6,
+              3,
+              "Physics",
+              48
+            ],
+            [
+              7,
+              4,
+              "Maths",
+              40
+            ],
+            [
+              8,
+              null,
+              "Physics",
+              30
+            ],
+            [
+              9,
+              6,
+              "Maths",
+              38
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "Jaipur"
+            ],
+            [
+              2,
+              "Harsh",
+              "Surat"
+            ],
+            [
+              3,
+              "Indu",
+              "Mysuru"
+            ],
+            [
+              4,
+              "Jay",
+              "Bhopal"
+            ],
+            [
+              5,
+              "Kiran",
+              "Ranchi"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Maths",
+              null
+            ],
+            [
+              2,
+              1,
+              "Physics",
+              null
+            ],
+            [
+              3,
+              2,
+              "Maths",
+              90
+            ],
+            [
+              4,
+              2,
+              "Physics",
+              39
+            ],
+            [
+              5,
+              3,
+              "Maths",
+              40
+            ],
+            [
+              6,
+              3,
+              "Physics",
+              40
+            ],
+            [
+              7,
+              3,
+              "Chemistry",
+              41
+            ],
+            [
+              8,
+              null,
+              "Maths",
+              20
+            ],
+            [
+              9,
+              5,
+              "Maths",
+              10
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Kochi"
+            ],
+            [
+              2,
+              "Manoj",
+              "Kochi"
+            ],
+            [
+              3,
+              "Neha",
+              "Goa"
+            ],
+            [
+              4,
+              "Om",
+              "Goa"
+            ],
+            [
+              5,
+              "Pooja",
+              "Pune"
+            ],
+            [
+              6,
+              "Ravi",
+              "Pune"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Maths",
+              55
+            ],
+            [
+              2,
+              2,
+              "Maths",
+              55
+            ],
+            [
+              3,
+              2,
+              "Physics",
+              null
+            ],
+            [
+              4,
+              3,
+              "Maths",
+              20
+            ],
+            [
+              5,
+              4,
+              "Maths",
+              80
+            ],
+            [
+              6,
+              4,
+              "Physics",
+              80
+            ],
+            [
+              7,
+              4,
+              "Chemistry",
+              80
+            ],
+            [
+              8,
+              6,
+              "Maths",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT s.name, (SELECT COUNT(e.marks) FROM exams e WHERE e.student_id = s.student_id) AS scored_exams FROM students s WHERE NOT EXISTS (SELECT 1 FROM exams e WHERE e.student_id = s.student_id AND e.marks < 40) ORDER BY s.name;",
+    "probes": [],
+    "starter": "-- Tables: students(student_id, name, city), exams(exam_id, student_id, subject, marks)\nSELECT s.name",
+    "commonMistakes": [
+      "SELECT s.name, (SELECT COUNT(e.marks) FROM exams e WHERE e.student_id = s.student_id) AS scored_exams FROM students s WHERE s.student_id NOT IN (SELECT student_id FROM exams WHERE marks < 40) ORDER BY s.name;",
+      "SELECT s.name, COUNT(e.marks) AS scored_exams FROM students s LEFT JOIN exams e ON e.student_id = s.student_id GROUP BY s.student_id, s.name HAVING MIN(e.marks) >= 40 ORDER BY s.name;",
+      "SELECT s.name, (SELECT COUNT(e.marks) FROM exams e WHERE e.student_id = s.student_id) AS scored_exams FROM students s WHERE NOT EXISTS (SELECT 1 FROM exams e WHERE e.marks < 40) ORDER BY s.name;",
+      "SELECT s.name, (SELECT COUNT(*) FROM exams e WHERE e.student_id = s.student_id) AS scored_exams FROM students s WHERE NOT EXISTS (SELECT 1 FROM exams e WHERE e.student_id = s.student_id AND e.marks < 40) ORDER BY s.name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Students who beat the overall average every time",
+    "statement": "Tables: students(student_id, name, branch) and exams(exam_id, student_id, subject, marks). A NULL in marks means the student was absent. Return student_id and name of students who have at least one recorded mark, and whose every recorded mark is strictly above the average of all recorded marks in exams. Sort by student_id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "CSE"
+            ],
+            [
+              2,
+              "Bilal",
+              "ECE"
+            ],
+            [
+              3,
+              "Chitra",
+              "CSE"
+            ],
+            [
+              4,
+              "Dev",
+              "MECH"
+            ],
+            [
+              5,
+              "Esha",
+              "ECE"
+            ],
+            [
+              6,
+              "Farhan",
+              "CSE"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "DBMS",
+              80
+            ],
+            [
+              2,
+              1,
+              "OS",
+              70
+            ],
+            [
+              3,
+              2,
+              "DBMS",
+              45
+            ],
+            [
+              4,
+              2,
+              "OS",
+              95
+            ],
+            [
+              5,
+              3,
+              "DBMS",
+              75
+            ],
+            [
+              6,
+              3,
+              "OS",
+              85
+            ],
+            [
+              7,
+              4,
+              "DBMS",
+              30
+            ],
+            [
+              8,
+              4,
+              "OS",
+              null
+            ],
+            [
+              9,
+              6,
+              "DBMS",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "CSE"
+            ],
+            [
+              2,
+              "Hari",
+              "ECE"
+            ],
+            [
+              3,
+              "Isha",
+              "CSE"
+            ],
+            [
+              4,
+              "Jai",
+              "MECH"
+            ],
+            [
+              5,
+              "Kiran",
+              "ECE"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "DBMS",
+              50
+            ],
+            [
+              2,
+              1,
+              "OS",
+              60
+            ],
+            [
+              3,
+              2,
+              "DBMS",
+              70
+            ],
+            [
+              4,
+              2,
+              "OS",
+              70
+            ],
+            [
+              5,
+              3,
+              "DBMS",
+              80
+            ],
+            [
+              6,
+              3,
+              "OS",
+              90
+            ],
+            [
+              7,
+              4,
+              "DBMS",
+              70
+            ],
+            [
+              8,
+              4,
+              "OS",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "CSE"
+            ],
+            [
+              2,
+              "Mohan",
+              "ECE"
+            ],
+            [
+              3,
+              "Naina",
+              "CSE"
+            ],
+            [
+              4,
+              "Om",
+              "MECH"
+            ],
+            [
+              5,
+              "Pooja",
+              "ECE"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "DBMS",
+              90
+            ],
+            [
+              2,
+              2,
+              "DBMS",
+              20
+            ],
+            [
+              3,
+              3,
+              "DBMS",
+              null
+            ],
+            [
+              4,
+              3,
+              "OS",
+              null
+            ],
+            [
+              5,
+              4,
+              "DBMS",
+              85
+            ],
+            [
+              6,
+              4,
+              "OS",
+              95
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT s.student_id, s.name FROM students s WHERE s.student_id IN (SELECT student_id FROM exams WHERE marks IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM exams e WHERE e.student_id = s.student_id AND e.marks <= (SELECT AVG(marks) FROM exams)) ORDER BY s.student_id;",
+    "probes": [],
+    "starter": "-- students(student_id, name, branch)\n-- exams(exam_id, student_id, subject, marks)\nSELECT s.student_id, s.name\nFROM students s\nWHERE ",
+    "commonMistakes": [
+      "SELECT s.student_id, s.name FROM students s WHERE s.student_id IN (SELECT student_id FROM exams WHERE marks > (SELECT AVG(marks) FROM exams)) ORDER BY s.student_id;",
+      "SELECT s.student_id, s.name FROM students s WHERE s.student_id NOT IN (SELECT student_id FROM exams WHERE marks <= (SELECT AVG(marks) FROM exams)) ORDER BY s.student_id;",
+      "SELECT s.student_id, s.name FROM students s JOIN exams e ON e.student_id = s.student_id GROUP BY s.student_id, s.name HAVING AVG(e.marks) > (SELECT AVG(marks) FROM exams) ORDER BY s.student_id;",
+      "SELECT s.student_id, s.name FROM students s WHERE s.student_id IN (SELECT student_id FROM exams WHERE marks IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM exams e WHERE e.student_id = s.student_id AND e.marks < (SELECT AVG(marks) FROM exams)) ORDER BY s.student_id;"
+    ]
+  }
+]

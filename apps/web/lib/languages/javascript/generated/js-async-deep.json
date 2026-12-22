@@ -1,0 +1,54 @@
+{
+  "key": "js-async-deep",
+  "title": "Finish Order of Parallel Tasks",
+  "statement": "You start n tasks at the same moment, like many setTimeout calls. Each task has a name and a delay in milliseconds. A task finishes when its delay is over. Print the task names in the order they finish. A shorter delay finishes first. If two tasks have the same delay, the one that came first in the input finishes first. Print one name per line.",
+  "inputFormat": "First line: integer n. Then n lines, each with a name (no spaces) and an integer delay, separated by one space.",
+  "outputFormat": "n lines. Each line has one task name, in finishing order.",
+  "constraints": [
+    "1 <= n <= 1000",
+    "0 <= delay <= 1000000",
+    "Name has 1 to 20 letters, digits or underscores",
+    "Names may repeat"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "read has delay 100, save 200, fetch 300. So the order is read, save, fetch.",
+    "d has 10, b has 20. a and c both have 50, so a comes before c because it was first in the input."
+  ],
+  "reference": "import sys\ndef main():\n    data = sys.stdin.read().split()\n    n = int(data[0])\n    tasks = []\n    for i in range(n):\n        name = data[1 + 2 * i]\n        delay = int(data[2 + 2 * i])\n        tasks.append((delay, i, name))\n    tasks.sort()\n    for d, i, name in tasks:\n        print(name)\nmain()",
+  "tests": [
+    {
+      "input": "3\nfetch 300\nread 100\nsave 200\n",
+      "output": "read\nsave\nfetch\n"
+    },
+    {
+      "input": "4\na 50\nb 20\nc 50\nd 10\n",
+      "output": "d\nb\na\nc\n"
+    },
+    {
+      "input": "1\nonly 0\n",
+      "output": "only\n"
+    },
+    {
+      "input": "5\nx 5\ny 5\nz 5\nw 5\nv 5\n",
+      "output": "x\ny\nz\nw\nv\n"
+    },
+    {
+      "input": "4\nlast 1000000\nfirst 0\nmid 500000\nzero 0\n",
+      "output": "first\nzero\nmid\nlast\n"
+    },
+    {
+      "input": "6\nlog 10\nlog 5\nlog 10\nsave 5\nlog 1\nsave 10\n",
+      "output": "log\nlog\nsave\nlog\nlog\nsave\n"
+    },
+    {
+      "input": "3\nten 10\nnine 9\ntwo 2\n",
+      "output": "two\nnine\nten\n"
+    },
+    {
+      "input": "5\nd 100\nc 90\nb 80\na 70\ne 100\n",
+      "output": "a\nb\nc\nd\ne\n"
+    }
+  ],
+  "solution": "const lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst n = parseInt(lines[0]);\nconst tasks = [];\nfor (let i = 0; i < n; i++) {\n  const parts = lines[i + 1].trim().split(/\\s+/);\n  tasks.push({ name: parts[0], delay: parseInt(parts[1], 10), idx: i });\n}\ntasks.sort((a, b) => (a.delay - b.delay) || (a.idx - b.idx));\nconsole.log(tasks.map(t => t.name).join('\\n'));"
+}

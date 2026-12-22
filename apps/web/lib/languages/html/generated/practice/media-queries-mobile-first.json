@@ -1,0 +1,108 @@
+[
+  {
+    "key": "media-queries-mobile-first",
+    "title": "Canteen menu: phone first",
+    "statement": "Finish the canteen menu page. On a phone it must show one column. On screens 600px or wider it must show two columns. Write the phone CSS first, then add a min-width media query. Add the viewport meta tag too.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.item{border:1px solid #999;padding:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Samosa - Rs 10</div>\n<div class=\"item\">Tea - Rs 8</div>\n<div class=\"item\">Veg Thali - Rs 60</div>\n<div class=\"item\">Idli - Rs 25</div>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{display:grid;grid-template-columns:1fr;gap:12px}\n.item{border:1px solid #999;padding:8px}\n@media (min-width:600px){\n.menu{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Samosa - Rs 10</div>\n<div class=\"item\">Tea - Rs 8</div>\n<div class=\"item\">Veg Thali - Rs 60</div>\n<div class=\"item\">Idli - Rs 25</div>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page has a viewport meta tag with width=device-width.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /width=device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "Outside any media query, .menu shows one column (phone first).",
+        "check": "/^(|none|1fr|minmax\\(0,\\s*1fr\\)|repeat\\(\\s*1\\s*,[^)]*\\))$/.test(lc(d.style(\".menu\", \"grid-template-columns\") ?? \"\"))"
+      },
+      {
+        "text": "A min-width media query makes .menu show two or more columns.",
+        "check": "/^repeat\\(\\s*[2-9]/.test(lc(d.style(\".menu\", \"grid-template-columns\", { media: /min-width:\\s*\\d/ }) ?? \"\")) || (!/^repeat/.test(lc(d.style(\".menu\", \"grid-template-columns\", { media: /min-width:\\s*\\d/ }) ?? \"\")) && /^\\S+\\s+\\S+/.test(lc(d.style(\".menu\", \"grid-template-columns\", { media: /min-width:\\s*\\d/ }) ?? \"\")))"
+      },
+      {
+        "text": "You use min-width in the media query, not max-width.",
+        "check": "/@media[^{]*min-width/i.test(d.source) && !/@media[^{]*max-width/i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{display:grid;grid-template-columns:1fr;gap:12px}\n.item{border:1px solid #999;padding:8px}\n@media (min-width:600px){\n.menu{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Samosa - Rs 10</div>\n<div class=\"item\">Tea - Rs 8</div>\n<div class=\"item\">Veg Thali - Rs 60</div>\n<div class=\"item\">Idli - Rs 25</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.item{border:1px solid #999;padding:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Samosa - Rs 10</div>\n<div class=\"item\">Tea - Rs 8</div>\n<div class=\"item\">Veg Thali - Rs 60</div>\n<div class=\"item\">Idli - Rs 25</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}\n.item{border:1px solid #999;padding:8px}\n@media (max-width:599px){\n.menu{grid-template-columns:1fr}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Samosa - Rs 10</div>\n<div class=\"item\">Tea - Rs 8</div>\n<div class=\"item\">Veg Thali - Rs 60</div>\n<div class=\"item\">Idli - Rs 25</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=500\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:12px}\n.menu{display:grid;grid-template-columns:1fr;gap:12px}\n.item{border:1px solid #999;padding:8px}\n@media (min-width:600px){\n.menu{gap:20px}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Samosa - Rs 10</div>\n<div class=\"item\">Tea - Rs 8</div>\n<div class=\"item\">Veg Thali - Rs 60</div>\n<div class=\"item\">Idli - Rs 25</div>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "media-queries-mobile-first",
+    "title": "Canteen menu: phone first",
+    "statement": "Finish the canteen menu page. Make it work on a phone first. Add the viewport meta tag. Show one column on phones and two columns on wider screens with a min-width media query. Keep the prices visible. Add a dark mode.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;gap:1rem}\n.item{border:1px solid #999;padding:1rem}\n.price{display:none}\n/* TODO: one column for phones */\n/* TODO: min-width query for two columns */\n/* TODO: dark mode */\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Idli <span class=\"price\">Rs 30</span></div>\n<div class=\"item\">Dosa <span class=\"price\">Rs 50</span></div>\n<div class=\"item\">Tea <span class=\"price\">Rs 10</span></div>\n<div class=\"item\">Samosa <span class=\"price\">Rs 15</span></div>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem}\n@media (min-width:600px){\n.menu{grid-template-columns:repeat(2,1fr)}\n}\n@media (prefers-color-scheme:dark){\nbody{background:#111;color:#eee}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Idli <span class=\"price\">Rs 30</span></div>\n<div class=\"item\">Dosa <span class=\"price\">Rs 50</span></div>\n<div class=\"item\">Tea <span class=\"price\">Rs 10</span></div>\n<div class=\"item\">Samosa <span class=\"price\">Rs 15</span></div>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a viewport meta tag with width=device-width.",
+        "check": "/width\\s*=\\s*device-width/.test(lc(d.one(\"meta[name=viewport]\")?.getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "Outside any media query, .menu has one column (or no column rule).",
+        "check": "/^(1fr|repeat\\(1\\b.*)?$/.test(lc(d.style(\".menu\", \"grid-template-columns\") ?? \"\"))"
+      },
+      {
+        "text": "Inside a min-width media query, .menu gets two or more columns.",
+        "check": "/^(repeat\\((2|3|4)\\b|\\S+\\s+\\S+)/.test(lc(d.style(\".menu\", \"grid-template-columns\", { media: /min-width/ }) ?? \"\"))"
+      },
+      {
+        "text": "All four prices stay visible: do not use display:none on .price.",
+        "check": "d.all(\".price\").length >= 4 && lc(d.style(\".price\", \"display\") ?? \"\") !== \"none\" && lc(d.style(\".price\", \"display\", { media: /min-width/ }) ?? \"\") !== \"none\""
+      },
+      {
+        "text": "Inside a prefers-color-scheme: dark query, change the body background and text colour.",
+        "check": "(d.style(\"body\", \"background-color\", { media: /prefers-color-scheme:\\s*dark/ }) ?? d.style(\"body\", \"background\", { media: /prefers-color-scheme:\\s*dark/ })) !== null && d.style(\"body\", \"color\", { media: /prefers-color-scheme:\\s*dark/ }) !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem}\n@media (min-width:600px){\n.menu{grid-template-columns:repeat(2,1fr)}\n}\n@media (prefers-color-scheme:dark){\nbody{background:#111;color:#eee}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Idli <span class=\"price\">Rs 30</span></div>\n<div class=\"item\">Dosa <span class=\"price\">Rs 50</span></div>\n<div class=\"item\">Tea <span class=\"price\">Rs 10</span></div>\n<div class=\"item\">Samosa <span class=\"price\">Rs 15</span></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}\n.item{border:1px solid #999;padding:1rem}\n@media (max-width:600px){\n.menu{grid-template-columns:1fr}\n}\n@media (prefers-color-scheme:dark){\nbody{background:#111;color:#eee}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Idli <span class=\"price\">Rs 30</span></div>\n<div class=\"item\">Dosa <span class=\"price\">Rs 50</span></div>\n<div class=\"item\">Tea <span class=\"price\">Rs 10</span></div>\n<div class=\"item\">Samosa <span class=\"price\">Rs 15</span></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem}\n.price{display:none}\n@media (min-width:600px){\n.menu{grid-template-columns:repeat(2,1fr)}\n.price{display:inline}\n}\n@media (prefers-color-scheme:dark){\nbody{background:#111;color:#eee}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Idli <span class=\"price\">Rs 30</span></div>\n<div class=\"item\">Dosa <span class=\"price\">Rs 50</span></div>\n<div class=\"item\">Tea <span class=\"price\">Rs 10</span></div>\n<div class=\"item\">Samosa <span class=\"price\">Rs 15</span></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem}\n@media (min-width:600px){\n.menu{grid-template-columns:repeat(2,1fr)}\n}\n@media (prefers-color-scheme:dark){\nbody{background:#111}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Idli <span class=\"price\">Rs 30</span></div>\n<div class=\"item\">Dosa <span class=\"price\">Rs 50</span></div>\n<div class=\"item\">Tea <span class=\"price\">Rs 10</span></div>\n<div class=\"item\">Samosa <span class=\"price\">Rs 15</span></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem}\n@media (min-width:600px){\n.menu{grid-template-columns:1fr}\n}\n@media (prefers-color-scheme:dark){\nbody{background:#111;color:#eee}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<div class=\"menu\">\n<div class=\"item\">Idli <span class=\"price\">Rs 30</span></div>\n<div class=\"item\">Dosa <span class=\"price\">Rs 50</span></div>\n<div class=\"item\">Tea <span class=\"price\">Rs 10</span></div>\n<div class=\"item\">Samosa <span class=\"price\">Rs 15</span></div>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "media-queries-mobile-first",
+    "title": "Canteen menu: phone first",
+    "statement": "Fix the canteen menu page. It was written for desktop first and it hides a note on phones. Make it work phone first. Add a wider layout, dark mode and reduced motion.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}\n.item{border:1px solid #999;padding:1rem;transition:transform .3s}\n.item:hover{transform:scale(1.05)}\n.note{display:none}\n@media (max-width:600px){.menu{grid-template-columns:1fr}}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p class=\"note\">Prices include tax. Pay at the counter.</p>\n<div class=\"menu\">\n<div class=\"item\">Idli - Rs 20</div>\n<div class=\"item\">Dosa - Rs 40</div>\n<div class=\"item\">Tea - Rs 10</div>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem;transition:transform .3s}\n.item:hover{transform:scale(1.05)}\n@media (min-width:600px){.menu{grid-template-columns:repeat(3,1fr)}}\n@media (prefers-color-scheme:dark){body{background:#111;color:#eee}}\n@media (prefers-reduced-motion:reduce){.item{transition:none}}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p class=\"note\">Prices include tax. Pay at the counter.</p>\n<div class=\"menu\">\n<div class=\"item\">Idli - Rs 20</div>\n<div class=\"item\">Dosa - Rs 40</div>\n<div class=\"item\">Tea - Rs 10</div>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add the viewport meta tag with width=device-width.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /width=device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "Outside any media query, .menu shows one column only (phone first).",
+        "check": "[\"\", \"none\", \"1fr\"].includes(lc(d.style(\".menu\", \"grid-template-columns\") ?? \"\"))"
+      },
+      {
+        "text": "Inside a min-width media query, .menu gets two or more columns.",
+        "check": "![\"\", \"none\", \"1fr\"].includes(lc(d.style(\".menu\", \"grid-template-columns\", { media: /min-width/ }) ?? \"\"))"
+      },
+      {
+        "text": "The .note paragraph is not hidden with display:none on phones.",
+        "check": "d.one(\".note\") !== null && lc(d.style(\".note\", \"display\") ?? \"\") !== \"none\""
+      },
+      {
+        "text": "In dark mode, set both a background and a text colour on body.",
+        "check": "(d.style(\"body\", \"background-color\", { media: /prefers-color-scheme:\\s*dark/ }) ?? d.style(\"body\", \"background\", { media: /prefers-color-scheme:\\s*dark/ })) !== null && d.style(\"body\", \"color\", { media: /prefers-color-scheme:\\s*dark/ }) !== null"
+      },
+      {
+        "text": "When reduced motion is asked for, .item has no transition.",
+        "check": "/^(none|0s?|0ms)(\\s|$)/.test(lc(d.style(\".item\", \"transition\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? d.style(\".item\", \"transition-duration\", { media: /prefers-reduced-motion:\\s*reduce/ }) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem;transition:transform .3s}\n.item:hover{transform:scale(1.05)}\n.note{display:none}\n@media (min-width:600px){.menu{grid-template-columns:repeat(3,1fr)}}\n@media (prefers-color-scheme:dark){body{background:#111;color:#eee}}\n@media (prefers-reduced-motion:reduce){.item{transition:none}}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p class=\"note\">Prices include tax. Pay at the counter.</p>\n<div class=\"menu\">\n<div class=\"item\">Idli - Rs 20</div>\n<div class=\"item\">Dosa - Rs 40</div>\n<div class=\"item\">Tea - Rs 10</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}\n.item{border:1px solid #999;padding:1rem;transition:transform .3s}\n.item:hover{transform:scale(1.05)}\n@media (max-width:600px){.menu{grid-template-columns:1fr}}\n@media (prefers-color-scheme:dark){body{background:#111;color:#eee}}\n@media (prefers-reduced-motion:reduce){.item{transition:none}}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p class=\"note\">Prices include tax. Pay at the counter.</p>\n<div class=\"menu\">\n<div class=\"item\">Idli - Rs 20</div>\n<div class=\"item\">Dosa - Rs 40</div>\n<div class=\"item\">Tea - Rs 10</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem;transition:transform .3s}\n.item:hover{transform:scale(1.05)}\n@media (min-width:600px){.menu{grid-template-columns:repeat(3,1fr)}}\n@media (prefers-color-scheme:dark){body{background:#111}}\n@media (prefers-reduced-motion:reduce){.menu{transition:none}}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p class=\"note\">Prices include tax. Pay at the counter.</p>\n<div class=\"menu\">\n<div class=\"item\">Idli - Rs 20</div>\n<div class=\"item\">Dosa - Rs 40</div>\n<div class=\"item\">Tea - Rs 10</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem;background:#fff;color:#222}\n.menu{display:grid;grid-template-columns:1fr;gap:1rem}\n.item{border:1px solid #999;padding:1rem;transition:transform .3s}\n.item:hover{transform:scale(1.05)}\n@media (min-width:600px){.menu{grid-template-columns:repeat(3,1fr)}}\n@media (prefers-color-scheme:dark){body{background:#111;color:#eee}}\n@media (prefers-reduced-motion:reduce){.item:hover{transform:none}}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p class=\"note\">Prices include tax. Pay at the counter.</p>\n<div class=\"menu\">\n<div class=\"item\">Idli - Rs 20</div>\n<div class=\"item\">Dosa - Rs 40</div>\n<div class=\"item\">Tea - Rs 10</div>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "key": "cs-control-methods",
+  "title": "Multiplication Table of n",
+  "statement": "Read one integer n. Print its multiplication table from 1 to 10. Print one line for each i from 1 to 10. Each line must look like this: n x i = result. Use the real value of n and the real result. For a negative n, print the minus sign as it is.",
+  "inputFormat": "One line with one integer n.",
+  "outputFormat": "Exactly 10 lines. Line i is: n x i = n*i, with single spaces around x and =.",
+  "constraints": [
+    "-100000 <= n <= 100000",
+    "n is a whole number, written in decimal",
+    "The input has no extra text"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "For n = 5, the 10 lines go from 5 x 1 = 5 up to 5 x 10 = 50.",
+    "For n = 12, the lines go from 12 x 1 = 12 up to 12 x 10 = 120."
+  ],
+  "reference": "import sys\nn = int(sys.stdin.read().split()[0])\nfor i in range(1, 11):\n    print(\"%d x %d = %d\" % (n, i, n * i))",
+  "tests": [
+    {
+      "input": "5\n",
+      "output": "5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n5 x 4 = 20\n5 x 5 = 25\n5 x 6 = 30\n5 x 7 = 35\n5 x 8 = 40\n5 x 9 = 45\n5 x 10 = 50\n"
+    },
+    {
+      "input": "12\n",
+      "output": "12 x 1 = 12\n12 x 2 = 24\n12 x 3 = 36\n12 x 4 = 48\n12 x 5 = 60\n12 x 6 = 72\n12 x 7 = 84\n12 x 8 = 96\n12 x 9 = 108\n12 x 10 = 120\n"
+    },
+    {
+      "input": "1\n",
+      "output": "1 x 1 = 1\n1 x 2 = 2\n1 x 3 = 3\n1 x 4 = 4\n1 x 5 = 5\n1 x 6 = 6\n1 x 7 = 7\n1 x 8 = 8\n1 x 9 = 9\n1 x 10 = 10\n"
+    },
+    {
+      "input": "0\n",
+      "output": "0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0\n0 x 6 = 0\n0 x 7 = 0\n0 x 8 = 0\n0 x 9 = 0\n0 x 10 = 0\n"
+    },
+    {
+      "input": "-7\n",
+      "output": "-7 x 1 = -7\n-7 x 2 = -14\n-7 x 3 = -21\n-7 x 4 = -28\n-7 x 5 = -35\n-7 x 6 = -42\n-7 x 7 = -49\n-7 x 8 = -56\n-7 x 9 = -63\n-7 x 10 = -70\n"
+    },
+    {
+      "input": "100000\n",
+      "output": "100000 x 1 = 100000\n100000 x 2 = 200000\n100000 x 3 = 300000\n100000 x 4 = 400000\n100000 x 5 = 500000\n100000 x 6 = 600000\n100000 x 7 = 700000\n100000 x 8 = 800000\n100000 x 9 = 900000\n100000 x 10 = 1000000\n"
+    },
+    {
+      "input": "-100000\n",
+      "output": "-100000 x 1 = -100000\n-100000 x 2 = -200000\n-100000 x 3 = -300000\n-100000 x 4 = -400000\n-100000 x 5 = -500000\n-100000 x 6 = -600000\n-100000 x 7 = -700000\n-100000 x 8 = -800000\n-100000 x 9 = -900000\n-100000 x 10 = -1000000\n"
+    },
+    {
+      "input": "99999\n",
+      "output": "99999 x 1 = 99999\n99999 x 2 = 199998\n99999 x 3 = 299997\n99999 x 4 = 399996\n99999 x 5 = 499995\n99999 x 6 = 599994\n99999 x 7 = 699993\n99999 x 8 = 799992\n99999 x 9 = 899991\n99999 x 10 = 999990\n"
+    },
+    {
+      "input": "10\n",
+      "output": "10 x 1 = 10\n10 x 2 = 20\n10 x 3 = 30\n10 x 4 = 40\n10 x 5 = 50\n10 x 6 = 60\n10 x 7 = 70\n10 x 8 = 80\n10 x 9 = 90\n10 x 10 = 100\n"
+    }
+  ],
+  "solution": "using System;\n\nclass Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine().Trim());\n        for (int i = 1; i <= 10; i++)\n        {\n            Console.WriteLine(n + \" x \" + i + \" = \" + (n * i));\n        }\n    }\n}"
+}

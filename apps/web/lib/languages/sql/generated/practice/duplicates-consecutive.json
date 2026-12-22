@@ -1,0 +1,877 @@
+[
+  {
+    "kind": "sql",
+    "title": "Find duplicate member emails",
+    "statement": "The table members has one row per sign-up. Some people signed up more than once with the same email. Return two columns: email and copies (how many rows have that email). Show only emails that appear more than once. Ignore rows where email is NULL. Sort by email from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "a@x.com"
+            ],
+            [
+              2,
+              "Ravi",
+              "r@x.com"
+            ],
+            [
+              3,
+              "Meena",
+              "a@x.com"
+            ],
+            [
+              4,
+              "Kiran",
+              "k@x.com"
+            ],
+            [
+              5,
+              "Suman",
+              "a@x.com"
+            ],
+            [
+              6,
+              "Ravi S",
+              "r@x.com"
+            ],
+            [
+              7,
+              "Dev",
+              "d@x.com"
+            ],
+            [
+              8,
+              "Isha",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              "n@x.com"
+            ],
+            [
+              2,
+              "Omar",
+              null
+            ],
+            [
+              3,
+              "Pooja",
+              "p@x.com"
+            ],
+            [
+              4,
+              "Qasim",
+              null
+            ],
+            [
+              5,
+              "Rita",
+              "n@x.com"
+            ],
+            [
+              6,
+              "Sam",
+              "s@x.com"
+            ],
+            [
+              7,
+              "Tara",
+              "t@x.com"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Bala",
+              "b@x.com"
+            ],
+            [
+              2,
+              "Chitra",
+              "c@x.com"
+            ],
+            [
+              3,
+              "Bala K",
+              "b@x.com"
+            ],
+            [
+              4,
+              "Chitra R",
+              "c@x.com"
+            ],
+            [
+              5,
+              "Deepa",
+              "d@x.com"
+            ],
+            [
+              6,
+              "Chitra S",
+              "c@x.com"
+            ],
+            [
+              7,
+              "Farid",
+              null
+            ],
+            [
+              8,
+              "Esha",
+              "e@x.com"
+            ],
+            [
+              9,
+              "Gita",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT email, COUNT(*) AS copies FROM members WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*) > 1 ORDER BY email;",
+    "probes": [],
+    "starter": "-- members(id, name, email)\nSELECT email, COUNT(*) AS copies\nFROM members\n",
+    "commonMistakes": [
+      "SELECT email, COUNT(*) AS copies FROM members GROUP BY email HAVING COUNT(*) > 1 ORDER BY email;",
+      "SELECT email, COUNT(*) AS copies FROM members WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*) >= 1 ORDER BY email;",
+      "SELECT email, COUNT(*) AS copies FROM members WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*) > 2 ORDER BY email;",
+      "SELECT email, COUNT(*) AS copies FROM members WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*) > 1 ORDER BY copies DESC, email;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Members with no visit in 2024",
+    "statement": "A gym keeps members and visits. A visit with member_id NULL is a guest visit. Return the name and city of every member with no visit in the year 2024. Visit dates are 'YYYY-MM-DD' text. Sort by name, then city.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Delhi"
+            ],
+            [
+              3,
+              "Chitra",
+              "Pune"
+            ],
+            [
+              4,
+              "Deepak",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Esha",
+              "Delhi"
+            ],
+            [
+              6,
+              "Farhan",
+              "Jaipur"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2024-02-10"
+            ],
+            [
+              2,
+              2,
+              "2023-12-30"
+            ],
+            [
+              3,
+              null,
+              "2024-03-01"
+            ],
+            [
+              4,
+              3,
+              "2024-05-05"
+            ],
+            [
+              5,
+              3,
+              "2024-06-06"
+            ],
+            [
+              6,
+              5,
+              "2025-01-02"
+            ],
+            [
+              7,
+              1,
+              "2024-11-11"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "Delhi"
+            ],
+            [
+              2,
+              "Gita",
+              "Pune"
+            ],
+            [
+              3,
+              "Imran",
+              "Delhi"
+            ],
+            [
+              4,
+              "Jaya",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Kiran",
+              "Pune"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2024-01-01"
+            ],
+            [
+              2,
+              1,
+              "2023-05-05"
+            ],
+            [
+              3,
+              3,
+              "2023-07-07"
+            ],
+            [
+              4,
+              3,
+              "2024-12-31"
+            ],
+            [
+              5,
+              4,
+              "2024-04-04"
+            ],
+            [
+              6,
+              null,
+              "2023-01-01"
+            ],
+            [
+              7,
+              5,
+              "2024-08-08"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Delhi"
+            ],
+            [
+              2,
+              "Mohan",
+              "Delhi"
+            ],
+            [
+              3,
+              "Neha",
+              "Jaipur"
+            ],
+            [
+              4,
+              "Om",
+              "Pune"
+            ],
+            [
+              5,
+              "Pooja",
+              "Pune"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              null,
+              "2024-02-02"
+            ],
+            [
+              2,
+              null,
+              "2024-03-03"
+            ],
+            [
+              3,
+              2,
+              "2024-01-01"
+            ],
+            [
+              4,
+              4,
+              "2024-12-31"
+            ],
+            [
+              5,
+              5,
+              "2025-01-01"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT m.name, m.city FROM members m WHERE NOT EXISTS (SELECT 1 FROM visits v WHERE v.member_id = m.id AND v.visit_date >= '2024-01-01' AND v.visit_date < '2025-01-01') ORDER BY m.name, m.city;",
+    "probes": [],
+    "starter": "-- members(id, name, city)\n-- visits(id, member_id, visit_date)\nSELECT m.name, m.city\nFROM members m",
+    "commonMistakes": [
+      "SELECT name, city FROM members WHERE id NOT IN (SELECT member_id FROM visits WHERE visit_date >= '2024-01-01' AND visit_date < '2025-01-01') ORDER BY name, city;  -- A guest visit has NULL member_id. NOT IN then gives no rows at all.",
+      "SELECT m.name, m.city FROM members m LEFT JOIN visits v ON v.member_id = m.id WHERE v.id IS NULL ORDER BY m.name, m.city;  -- This finds members with no visit ever. It ignores the year, so it misses members who only visited in other years.",
+      "SELECT m.name, m.city FROM members m LEFT JOIN visits v ON v.member_id = m.id WHERE v.id IS NULL AND v.visit_date >= '2024-01-01' AND v.visit_date < '2025-01-01' ORDER BY m.name, m.city;  -- The date test is in WHERE. An unmatched row has NULL date, so the test removes it. The result is empty.",
+      "SELECT DISTINCT m.name, m.city FROM members m JOIN visits v ON v.member_id = m.id WHERE v.visit_date NOT LIKE '2024%' ORDER BY m.name, m.city;  -- This keeps members who have any visit outside 2024. It wrongly keeps members who also visited in 2024, and it drops members with no visits."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Teams with a winning streak of three",
+    "statement": "Table matches has one row per match a team played. result is 'W', 'L' or NULL. Some matches are saved twice (same team_id, match_no, result): count them once. Match numbers can have gaps. Return team_name of teams with 3 wins in a row, in match_no order. Show each team once, sorted by team_name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "teams",
+          "columns": [
+            {
+              "name": "team_id",
+              "type": "number"
+            },
+            {
+              "name": "team_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Falcons"
+            ],
+            [
+              2,
+              "Tigers"
+            ],
+            [
+              3,
+              "Wolves"
+            ],
+            [
+              4,
+              "Lions"
+            ],
+            [
+              5,
+              "Bulls"
+            ]
+          ]
+        },
+        {
+          "name": "matches",
+          "columns": [
+            {
+              "name": "team_id",
+              "type": "number"
+            },
+            {
+              "name": "match_no",
+              "type": "number"
+            },
+            {
+              "name": "result",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "W"
+            ],
+            [
+              1,
+              2,
+              "W"
+            ],
+            [
+              1,
+              3,
+              "W"
+            ],
+            [
+              2,
+              1,
+              "W"
+            ],
+            [
+              2,
+              2,
+              "W"
+            ],
+            [
+              2,
+              2,
+              "W"
+            ],
+            [
+              3,
+              1,
+              "W"
+            ],
+            [
+              3,
+              2,
+              "W"
+            ],
+            [
+              3,
+              3,
+              "L"
+            ],
+            [
+              3,
+              4,
+              "W"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "teams",
+          "columns": [
+            {
+              "name": "team_id",
+              "type": "number"
+            },
+            {
+              "name": "team_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Falcons"
+            ],
+            [
+              2,
+              "Tigers"
+            ],
+            [
+              3,
+              "Wolves"
+            ],
+            [
+              4,
+              "Lions"
+            ],
+            [
+              5,
+              "Bulls"
+            ]
+          ]
+        },
+        {
+          "name": "matches",
+          "columns": [
+            {
+              "name": "team_id",
+              "type": "number"
+            },
+            {
+              "name": "match_no",
+              "type": "number"
+            },
+            {
+              "name": "result",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "W"
+            ],
+            [
+              1,
+              3,
+              "W"
+            ],
+            [
+              1,
+              5,
+              "W"
+            ],
+            [
+              2,
+              1,
+              "W"
+            ],
+            [
+              2,
+              2,
+              "W"
+            ],
+            [
+              3,
+              1,
+              "L"
+            ],
+            [
+              3,
+              2,
+              "W"
+            ],
+            [
+              3,
+              3,
+              "W"
+            ],
+            [
+              3,
+              4,
+              "W"
+            ],
+            [
+              3,
+              5,
+              "W"
+            ],
+            [
+              4,
+              1,
+              "W"
+            ],
+            [
+              4,
+              2,
+              null
+            ],
+            [
+              4,
+              3,
+              "W"
+            ],
+            [
+              5,
+              1,
+              "W"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "teams",
+          "columns": [
+            {
+              "name": "team_id",
+              "type": "number"
+            },
+            {
+              "name": "team_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Falcons"
+            ],
+            [
+              2,
+              "Tigers"
+            ],
+            [
+              3,
+              "Wolves"
+            ],
+            [
+              4,
+              "Lions"
+            ],
+            [
+              5,
+              "Bulls"
+            ]
+          ]
+        },
+        {
+          "name": "matches",
+          "columns": [
+            {
+              "name": "team_id",
+              "type": "number"
+            },
+            {
+              "name": "match_no",
+              "type": "number"
+            },
+            {
+              "name": "result",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "W"
+            ],
+            [
+              1,
+              2,
+              "L"
+            ],
+            [
+              3,
+              1,
+              "W"
+            ],
+            [
+              3,
+              2,
+              "W"
+            ],
+            [
+              3,
+              3,
+              "W"
+            ],
+            [
+              3,
+              4,
+              "L"
+            ],
+            [
+              4,
+              1,
+              "L"
+            ],
+            [
+              4,
+              2,
+              "W"
+            ],
+            [
+              4,
+              3,
+              "W"
+            ],
+            [
+              5,
+              1,
+              "W"
+            ],
+            [
+              5,
+              2,
+              "L"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH m AS (SELECT DISTINCT team_id, match_no, result FROM matches), s AS (SELECT team_id, result, LAG(result, 1) OVER (PARTITION BY team_id ORDER BY match_no) AS p1, LAG(result, 2) OVER (PARTITION BY team_id ORDER BY match_no) AS p2 FROM m) SELECT t.team_name FROM teams t WHERE t.team_id IN (SELECT team_id FROM s WHERE result = 'W' AND p1 = 'W' AND p2 = 'W') ORDER BY t.team_name;",
+    "probes": [],
+    "starter": "-- teams(team_id, team_name)\n-- matches(team_id, match_no, result)\nWITH m AS (\n  SELECT DISTINCT team_id, match_no, result FROM matches\n)\nSELECT ",
+    "commonMistakes": [
+      "WITH s AS (SELECT team_id, result, LAG(result, 1) OVER (PARTITION BY team_id ORDER BY match_no) AS p1, LAG(result, 2) OVER (PARTITION BY team_id ORDER BY match_no) AS p2 FROM matches) SELECT t.team_name FROM teams t WHERE t.team_id IN (SELECT team_id FROM s WHERE result = 'W' AND p1 = 'W' AND p2 = 'W') ORDER BY t.team_name;  -- forgets to remove duplicate rows, so a match saved twice makes a false streak",
+      "WITH m AS (SELECT DISTINCT team_id, match_no, result FROM matches), s AS (SELECT team_id, result, LAG(result, 1) OVER (ORDER BY team_id, match_no) AS p1, LAG(result, 2) OVER (ORDER BY team_id, match_no) AS p2 FROM m) SELECT t.team_name FROM teams t WHERE t.team_id IN (SELECT team_id FROM s WHERE result = 'W' AND p1 = 'W' AND p2 = 'W') ORDER BY t.team_name;  -- no PARTITION BY, so a streak can run across two teams",
+      "SELECT t.team_name FROM teams t WHERE t.team_id IN (SELECT a.team_id FROM matches a JOIN matches b ON b.team_id = a.team_id AND b.match_no = a.match_no + 1 JOIN matches c ON c.team_id = a.team_id AND c.match_no = a.match_no + 2 WHERE a.result = 'W' AND b.result = 'W' AND c.result = 'W') ORDER BY t.team_name;  -- match_no + 1 fails when match numbers have gaps",
+      "SELECT t.team_name FROM teams t JOIN matches m ON m.team_id = t.team_id WHERE m.result = 'W' GROUP BY t.team_id, t.team_name HAVING COUNT(DISTINCT m.match_no) >= 3 ORDER BY t.team_name;  -- counts all wins, not wins in a row"
+    ]
+  }
+]

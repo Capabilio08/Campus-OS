@@ -1,0 +1,1129 @@
+[
+  {
+    "kind": "sql",
+    "title": "Update patient status, clean data, and add index safely",
+    "statement": "Add a status column to the patients table if it does not exist. Set status to 'active' for every patient who has at least one appointment on or after 2023-12-01. Delete all patients whose email is NULL. Create an index on appointments.patient_id to speed future look‑ups. Perform all changes inside a single transaction so they succeed or fail together. After the transaction, the patients table should contain only rows with a non‑NULL email and a status column populated where appropriate. The result order matters for verification queries.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit",
+              "amit@example.com"
+            ],
+            [
+              2,
+              "Bina",
+              null
+            ],
+            [
+              3,
+              "Chandra",
+              "chandra@example.com"
+            ],
+            [
+              4,
+              "Deepak",
+              "deepak@example.com"
+            ],
+            [
+              5,
+              "Esha",
+              "esha@example.com"
+            ]
+          ]
+        },
+        {
+          "name": "appointments",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "appointment_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-12-02"
+            ],
+            [
+              2,
+              3,
+              "2023-11-30"
+            ],
+            [
+              3,
+              4,
+              "2023-12-05"
+            ],
+            [
+              4,
+              5,
+              "2023-10-10"
+            ],
+            [
+              5,
+              1,
+              "2023-12-10"
+            ],
+            [
+              6,
+              2,
+              "2023-12-03"
+            ],
+            [
+              7,
+              6,
+              "2023-12-01"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Ravi",
+              "ravi@example.com"
+            ],
+            [
+              2,
+              "Sita",
+              null
+            ],
+            [
+              3,
+              "Lakshmi",
+              "lakshmi@example.com"
+            ],
+            [
+              4,
+              "Mohan",
+              "mohan@example.com"
+            ],
+            [
+              5,
+              "Nina",
+              "nina@example.com"
+            ],
+            [
+              6,
+              "Omar",
+              "omar@example.com"
+            ]
+          ]
+        },
+        {
+          "name": "appointments",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "appointment_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-12-01"
+            ],
+            [
+              2,
+              2,
+              "2023-12-01"
+            ],
+            [
+              3,
+              3,
+              "2023-11-30"
+            ],
+            [
+              4,
+              4,
+              "2023-12-02"
+            ],
+            [
+              5,
+              5,
+              "2023-12-02"
+            ],
+            [
+              6,
+              5,
+              "2023-12-03"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Anil",
+              null
+            ],
+            [
+              2,
+              "Babu",
+              null
+            ],
+            [
+              3,
+              "Chitra",
+              null
+            ],
+            [
+              4,
+              "Deepa",
+              null
+            ],
+            [
+              5,
+              "Eka",
+              null
+            ]
+          ]
+        },
+        {
+          "name": "appointments",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "appointment_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2023-11-01"
+            ],
+            [
+              2,
+              2,
+              "2023-11-15"
+            ],
+            [
+              3,
+              3,
+              "2023-11-20"
+            ],
+            [
+              4,
+              4,
+              "2023-11-25"
+            ],
+            [
+              5,
+              5,
+              "2023-11-30"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "BEGIN TRANSACTION;\nALTER TABLE patients ADD COLUMN status TEXT;\nUPDATE patients SET status='active' WHERE id IN (SELECT patient_id FROM appointments WHERE appointment_date >= '2023-12-01');\nDELETE FROM patients WHERE email IS NULL;\nCREATE INDEX idx_appointments_patient ON appointments(patient_id);\nCOMMIT;",
+    "probes": [
+      "SELECT id, status FROM patients ORDER BY id;",
+      "SELECT COUNT(*) AS remaining_patients FROM patients;",
+      "SELECT COUNT(*) AS idx_count FROM sqlite_master WHERE type='index' AND name='idx_appointments_patient';"
+    ],
+    "starter": "-- patients(id INTEGER, name TEXT, email TEXT)\n-- appointments(id INTEGER, patient_id INTEGER, appointment_date TEXT)\nBEGIN TRANSACTION;",
+    "commonMistakes": [
+      "BEGIN TRANSACTION;\nALTER TABLE patients ADD COLUMN status TEXT;\nUPDATE patients SET status='active' WHERE id IN (SELECT patient_id FROM appointments WHERE appointment_date > '2023-12-01');\nDELETE FROM patients WHERE email IS NULL;\nCREATE INDEX idx_appointments_patient ON appointments(patient_id);\nCOMMIT;",
+      "BEGIN TRANSACTION;\nALTER TABLE patients ADD COLUMN status TEXT;\nUPDATE patients SET status='active' WHERE email IS NULL;\nDELETE FROM patients WHERE email IS NULL;\nCREATE INDEX idx_appointments_patient ON appointments(patient_id);\nCOMMIT;",
+      "BEGIN TRANSACTION;\nALTER TABLE patients ADD COLUMN status TEXT;\nUPDATE patients SET status='active' WHERE id IN (SELECT patient_id FROM appointments WHERE appointment_date >= '2023-12-01');\nDELETE FROM patients WHERE email = '';\nCREATE INDEX idx_appointments_patient ON appointments(patient_id);\nCOMMIT;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Safe inventory update with transaction and index",
+    "statement": "Add a new product only if its supplier is active, raise the price of all in‑stock medicines by 10 %, delete every product that is both in the 'Expired' category and has zero stock, and finally create an index on the products.category column. Perform all data changes inside a single transaction so that if any step fails nothing is applied. After the transaction, run two SELECT queries: (1) product_id, name, price, stock_qty ordered by product_id; (2) supplier_id and the count of products each supplies ordered by supplier_id.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "stock_qty",
+              "type": "number"
+            },
+            {
+              "name": "supplier_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              "Paracetamol",
+              "Medicine",
+              5,
+              50,
+              1
+            ],
+            [
+              102,
+              "Bandage",
+              "Supplies",
+              2,
+              0,
+              2
+            ],
+            [
+              103,
+              "Expired Syrup",
+              "Expired",
+              3,
+              0,
+              1
+            ],
+            [
+              104,
+              "Cough Syrup",
+              "Medicine",
+              7.5,
+              0,
+              3
+            ],
+            [
+              105,
+              "Vitamin C",
+              "Supplement",
+              4,
+              30,
+              2
+            ],
+            [
+              106,
+              "Old Tablet",
+              "Expired",
+              1,
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "name": "suppliers",
+          "columns": [
+            {
+              "name": "supplier_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "active",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "HealthCorp",
+              1
+            ],
+            [
+              2,
+              "MediSupply",
+              0
+            ],
+            [
+              3,
+              "PharmaPlus",
+              1
+            ],
+            [
+              4,
+              "LocalHerb",
+              1
+            ],
+            [
+              5,
+              "OldSupplier",
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "stock_qty",
+              "type": "number"
+            },
+            {
+              "name": "supplier_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              "Aspirin",
+              "Medicine",
+              6,
+              10,
+              1
+            ],
+            [
+              202,
+              "Gauze",
+              "Supplies",
+              1.5,
+              0,
+              2
+            ],
+            [
+              203,
+              "Expired Cream",
+              "Expired",
+              2.5,
+              0,
+              2
+            ],
+            [
+              204,
+              "Herbal Oil",
+              "Herbal",
+              12,
+              5,
+              3
+            ],
+            [
+              205,
+              "Vitamin D",
+              "Supplement",
+              5,
+              0,
+              4
+            ],
+            [
+              206,
+              "Expired Pill",
+              "Expired",
+              0.5,
+              0,
+              5
+            ],
+            [
+              207,
+              "Medicine X",
+              "Medicine",
+              20,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "suppliers",
+          "columns": [
+            {
+              "name": "supplier_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "active",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "HealthCorp",
+              1
+            ],
+            [
+              2,
+              "MediSupply",
+              1
+            ],
+            [
+              3,
+              "PharmaPlus",
+              1
+            ],
+            [
+              4,
+              "LocalHerb",
+              0
+            ],
+            [
+              5,
+              "OldSupplier",
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "stock_qty",
+              "type": "number"
+            },
+            {
+              "name": "supplier_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              "Pain Relief",
+              "Medicine",
+              8,
+              0,
+              1
+            ],
+            [
+              302,
+              "Bandage",
+              null,
+              2,
+              0,
+              2
+            ],
+            [
+              303,
+              "Expired Gel",
+              "Expired",
+              3,
+              0,
+              3
+            ],
+            [
+              304,
+              "Herbal Tea",
+              "Herbal",
+              15,
+              20,
+              4
+            ],
+            [
+              305,
+              "Vitamin B",
+              "Supplement",
+              4.5,
+              10,
+              4
+            ],
+            [
+              306,
+              "Old Medicine",
+              "Expired",
+              1,
+              5,
+              5
+            ],
+            [
+              307,
+              "New Medicine",
+              "Medicine",
+              10,
+              5,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "suppliers",
+          "columns": [
+            {
+              "name": "supplier_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "active",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "HealthCorp",
+              1
+            ],
+            [
+              2,
+              "MediSupply",
+              0
+            ],
+            [
+              3,
+              "PharmaPlus",
+              1
+            ],
+            [
+              4,
+              "LocalHerb",
+              1
+            ],
+            [
+              5,
+              "OldSupplier",
+              0
+            ],
+            [
+              6,
+              "NoProducts",
+              1
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "BEGIN;\nINSERT INTO products (product_id, name, category, price, stock_qty, supplier_id)\nSELECT 999, 'Herbal Tea', 'Herbal', 15.0, 20, 2\nWHERE EXISTS (SELECT 1 FROM suppliers WHERE supplier_id = 2 AND active = 1);\nUPDATE products SET price = price * 1.10\nWHERE category = 'Medicine' AND stock_qty > 0;\nDELETE FROM products\nWHERE category = 'Expired' AND stock_qty = 0;\nCREATE INDEX idx_products_category ON products(category);\nCOMMIT;\n-- Probes\nSELECT product_id, name, price, stock_qty FROM products ORDER BY product_id;\nSELECT supplier_id, COUNT(*) AS product_count FROM products GROUP BY supplier_id ORDER BY supplier_id;",
+    "probes": [
+      "SELECT product_id, name, price, stock_qty FROM products ORDER BY product_id;",
+      "SELECT supplier_id, COUNT(*) AS product_count FROM products GROUP BY supplier_id ORDER BY supplier_id;"
+    ],
+    "starter": "-- Tables: products(product_id, name, category, price, stock_qty, supplier_id); suppliers(supplier_id, name, active)\nBEGIN;",
+    "commonMistakes": [
+      "BEGIN;\nINSERT INTO products (product_id, name, category, price, stock_qty, supplier_id)\nVALUES (999, 'Herbal Tea', 'Herbal', 15.0, 20, 2);\nUPDATE products SET price = price * 1.10\nWHERE category = 'Medicine' AND stock_qty > 0;\nDELETE FROM products\nWHERE category = 'Expired' AND stock_qty = 0;\nCREATE INDEX idx_products_category ON products(category);\nCOMMIT;",
+      "BEGIN;\nINSERT INTO products (product_id, name, category, price, stock_qty, supplier_id)\nSELECT 999, 'Herbal Tea', 'Herbal', 15.0, 20, 2\nWHERE EXISTS (SELECT 1 FROM suppliers WHERE supplier_id = 2 AND active = 1);\nUPDATE products SET price = price * 1.10\nWHERE category = 'Medicine';\nDELETE FROM products\nWHERE category = 'Expired' AND stock_qty = 0;\nCREATE INDEX idx_products_category ON products(category);\nCOMMIT;",
+      "BEGIN;\nINSERT INTO products (product_id, name, category, price, stock_qty, supplier_id)\nSELECT 999, 'Herbal Tea', 'Herbal', 15.0, 20, 2\nWHERE EXISTS (SELECT 1 FROM suppliers WHERE supplier_id = 2 AND active = 1);\nUPDATE products SET price = price * 1.10\nWHERE category = 'Medicine' AND stock_qty > 0;\nDELETE FROM products\nWHERE category = 'Expired';\nCREATE INDEX idx_products_category ON products(category);\nCOMMIT;",
+      "BEGIN;\nINSERT INTO products (product_id, name, category, price, stock_qty, supplier_id)\nSELECT 999, 'Herbal Tea', 'Herbal', 15.0, 20, 2\nWHERE EXISTS (SELECT 1 FROM suppliers WHERE supplier_id = 2 AND active = 1);\nUPDATE products SET price = price * 1.10\nWHERE category = 'Medicine' AND stock_qty > 0;\nDELETE FROM products\nWHERE category = 'Expired' AND stock_qty = 0;\nEND;\nCREATE INDEX idx_products_category ON products(category);\nCOMMIT;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Safe stock update and cleanup with transaction and index",
+    "statement": "Add a numeric column stock to the products table. Set stock to the total quantity of completed orders for each product. Delete all orders whose status is 'cancelled'. Create an index on orders.product_id to speed future lookups. Finally return product_id, name, and stock ordered by product_id.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "discontinued",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              10,
+              "no"
+            ],
+            [
+              2,
+              "Notebook",
+              50,
+              "no"
+            ],
+            [
+              3,
+              "Eraser",
+              5,
+              "yes"
+            ],
+            [
+              4,
+              "Marker",
+              20,
+              "no"
+            ],
+            [
+              5,
+              "Stapler",
+              150,
+              "no"
+            ],
+            [
+              6,
+              "Ruler",
+              15,
+              "yes"
+            ],
+            [
+              7,
+              "Glue",
+              30,
+              "no"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              5,
+              "completed"
+            ],
+            [
+              102,
+              2,
+              3,
+              "completed"
+            ],
+            [
+              103,
+              3,
+              2,
+              "cancelled"
+            ],
+            [
+              104,
+              4,
+              4,
+              "completed"
+            ],
+            [
+              105,
+              5,
+              1,
+              "completed"
+            ],
+            [
+              106,
+              1,
+              2,
+              "completed"
+            ],
+            [
+              107,
+              2,
+              null,
+              "completed"
+            ],
+            [
+              108,
+              6,
+              3,
+              "cancelled"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "discontinued",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              10,
+              "no"
+            ],
+            [
+              2,
+              "Notebook",
+              50,
+              "no"
+            ],
+            [
+              3,
+              "Eraser",
+              5,
+              "yes"
+            ],
+            [
+              4,
+              "Marker",
+              20,
+              "no"
+            ],
+            [
+              5,
+              "Stapler",
+              150,
+              "no"
+            ],
+            [
+              8,
+              "Tape",
+              25,
+              "no"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              3,
+              "completed"
+            ],
+            [
+              202,
+              2,
+              3,
+              "completed"
+            ],
+            [
+              203,
+              3,
+              0,
+              "completed"
+            ],
+            [
+              204,
+              4,
+              5,
+              "cancelled"
+            ],
+            [
+              205,
+              5,
+              2,
+              "completed"
+            ],
+            [
+              206,
+              8,
+              4,
+              "completed"
+            ],
+            [
+              207,
+              9,
+              1,
+              "completed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "discontinued",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              10,
+              "no"
+            ],
+            [
+              2,
+              "Notebook",
+              50,
+              "no"
+            ],
+            [
+              3,
+              "Eraser",
+              5,
+              "yes"
+            ],
+            [
+              4,
+              "Marker",
+              20,
+              "no"
+            ],
+            [
+              5,
+              "Stapler",
+              150,
+              "no"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              7,
+              "completed"
+            ],
+            [
+              302,
+              2,
+              null,
+              "completed"
+            ],
+            [
+              303,
+              3,
+              1,
+              null
+            ],
+            [
+              304,
+              4,
+              2,
+              "cancelled"
+            ],
+            [
+              305,
+              5,
+              3,
+              "completed"
+            ],
+            [
+              306,
+              6,
+              1,
+              "completed"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "BEGIN TRANSACTION;\nALTER TABLE products ADD COLUMN stock number;\nUPDATE products SET stock = (\n    SELECT COALESCE(SUM(quantity), 0)\n    FROM orders\n    WHERE orders.product_id = products.product_id\n      AND orders.status = 'completed'\n);\nDELETE FROM orders WHERE status = 'cancelled';\nCREATE INDEX idx_orders_product ON orders(product_id);\nCOMMIT;",
+    "probes": [
+      "SELECT product_id, name, stock FROM products ORDER BY product_id;",
+      "SELECT COUNT(*) AS remaining_orders FROM orders;"
+    ],
+    "starter": "-- Tables: products(product_id, name, price, discontinued), orders(order_id, product_id, quantity, status)\n-- Write your script below:\nBEGIN TRANSACTION;",
+    "commonMistakes": [
+      "BEGIN TRANSACTION;\nUPDATE products SET stock = (\n    SELECT COALESCE(SUM(quantity),0)\n    FROM orders\n    WHERE orders.product_id = products.product_id\n      AND orders.status = 'completed'\n);\nALTER TABLE products ADD COLUMN stock number;\nDELETE FROM orders WHERE status = 'cancelled';\nCREATE INDEX idx_orders_product ON orders(product_id);\nCOMMIT;",
+      "BEGIN TRANSACTION;\nALTER TABLE products ADD COLUMN stock number;\nUPDATE products SET stock = (\n    SELECT COALESCE(SUM(quantity),0)\n    FROM orders\n    WHERE orders.product_id = products.product_id\n      AND orders.status = 'cancelled'\n);\nDELETE FROM orders WHERE status IS NULL;\nCREATE INDEX idx_orders_product ON orders(product_id);\nCOMMIT;",
+      "BEGIN TRANSACTION;\nALTER TABLE products ADD COLUMN stock number;\nUPDATE products SET stock = (\n    SELECT COALESCE(SUM(quantity),0)\n    FROM orders\n    WHERE orders.product_id = products.product_id\n);\nDELETE FROM orders WHERE status = 'cancelled';\nCREATE INDEX idx_orders_product ON orders(order_id);\nCOMMIT;",
+      "BEGIN TRANSACTION;\nALTER TABLE products ADD COLUMN stock number;\nUPDATE products SET stock = (\n    SELECT COALESCE(SUM(quantity),0)\n    FROM orders\n    WHERE orders.product_id = products.product_id\n      AND orders.status = 'completed'\n);\n-- Accidentally omitted DELETE statement\nCREATE INDEX idx_orders_product ON orders(product_id);\nCOMMIT;"
+    ]
+  }
+]

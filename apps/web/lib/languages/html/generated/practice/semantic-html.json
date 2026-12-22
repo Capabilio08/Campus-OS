@@ -1,0 +1,118 @@
+[
+  {
+    "key": "semantic-html",
+    "title": "Canteen menu: use semantic elements",
+    "statement": "This canteen page uses only div elements. Replace them with the right semantic elements: header, nav, main, section and footer. The text and links stay the same.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<div class=\"top\">\n<h1>College Canteen</h1>\n<div class=\"links\"><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timing</a></div>\n</div>\n<div class=\"content\">\n<div id=\"menu\">\n<h2>Menu</h2>\n<ul><li>Samosa - Rs 10</li><li>Tea - Rs 8</li><li>Veg thali - Rs 60</li></ul>\n</div>\n<div id=\"timing\">\n<h2>Timing</h2>\n<p>Open 8 am to 5 pm, Monday to Saturday.</p>\n</div>\n</div>\n<div class=\"bottom\"><p>Contact: canteen@college.example</p></div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timing</a></nav>\n</header>\n<main>\n<section id=\"menu\">\n<h2>Menu</h2>\n<ul><li>Samosa - Rs 10</li><li>Tea - Rs 8</li><li>Veg thali - Rs 60</li></ul>\n</section>\n<section id=\"timing\">\n<h2>Timing</h2>\n<p>Open 8 am to 5 pm, Monday to Saturday.</p>\n</section>\n</main>\n<footer><p>Contact: canteen@college.example</p></footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page title and the h1 sit inside a header element.",
+        "check": "d.one(\"header h1\") !== null"
+      },
+      {
+        "text": "The two links are inside a nav element.",
+        "check": "d.all(\"nav a\").length >= 2"
+      },
+      {
+        "text": "The page has exactly one main element.",
+        "check": "d.all(\"main\").length === 1"
+      },
+      {
+        "text": "Inside main, there are at least two section elements, and each one starts with an h2.",
+        "check": "d.all(\"main section\").length >= 2 && d.all(\"main section > h2\").length >= d.all(\"main section\").length"
+      },
+      {
+        "text": "The contact line is inside a footer element that is outside main.",
+        "check": "d.one(\"footer\") !== null && d.all(\"main footer\").length === 0 && /canteen@college/.test(d.text(d.one(\"footer\")))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timing</a></nav>\n</header>\n<main id=\"menu\">\n<h2>Menu</h2>\n<ul><li>Samosa - Rs 10</li><li>Tea - Rs 8</li><li>Veg thali - Rs 60</li></ul>\n</main>\n<main id=\"timing\">\n<h2>Timing</h2>\n<p>Open 8 am to 5 pm, Monday to Saturday.</p>\n</main>\n<footer><p>Contact: canteen@college.example</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<div class=\"top\">\n<h1>College Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timing</a></nav>\n</div>\n<main>\n<section id=\"menu\">\n<h2>Menu</h2>\n<ul><li>Samosa - Rs 10</li><li>Tea - Rs 8</li><li>Veg thali - Rs 60</li></ul>\n</section>\n<section id=\"timing\">\n<h2>Timing</h2>\n<p>Open 8 am to 5 pm, Monday to Saturday.</p>\n</section>\n</main>\n<div class=\"bottom\"><p>Contact: canteen@college.example</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<div class=\"links\"><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timing</a></div>\n</header>\n<main>\n<section id=\"menu\">\n<h2>Menu</h2>\n<ul><li>Samosa - Rs 10</li><li>Tea - Rs 8</li><li>Veg thali - Rs 60</li></ul>\n</section>\n<section id=\"timing\">\n<h2>Timing</h2>\n<p>Open 8 am to 5 pm, Monday to Saturday.</p>\n</section>\n</main>\n<footer><p>Contact: canteen@college.example</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timing</a></nav>\n</header>\n<main>\n<div id=\"menu\">\n<h2>Menu</h2>\n<ul><li>Samosa - Rs 10</li><li>Tea - Rs 8</li><li>Veg thali - Rs 60</li></ul>\n</div>\n<div id=\"timing\">\n<h2>Timing</h2>\n<p>Open 8 am to 5 pm, Monday to Saturday.</p>\n</div>\n</main>\n<footer><p>Contact: canteen@college.example</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timing</a></nav>\n</header>\n<main>\n<section id=\"menu\">\n<h2>Menu</h2>\n<ul><li>Samosa - Rs 10</li><li>Tea - Rs 8</li><li>Veg thali - Rs 60</li></ul>\n</section>\n<section id=\"timing\">\n<h2>Timing</h2>\n<p>Open 8 am to 5 pm, Monday to Saturday.</p>\n</section>\n<footer><p>Contact: canteen@college.example</p></footer>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "semantic-html",
+    "title": "Canteen menu: use the right elements",
+    "statement": "The canteen page works, but it is built only from div elements. Change it to use meaningful elements: header, nav, main, section, a list, a real button and a footer. Do not use a heading just to make text big.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.top,.foot{background:#234;color:#fff;padding:12px}\n.menu{padding:12px}\n.big{font-size:28px}\n.btn{background:#0a6;color:#fff;padding:8px;display:inline-block}\na{color:#fff;margin-right:8px}\nh3{font-size:24px;color:#a30}\n</style>\n</head>\n<body>\n<div class=\"top\">\n<div class=\"big\">Campus Canteen</div>\n<div><a href=\"menu.html\">Menu</a> <a href=\"contact.html\">Contact</a></div>\n</div>\n<div class=\"menu\">\n<div>Today's menu</div>\n<div>Idli - Rs 20</div>\n<div>Poha - Rs 25</div>\n<div>Tea - Rs 10</div>\n<h3>Open 8 am to 5 pm</h3>\n<div class=\"btn\">Order now</div>\n</div>\n<div class=\"foot\">Campus Canteen, Block B</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\nheader,footer{background:#234;color:#fff;padding:12px}\nmain{padding:12px}\n.note{font-size:24px;color:#a30}\nbutton{background:#0a6;color:#fff;padding:8px;border:0}\na{color:#fff;margin-right:8px}\n</style>\n</head>\n<body>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"menu.html\">Menu</a> <a href=\"contact.html\">Contact</a></nav>\n</header>\n<main>\n<section>\n<h2>Today's menu</h2>\n<ul>\n<li>Idli - Rs 20</li>\n<li>Poha - Rs 25</li>\n<li>Tea - Rs 10</li>\n</ul>\n</section>\n<p class=\"note\">Open 8 am to 5 pm</p>\n<button type=\"button\">Order now</button>\n</main>\n<footer>Campus Canteen, Block B</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Use a header element with one h1 and a nav element holding at least 2 links.",
+        "check": "d.all(\"h1\").length === 1 && d.all(\"header h1\").length === 1 && d.all(\"header nav a\").length >= 2"
+      },
+      {
+        "text": "Use exactly one main element on the page.",
+        "check": "d.all(\"main\").length === 1"
+      },
+      {
+        "text": "Inside main, put a section with an h2 and a ul list of at least 3 li items.",
+        "check": "d.all(\"main section h2\").length >= 1 && d.all(\"main section ul li\").length >= 3"
+      },
+      {
+        "text": "Make \"Order now\" a real button element, not a div or span.",
+        "check": "d.all(\"button\").some(b => /order/i.test(d.text(b))) && d.all(\"div,span,p\").every(x => lc(d.text(x)) !== \"order now\")"
+      },
+      {
+        "text": "Show the opening hours in a p element, not in a heading.",
+        "check": "d.all(\"h1,h2,h3,h4,h5,h6\").every(h => !/open/i.test(d.text(h))) && d.all(\"p\").some(p => /open/i.test(d.text(p)))"
+      },
+      {
+        "text": "End the page with a footer element that has some text.",
+        "check": "d.all(\"footer\").length === 1 && d.text(d.one(\"footer\")).trim().length > 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\nheader,footer{background:#234;color:#fff;padding:12px}\nmain{padding:12px}\n.note{font-size:24px;color:#a30}\nbutton{background:#0a6;color:#fff;padding:8px;border:0}\na{color:#fff;margin-right:8px}\n</style>\n</head>\n<body>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"menu.html\">Menu</a> <a href=\"contact.html\">Contact</a></nav>\n</header>\n<main>\n<section>\n<h2>Today's menu</h2>\n<ul>\n<li>Idli - Rs 20</li>\n<li>Poha - Rs 25</li>\n<li>Tea - Rs 10</li>\n</ul>\n</section>\n</main>\n<main>\n<p class=\"note\">Open 8 am to 5 pm</p>\n<button type=\"button\">Order now</button>\n</main>\n<footer>Campus Canteen, Block B</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\nheader,footer{background:#234;color:#fff;padding:12px}\nmain{padding:12px}\n.note{font-size:24px;color:#a30}\n.btn{background:#0a6;color:#fff;padding:8px;display:inline-block}\na{color:#fff;margin-right:8px}\n</style>\n</head>\n<body>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"menu.html\">Menu</a> <a href=\"contact.html\">Contact</a></nav>\n</header>\n<main>\n<section>\n<h2>Today's menu</h2>\n<ul>\n<li>Idli - Rs 20</li>\n<li>Poha - Rs 25</li>\n<li>Tea - Rs 10</li>\n</ul>\n</section>\n<p class=\"note\">Open 8 am to 5 pm</p>\n<div class=\"btn\">Order now</div>\n</main>\n<footer>Campus Canteen, Block B</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\nheader,footer{background:#234;color:#fff;padding:12px}\nmain{padding:12px}\nh3{font-size:24px;color:#a30}\nbutton{background:#0a6;color:#fff;padding:8px;border:0}\na{color:#fff;margin-right:8px}\n</style>\n</head>\n<body>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"menu.html\">Menu</a> <a href=\"contact.html\">Contact</a></nav>\n</header>\n<main>\n<section>\n<h2>Today's menu</h2>\n<ul>\n<li>Idli - Rs 20</li>\n<li>Poha - Rs 25</li>\n<li>Tea - Rs 10</li>\n</ul>\n</section>\n<h3>Open 8 am to 5 pm</h3>\n<button type=\"button\">Order now</button>\n</main>\n<footer>Campus Canteen, Block B</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.top,.foot{background:#234;color:#fff;padding:12px}\nmain{padding:12px}\n.big{font-size:28px}\n.note{font-size:24px;color:#a30}\nbutton{background:#0a6;color:#fff;padding:8px;border:0}\na{color:#fff;margin-right:8px}\n</style>\n</head>\n<body>\n<div class=\"top\">\n<div class=\"big\">Campus Canteen</div>\n<div><a href=\"menu.html\">Menu</a> <a href=\"contact.html\">Contact</a></div>\n</div>\n<main>\n<section>\n<h2>Today's menu</h2>\n<ul>\n<li>Idli - Rs 20</li>\n<li>Poha - Rs 25</li>\n<li>Tea - Rs 10</li>\n</ul>\n</section>\n<p class=\"note\">Open 8 am to 5 pm</p>\n<button type=\"button\">Order now</button>\n</main>\n<div class=\"foot\">Campus Canteen, Block B</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\nheader,footer{background:#234;color:#fff;padding:12px}\nmain{padding:12px}\n.note{font-size:24px;color:#a30}\nbutton{background:#0a6;color:#fff;padding:8px;border:0}\na{color:#fff;margin-right:8px}\n</style>\n</head>\n<body>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"menu.html\">Menu</a> <a href=\"contact.html\">Contact</a></nav>\n</header>\n<main>\n<section>\n<div>Today's menu</div>\n<div>Idli - Rs 20</div>\n<div>Poha - Rs 25</div>\n<div>Tea - Rs 10</div>\n</section>\n<p class=\"note\">Open 8 am to 5 pm</p>\n<button type=\"button\">Order now</button>\n</main>\n<footer>Campus Canteen, Block B</footer>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "semantic-html",
+    "title": "Fix the canteen menu page",
+    "statement": "This canteen menu page uses only div elements. Rebuild it with meaningful elements in three steps: page parts, headings and links, then the order control. Keep the CSS working and keep the nav links pointing to real places.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n.bar{background:#eee;padding:8px}\n.big{font-size:24px;font-weight:bold}\n.btn{background:#c60;color:#fff;padding:6px;display:inline-block}\n</style>\n</head>\n<body>\n<div class=\"bar\">\n<div class=\"big\">College Canteen</div>\n<div><a href=\"#lunch\">Lunch</a> <a href=\"#snacks\">Snacks</a> <a href=\"#hours\">Hours</a></div>\n</div>\n<div>\n<div id=\"lunch\"><div class=\"big\">Lunch</div><div>Rice and dal - Rs 40</div></div>\n<div id=\"snacks\"><div class=\"big\">Snacks</div><div>Samosa - Rs 10</div></div>\n</div>\n<div class=\"btn\">Order now</div>\n<div id=\"hours\">Open 8 am to 5 pm</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nheader{background:#eee;padding:8px}\nh1,h2{font-size:24px}\nbutton{background:#c60;color:#fff;padding:6px;border:0}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#lunch\">Lunch</a> <a href=\"#snacks\">Snacks</a> <a href=\"#hours\">Hours</a></nav>\n</header>\n<main>\n<section id=\"lunch\"><h2>Lunch</h2><p>Rice and dal - Rs 40</p></section>\n<section id=\"snacks\"><h2>Snacks</h2><p>Samosa - Rs 10</p></section>\n<button>Order now</button>\n</main>\n<footer id=\"hours\">Open 8 am to 5 pm</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page has exactly one h1, \"College Canteen\", inside a header element.",
+        "check": "d.all(\"h1\").length === 1 && d.one(\"header h1\") !== null"
+      },
+      {
+        "text": "The header holds a nav element with at least 3 links.",
+        "check": "d.all(\"header nav a\").length >= 3"
+      },
+      {
+        "text": "The page has exactly one main element.",
+        "check": "d.all(\"main\").length === 1"
+      },
+      {
+        "text": "Inside main, the sections with ids lunch and snacks each have an h2 heading.",
+        "check": "d.one(\"main section#lunch h2\") !== null && d.one(\"main section#snacks h2\") !== null"
+      },
+      {
+        "text": "\"Order now\" is a real button element inside main, not a div.",
+        "check": "d.all(\"main button\").some(b => /order now/.test(lc(d.text(b)))) && d.all(\"div\").every(x => !/order now/.test(lc(d.text(x))))"
+      },
+      {
+        "text": "The opening hours are in a footer element.",
+        "check": "d.all(\"footer\").some(f => /8 am/.test(lc(d.text(f))))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nheader{background:#eee;padding:8px}\nh1,h2{font-size:24px}\nbutton{background:#c60;color:#fff;padding:6px;border:0}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#lunch\">Lunch</a> <a href=\"#snacks\">Snacks</a> <a href=\"#hours\">Hours</a></nav>\n</header>\n<main>\n<section id=\"lunch\"><h2>Lunch</h2><p>Rice and dal - Rs 40</p></section>\n</main>\n<main>\n<section id=\"snacks\"><h2>Snacks</h2><p>Samosa - Rs 10</p></section>\n<button>Order now</button>\n</main>\n<footer id=\"hours\">Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nheader{background:#eee;padding:8px}\n.big{font-size:24px;font-weight:bold}\n.btn{background:#c60;color:#fff;padding:6px;display:inline-block}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#lunch\">Lunch</a> <a href=\"#snacks\">Snacks</a> <a href=\"#hours\">Hours</a></nav>\n</header>\n<main>\n<section id=\"lunch\"><div class=\"big\">Lunch</div><p>Rice and dal - Rs 40</p></section>\n<section id=\"snacks\"><div class=\"big\">Snacks</div><p>Samosa - Rs 10</p></section>\n<div class=\"btn\">Order now</div>\n</main>\n<footer id=\"hours\">Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n.bar{background:#eee;padding:8px}\nh1,h2{font-size:24px}\nbutton{background:#c60;color:#fff;padding:6px;border:0}\n</style>\n</head>\n<body>\n<div class=\"bar\">\n<h1>College Canteen</h1>\n<div><a href=\"#lunch\">Lunch</a> <a href=\"#snacks\">Snacks</a> <a href=\"#hours\">Hours</a></div>\n</div>\n<main>\n<section id=\"lunch\"><h2>Lunch</h2><p>Rice and dal - Rs 40</p></section>\n<section id=\"snacks\"><h2>Snacks</h2><p>Samosa - Rs 10</p></section>\n<button>Order now</button>\n</main>\n<div id=\"hours\">Open 8 am to 5 pm</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nheader{background:#eee;padding:8px}\nh1{font-size:24px}\nbutton{background:#c60;color:#fff;padding:6px;border:0}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#lunch\">Lunch</a> <a href=\"#snacks\">Snacks</a> <a href=\"#hours\">Hours</a></nav>\n</header>\n<main>\n<section id=\"lunch\"><h1>Lunch</h1><p>Rice and dal - Rs 40</p></section>\n<section id=\"snacks\"><h1>Snacks</h1><p>Samosa - Rs 10</p></section>\n</main>\n<button>Order now</button>\n<footer id=\"hours\">Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nheader{background:#eee;padding:8px}\nh1,h2{font-size:24px}\nbutton{background:#c60;color:#fff;padding:6px;border:0}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen</h1>\n<nav><a href=\"#lunch\">Lunch</a> <a href=\"#snacks\">Snacks</a></nav>\n</header>\n<main>\n<section id=\"lunch\"><h2>Lunch</h2><p>Rice and dal - Rs 40</p></section>\n<section id=\"snacks\"><h2>Snacks</h2><p>Samosa - Rs 10</p></section>\n<button>Order now</button>\n</main>\n<div id=\"hours\">Open 8 am to 5 pm</div>\n</body>\n</html>"
+    ]
+  }
+]

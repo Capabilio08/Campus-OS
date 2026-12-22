@@ -1,0 +1,116 @@
+[
+  {
+    "key": "backgrounds-gradients",
+    "title": "Coding club poster",
+    "statement": "Style a small club poster. Give the poster a colour and a gradient background, make the text white, and stop the photo from looking squashed.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.poster{max-width:360px;margin:20px auto}\n.photo{width:100%;height:160px}\n/* TODO: .poster needs padding, background-color, a linear-gradient and white text */\n/* TODO: .photo needs object-fit so the photo is not squashed */\n</style>\n</head>\n<body>\n<div class=\"poster\">\n<h1>Coding Club</h1>\n<p>Join us every Friday, Room 12.</p>\n<img class=\"photo\" src=\"photo.jpg\" alt=\"Students at the club\" width=\"320\" height=\"160\">\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.poster{max-width:360px;margin:20px auto;padding:20px;background-color:#1a237e;background-image:linear-gradient(135deg,#1a237e,#6a1b9a);color:#fff}\n.photo{width:100%;height:160px;object-fit:cover}\n</style>\n</head>\n<body>\n<div class=\"poster\">\n<h1>Coding Club</h1>\n<p>Join us every Friday, Room 12.</p>\n<img class=\"photo\" src=\"photo.jpg\" alt=\"Students at the club\" width=\"320\" height=\"160\">\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .poster has a background-color (the fallback colour).",
+        "check": "d.styleAny(\".poster\", [\"background-color\", \"background\"]) !== null"
+      },
+      {
+        "text": "The .poster background uses a linear-gradient.",
+        "check": "/linear-gradient\\(/.test(lc(d.styleAny(\".poster\", [\"background-image\", \"background\"]) ?? \"\"))"
+      },
+      {
+        "text": "The .poster text colour is white.",
+        "check": "/^(#fff|#ffffff|white|rgb\\(255,\\s*255,\\s*255\\))$/.test(lc(d.style(\".poster\", \"color\") ?? \"\"))"
+      },
+      {
+        "text": "The .poster has some padding, so text does not touch the edge.",
+        "check": "isNonZeroLength(d.styleAny(\".poster\", [\"padding\", \"padding-top\"]))"
+      },
+      {
+        "text": "The .photo image uses object-fit: cover.",
+        "check": "lc(d.style(\".photo\", \"object-fit\") ?? \"\") === \"cover\""
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.poster{max-width:360px;margin:20px auto;padding:20px;background-image:linear-gradient(135deg,#1a237e,#6a1b9a);color:#fff}\n.photo{width:100%;height:160px;object-fit:cover}\n</style>\n</head>\n<body>\n<div class=\"poster\">\n<h1>Coding Club</h1>\n<p>Join us every Friday, Room 12.</p>\n<img class=\"photo\" src=\"photo.jpg\" alt=\"Students at the club\" width=\"320\" height=\"160\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.poster{max-width:360px;margin:20px auto;padding:20px;background-color:#1a237e;color:#fff}\n.photo{width:100%;height:160px;object-fit:cover}\n</style>\n</head>\n<body>\n<div class=\"poster\">\n<h1>Coding Club</h1>\n<p>Join us every Friday, Room 12.</p>\n<img class=\"photo\" src=\"photo.jpg\" alt=\"Students at the club\" width=\"320\" height=\"160\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.poster{max-width:360px;margin:20px auto;padding:20px;background-color:#1a237e;background-image:linear-gradient(135deg,#1a237e,#6a1b9a);color:#fff}\n.photo{width:100%;height:160px;background-size:cover}\n</style>\n</head>\n<body>\n<div class=\"poster\">\n<h1>Coding Club</h1>\n<p>Join us every Friday, Room 12.</p>\n<img class=\"photo\" src=\"photo.jpg\" alt=\"Students at the club\" width=\"320\" height=\"160\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.poster{max-width:360px;margin:20px auto;background-color:#1a237e;background-image:linear-gradient(135deg,#1a237e,#6a1b9a)}\n.photo{width:100%;height:160px;object-fit:cover}\n</style>\n</head>\n<body>\n<div class=\"poster\">\n<h1>Coding Club</h1>\n<p>Join us every Friday, Room 12.</p>\n<img class=\"photo\" src=\"photo.jpg\" alt=\"Students at the club\" width=\"320\" height=\"160\">\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "backgrounds-gradients",
+    "title": "Film club poster",
+    "statement": "Finish the film club poster. Give the header a photo background with a dark layer so the white text is easy to read. Then stop the small photo below from looking squashed. Edit the CSS and the img tag.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Film Club Poster</title>\n<style>\nbody{margin:0;font-family:sans-serif}\n.poster{color:white;padding:40px 20px;text-align:center}\n/* TODO: background colour, dark layer, photo */\nfigure{margin:16px}\nfigure img{width:200px;height:120px}\n/* TODO: stop the photo from squashing */\n</style>\n</head>\n<body>\n<header class=\"poster\">\n<h1>Film Club Night</h1>\n<p>Friday, 6 pm, Room 12</p>\n</header>\n<figure>\n<img src=\"club.jpg\" alt=\"\">\n<figcaption>Last year's show</figcaption>\n</figure>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Film Club Poster</title>\n<style>\nbody{margin:0;font-family:sans-serif}\n.poster{\n  color:white;padding:40px 20px;text-align:center;\n  background-color:#1a2a4a;\n  background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(poster.jpg);\n  background-size:cover;\n  background-position:center;\n  background-repeat:no-repeat;\n}\nfigure{margin:16px}\nfigure img{width:200px;height:120px;object-fit:cover}\n</style>\n</head>\n<body>\n<header class=\"poster\">\n<h1>Film Club Night</h1>\n<p>Friday, 6 pm, Room 12</p>\n</header>\n<figure>\n<img src=\"club.jpg\" alt=\"Students watching a film in a hall\">\n<figcaption>Last year's show</figcaption>\n</figure>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .poster rule sets a background-color, as a fallback if the photo does not load.",
+        "check": "lc(d.style('.poster','background-color') ?? '') !== ''"
+      },
+      {
+        "text": "The .poster background lists a linear-gradient first and the photo with url() after it.",
+        "check": "/linear-gradient[\\s\\S]*url\\(/.test([d.style('.poster','background-image'), d.style('.poster','background')].join(' ').toLowerCase())"
+      },
+      {
+        "text": "The gradient is see-through (it has an alpha value), so the photo still shows.",
+        "check": "/(rgba|hsla)\\(|#[0-9a-f]{8}\\b|\\/\\s*[0-9.]+%?\\s*\\)/.test([d.style('.poster','background-image'), d.style('.poster','background')].join(' ').toLowerCase())"
+      },
+      {
+        "text": "The .poster background uses size cover and no-repeat.",
+        "check": "/\\bcover\\b/.test([d.style('.poster','background-size'), d.style('.poster','background')].join(' ').toLowerCase()) && /no-repeat/.test([d.style('.poster','background-repeat'), d.style('.poster','background')].join(' ').toLowerCase())"
+      },
+      {
+        "text": "The figure img uses object-fit: cover and keeps a width and a height.",
+        "check": "lc(d.style('figure img','object-fit') ?? '') === 'cover' && (isNonZeroLength(d.style('figure img','width')) || num(d.one('figure img')?.getAttribute('width') ?? '') > 0) && (isNonZeroLength(d.style('figure img','height')) || num(d.one('figure img')?.getAttribute('height') ?? '') > 0)"
+      },
+      {
+        "text": "The img has alt text that describes the photo (not empty).",
+        "check": "d.one('figure img') !== null && lc(d.one('figure img').getAttribute('alt') ?? '') !== ''"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Film Club Poster</title>\n<style>\nbody{margin:0;font-family:sans-serif}\n.poster{\n  color:white;padding:40px 20px;text-align:center;\n  background-color:#1a2a4a;\n  background-image:url(poster.jpg),linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55));\n  background-size:cover;\n  background-position:center;\n  background-repeat:no-repeat;\n}\nfigure{margin:16px}\nfigure img{width:200px;height:120px;object-fit:cover}\n</style>\n</head>\n<body>\n<header class=\"poster\">\n<h1>Film Club Night</h1>\n<p>Friday, 6 pm, Room 12</p>\n</header>\n<figure>\n<img src=\"club.jpg\" alt=\"Students watching a film in a hall\">\n<figcaption>Last year's show</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Film Club Poster</title>\n<style>\nbody{margin:0;font-family:sans-serif}\n.poster{\n  color:white;padding:40px 20px;text-align:center;\n  background-color:#1a2a4a;\n  background-image:linear-gradient(#000,#000),url(poster.jpg);\n  background-size:cover;\n  background-position:center;\n  background-repeat:no-repeat;\n}\nfigure{margin:16px}\nfigure img{width:200px;height:120px;object-fit:cover}\n</style>\n</head>\n<body>\n<header class=\"poster\">\n<h1>Film Club Night</h1>\n<p>Friday, 6 pm, Room 12</p>\n</header>\n<figure>\n<img src=\"club.jpg\" alt=\"Students watching a film in a hall\">\n<figcaption>Last year's show</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Film Club Poster</title>\n<style>\nbody{margin:0;font-family:sans-serif}\n.poster{\n  color:white;padding:40px 20px;text-align:center;\n  background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(poster.jpg);\n  background-size:cover;\n  background-position:center;\n  background-repeat:no-repeat;\n}\nfigure{margin:16px}\nfigure img{width:200px;height:120px;background-size:cover}\n</style>\n</head>\n<body>\n<header class=\"poster\">\n<h1>Film Club Night</h1>\n<p>Friday, 6 pm, Room 12</p>\n</header>\n<figure>\n<img src=\"club.jpg\" alt=\"Students watching a film in a hall\">\n<figcaption>Last year's show</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Film Club Poster</title>\n<style>\nbody{margin:0;font-family:sans-serif}\n.poster{\n  color:white;padding:40px 20px;text-align:center;\n  background-color:#1a2a4a;\n  background-image:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),url(poster.jpg);\n  background-position:center;\n}\nfigure{margin:16px}\nfigure img{width:200px;height:120px;object-fit:cover}\n</style>\n</head>\n<body>\n<header class=\"poster\">\n<h1>Film Club Night</h1>\n<p>Friday, 6 pm, Room 12</p>\n</header>\n<figure>\n<img src=\"club.jpg\" alt=\"\">\n<figcaption>Last year's show</figcaption>\n</figure>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "backgrounds-gradients",
+    "title": "Drama club poster banner",
+    "statement": "Finish the drama club poster. Give the banner a dark photo background with readable white text. Then stop the small photo from looking squashed. The photo file is stage.jpg.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Drama Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.banner{\n  padding:48px 16px;\n  /* Step 1: add a fallback colour, a dark layer and the photo */\n  /* Step 2: make the photo cover the banner, no tiling, white text */\n}\n.photo{\n  /* Step 3: give the photo a width and height, and stop squashing */\n}\n</style>\n</head>\n<body>\n<header class=\"banner\">\n<h1>Drama Club Auditions</h1>\n<p>Friday, 4 PM, Seminar Hall</p>\n</header>\n<main>\n<img class=\"photo\" src=\"stage.jpg\" alt=\"Students on the college stage\">\n<p>Bring a short script. Everyone is welcome.</p>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Drama Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.banner{\n  padding:48px 16px;\n  color:#fff;\n  background-color:#222;\n  background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(stage.jpg);\n  background-size:cover;\n  background-position:center;\n  background-repeat:no-repeat;\n}\n.photo{\n  display:block;\n  width:240px;\n  height:160px;\n  object-fit:cover;\n}\n</style>\n</head>\n<body>\n<header class=\"banner\">\n<h1>Drama Club Auditions</h1>\n<p>Friday, 4 PM, Seminar Hall</p>\n</header>\n<main>\n<img class=\"photo\" src=\"stage.jpg\" alt=\"Students on the college stage\">\n<p>Bring a short script. Everyone is welcome.</p>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .banner sets a background-color as a fallback.",
+        "check": "d.style('.banner', 'background-color') !== null"
+      },
+      {
+        "text": "The .banner background lists a gradient first and the url() photo second.",
+        "check": "(b => /(linear|radial)-gradient\\([\\s\\S]*\\)\\s*,\\s*url\\(/.test(b))(lc(d.styleAny('.banner', ['background-image', 'background']) ?? ''))"
+      },
+      {
+        "text": "The gradient uses see-through colours, so the photo still shows below it.",
+        "check": "(b => /rgba|hsla|\\/\\s*[\\d.]+|#[0-9a-f]{8}\\b|transparent/.test(b.split('url(')[0]))(lc(d.styleAny('.banner', ['background-image', 'background']) ?? ''))"
+      },
+      {
+        "text": "The banner photo uses cover for its size and no-repeat for tiling.",
+        "check": "/cover/.test(lc(d.styleAny('.banner', ['background-size', 'background']) ?? '')) && /no-repeat/.test(lc(d.styleAny('.banner', ['background-repeat', 'background']) ?? ''))"
+      },
+      {
+        "text": "The banner text is white.",
+        "check": "['.banner', '.banner h1'].some(s => /^(#fff|#ffffff|white|rgb\\(255,\\s*255,\\s*255\\))$/.test(lc(d.style(s, 'color') ?? '')))"
+      },
+      {
+        "text": "The img.photo has a CSS width, a CSS height and object-fit: cover.",
+        "check": "d.one('img.photo') !== null && num(d.style('img.photo', 'width')) > 0 && num(d.style('img.photo', 'height')) > 0 && lc(d.style('img.photo', 'object-fit') ?? '') === 'cover'"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Drama Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.banner{\n  padding:48px 16px;\n  color:#fff;\n  background-color:#222;\n  background-image:linear-gradient(#000,#333),url(stage.jpg);\n  background-size:cover;\n  background-position:center;\n  background-repeat:no-repeat;\n}\n.photo{display:block;width:240px;height:160px;object-fit:cover}\n</style>\n</head>\n<body>\n<header class=\"banner\">\n<h1>Drama Club Auditions</h1>\n<p>Friday, 4 PM, Seminar Hall</p>\n</header>\n<main>\n<img class=\"photo\" src=\"stage.jpg\" alt=\"Students on the college stage\">\n<p>Bring a short script. Everyone is welcome.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Drama Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.banner{\n  padding:48px 16px;\n  color:#fff;\n  background-color:#222;\n  background-image:url(stage.jpg),linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6));\n  background-size:cover;\n  background-position:center;\n  background-repeat:no-repeat;\n}\n.photo{display:block;width:240px;height:160px;object-fit:cover}\n</style>\n</head>\n<body>\n<header class=\"banner\">\n<h1>Drama Club Auditions</h1>\n<p>Friday, 4 PM, Seminar Hall</p>\n</header>\n<main>\n<img class=\"photo\" src=\"stage.jpg\" alt=\"Students on the college stage\">\n<p>Bring a short script. Everyone is welcome.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Drama Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.banner{\n  padding:48px 16px;\n  color:#fff;\n  background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(stage.jpg);\n  background-size:cover;\n  background-position:center;\n}\n.photo{display:block;width:240px;height:160px;object-fit:cover}\n</style>\n</head>\n<body>\n<header class=\"banner\">\n<h1>Drama Club Auditions</h1>\n<p>Friday, 4 PM, Seminar Hall</p>\n</header>\n<main>\n<img class=\"photo\" src=\"stage.jpg\" alt=\"Students on the college stage\">\n<p>Bring a short script. Everyone is welcome.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Drama Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.banner{\n  padding:48px 16px;\n  color:#fff;\n  background-color:#222;\n  background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(stage.jpg);\n  background-size:cover;\n  background-position:center;\n  background-repeat:no-repeat;\n}\n.photo{display:block;width:240px;background-size:cover}\n</style>\n</head>\n<body>\n<header class=\"banner\">\n<h1>Drama Club Auditions</h1>\n<p>Friday, 4 PM, Seminar Hall</p>\n</header>\n<main>\n<img class=\"photo\" src=\"stage.jpg\" alt=\"Students on the college stage\">\n<p>Bring a short script. Everyone is welcome.</p>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Drama Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0}\n.banner{\n  padding:48px 16px;\n  color:#222;\n  background-color:#222;\n  background-image:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),url(stage.jpg);\n  background-position:center;\n  background-repeat:no-repeat;\n}\n.photo{display:block;width:240px;height:160px;object-fit:cover}\n</style>\n</head>\n<body>\n<header class=\"banner\">\n<h1>Drama Club Auditions</h1>\n<p>Friday, 4 PM, Seminar Hall</p>\n</header>\n<main>\n<img class=\"photo\" src=\"stage.jpg\" alt=\"Students on the college stage\">\n<p>Bring a short script. Everyone is welcome.</p>\n</main>\n</body>\n</html>"
+    ]
+  }
+]

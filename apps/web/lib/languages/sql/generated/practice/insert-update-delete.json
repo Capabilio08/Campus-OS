@@ -1,0 +1,926 @@
+[
+  {
+    "kind": "sql",
+    "title": "Close only the low-priority open tickets",
+    "statement": "The table tickets holds support tickets. Write one UPDATE statement. It must set status to 'closed' only for tickets where status is 'open' AND priority is 'low'. Do not change any other row or any other column.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Login fails",
+              "open",
+              "low"
+            ],
+            [
+              2,
+              "Slow page",
+              "open",
+              "high"
+            ],
+            [
+              3,
+              "Typo on form",
+              "open",
+              "low"
+            ],
+            [
+              4,
+              "Refund asked",
+              "closed",
+              "low"
+            ],
+            [
+              5,
+              "App crash",
+              "open",
+              "medium"
+            ],
+            [
+              6,
+              "Dark mode idea",
+              "pending",
+              "low"
+            ],
+            [
+              7,
+              "Wrong invoice",
+              "closed",
+              "high"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Cannot upload file",
+              "open",
+              null
+            ],
+            [
+              2,
+              "Email not sent",
+              "open",
+              "low"
+            ],
+            [
+              3,
+              "Password reset",
+              "closed",
+              "low"
+            ],
+            [
+              4,
+              "New logo idea",
+              "pending",
+              "low"
+            ],
+            [
+              5,
+              "Payment error",
+              "open",
+              "medium"
+            ],
+            [
+              6,
+              "Spelling mistake",
+              "open",
+              "low"
+            ],
+            [
+              7,
+              "Server down",
+              "pending",
+              "high"
+            ],
+            [
+              8,
+              "Old report",
+              "closed",
+              "low"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Site is slow",
+              "open",
+              "high"
+            ],
+            [
+              2,
+              "Help with setup",
+              "closed",
+              "low"
+            ],
+            [
+              3,
+              "Missing report",
+              "open",
+              "medium"
+            ],
+            [
+              4,
+              "Change theme",
+              "pending",
+              "low"
+            ],
+            [
+              5,
+              "Unknown error",
+              "open",
+              null
+            ],
+            [
+              6,
+              "Billing question",
+              "closed",
+              "high"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "UPDATE tickets SET status = 'closed' WHERE status = 'open' AND priority = 'low';",
+    "probes": [
+      "SELECT ticket_id, subject, status, priority FROM tickets ORDER BY ticket_id;",
+      "SELECT status, COUNT(*) AS n FROM tickets GROUP BY status ORDER BY status;"
+    ],
+    "starter": "-- Table: tickets(ticket_id, subject, status, priority)\nUPDATE tickets\nSET status = 'closed'\n",
+    "commonMistakes": [
+      "UPDATE tickets SET status = 'closed'; -- No WHERE, so every ticket is closed, even high-priority and pending ones.",
+      "UPDATE tickets SET status = 'closed' WHERE status = 'open'; -- Checks only status. Open tickets with high or medium priority are closed too.",
+      "UPDATE tickets SET status = 'closed' WHERE status = 'open' OR priority = 'low'; -- OR matches a row if either test is true. Pending low tickets and open high tickets get closed.",
+      "UPDATE tickets SET status = 'closed' WHERE priority = 'low' AND status <> 'closed'; -- This also closes pending low-priority tickets, which were not open."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Archive closed tickets, then raise priority",
+    "statement": "A help desk keeps tickets in tickets and old ones in ticket_archive. Write a script with three statements, in this order. 1) INSERT every ticket with status 'closed' into ticket_archive. Name the columns: ticket_id, closed_on, customer, status. 2) DELETE those closed tickets from tickets. 3) UPDATE tickets: set priority to 'urgent' for every 'open' ticket whose priority is not 'low'. An open ticket with no priority (NULL) also becomes 'urgent'. Do not change pending tickets.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "closed_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "closed",
+              "high",
+              "2024-03-02"
+            ],
+            [
+              2,
+              "Bilal",
+              "open",
+              "low",
+              null
+            ],
+            [
+              3,
+              "Chitra",
+              "open",
+              null,
+              null
+            ],
+            [
+              4,
+              "Deepak",
+              "closed",
+              null,
+              "2024-03-05"
+            ],
+            [
+              5,
+              "Esha",
+              "open",
+              "high",
+              null
+            ],
+            [
+              6,
+              "Farhan",
+              "pending",
+              "medium",
+              null
+            ],
+            [
+              7,
+              "Gita",
+              "open",
+              "medium",
+              null
+            ],
+            [
+              8,
+              "Imran",
+              "closed",
+              "low",
+              "2024-03-09"
+            ]
+          ]
+        },
+        {
+          "name": "ticket_archive",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "closed_on",
+              "type": "date"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              "2024-01-10",
+              "Hari",
+              "closed"
+            ],
+            [
+              102,
+              "2024-01-15",
+              "Jaya",
+              "closed"
+            ],
+            [
+              103,
+              "2024-02-01",
+              "Kabir",
+              "closed"
+            ],
+            [
+              104,
+              "2024-02-12",
+              "Leela",
+              "closed"
+            ],
+            [
+              105,
+              "2024-02-20",
+              "Mohan",
+              "closed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "closed_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              "Joy",
+              "open",
+              null,
+              null
+            ],
+            [
+              12,
+              "Kiran",
+              "open",
+              "low",
+              null
+            ],
+            [
+              13,
+              "Lata",
+              "pending",
+              null,
+              null
+            ],
+            [
+              14,
+              "Manoj",
+              "closed",
+              "medium",
+              "2024-04-01"
+            ],
+            [
+              15,
+              "Nisha",
+              "open",
+              "urgent",
+              null
+            ],
+            [
+              16,
+              "Om",
+              "open",
+              "low",
+              null
+            ]
+          ]
+        },
+        {
+          "name": "ticket_archive",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "closed_on",
+              "type": "date"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              "2024-01-05",
+              "Uma",
+              "closed"
+            ],
+            [
+              202,
+              "2024-01-18",
+              "Vikram",
+              "closed"
+            ],
+            [
+              203,
+              "2024-02-03",
+              "Waseem",
+              "closed"
+            ],
+            [
+              204,
+              "2024-02-14",
+              "Xena",
+              "closed"
+            ],
+            [
+              205,
+              "2024-03-01",
+              "Yash",
+              "closed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "closed_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              21,
+              "Pooja",
+              "pending",
+              "low",
+              null
+            ],
+            [
+              22,
+              "Qadir",
+              "open",
+              "medium",
+              null
+            ],
+            [
+              23,
+              "Rani",
+              "open",
+              null,
+              null
+            ],
+            [
+              24,
+              "Sunil",
+              "pending",
+              null,
+              null
+            ],
+            [
+              25,
+              "Tara",
+              "open",
+              "low",
+              null
+            ]
+          ]
+        },
+        {
+          "name": "ticket_archive",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "closed_on",
+              "type": "date"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              "2024-01-07",
+              "Ujwal",
+              "closed"
+            ],
+            [
+              302,
+              "2024-01-21",
+              "Vani",
+              "closed"
+            ],
+            [
+              303,
+              "2024-02-09",
+              "Wasim",
+              "closed"
+            ],
+            [
+              304,
+              "2024-02-17",
+              "Yamini",
+              "closed"
+            ],
+            [
+              305,
+              "2024-03-04",
+              "Zoya",
+              "closed"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": false,
+    "reference": "INSERT INTO ticket_archive (ticket_id, closed_on, customer, status) SELECT ticket_id, closed_on, customer, status FROM tickets WHERE status = 'closed';\nDELETE FROM tickets WHERE status = 'closed';\nUPDATE tickets SET priority = 'urgent' WHERE status = 'open' AND (priority IS NULL OR priority <> 'low');",
+    "probes": [
+      "SELECT ticket_id, closed_on, customer, status FROM ticket_archive ORDER BY ticket_id;",
+      "SELECT ticket_id, customer, status, priority FROM tickets ORDER BY ticket_id;",
+      "SELECT status, COUNT(*) AS n FROM tickets GROUP BY status ORDER BY status;"
+    ],
+    "starter": "-- Tables: tickets(ticket_id, customer, status, priority, closed_on)\n--         ticket_archive(ticket_id, closed_on, customer, status)\nINSERT INTO ticket_archive (ticket_id, closed_on, customer, status)\nSELECT ",
+    "commonMistakes": [
+      "INSERT INTO ticket_archive (ticket_id, closed_on, customer, status) SELECT ticket_id, closed_on, customer, status FROM tickets WHERE status = 'closed';\nDELETE FROM tickets WHERE status = 'closed';\nUPDATE tickets SET priority = 'urgent' WHERE status = 'open' AND priority <> 'low';\n-- NULL <> 'low' is not true, so open tickets with no priority are skipped.",
+      "INSERT INTO ticket_archive SELECT ticket_id, customer, status, closed_on FROM tickets WHERE status = 'closed';\nDELETE FROM tickets WHERE status = 'closed';\nUPDATE tickets SET priority = 'urgent' WHERE status = 'open' AND (priority IS NULL OR priority <> 'low');\n-- No column list and a different column order: customer goes into closed_on, and so on.",
+      "INSERT INTO ticket_archive (ticket_id, closed_on, customer, status) SELECT ticket_id, closed_on, customer, status FROM tickets WHERE status = 'closed';\nUPDATE tickets SET priority = 'urgent' WHERE status = 'open' AND (priority IS NULL OR priority <> 'low');\n-- The DELETE is missing, so closed tickets stay in tickets.",
+      "INSERT INTO ticket_archive (ticket_id, closed_on, customer, status) SELECT ticket_id, closed_on, customer, status FROM tickets WHERE status = 'closed';\nDELETE FROM tickets WHERE status = 'closed';\nUPDATE tickets SET priority = 'urgent' WHERE priority IS NULL OR priority <> 'low';\n-- The status = 'open' test is missing, so pending tickets change too."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Apply a delivery to stock",
+    "statement": "Table stock holds the shelf quantity of each product. Table delivery holds new items that arrived, once per product. Write a script with two steps. First, add qty_received to qty for products already in stock. Second, insert products not in stock, but only if qty_received is more than 0.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "stock",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              "Pen",
+              40
+            ],
+            [
+              102,
+              "Notebook",
+              25
+            ],
+            [
+              103,
+              "Stapler",
+              8
+            ],
+            [
+              104,
+              "Marker",
+              0
+            ],
+            [
+              105,
+              "Folder",
+              15
+            ],
+            [
+              106,
+              "Tape",
+              12
+            ]
+          ]
+        },
+        {
+          "name": "delivery",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "qty_received",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              102,
+              "Notebook",
+              30
+            ],
+            [
+              104,
+              "Marker",
+              20
+            ],
+            [
+              105,
+              "Folder",
+              10
+            ],
+            [
+              107,
+              "Glue",
+              50
+            ],
+            [
+              108,
+              "Ruler",
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "stock",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              "Chalk",
+              100
+            ],
+            [
+              202,
+              "Duster",
+              5
+            ],
+            [
+              203,
+              "Board",
+              3
+            ],
+            [
+              204,
+              "Eraser",
+              40
+            ],
+            [
+              205,
+              "Pin",
+              60
+            ]
+          ]
+        },
+        {
+          "name": "delivery",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "qty_received",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              206,
+              "Clip",
+              10
+            ],
+            [
+              207,
+              "Pad",
+              25
+            ],
+            [
+              208,
+              "Slate",
+              0
+            ],
+            [
+              209,
+              "Chart",
+              7
+            ],
+            [
+              210,
+              "Cord",
+              15
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "stock",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              "Paper",
+              50
+            ],
+            [
+              302,
+              "Glue",
+              0
+            ],
+            [
+              303,
+              "Scissors",
+              6
+            ],
+            [
+              304,
+              "Pencil",
+              70
+            ],
+            [
+              305,
+              "Eraser",
+              2
+            ],
+            [
+              306,
+              "Compass",
+              9
+            ]
+          ]
+        },
+        {
+          "name": "delivery",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "qty_received",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              "Paper",
+              5
+            ],
+            [
+              302,
+              "Glue",
+              0
+            ],
+            [
+              303,
+              "Scissors",
+              12
+            ],
+            [
+              304,
+              "Pencil",
+              1
+            ],
+            [
+              305,
+              "Eraser",
+              9
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": false,
+    "reference": "UPDATE stock SET qty = qty + (SELECT d.qty_received FROM delivery d WHERE d.product_id = stock.product_id) WHERE product_id IN (SELECT product_id FROM delivery);\nINSERT INTO stock (product_id, product_name, qty) SELECT product_id, product_name, qty_received FROM delivery WHERE qty_received > 0 AND product_id NOT IN (SELECT product_id FROM stock);",
+    "probes": [
+      "SELECT product_id, product_name, qty FROM stock ORDER BY product_id;",
+      "SELECT COUNT(*) AS products, SUM(qty) AS total_qty FROM stock;"
+    ],
+    "starter": "-- Tables: stock(product_id, product_name, qty), delivery(product_id, product_name, qty_received)\n-- Step 1: UPDATE stock\nUPDATE stock SET qty = ",
+    "commonMistakes": [
+      "INSERT INTO stock (product_id, product_name, qty) SELECT product_id, product_name, qty_received FROM delivery WHERE qty_received > 0 AND product_id NOT IN (SELECT product_id FROM stock);\nUPDATE stock SET qty = qty + (SELECT d.qty_received FROM delivery d WHERE d.product_id = stock.product_id) WHERE product_id IN (SELECT product_id FROM delivery);\n-- Wrong order: the new rows are inserted first, then the UPDATE adds the quantity a second time.",
+      "UPDATE stock SET qty = qty + (SELECT d.qty_received FROM delivery d WHERE d.product_id = stock.product_id);\nINSERT INTO stock (product_id, product_name, qty) SELECT product_id, product_name, qty_received FROM delivery WHERE qty_received > 0 AND product_id NOT IN (SELECT product_id FROM stock);\n-- No WHERE in the UPDATE: products with no delivery get NULL quantity.",
+      "UPDATE stock SET qty = qty + (SELECT d.qty_received FROM delivery d WHERE d.product_id = stock.product_id) WHERE product_id IN (SELECT product_id FROM delivery);\nINSERT INTO stock (product_id, product_name, qty) SELECT product_id, product_name, qty_received FROM delivery WHERE product_id NOT IN (SELECT product_id FROM stock);\n-- Missing qty_received > 0: new products with zero quantity are inserted.",
+      "UPDATE stock SET qty = (SELECT d.qty_received FROM delivery d WHERE d.product_id = stock.product_id) WHERE product_id IN (SELECT product_id FROM delivery);\nINSERT INTO stock (product_id, product_name, qty) SELECT product_id, product_name, qty_received FROM delivery WHERE qty_received > 0 AND product_id NOT IN (SELECT product_id FROM stock);\n-- The UPDATE replaces qty instead of adding to it."
+    ]
+  }
+]

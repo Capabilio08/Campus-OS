@@ -1,0 +1,800 @@
+[
+  {
+    "kind": "sql",
+    "title": "Fare per seat with decimals",
+    "statement": "The table bookings has one row per bus booking. For each booking, return booking_id and fare_per_seat. fare_per_seat is total_fare divided by seats, rounded to 2 decimals. Sort by fare_per_seat from high to low. If two rows tie, sort by booking_id from low to high.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "passenger",
+              "type": "text"
+            },
+            {
+              "name": "total_fare",
+              "type": "number"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "travel_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              900,
+              3,
+              "2024-03-05"
+            ],
+            [
+              2,
+              "Ravi",
+              1000,
+              3,
+              "2024-03-06"
+            ],
+            [
+              3,
+              "Meena",
+              450,
+              2,
+              "2024-03-09"
+            ],
+            [
+              4,
+              "Imran",
+              700,
+              4,
+              "2024-04-01"
+            ],
+            [
+              5,
+              "Sita",
+              250,
+              1,
+              "2024-04-02"
+            ],
+            [
+              6,
+              "Kiran",
+              800,
+              3,
+              "2024-04-10"
+            ],
+            [
+              7,
+              "Dev",
+              350,
+              2,
+              "2024-04-12"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "passenger",
+              "type": "text"
+            },
+            {
+              "name": "total_fare",
+              "type": "number"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "travel_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Anil",
+              500,
+              1,
+              "2024-05-01"
+            ],
+            [
+              2,
+              "Bela",
+              1250,
+              5,
+              "2024-05-03"
+            ],
+            [
+              3,
+              "Chitra",
+              1000,
+              6,
+              "2024-05-04"
+            ],
+            [
+              4,
+              "Dinesh",
+              1000,
+              6,
+              "2024-05-04"
+            ],
+            [
+              5,
+              "Esha",
+              999,
+              7,
+              "2024-05-09"
+            ],
+            [
+              6,
+              "Farid",
+              400,
+              1,
+              "2024-05-11"
+            ],
+            [
+              7,
+              "Gita",
+              90,
+              4,
+              "2024-05-12"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "passenger",
+              "type": "text"
+            },
+            {
+              "name": "total_fare",
+              "type": "number"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "travel_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Hari",
+              100,
+              3,
+              "2024-06-01"
+            ],
+            [
+              2,
+              "Isha",
+              200,
+              3,
+              "2024-06-02"
+            ],
+            [
+              3,
+              "Jay",
+              640,
+              8,
+              "2024-06-05"
+            ],
+            [
+              4,
+              "Kavya",
+              80,
+              1,
+              "2024-06-07"
+            ],
+            [
+              5,
+              "Lata",
+              10,
+              4,
+              "2024-06-08"
+            ],
+            [
+              6,
+              "Mohan",
+              2000,
+              9,
+              "2024-06-10"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT booking_id, ROUND(total_fare * 1.0 / seats, 2) AS fare_per_seat FROM bookings ORDER BY fare_per_seat DESC, booking_id;",
+    "probes": [],
+    "starter": "-- Table: bookings(booking_id, passenger, total_fare, seats, travel_date)\nSELECT booking_id,\n       ",
+    "commonMistakes": [
+      "SELECT booking_id, ROUND(total_fare / seats, 2) AS fare_per_seat FROM bookings ORDER BY fare_per_seat DESC, booking_id; -- Integer division drops the fraction before ROUND runs.",
+      "SELECT booking_id, total_fare * 1.0 / seats AS fare_per_seat FROM bookings ORDER BY fare_per_seat DESC, booking_id; -- No ROUND, so the long decimals stay.",
+      "SELECT booking_id, ROUND(total_fare * 1.0 / seats, 2) AS fare_per_seat FROM bookings ORDER BY booking_id; -- Wrong sort. The question asks for the highest fare first.",
+      "SELECT booking_id, ROUND(total_fare * 1.0 / seats, 0) AS fare_per_seat FROM bookings ORDER BY fare_per_seat DESC, booking_id; -- Rounds to 0 decimals, not 2."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Price per pack by month",
+    "statement": "Table orders has packs and total (rupees). total is NULL when an order is not billed yet. Use only orders from the year 2024 with a total. For each month return month (first 7 characters of order_date), orders (count), and price_per_pack (SUM of total divided by SUM of packs, rounded to 2 decimals). Keep months with at least 2 orders. Sort by month, oldest first.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "packs",
+              "type": "number"
+            },
+            {
+              "name": "total",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "2023-12-30",
+              3,
+              450
+            ],
+            [
+              2,
+              "Ravi",
+              "2024-01-05",
+              4,
+              500
+            ],
+            [
+              3,
+              "Meena",
+              "2024-01-20",
+              3,
+              400
+            ],
+            [
+              4,
+              "Imran",
+              "2024-01-28",
+              2,
+              null
+            ],
+            [
+              5,
+              "Asha",
+              "2024-02-02",
+              5,
+              900
+            ],
+            [
+              6,
+              "Kiran",
+              "2024-02-14",
+              2,
+              250
+            ],
+            [
+              7,
+              "Ravi",
+              "2024-03-09",
+              6,
+              700
+            ],
+            [
+              8,
+              "Meena",
+              "2024-04-01",
+              1,
+              120
+            ],
+            [
+              9,
+              "Kiran",
+              "2024-04-15",
+              4,
+              515
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "packs",
+              "type": "number"
+            },
+            {
+              "name": "total",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "2024-05-03",
+              2,
+              300
+            ],
+            [
+              2,
+              "Dev",
+              "2024-05-19",
+              3,
+              null
+            ],
+            [
+              3,
+              "Sana",
+              "2024-06-01",
+              4,
+              600
+            ],
+            [
+              4,
+              "Sana",
+              "2024-06-30",
+              1,
+              150
+            ],
+            [
+              5,
+              "Tara",
+              "2024-06-30",
+              5,
+              500
+            ],
+            [
+              6,
+              "Tara",
+              "2025-01-02",
+              2,
+              200
+            ],
+            [
+              7,
+              "Dev",
+              "2025-01-15",
+              2,
+              210
+            ],
+            [
+              8,
+              "Sana",
+              "2023-06-10",
+              3,
+              90
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "packs",
+              "type": "number"
+            },
+            {
+              "name": "total",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Jay",
+              "2024-07-04",
+              3,
+              100
+            ],
+            [
+              2,
+              "Jay",
+              "2024-07-05",
+              3,
+              100
+            ],
+            [
+              3,
+              "Om",
+              "2024-08-10",
+              7,
+              null
+            ],
+            [
+              4,
+              "Om",
+              "2024-09-12",
+              2,
+              333
+            ],
+            [
+              5,
+              "Raj",
+              "2024-09-13",
+              3,
+              200
+            ],
+            [
+              6,
+              "Raj",
+              "2024-09-30",
+              1,
+              50
+            ],
+            [
+              7,
+              "Jay",
+              "2024-10-01",
+              5,
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT substr(order_date, 1, 7) AS month, COUNT(*) AS orders, ROUND(SUM(total) * 1.0 / SUM(packs), 2) AS price_per_pack FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01' AND total IS NOT NULL GROUP BY substr(order_date, 1, 7) HAVING COUNT(*) >= 2 ORDER BY month;",
+    "probes": [],
+    "starter": "-- orders(order_id, customer, order_date, packs, total)\nSELECT substr(order_date, 1, 7) AS month\nFROM orders",
+    "commonMistakes": [
+      "SELECT substr(order_date, 1, 7) AS month, COUNT(*) AS orders, ROUND(SUM(total) / SUM(packs), 2) AS price_per_pack FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01' AND total IS NOT NULL GROUP BY substr(order_date, 1, 7) HAVING COUNT(*) >= 2 ORDER BY month; -- Both sums are integers, so / drops the fraction before ROUND runs.",
+      "SELECT substr(order_date, 1, 7) AS month, COUNT(*) AS orders, ROUND(SUM(total) * 1.0 / SUM(packs), 2) AS price_per_pack FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01' GROUP BY substr(order_date, 1, 7) HAVING COUNT(*) >= 2 ORDER BY month; -- Forgets total IS NOT NULL. Unbilled orders are counted and their packs enter the sum.",
+      "SELECT substr(order_date, 1, 7) AS month, COUNT(*) AS orders, ROUND(SUM(total) * 1.0 / SUM(packs), 2) AS price_per_pack FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01' AND total IS NOT NULL GROUP BY substr(order_date, 1, 7) ORDER BY month; -- Leaves out HAVING, so months with only one order are shown.",
+      "SELECT substr(order_date, 1, 7) AS month, COUNT(*) AS orders, ROUND(AVG(total * 1.0 / packs), 2) AS price_per_pack FROM orders WHERE order_date >= '2024-01-01' AND order_date < '2025-01-01' AND total IS NOT NULL GROUP BY substr(order_date, 1, 7) HAVING COUNT(*) >= 2 ORDER BY month; -- This averages each order's price. It gives every order the same weight, not every pack."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Monthly fare per km for cab rides",
+    "statement": "Table rides has one row per cab ride. distance_m is in metres and may be NULL. ride_date is 'YYYY-MM-DD' text. Ignore rides with NULL distance_m. Keep only rides from the year 2024. Group by month (the first 7 characters of ride_date). Keep months with at least 2 such rides. Return month, rides (count), km (total distance in km, ROUND to 1 decimal), fare_per_km (total fare divided by total km, ROUND to 2 decimals). Sort by fare_per_km highest first, then month A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "rides",
+          "columns": [
+            {
+              "name": "ride_id",
+              "type": "number"
+            },
+            {
+              "name": "driver",
+              "type": "text"
+            },
+            {
+              "name": "ride_date",
+              "type": "text"
+            },
+            {
+              "name": "distance_m",
+              "type": "number"
+            },
+            {
+              "name": "fare_rs",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "2024-01-05",
+              4200,
+              90
+            ],
+            [
+              2,
+              "Ravi",
+              "2024-01-18",
+              7800,
+              150
+            ],
+            [
+              3,
+              "Asha",
+              "2024-01-27",
+              null,
+              60
+            ],
+            [
+              4,
+              "Ravi",
+              "2024-02-02",
+              12500,
+              260
+            ],
+            [
+              5,
+              "Asha",
+              "2024-02-14",
+              3500,
+              80
+            ],
+            [
+              6,
+              "Ravi",
+              "2024-02-20",
+              9000,
+              190
+            ],
+            [
+              7,
+              "Asha",
+              "2024-03-09",
+              5000,
+              100
+            ],
+            [
+              8,
+              "Ravi",
+              "2023-12-30",
+              6000,
+              120
+            ],
+            [
+              9,
+              "Asha",
+              "2023-12-31",
+              2000,
+              50
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "rides",
+          "columns": [
+            {
+              "name": "ride_id",
+              "type": "number"
+            },
+            {
+              "name": "driver",
+              "type": "text"
+            },
+            {
+              "name": "ride_date",
+              "type": "text"
+            },
+            {
+              "name": "distance_m",
+              "type": "number"
+            },
+            {
+              "name": "fare_rs",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Meena",
+              "2024-05-03",
+              6000,
+              120
+            ],
+            [
+              2,
+              "Kiran",
+              "2024-05-20",
+              4000,
+              80
+            ],
+            [
+              3,
+              "Meena",
+              "2024-06-01",
+              2000,
+              40
+            ],
+            [
+              4,
+              "Kiran",
+              "2024-06-15",
+              3000,
+              60
+            ],
+            [
+              5,
+              "Meena",
+              "2024-07-07",
+              8000,
+              400
+            ],
+            [
+              6,
+              "Kiran",
+              "2024-08-08",
+              null,
+              90
+            ],
+            [
+              7,
+              "Meena",
+              "2024-08-09",
+              1000,
+              33
+            ],
+            [
+              8,
+              "Kiran",
+              "2024-09-09",
+              2500,
+              70
+            ],
+            [
+              9,
+              "Meena",
+              "2024-09-10",
+              3000,
+              75
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "rides",
+          "columns": [
+            {
+              "name": "ride_id",
+              "type": "number"
+            },
+            {
+              "name": "driver",
+              "type": "text"
+            },
+            {
+              "name": "ride_date",
+              "type": "text"
+            },
+            {
+              "name": "distance_m",
+              "type": "number"
+            },
+            {
+              "name": "fare_rs",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "2024-12-31",
+              1500,
+              50
+            ],
+            [
+              2,
+              "Dev",
+              "2025-01-01",
+              2500,
+              70
+            ],
+            [
+              3,
+              "Zoya",
+              "2024-12-15",
+              3333,
+              100
+            ],
+            [
+              4,
+              "Zoya",
+              "2025-01-20",
+              4000,
+              90
+            ],
+            [
+              5,
+              "Dev",
+              "2024-11-11",
+              null,
+              80
+            ],
+            [
+              6,
+              "Zoya",
+              "2024-11-12",
+              null,
+              60
+            ],
+            [
+              7,
+              "Dev",
+              "2024-10-10",
+              700,
+              30
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT substr(ride_date, 1, 7) AS month, COUNT(*) AS rides, ROUND(SUM(distance_m) / 1000.0, 1) AS km, ROUND(SUM(fare_rs) * 1000.0 / SUM(distance_m), 2) AS fare_per_km FROM rides WHERE distance_m IS NOT NULL AND substr(ride_date, 1, 4) = '2024' GROUP BY substr(ride_date, 1, 7) HAVING COUNT(*) >= 2 ORDER BY fare_per_km DESC, month ASC;",
+    "probes": [],
+    "starter": "-- rides(ride_id, driver, ride_date, distance_m, fare_rs)\nSELECT substr(ride_date, 1, 7) AS month",
+    "commonMistakes": [
+      "SELECT substr(ride_date, 1, 7) AS month, COUNT(*) AS rides, ROUND(SUM(distance_m) / 1000.0, 1) AS km, ROUND(SUM(fare_rs) / SUM(distance_m) * 1000, 2) AS fare_per_km FROM rides WHERE distance_m IS NOT NULL AND substr(ride_date, 1, 4) = '2024' GROUP BY substr(ride_date, 1, 7) HAVING COUNT(*) >= 2 ORDER BY fare_per_km DESC, month ASC;",
+      "SELECT substr(ride_date, 1, 7) AS month, COUNT(*) AS rides, ROUND(SUM(distance_m) / 1000.0, 1) AS km, ROUND(SUM(fare_rs) * 1000.0 / SUM(distance_m), 2) AS fare_per_km FROM rides WHERE distance_m IS NOT NULL GROUP BY substr(ride_date, 1, 7) HAVING COUNT(*) >= 2 ORDER BY fare_per_km DESC, month ASC;",
+      "SELECT substr(ride_date, 0, 7) AS month, COUNT(*) AS rides, ROUND(SUM(distance_m) / 1000.0, 1) AS km, ROUND(SUM(fare_rs) * 1000.0 / SUM(distance_m), 2) AS fare_per_km FROM rides WHERE distance_m IS NOT NULL AND substr(ride_date, 1, 4) = '2024' GROUP BY substr(ride_date, 0, 7) HAVING COUNT(*) >= 2 ORDER BY fare_per_km DESC, month ASC;",
+      "SELECT substr(ride_date, 1, 7) AS month, COUNT(*) AS rides, ROUND(SUM(distance_m) / 1000.0, 1) AS km, ROUND(SUM(fare_rs) * 1000.0 / SUM(distance_m), 2) AS fare_per_km FROM rides WHERE substr(ride_date, 1, 4) = '2024' GROUP BY substr(ride_date, 1, 7) HAVING COUNT(*) >= 2 ORDER BY fare_per_km DESC, month ASC;"
+    ]
+  }
+]

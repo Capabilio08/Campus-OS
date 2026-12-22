@@ -1,0 +1,778 @@
+[
+  {
+    "kind": "sql",
+    "title": "Everyone under Asha",
+    "statement": "Table staff has id, name and manager_id. The manager_id is the id of the person's boss. Asha has id 1. Return id and name of everyone who reports to Asha, directly or through other people. Do not return Asha. Sort by id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "staff",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              7
+            ],
+            [
+              2,
+              "Ravi",
+              1
+            ],
+            [
+              3,
+              "Meena",
+              1
+            ],
+            [
+              4,
+              "Sunil",
+              2
+            ],
+            [
+              5,
+              "Pooja",
+              2
+            ],
+            [
+              6,
+              "Kiran",
+              4
+            ],
+            [
+              7,
+              "Vikram",
+              null
+            ],
+            [
+              8,
+              "Deepa",
+              7
+            ],
+            [
+              9,
+              "Farah",
+              8
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "staff",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              null
+            ],
+            [
+              2,
+              "Imran",
+              1
+            ],
+            [
+              3,
+              "Neha",
+              1
+            ],
+            [
+              4,
+              "Omkar",
+              3
+            ],
+            [
+              5,
+              "Zoya",
+              3
+            ],
+            [
+              6,
+              "Tara",
+              5
+            ],
+            [
+              7,
+              "Gopal",
+              5
+            ],
+            [
+              8,
+              "Hari",
+              null
+            ],
+            [
+              9,
+              "Lata",
+              8
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "staff",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              4
+            ],
+            [
+              2,
+              "Ravi",
+              1
+            ],
+            [
+              3,
+              "Meena",
+              4
+            ],
+            [
+              4,
+              "Vikram",
+              null
+            ],
+            [
+              5,
+              "Deepa",
+              3
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH RECURSIVE team(id, name) AS (SELECT id, name FROM staff WHERE manager_id = 1 UNION ALL SELECT s.id, s.name FROM staff s JOIN team t ON s.manager_id = t.id) SELECT id, name FROM team ORDER BY id;",
+    "probes": [],
+    "starter": "-- staff(id, name, manager_id)\nWITH RECURSIVE team(id, name) AS (\n  SELECT id, name FROM staff WHERE manager_id = 1\n  ",
+    "commonMistakes": [
+      "SELECT id, name FROM staff WHERE manager_id = 1 ORDER BY id;",
+      "WITH RECURSIVE team(id, name) AS (SELECT id, name FROM staff WHERE id = 1 UNION ALL SELECT s.id, s.name FROM staff s JOIN team t ON s.manager_id = t.id) SELECT id, name FROM team ORDER BY id;",
+      "WITH RECURSIVE team(id, name, manager_id) AS (SELECT id, name, manager_id FROM staff WHERE manager_id = 1 UNION ALL SELECT s.id, s.name, s.manager_id FROM staff s JOIN team t ON t.manager_id = s.id) SELECT id, name FROM team ORDER BY id;",
+      "SELECT id, name FROM staff WHERE id <> 1 ORDER BY id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Category tree: products under Electronics",
+    "statement": "Table categories is a tree: parent_id points to the parent category. A root category has parent_id NULL. Start at the category named 'Electronics'. Use a recursive CTE to find it and all its sub-categories at any level. Return name, depth (Electronics is 0), product_count (products directly in that category) and total_price (sum of their prices). An empty category must show 0 for both counts. Sort by depth, then name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "categories",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "parent_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Home",
+              null
+            ],
+            [
+              2,
+              "Electronics",
+              1
+            ],
+            [
+              3,
+              "Phones",
+              2
+            ],
+            [
+              4,
+              "Laptops",
+              2
+            ],
+            [
+              5,
+              "Android",
+              3
+            ],
+            [
+              6,
+              "Furniture",
+              1
+            ],
+            [
+              7,
+              "Chairs",
+              6
+            ],
+            [
+              8,
+              "Cables",
+              2
+            ]
+          ]
+        },
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Phone A",
+              5,
+              12000
+            ],
+            [
+              2,
+              "Phone B",
+              5,
+              15000
+            ],
+            [
+              3,
+              "Laptop X",
+              4,
+              45000
+            ],
+            [
+              4,
+              "Charger",
+              2,
+              800
+            ],
+            [
+              5,
+              "Office Chair",
+              7,
+              2500
+            ],
+            [
+              6,
+              "Phone Z",
+              3,
+              20000
+            ],
+            [
+              7,
+              "Mouse",
+              2,
+              500
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "categories",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "parent_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Home",
+              null
+            ],
+            [
+              2,
+              "Electronics",
+              1
+            ],
+            [
+              3,
+              "Furniture",
+              1
+            ],
+            [
+              4,
+              "Sofas",
+              3
+            ],
+            [
+              5,
+              "Beds",
+              3
+            ]
+          ]
+        },
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Sofa A",
+              4,
+              18000
+            ],
+            [
+              2,
+              "Bed A",
+              5,
+              22000
+            ],
+            [
+              3,
+              "Sofa B",
+              4,
+              16000
+            ],
+            [
+              4,
+              "Bed B",
+              5,
+              25000
+            ],
+            [
+              5,
+              "Lamp",
+              1,
+              900
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "categories",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "parent_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Electronics",
+              null
+            ],
+            [
+              2,
+              "Audio",
+              1
+            ],
+            [
+              3,
+              "Cameras",
+              1
+            ],
+            [
+              4,
+              "Speakers",
+              2
+            ],
+            [
+              5,
+              "Headphones",
+              2
+            ],
+            [
+              6,
+              "Lenses",
+              3
+            ],
+            [
+              7,
+              "Books",
+              null
+            ],
+            [
+              8,
+              "Novels",
+              7
+            ]
+          ]
+        },
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category_id",
+              "type": "number"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Speaker S",
+              4,
+              3000
+            ],
+            [
+              2,
+              "Headset H",
+              5,
+              1500
+            ],
+            [
+              3,
+              "Headset J",
+              5,
+              2000
+            ],
+            [
+              4,
+              "Zoom Lens",
+              6,
+              9000
+            ],
+            [
+              5,
+              "Novel N",
+              8,
+              400
+            ],
+            [
+              6,
+              "Speaker T",
+              4,
+              3500
+            ],
+            [
+              7,
+              "Battery",
+              1,
+              100
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH RECURSIVE tree(id, name, depth) AS (\n  SELECT id, name, 0 FROM categories WHERE name = 'Electronics'\n  UNION ALL\n  SELECT c.id, c.name, t.depth + 1 FROM categories c JOIN tree t ON c.parent_id = t.id\n)\nSELECT t.name, t.depth, COUNT(p.id) AS product_count, COALESCE(SUM(p.price), 0) AS total_price\nFROM tree t LEFT JOIN products p ON p.category_id = t.id\nGROUP BY t.id, t.name, t.depth\nORDER BY t.depth, t.name;",
+    "probes": [],
+    "starter": "-- categories(id, name, parent_id)\n-- products(id, name, category_id, price)\nWITH RECURSIVE tree(id, name, depth) AS (\n  SELECT id, name, 0 FROM categories WHERE name = 'Electronics'\n  UNION ALL\n  -- write the recursive part here\n)\nSELECT ",
+    "commonMistakes": [
+      "WITH RECURSIVE tree(id, name, depth) AS (SELECT id, name, 0 FROM categories WHERE name = 'Electronics' UNION ALL SELECT c.id, c.name, t.depth + 1 FROM categories c JOIN tree t ON c.parent_id = t.id) SELECT t.name, t.depth, COUNT(p.id) AS product_count, COALESCE(SUM(p.price), 0) AS total_price FROM tree t JOIN products p ON p.category_id = t.id GROUP BY t.id, t.name, t.depth ORDER BY t.depth, t.name;  -- INNER JOIN drops categories with no products",
+      "WITH RECURSIVE tree(id, name, depth) AS (SELECT id, name, 0 FROM categories WHERE name = 'Electronics' UNION ALL SELECT c.id, c.name, t.depth + 1 FROM categories c JOIN tree t ON c.parent_id = t.id) SELECT t.name, t.depth, COUNT(*) AS product_count, COALESCE(SUM(p.price), 0) AS total_price FROM tree t LEFT JOIN products p ON p.category_id = t.id GROUP BY t.id, t.name, t.depth ORDER BY t.depth, t.name;  -- COUNT(*) counts the empty LEFT JOIN row as 1",
+      "WITH RECURSIVE tree(id, name, depth) AS (SELECT id, name, 0 FROM categories WHERE name = 'Electronics' UNION ALL SELECT c.id, c.name, t.depth + 1 FROM categories c JOIN tree t ON c.parent_id = t.id) SELECT t.name, t.depth, COUNT(p.id) AS product_count, SUM(p.price) AS total_price FROM tree t LEFT JOIN products p ON p.category_id = t.id GROUP BY t.id, t.name, t.depth ORDER BY t.depth, t.name;  -- SUM gives NULL, not 0, for empty categories",
+      "SELECT c.name, 1 AS depth, COUNT(p.id) AS product_count, COALESCE(SUM(p.price), 0) AS total_price FROM categories c LEFT JOIN products p ON p.category_id = c.id WHERE c.parent_id = (SELECT id FROM categories WHERE name = 'Electronics') GROUP BY c.id, c.name ORDER BY depth, c.name;  -- no recursion: only direct children, and Electronics itself is missing"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Size of each referral network",
+    "statement": "Table members(id, name, referred_by). referred_by is the id of the member who brought this person in. It is NULL for a top member. A network is a top member plus everyone they brought in, directly or through others. Return one row per top member: name, network_size (people in the network, not counting the top member), levels (the longest chain below the top member; 0 if nobody joined). Sort by network_size descending, then name ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "referred_by",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              null
+            ],
+            [
+              2,
+              "Bhanu",
+              1
+            ],
+            [
+              3,
+              "Chitra",
+              1
+            ],
+            [
+              4,
+              "Deepak",
+              2
+            ],
+            [
+              5,
+              "Esha",
+              4
+            ],
+            [
+              6,
+              "Farhan",
+              null
+            ],
+            [
+              7,
+              "Gita",
+              6
+            ],
+            [
+              8,
+              "Harsh",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "referred_by",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran",
+              null
+            ],
+            [
+              2,
+              "Latha",
+              1
+            ],
+            [
+              3,
+              "Mohan",
+              1
+            ],
+            [
+              4,
+              "Nisha",
+              null
+            ],
+            [
+              5,
+              "Omkar",
+              4
+            ],
+            [
+              6,
+              "Pooja",
+              4
+            ],
+            [
+              7,
+              "Qadir",
+              6
+            ],
+            [
+              8,
+              "Ravi",
+              7
+            ],
+            [
+              9,
+              "Sana",
+              null
+            ],
+            [
+              10,
+              "Tara",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "referred_by",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "Zoya",
+              null
+            ],
+            [
+              11,
+              "Yash",
+              10
+            ],
+            [
+              12,
+              "Xena",
+              11
+            ],
+            [
+              13,
+              "Wasim",
+              11
+            ],
+            [
+              14,
+              "Vimal",
+              12
+            ],
+            [
+              15,
+              "Uma",
+              null
+            ],
+            [
+              16,
+              "Tej",
+              15
+            ],
+            [
+              17,
+              "Sahil",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH RECURSIVE net(root_id, id, depth) AS (\n  SELECT id, id, 0 FROM members WHERE referred_by IS NULL\n  UNION ALL\n  SELECT net.root_id, m.id, net.depth + 1\n  FROM members m\n  JOIN net ON m.referred_by = net.id\n)\nSELECT r.name, COUNT(*) - 1 AS network_size, MAX(net.depth) AS levels\nFROM net\nJOIN members r ON r.id = net.root_id\nGROUP BY r.id, r.name\nORDER BY network_size DESC, r.name;",
+    "probes": [],
+    "starter": "-- members(id, name, referred_by)\nWITH RECURSIVE net(root_id, id, depth) AS (\n  SELECT id, id, 0 FROM members WHERE referred_by IS NULL\n  UNION ALL\n  -- your recursive part here\n)\nSELECT ",
+    "commonMistakes": [
+      "WITH RECURSIVE net(root_id, id, depth) AS (SELECT id, id, 0 FROM members WHERE referred_by IS NULL UNION ALL SELECT net.root_id, m.id, net.depth + 1 FROM members m JOIN net ON m.referred_by = net.id) SELECT r.name, COUNT(*) AS network_size, MAX(net.depth) AS levels FROM net JOIN members r ON r.id = net.root_id GROUP BY r.id, r.name ORDER BY network_size DESC, r.name;  -- forgets that the top member is counted in the group, so every size is 1 too big",
+      "SELECT r.name, COUNT(m.id) AS network_size, MAX(CASE WHEN m.id IS NULL THEN 0 ELSE 1 END) AS levels FROM members r LEFT JOIN members m ON m.referred_by = r.id WHERE r.referred_by IS NULL GROUP BY r.id, r.name ORDER BY network_size DESC, r.name;  -- a plain join sees only direct referrals, not the deeper levels",
+      "WITH RECURSIVE net(root_id, id, depth) AS (SELECT id, id, 0 FROM members WHERE referred_by IS NULL UNION ALL SELECT net.root_id, m.id, net.depth + 1 FROM members m JOIN net ON m.referred_by = net.id) SELECT r.name, COUNT(*) AS network_size, MAX(net.depth) AS levels FROM net JOIN members r ON r.id = net.root_id WHERE net.depth > 0 GROUP BY r.id, r.name ORDER BY network_size DESC, r.name;  -- removes the top member rows, so a top member with nobody below disappears, and sizes are 1 less only by accident",
+      "WITH RECURSIVE net(root_id, id, depth) AS (SELECT id, id, 0 FROM members WHERE referred_by IS NULL UNION ALL SELECT net.root_id, m.id, net.depth + 1 FROM members m JOIN net ON m.referred_by = net.id) SELECT r.name, COUNT(*) - 1 AS network_size, MAX(net.depth) AS levels FROM net JOIN members r ON r.id = net.root_id GROUP BY r.id, r.name ORDER BY r.name;  -- wrong sort: the statement asks for network_size descending first"
+    ]
+  }
+]

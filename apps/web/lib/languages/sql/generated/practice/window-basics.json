@@ -1,0 +1,881 @@
+[
+  {
+    "kind": "sql",
+    "title": "Rank students inside each class",
+    "statement": "Table scores has one row per student: student_id, student, class and marks. Rank students inside their own class by marks, highest first. Equal marks must get the same rank, and the next rank is skipped. Return student, class, marks and the rank as class_rank. Sort by class, then class_rank, then student.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "class",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "A",
+              90
+            ],
+            [
+              2,
+              "Bala",
+              "A",
+              85
+            ],
+            [
+              3,
+              "Charu",
+              "A",
+              85
+            ],
+            [
+              4,
+              "Dev",
+              "A",
+              70
+            ],
+            [
+              5,
+              "Esha",
+              "B",
+              92
+            ],
+            [
+              6,
+              "Farid",
+              "B",
+              60
+            ],
+            [
+              7,
+              "Gita",
+              "B",
+              75
+            ],
+            [
+              8,
+              "Hari",
+              "B",
+              88
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "class",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Imran",
+              "A",
+              80
+            ],
+            [
+              2,
+              "Jaya",
+              "A",
+              80
+            ],
+            [
+              3,
+              "Kiran",
+              "A",
+              80
+            ],
+            [
+              4,
+              "Lata",
+              "B",
+              55
+            ],
+            [
+              5,
+              "Manoj",
+              "C",
+              70
+            ],
+            [
+              6,
+              "Neha",
+              "C",
+              70
+            ],
+            [
+              7,
+              "Omkar",
+              "C",
+              65
+            ],
+            [
+              8,
+              "Pooja",
+              "C",
+              50
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "class",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Qadir",
+              "A",
+              100
+            ],
+            [
+              2,
+              "Rani",
+              "A",
+              90
+            ],
+            [
+              3,
+              "Sunil",
+              "A",
+              90
+            ],
+            [
+              4,
+              "Tara",
+              "A",
+              90
+            ],
+            [
+              5,
+              "Uma",
+              "A",
+              80
+            ],
+            [
+              6,
+              "Vijay",
+              "B",
+              40
+            ],
+            [
+              7,
+              "Waseem",
+              "C",
+              0
+            ],
+            [
+              8,
+              "Yash",
+              "C",
+              0
+            ],
+            [
+              9,
+              "Zoya",
+              "C",
+              35
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT student, class, marks, RANK() OVER (PARTITION BY class ORDER BY marks DESC) AS class_rank FROM scores ORDER BY class, class_rank, student;",
+    "probes": [],
+    "starter": "-- Table: scores(student_id, student, class, marks)\nSELECT student, class, marks,\n  RANK() OVER (",
+    "commonMistakes": [
+      "SELECT student, class, marks, ROW_NUMBER() OVER (PARTITION BY class ORDER BY marks DESC) AS class_rank FROM scores ORDER BY class, class_rank, student;",
+      "SELECT student, class, marks, DENSE_RANK() OVER (PARTITION BY class ORDER BY marks DESC) AS class_rank FROM scores ORDER BY class, class_rank, student;",
+      "SELECT student, class, marks, RANK() OVER (ORDER BY marks DESC) AS class_rank FROM scores ORDER BY class, class_rank, student;",
+      "SELECT student, class, marks, RANK() OVER (PARTITION BY class ORDER BY marks) AS class_rank FROM scores ORDER BY class, class_rank, student;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Top two sales ranks in each shop",
+    "statement": "Each product belongs to one shop. For every product, add up its units sold. Treat a missing total as 0. Products with no sales count too. Rank products inside each shop by total units, highest first, using DENSE_RANK. Keep only rank 1 and rank 2. Return shop, product_name, total_units, rank_no. Sort by shop, rank_no, product_name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "shop",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pen",
+              "North"
+            ],
+            [
+              2,
+              "Book",
+              "North"
+            ],
+            [
+              3,
+              "Bag",
+              "North"
+            ],
+            [
+              4,
+              "Ruler",
+              "North"
+            ],
+            [
+              5,
+              "Pen",
+              "South"
+            ],
+            [
+              6,
+              "Book",
+              "South"
+            ],
+            [
+              7,
+              "Bag",
+              "South"
+            ],
+            [
+              8,
+              "Lamp",
+              "South"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "units",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              5
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              3,
+              2,
+              8
+            ],
+            [
+              4,
+              3,
+              4
+            ],
+            [
+              5,
+              4,
+              null
+            ],
+            [
+              6,
+              5,
+              6
+            ],
+            [
+              7,
+              6,
+              2
+            ],
+            [
+              8,
+              6,
+              null
+            ],
+            [
+              9,
+              7,
+              2
+            ],
+            [
+              10,
+              5,
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "shop",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Tea",
+              "East"
+            ],
+            [
+              2,
+              "Coffee",
+              "East"
+            ],
+            [
+              3,
+              "Milk",
+              "East"
+            ],
+            [
+              4,
+              "Soap",
+              "West"
+            ],
+            [
+              5,
+              "Salt",
+              "Central"
+            ],
+            [
+              6,
+              "Rice",
+              "Central"
+            ],
+            [
+              7,
+              "Oil",
+              "Central"
+            ],
+            [
+              8,
+              "Dal",
+              "Central"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "units",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              5
+            ],
+            [
+              2,
+              1,
+              null
+            ],
+            [
+              3,
+              4,
+              null
+            ],
+            [
+              4,
+              5,
+              3
+            ],
+            [
+              5,
+              6,
+              3
+            ],
+            [
+              6,
+              7,
+              3
+            ],
+            [
+              7,
+              8,
+              1
+            ],
+            [
+              8,
+              5,
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "shop",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Cap",
+              "A"
+            ],
+            [
+              2,
+              "Cup",
+              "A"
+            ],
+            [
+              3,
+              "Mug",
+              "A"
+            ],
+            [
+              4,
+              "Fan",
+              "B"
+            ],
+            [
+              5,
+              "Bulb",
+              "B"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "units",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              4
+            ],
+            [
+              2,
+              2,
+              4
+            ],
+            [
+              3,
+              3,
+              4
+            ],
+            [
+              4,
+              4,
+              7
+            ],
+            [
+              5,
+              4,
+              1
+            ],
+            [
+              6,
+              5,
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH totals AS (SELECT p.shop, p.product_name, COALESCE(SUM(s.units), 0) AS total_units FROM products p LEFT JOIN sales s ON s.product_id = p.product_id GROUP BY p.product_id, p.shop, p.product_name), ranked AS (SELECT shop, product_name, total_units, DENSE_RANK() OVER (PARTITION BY shop ORDER BY total_units DESC) AS rank_no FROM totals) SELECT shop, product_name, total_units, rank_no FROM ranked WHERE rank_no <= 2 ORDER BY shop, rank_no, product_name;",
+    "probes": [],
+    "starter": "-- Tables: products(product_id, product_name, shop), sales(sale_id, product_id, units)\nWITH totals AS (\n  SELECT p.shop, p.product_name\n  FROM products p\n)\nSELECT * FROM totals;",
+    "commonMistakes": [
+      "WITH totals AS (SELECT p.shop, p.product_name, COALESCE(SUM(s.units), 0) AS total_units FROM products p LEFT JOIN sales s ON s.product_id = p.product_id GROUP BY p.product_id, p.shop, p.product_name), ranked AS (SELECT shop, product_name, total_units, RANK() OVER (PARTITION BY shop ORDER BY total_units DESC) AS rank_no FROM totals) SELECT shop, product_name, total_units, rank_no FROM ranked WHERE rank_no <= 2 ORDER BY shop, rank_no, product_name;  -- RANK leaves gaps after a tie, so the next product gets rank 3 and is lost.",
+      "WITH totals AS (SELECT p.shop, p.product_name, COALESCE(SUM(s.units), 0) AS total_units FROM products p LEFT JOIN sales s ON s.product_id = p.product_id GROUP BY p.product_id, p.shop, p.product_name), ranked AS (SELECT shop, product_name, total_units, ROW_NUMBER() OVER (PARTITION BY shop ORDER BY total_units DESC) AS rank_no FROM totals) SELECT shop, product_name, total_units, rank_no FROM ranked WHERE rank_no <= 2 ORDER BY shop, rank_no, product_name;  -- ROW_NUMBER gives tied products different numbers, so one is dropped.",
+      "WITH totals AS (SELECT p.shop, p.product_name, COALESCE(SUM(s.units), 0) AS total_units FROM products p INNER JOIN sales s ON s.product_id = p.product_id GROUP BY p.product_id, p.shop, p.product_name), ranked AS (SELECT shop, product_name, total_units, DENSE_RANK() OVER (PARTITION BY shop ORDER BY total_units DESC) AS rank_no FROM totals) SELECT shop, product_name, total_units, rank_no FROM ranked WHERE rank_no <= 2 ORDER BY shop, rank_no, product_name;  -- INNER JOIN drops products with no sales.",
+      "WITH totals AS (SELECT p.shop, p.product_name, COALESCE(SUM(s.units), 0) AS total_units FROM products p LEFT JOIN sales s ON s.product_id = p.product_id GROUP BY p.product_id, p.shop, p.product_name), ranked AS (SELECT shop, product_name, total_units, DENSE_RANK() OVER (ORDER BY total_units DESC) AS rank_no FROM totals) SELECT shop, product_name, total_units, rank_no FROM ranked WHERE rank_no <= 2 ORDER BY shop, rank_no, product_name;  -- No PARTITION BY, so products are ranked across all shops together."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "First payment that crosses 1000",
+    "statement": "Table payments holds money paid by customers. Amounts below 0 are refunds. For each customer, add amounts in order of pay_date, then pay_id. Find the first payment where this running total is 1000 or more. Return customer, pay_id, pay_date, running_total. One row per customer. Skip customers who never reach 1000. Sort by customer.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "payments",
+          "columns": [
+            {
+              "name": "pay_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "pay_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "2024-01-05",
+              400
+            ],
+            [
+              2,
+              "Asha",
+              "2024-01-12",
+              500
+            ],
+            [
+              3,
+              "Asha",
+              "2024-01-20",
+              300
+            ],
+            [
+              4,
+              "Asha",
+              "2024-02-01",
+              200
+            ],
+            [
+              5,
+              "Bala",
+              "2024-01-07",
+              600
+            ],
+            [
+              6,
+              "Bala",
+              "2024-01-15",
+              400
+            ],
+            [
+              7,
+              "Bala",
+              "2024-02-03",
+              250
+            ],
+            [
+              8,
+              "Chitra",
+              "2024-01-10",
+              300
+            ],
+            [
+              9,
+              "Chitra",
+              "2024-01-18",
+              200
+            ],
+            [
+              10,
+              "Chitra",
+              "2024-02-02",
+              -100
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "payments",
+          "columns": [
+            {
+              "name": "pay_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "pay_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "2024-03-01",
+              1500
+            ],
+            [
+              2,
+              "Esha",
+              "2024-03-02",
+              700
+            ],
+            [
+              3,
+              "Esha",
+              "2024-03-02",
+              500
+            ],
+            [
+              4,
+              "Esha",
+              "2024-03-09",
+              -200
+            ],
+            [
+              5,
+              "Farid",
+              "2024-03-03",
+              1200
+            ],
+            [
+              6,
+              "Farid",
+              "2024-03-10",
+              -300
+            ],
+            [
+              7,
+              "Farid",
+              "2024-03-15",
+              150
+            ],
+            [
+              8,
+              "Gita",
+              "2024-03-04",
+              900
+            ],
+            [
+              9,
+              "Gita",
+              "2024-03-11",
+              -400
+            ],
+            [
+              10,
+              "Gita",
+              "2024-03-18",
+              600
+            ],
+            [
+              11,
+              "Hari",
+              "2024-03-05",
+              999
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "payments",
+          "columns": [
+            {
+              "name": "pay_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "pay_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Imran",
+              "2024-04-01",
+              1000
+            ],
+            [
+              2,
+              "Imran",
+              "2024-04-02",
+              500
+            ],
+            [
+              3,
+              "Jaya",
+              "2024-04-01",
+              300
+            ],
+            [
+              4,
+              "Jaya",
+              "2024-04-01",
+              null
+            ],
+            [
+              5,
+              "Jaya",
+              "2024-04-05",
+              400
+            ],
+            [
+              6,
+              "Jaya",
+              "2024-04-09",
+              300
+            ],
+            [
+              7,
+              "Kiran",
+              "2024-04-06",
+              700
+            ],
+            [
+              8,
+              "Kiran",
+              "2024-04-02",
+              600
+            ],
+            [
+              9,
+              "Lata",
+              "2024-04-04",
+              100
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH r AS (SELECT customer, pay_id, pay_date, SUM(amount) OVER (PARTITION BY customer ORDER BY pay_date, pay_id) AS running_total FROM payments), f AS (SELECT customer, pay_id, pay_date, running_total, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY pay_date, pay_id) AS rn FROM r WHERE running_total >= 1000) SELECT customer, pay_id, pay_date, running_total FROM f WHERE rn = 1 ORDER BY customer;",
+    "probes": [],
+    "starter": "-- payments(pay_id, customer, pay_date, amount)\n-- Step 1: running total per customer. Step 2: keep rows >= 1000, number them. Step 3: keep number 1.\nWITH r AS (\n  SELECT customer, pay_id, pay_date\n  FROM payments\n)\nSELECT * FROM r;",
+    "commonMistakes": [
+      "WITH r AS (SELECT customer, pay_id, pay_date, SUM(amount) OVER (PARTITION BY customer ORDER BY pay_date) AS running_total FROM payments), f AS (SELECT customer, pay_id, pay_date, running_total, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY pay_date, pay_id) AS rn FROM r WHERE running_total >= 1000) SELECT customer, pay_id, pay_date, running_total FROM f WHERE rn = 1 ORDER BY customer;  -- running total ordered by pay_date only: payments on the same date are added together, so the total jumps too early",
+      "WITH r AS (SELECT customer, pay_id, pay_date, SUM(amount) OVER (PARTITION BY customer ORDER BY pay_date, pay_id) AS running_total FROM payments) SELECT customer, pay_id, pay_date, running_total FROM r WHERE running_total >= 1000 ORDER BY customer, pay_id;  -- no ROW_NUMBER, so every row after the first crossing also appears",
+      "WITH r AS (SELECT customer, pay_id, pay_date, SUM(amount) OVER (ORDER BY pay_date, pay_id) AS running_total FROM payments), f AS (SELECT customer, pay_id, pay_date, running_total, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY pay_date, pay_id) AS rn FROM r WHERE running_total >= 1000) SELECT customer, pay_id, pay_date, running_total FROM f WHERE rn = 1 ORDER BY customer;  -- missing PARTITION BY: one running total across all customers",
+      "WITH r AS (SELECT customer, pay_id, pay_date, SUM(amount) OVER (PARTITION BY customer ORDER BY pay_date, pay_id) AS running_total FROM payments), f AS (SELECT customer, pay_id, pay_date, running_total, ROW_NUMBER() OVER (PARTITION BY customer ORDER BY pay_date, pay_id) AS rn FROM r WHERE running_total > 1000) SELECT customer, pay_id, pay_date, running_total FROM f WHERE rn = 1 ORDER BY customer;  -- uses > instead of >=, so a total of exactly 1000 is missed"
+    ]
+  }
+]

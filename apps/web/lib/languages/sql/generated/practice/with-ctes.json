@@ -1,0 +1,897 @@
+[
+  {
+    "kind": "sql",
+    "title": "Busy bus routes with a CTE",
+    "statement": "Table tickets has one row per booking: route, seats and fare_per_seat. Use WITH to build a step called route_totals: one row per route, with total_amount = sum of seats * fare_per_seat. Then return route and total_amount for routes with total_amount above 2000. Sort by total_amount from high to low, then by route A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "route",
+              "type": "text"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "fare_per_seat",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pune-Nashik",
+              2,
+              300
+            ],
+            [
+              2,
+              "Pune-Nashik",
+              3,
+              400
+            ],
+            [
+              3,
+              "Pune-Nashik",
+              1,
+              500
+            ],
+            [
+              4,
+              "Pune-Goa",
+              4,
+              800
+            ],
+            [
+              5,
+              "Mumbai-Surat",
+              2,
+              450
+            ],
+            [
+              6,
+              "Mumbai-Surat",
+              3,
+              450
+            ],
+            [
+              7,
+              "Delhi-Agra",
+              5,
+              150
+            ],
+            [
+              8,
+              "Delhi-Agra",
+              2,
+              200
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "route",
+              "type": "text"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "fare_per_seat",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kolkata-Puri",
+              4,
+              500
+            ],
+            [
+              2,
+              "Jaipur-Ajmer",
+              2,
+              600
+            ],
+            [
+              3,
+              "Jaipur-Ajmer",
+              2,
+              600
+            ],
+            [
+              4,
+              "Indore-Bhopal",
+              3,
+              800
+            ],
+            [
+              5,
+              "Chennai-Madurai",
+              1,
+              900
+            ],
+            [
+              6,
+              "Chennai-Madurai",
+              1,
+              900
+            ],
+            [
+              7,
+              "Hyderabad-Vizag",
+              6,
+              100
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "route",
+              "type": "text"
+            },
+            {
+              "name": "seats",
+              "type": "number"
+            },
+            {
+              "name": "fare_per_seat",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Patna-Gaya",
+              10,
+              250
+            ],
+            [
+              2,
+              "Ranchi-Bokaro",
+              3,
+              700
+            ],
+            [
+              3,
+              "Ranchi-Bokaro",
+              1,
+              100
+            ],
+            [
+              4,
+              "Lucknow-Kanpur",
+              2,
+              1000
+            ],
+            [
+              5,
+              "Lucknow-Kanpur",
+              1,
+              1
+            ],
+            [
+              6,
+              "Surat-Vapi",
+              2,
+              300
+            ],
+            [
+              7,
+              "Surat-Vapi",
+              1,
+              300
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH route_totals AS (SELECT route, SUM(seats * fare_per_seat) AS total_amount FROM tickets GROUP BY route) SELECT route, total_amount FROM route_totals WHERE total_amount > 2000 ORDER BY total_amount DESC, route;",
+    "probes": [],
+    "starter": "-- tables: tickets(ticket_id, route, seats, fare_per_seat)\nWITH route_totals AS (\n  SELECT route\n",
+    "commonMistakes": [
+      "WITH route_totals AS (SELECT route, SUM(seats * fare_per_seat) AS total_amount FROM tickets GROUP BY route) SELECT route, total_amount FROM route_totals WHERE total_amount >= 2000 ORDER BY total_amount DESC, route;",
+      "SELECT route, SUM(seats * fare_per_seat) AS total_amount FROM tickets WHERE seats * fare_per_seat > 2000 GROUP BY route ORDER BY total_amount DESC, route;",
+      "WITH route_totals AS (SELECT route, SUM(seats) AS total_amount FROM tickets GROUP BY route) SELECT route, total_amount FROM route_totals WHERE total_amount > 2000 ORDER BY total_amount DESC, route;",
+      "WITH route_totals AS (SELECT route, SUM(seats * fare_per_seat) AS total_amount FROM tickets GROUP BY route) SELECT route, total_amount FROM route_totals WHERE total_amount > 2000 ORDER BY route;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Agents busier than the team average",
+    "statement": "Tables: agents and tickets. Use WITH. Find agents whose ticket count is strictly above the average ticket count per agent. Agents with no tickets count as 0 and are part of the average. Return agent_name and ticket_count. Sort by ticket_count from high to low, then agent_name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "North"
+            ],
+            [
+              2,
+              "Ravi",
+              "North"
+            ],
+            [
+              3,
+              "Meena",
+              "South"
+            ],
+            [
+              4,
+              "Kiran",
+              "South"
+            ],
+            [
+              5,
+              "Sana",
+              "South"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "high"
+            ],
+            [
+              2,
+              1,
+              "low"
+            ],
+            [
+              3,
+              1,
+              "low"
+            ],
+            [
+              4,
+              1,
+              "medium"
+            ],
+            [
+              5,
+              2,
+              "high"
+            ],
+            [
+              6,
+              2,
+              "low"
+            ],
+            [
+              7,
+              3,
+              "medium"
+            ],
+            [
+              8,
+              4,
+              "low"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "East"
+            ],
+            [
+              2,
+              "Esha",
+              "East"
+            ],
+            [
+              3,
+              "Farid",
+              "West"
+            ],
+            [
+              4,
+              "Gita",
+              "West"
+            ],
+            [
+              5,
+              "Hari",
+              "West"
+            ],
+            [
+              6,
+              "Isha",
+              "East"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "high"
+            ],
+            [
+              2,
+              1,
+              "low"
+            ],
+            [
+              3,
+              1,
+              "low"
+            ],
+            [
+              4,
+              1,
+              "medium"
+            ],
+            [
+              5,
+              1,
+              "high"
+            ],
+            [
+              6,
+              2,
+              "low"
+            ],
+            [
+              7,
+              2,
+              "medium"
+            ],
+            [
+              8,
+              2,
+              "high"
+            ],
+            [
+              9,
+              3,
+              "low"
+            ],
+            [
+              10,
+              3,
+              "low"
+            ],
+            [
+              11,
+              4,
+              "medium"
+            ],
+            [
+              12,
+              4,
+              "high"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Jay",
+              "North"
+            ],
+            [
+              2,
+              "Kala",
+              "North"
+            ],
+            [
+              3,
+              "Lata",
+              "South"
+            ],
+            [
+              4,
+              "Manoj",
+              "South"
+            ],
+            [
+              5,
+              "Nita",
+              "East"
+            ],
+            [
+              6,
+              "Ola",
+              "East"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "high"
+            ],
+            [
+              2,
+              1,
+              "low"
+            ],
+            [
+              3,
+              1,
+              "medium"
+            ],
+            [
+              4,
+              1,
+              "low"
+            ],
+            [
+              5,
+              2,
+              "high"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH counts AS (SELECT a.agent_id, a.agent_name, COUNT(t.ticket_id) AS ticket_count FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name), avg_count AS (SELECT AVG(ticket_count) AS avg_tickets FROM counts) SELECT c.agent_name, c.ticket_count FROM counts c CROSS JOIN avg_count v WHERE c.ticket_count > v.avg_tickets ORDER BY c.ticket_count DESC, c.agent_name;",
+    "probes": [],
+    "starter": "-- Tables: agents(agent_id, agent_name, team), tickets(ticket_id, agent_id, priority)\nWITH counts AS (\n  SELECT ",
+    "commonMistakes": [
+      "WITH counts AS (SELECT a.agent_id, a.agent_name, COUNT(t.ticket_id) AS ticket_count FROM agents a INNER JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name), avg_count AS (SELECT AVG(ticket_count) AS avg_tickets FROM counts) SELECT c.agent_name, c.ticket_count FROM counts c CROSS JOIN avg_count v WHERE c.ticket_count > v.avg_tickets ORDER BY c.ticket_count DESC, c.agent_name;",
+      "WITH counts AS (SELECT a.agent_id, a.agent_name, COUNT(*) AS ticket_count FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name), avg_count AS (SELECT AVG(ticket_count) AS avg_tickets FROM counts) SELECT c.agent_name, c.ticket_count FROM counts c CROSS JOIN avg_count v WHERE c.ticket_count > v.avg_tickets ORDER BY c.ticket_count DESC, c.agent_name;",
+      "WITH counts AS (SELECT a.agent_id, a.agent_name, COUNT(t.ticket_id) AS ticket_count FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name), avg_count AS (SELECT AVG(ticket_count) AS avg_tickets FROM counts) SELECT c.agent_name, c.ticket_count FROM counts c CROSS JOIN avg_count v WHERE c.ticket_count >= v.avg_tickets ORDER BY c.ticket_count DESC, c.agent_name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Students above the average total",
+    "statement": "Each student has marks in many subjects. Find each student's total score. Compare it with the average of all these totals. Only students who have at least one mark count. Return student_name and total_score for students whose total is strictly above that average. Sort by total_score from high to low, then student_name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "CSE"
+            ],
+            [
+              2,
+              "Ravi",
+              "ECE"
+            ],
+            [
+              3,
+              "Meena",
+              "CSE"
+            ],
+            [
+              4,
+              "Kiran",
+              "MECH"
+            ],
+            [
+              5,
+              "Divya",
+              "ECE"
+            ]
+          ]
+        },
+        {
+          "name": "marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              80
+            ],
+            [
+              1,
+              "Physics",
+              70
+            ],
+            [
+              2,
+              "Maths",
+              60
+            ],
+            [
+              2,
+              "Physics",
+              50
+            ],
+            [
+              3,
+              "Maths",
+              90
+            ],
+            [
+              3,
+              "Physics",
+              85
+            ],
+            [
+              4,
+              "Maths",
+              40
+            ],
+            [
+              4,
+              "Physics",
+              30
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Tara",
+              "CSE"
+            ],
+            [
+              2,
+              "Uday",
+              "ECE"
+            ],
+            [
+              3,
+              "Vikram",
+              "CSE"
+            ],
+            [
+              4,
+              "Waqar",
+              "MECH"
+            ],
+            [
+              5,
+              "Xena",
+              "ECE"
+            ]
+          ]
+        },
+        {
+          "name": "marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              50
+            ],
+            [
+              1,
+              "Physics",
+              50
+            ],
+            [
+              2,
+              "Maths",
+              100
+            ],
+            [
+              3,
+              "Maths",
+              70
+            ],
+            [
+              3,
+              "Physics",
+              null
+            ],
+            [
+              4,
+              "Maths",
+              130
+            ],
+            [
+              5,
+              "Maths",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Zoya",
+              "CSE"
+            ],
+            [
+              2,
+              "Bala",
+              "ECE"
+            ],
+            [
+              3,
+              "Chitra",
+              "CSE"
+            ],
+            [
+              4,
+              "Dev",
+              "MECH"
+            ],
+            [
+              5,
+              "Esha",
+              "ECE"
+            ]
+          ]
+        },
+        {
+          "name": "marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              90
+            ],
+            [
+              1,
+              "Physics",
+              90
+            ],
+            [
+              2,
+              "Maths",
+              90
+            ],
+            [
+              2,
+              "Physics",
+              90
+            ],
+            [
+              3,
+              "Maths",
+              20
+            ],
+            [
+              4,
+              "Maths",
+              40
+            ],
+            [
+              4,
+              "Physics",
+              10
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH totals AS (SELECT s.student_id, s.student_name, SUM(m.score) AS total_score FROM students s JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.student_name), avg_total AS (SELECT AVG(total_score) AS avg_score FROM totals) SELECT t.student_name, t.total_score FROM totals t CROSS JOIN avg_total a WHERE t.total_score > a.avg_score ORDER BY t.total_score DESC, t.student_name;",
+    "probes": [],
+    "starter": "-- Tables: students(student_id, student_name, branch), marks(student_id, subject, score)\nWITH totals AS (\n  SELECT ",
+    "commonMistakes": [
+      "WITH totals AS (SELECT s.student_id, s.student_name, SUM(m.score) AS total_score FROM students s JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.student_name), avg_total AS (SELECT AVG(total_score) AS avg_score FROM totals) SELECT t.student_name, t.total_score FROM totals t CROSS JOIN avg_total a WHERE t.total_score >= a.avg_score ORDER BY t.total_score DESC, t.student_name;  -- uses >= so students equal to the average are wrongly included",
+      "WITH totals AS (SELECT s.student_id, s.student_name, SUM(m.score) AS total_score FROM students s JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.student_name), avg_mark AS (SELECT AVG(score) AS avg_score FROM marks) SELECT t.student_name, t.total_score FROM totals t CROSS JOIN avg_mark a WHERE t.total_score > a.avg_score ORDER BY t.total_score DESC, t.student_name;  -- averages single marks, not student totals",
+      "WITH totals AS (SELECT s.student_id, s.student_name, COALESCE(SUM(m.score), 0) AS total_score FROM students s LEFT JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.student_name), avg_total AS (SELECT AVG(total_score) AS avg_score FROM totals) SELECT t.student_name, t.total_score FROM totals t CROSS JOIN avg_total a WHERE t.total_score > a.avg_score ORDER BY t.total_score DESC, t.student_name;  -- students with no marks pull the average down",
+      "WITH totals AS (SELECT s.student_id, s.student_name, SUM(m.score) AS total_score FROM students s JOIN marks m ON m.student_id = s.student_id GROUP BY s.student_id, s.student_name), avg_total AS (SELECT AVG(total_score) AS avg_score FROM totals) SELECT t.student_name, t.total_score FROM totals t CROSS JOIN avg_total a WHERE t.total_score > a.avg_score ORDER BY t.student_name;  -- wrong sort order"
+    ]
+  }
+]

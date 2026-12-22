@@ -1,0 +1,57 @@
+{
+  "key": "js-iterators-generators",
+  "title": "First n Fibonacci Numbers with a Generator",
+  "statement": "A generator is a function that gives values one at a time. Write a generator function that produces Fibonacci numbers: 0, 1, 1, 2, 3, 5, and so on. Each number is the sum of the two before it. Read n. Take the first n values from your generator. Print them on one line, separated by single spaces.",
+  "inputFormat": "One line with one integer n.",
+  "outputFormat": "One line with the first n Fibonacci numbers separated by single spaces.",
+  "constraints": [
+    "1 <= n <= 50",
+    "The sequence starts with 0 and 1",
+    "The 50th number is 7778742049, which is larger than 32-bit range"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "The first five numbers are 0, 1, 1, 2, 3. Each one is the sum of the two before it.",
+    "The first ten numbers start at 0 and 1. Each next number adds the last two, so we get ten values."
+  ],
+  "reference": "import sys\n\ndef fib():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\nn = int(sys.stdin.read().split()[0])\ng = fib()\nprint(\" \".join(str(next(g)) for _ in range(n)))",
+  "tests": [
+    {
+      "input": "5\n",
+      "output": "0 1 1 2 3\n"
+    },
+    {
+      "input": "10\n",
+      "output": "0 1 1 2 3 5 8 13 21 34\n"
+    },
+    {
+      "input": "1\n",
+      "output": "0\n"
+    },
+    {
+      "input": "2\n",
+      "output": "0 1\n"
+    },
+    {
+      "input": "3\n",
+      "output": "0 1 1\n"
+    },
+    {
+      "input": "50\n",
+      "output": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229 832040 1346269 2178309 3524578 5702887 9227465 14930352 24157817 39088169 63245986 102334155 165580141 267914296 433494437 701408733 1134903170 1836311903 2971215073 4807526976 7778742049\n"
+    },
+    {
+      "input": "47\n",
+      "output": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229 832040 1346269 2178309 3524578 5702887 9227465 14930352 24157817 39088169 63245986 102334155 165580141 267914296 433494437 701408733 1134903170 1836311903\n"
+    },
+    {
+      "input": "48\n",
+      "output": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181 6765 10946 17711 28657 46368 75025 121393 196418 317811 514229 832040 1346269 2178309 3524578 5702887 9227465 14930352 24157817 39088169 63245986 102334155 165580141 267914296 433494437 701408733 1134903170 1836311903 2971215073\n"
+    },
+    {
+      "input": "20\n",
+      "output": "0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597 2584 4181\n"
+    }
+  ],
+  "solution": "const lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst n = parseInt(lines[0].trim(), 10);\n\nfunction* fib() {\n  let a = 0, b = 1;\n  while (true) {\n    yield a;\n    [a, b] = [b, a + b];\n  }\n}\n\nconst g = fib();\nconst out = [];\nfor (let i = 0; i < n; i++) {\n  out.push(g.next().value);\n}\nconsole.log(out.join(' '));"
+}

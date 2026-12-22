@@ -1,0 +1,812 @@
+[
+  {
+    "kind": "sql",
+    "title": "Find repeated student emails",
+    "statement": "The table students holds one row per sign-up. Some students signed up more than once with the same email. Return two columns: email and copies (how many rows have that email). Show only emails that appear more than once. Sort by copies from high to low, then by email A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "a@x.in"
+            ],
+            [
+              2,
+              "Ravi",
+              "r@x.in"
+            ],
+            [
+              3,
+              "Meena",
+              "a@x.in"
+            ],
+            [
+              4,
+              "Imran",
+              "i@x.in"
+            ],
+            [
+              5,
+              "Kiran",
+              "r@x.in"
+            ],
+            [
+              6,
+              "Sita",
+              "s@x.in"
+            ],
+            [
+              7,
+              "Ravi",
+              "r@x.in"
+            ],
+            [
+              8,
+              "Dev",
+              "d@x.in"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              "n@x.in"
+            ],
+            [
+              2,
+              "Omar",
+              "o@x.in"
+            ],
+            [
+              3,
+              "Neha",
+              "n@x.in"
+            ],
+            [
+              4,
+              "Omar",
+              "o@x.in"
+            ],
+            [
+              5,
+              "Pooja",
+              "p@x.in"
+            ],
+            [
+              6,
+              "Tara",
+              "t@x.in"
+            ],
+            [
+              7,
+              "Uma",
+              "u@x.in"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Joy",
+              "j@x.in"
+            ],
+            [
+              2,
+              "Joy",
+              "j@x.in"
+            ],
+            [
+              3,
+              "Joy",
+              "j@x.in"
+            ],
+            [
+              4,
+              "Lata",
+              "l@x.in"
+            ],
+            [
+              5,
+              "Mohan",
+              "m@x.in"
+            ],
+            [
+              6,
+              "Lata",
+              "l@x.in"
+            ],
+            [
+              7,
+              "Nita",
+              "n@x.in"
+            ],
+            [
+              8,
+              "Lata",
+              "l@x.in"
+            ],
+            [
+              9,
+              "Lata",
+              "l@x.in"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT email, COUNT(*) AS copies FROM students GROUP BY email HAVING COUNT(*) > 1 ORDER BY copies DESC, email;",
+    "probes": [],
+    "starter": "-- Table: students(student_id, name, email)\nSELECT email, COUNT(*) AS copies\nFROM students\n",
+    "commonMistakes": [
+      "SELECT email, COUNT(*) AS copies FROM students GROUP BY email HAVING COUNT(*) >= 1 ORDER BY copies DESC, email;",
+      "SELECT email, COUNT(*) AS copies FROM students GROUP BY email HAVING COUNT(*) > 2 ORDER BY copies DESC, email;",
+      "SELECT email, COUNT(*) AS copies FROM students GROUP BY email, name HAVING COUNT(*) > 1 ORDER BY copies DESC, email;",
+      "SELECT email, COUNT(*) AS copies FROM students GROUP BY email HAVING COUNT(*) > 1 ORDER BY email;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Repeat sign-ups in the same course",
+    "statement": "Table registrations holds one row per course sign-up. Table courses holds course names. Find each email that signed up for the same course more than once. Ignore rows where email is NULL. Return course_name, email, times (number of sign-ups) and first_date (earliest reg_date). Sort by course_name, then email.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "courses",
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "course_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "SQL Basics"
+            ],
+            [
+              2,
+              "Python"
+            ],
+            [
+              3,
+              "Excel"
+            ],
+            [
+              4,
+              "Statistics"
+            ],
+            [
+              5,
+              "Power BI"
+            ]
+          ]
+        },
+        {
+          "name": "registrations",
+          "columns": [
+            {
+              "name": "reg_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "reg_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "asha@x.com",
+              1,
+              "2024-01-05"
+            ],
+            [
+              2,
+              "ravi@x.com",
+              1,
+              "2024-01-06"
+            ],
+            [
+              3,
+              "asha@x.com",
+              1,
+              "2024-01-09"
+            ],
+            [
+              4,
+              "asha@x.com",
+              2,
+              "2024-01-10"
+            ],
+            [
+              5,
+              null,
+              2,
+              "2024-01-11"
+            ],
+            [
+              6,
+              null,
+              2,
+              "2024-01-12"
+            ],
+            [
+              7,
+              "meena@x.com",
+              3,
+              "2024-01-12"
+            ],
+            [
+              8,
+              "ravi@x.com",
+              2,
+              "2024-01-13"
+            ],
+            [
+              9,
+              "meena@x.com",
+              3,
+              "2024-01-12"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "courses",
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "course_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "SQL Basics"
+            ],
+            [
+              2,
+              "Python"
+            ],
+            [
+              3,
+              "Excel"
+            ],
+            [
+              4,
+              "Statistics"
+            ],
+            [
+              5,
+              "Power BI"
+            ]
+          ]
+        },
+        {
+          "name": "registrations",
+          "columns": [
+            {
+              "name": "reg_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "reg_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "kiran@x.com",
+              2,
+              "2024-02-01"
+            ],
+            [
+              2,
+              "kiran@x.com",
+              2,
+              "2024-02-03"
+            ],
+            [
+              3,
+              "kiran@x.com",
+              2,
+              "2024-02-07"
+            ],
+            [
+              4,
+              "divya@x.com",
+              2,
+              "2024-02-02"
+            ],
+            [
+              5,
+              "divya@x.com",
+              4,
+              "2024-02-02"
+            ],
+            [
+              6,
+              "divya@x.com",
+              4,
+              "2024-02-05"
+            ],
+            [
+              7,
+              null,
+              1,
+              "2024-02-04"
+            ],
+            [
+              8,
+              null,
+              1,
+              "2024-02-06"
+            ],
+            [
+              9,
+              null,
+              5,
+              "2024-02-06"
+            ],
+            [
+              10,
+              "tara@x.com",
+              5,
+              "2024-02-08"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "courses",
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "course_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "SQL Basics"
+            ],
+            [
+              2,
+              "Python"
+            ],
+            [
+              3,
+              "Excel"
+            ],
+            [
+              4,
+              "Statistics"
+            ],
+            [
+              5,
+              "Power BI"
+            ]
+          ]
+        },
+        {
+          "name": "registrations",
+          "columns": [
+            {
+              "name": "reg_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "reg_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "omar@x.com",
+              3,
+              "2024-03-01"
+            ],
+            [
+              2,
+              "omar@x.com",
+              3,
+              "2024-03-01"
+            ],
+            [
+              3,
+              "lata@x.com",
+              1,
+              "2024-03-02"
+            ],
+            [
+              4,
+              "lata@x.com",
+              3,
+              "2024-03-03"
+            ],
+            [
+              5,
+              null,
+              4,
+              "2024-03-04"
+            ],
+            [
+              6,
+              "jaya@x.com",
+              5,
+              "2024-03-05"
+            ],
+            [
+              7,
+              "jaya@x.com",
+              5,
+              "2024-03-09"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT c.course_name, r.email, COUNT(*) AS times, MIN(r.reg_date) AS first_date FROM registrations r INNER JOIN courses c ON c.course_id = r.course_id WHERE r.email IS NOT NULL GROUP BY c.course_name, r.email HAVING COUNT(*) > 1 ORDER BY c.course_name, r.email;",
+    "probes": [],
+    "starter": "-- Tables: courses(course_id, course_name), registrations(reg_id, email, course_id, reg_date)\nSELECT c.course_name, r.email",
+    "commonMistakes": [
+      "SELECT c.course_name, r.email, COUNT(*) AS times, MIN(r.reg_date) AS first_date FROM registrations r INNER JOIN courses c ON c.course_id = r.course_id GROUP BY c.course_name, r.email HAVING COUNT(*) > 1 ORDER BY c.course_name, r.email;",
+      "SELECT MIN(c.course_name) AS course_name, r.email, COUNT(*) AS times, MIN(r.reg_date) AS first_date FROM registrations r INNER JOIN courses c ON c.course_id = r.course_id WHERE r.email IS NOT NULL GROUP BY r.email HAVING COUNT(*) > 1 ORDER BY 1, r.email;",
+      "SELECT c.course_name, r.email, COUNT(*) AS times, MIN(r.reg_date) AS first_date FROM registrations r INNER JOIN courses c ON c.course_id = r.course_id WHERE r.email IS NOT NULL GROUP BY c.course_name, r.email HAVING COUNT(DISTINCT r.reg_date) > 1 ORDER BY c.course_name, r.email;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Longest check-in streak per student",
+    "statement": "Table checkins(checkin_id, student, day_no) stores library scans. day_no is a whole number for the day. A student can be scanned twice on one day. A streak is days in a row, like 4, 5, 6. Count each day once. For each student, return the longest streak: student, start_day, end_day, streak_len (number of days). If two streaks tie, take the one that starts first. Sort by streak_len highest first, then student A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "checkins",
+          "columns": [
+            {
+              "name": "checkin_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "day_no",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              1
+            ],
+            [
+              2,
+              "Asha",
+              2
+            ],
+            [
+              3,
+              "Asha",
+              2
+            ],
+            [
+              4,
+              "Asha",
+              3
+            ],
+            [
+              5,
+              "Asha",
+              5
+            ],
+            [
+              6,
+              "Ravi",
+              4
+            ],
+            [
+              7,
+              "Ravi",
+              6
+            ],
+            [
+              8,
+              "Ravi",
+              7
+            ],
+            [
+              9,
+              "Meena",
+              9
+            ],
+            [
+              10,
+              "Meena",
+              9
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "checkins",
+          "columns": [
+            {
+              "name": "checkin_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "day_no",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran",
+              10
+            ],
+            [
+              2,
+              "Kiran",
+              11
+            ],
+            [
+              3,
+              "Kiran",
+              12
+            ],
+            [
+              4,
+              "Kiran",
+              20
+            ],
+            [
+              5,
+              "Kiran",
+              21
+            ],
+            [
+              6,
+              "Kiran",
+              22
+            ],
+            [
+              7,
+              "Divya",
+              3
+            ],
+            [
+              8,
+              "Divya",
+              4
+            ],
+            [
+              9,
+              "Divya",
+              4
+            ],
+            [
+              10,
+              "Divya",
+              5
+            ],
+            [
+              11,
+              "Divya",
+              6
+            ],
+            [
+              12,
+              "Omar",
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "checkins",
+          "columns": [
+            {
+              "name": "checkin_id",
+              "type": "number"
+            },
+            {
+              "name": "student",
+              "type": "text"
+            },
+            {
+              "name": "day_no",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Zoya",
+              5
+            ],
+            [
+              2,
+              "Zoya",
+              7
+            ],
+            [
+              3,
+              "Zoya",
+              9
+            ],
+            [
+              4,
+              "Zoya",
+              9
+            ],
+            [
+              5,
+              "Lalit",
+              1
+            ],
+            [
+              6,
+              "Lalit",
+              2
+            ],
+            [
+              7,
+              "Lalit",
+              4
+            ],
+            [
+              8,
+              "Lalit",
+              5
+            ],
+            [
+              9,
+              "Lalit",
+              6
+            ],
+            [
+              10,
+              "Bina",
+              2
+            ],
+            [
+              11,
+              "Bina",
+              3
+            ],
+            [
+              12,
+              "Bina",
+              3
+            ],
+            [
+              13,
+              "Bina",
+              3
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH d AS (SELECT DISTINCT student, day_no FROM checkins), n AS (SELECT student, day_no, day_no - ROW_NUMBER() OVER (PARTITION BY student ORDER BY day_no) AS grp FROM d), s AS (SELECT student, MIN(day_no) AS start_day, MAX(day_no) AS end_day, COUNT(*) AS streak_len FROM n GROUP BY student, grp), r AS (SELECT student, start_day, end_day, streak_len, ROW_NUMBER() OVER (PARTITION BY student ORDER BY streak_len DESC, start_day) AS rk FROM s) SELECT student, start_day, end_day, streak_len FROM r WHERE rk = 1 ORDER BY streak_len DESC, student;",
+    "probes": [],
+    "starter": "-- checkins(checkin_id, student, day_no)\n-- Step 1: one row per student and day. Step 2: day_no minus ROW_NUMBER.\nWITH d AS (\n  SELECT DISTINCT student, day_no FROM checkins\n)\nSELECT * FROM d;",
+    "commonMistakes": [
+      "WITH d AS (SELECT student, day_no FROM checkins), n AS (SELECT student, day_no, day_no - ROW_NUMBER() OVER (PARTITION BY student ORDER BY day_no) AS grp FROM d), s AS (SELECT student, MIN(day_no) AS start_day, MAX(day_no) AS end_day, COUNT(*) AS streak_len FROM n GROUP BY student, grp), r AS (SELECT student, start_day, end_day, streak_len, ROW_NUMBER() OVER (PARTITION BY student ORDER BY streak_len DESC, start_day) AS rk FROM s) SELECT student, start_day, end_day, streak_len FROM r WHERE rk = 1 ORDER BY streak_len DESC, student;  -- forgot DISTINCT: a repeat scan breaks the streak",
+      "SELECT student, MIN(day_no) AS start_day, MAX(day_no) AS end_day, COUNT(DISTINCT day_no) AS streak_len FROM checkins GROUP BY student ORDER BY streak_len DESC, student;  -- ignores gaps between days",
+      "WITH d AS (SELECT DISTINCT student, day_no FROM checkins), n AS (SELECT student, day_no, day_no - ROW_NUMBER() OVER (PARTITION BY student ORDER BY day_no) AS grp FROM d), s AS (SELECT student, MIN(day_no) AS start_day, MAX(day_no) AS end_day, COUNT(*) AS streak_len FROM n GROUP BY student, grp), r AS (SELECT student, start_day, end_day, streak_len, ROW_NUMBER() OVER (PARTITION BY student ORDER BY streak_len DESC, start_day DESC) AS rk FROM s) SELECT student, start_day, end_day, streak_len FROM r WHERE rk = 1 ORDER BY streak_len DESC, student;  -- on a tie takes the later streak",
+      "WITH d AS (SELECT DISTINCT student, day_no FROM checkins), n AS (SELECT student, day_no, day_no - ROW_NUMBER() OVER (PARTITION BY student ORDER BY day_no) AS grp FROM d), s AS (SELECT student, MIN(day_no) AS start_day, MAX(day_no) AS end_day, COUNT(*) AS streak_len FROM n GROUP BY student, grp), r AS (SELECT student, start_day, end_day, streak_len, ROW_NUMBER() OVER (PARTITION BY student ORDER BY streak_len DESC, start_day) AS rk FROM s) SELECT student, start_day, end_day, streak_len FROM r WHERE rk = 1 ORDER BY student;  -- wrong sort order"
+    ]
+  }
+]

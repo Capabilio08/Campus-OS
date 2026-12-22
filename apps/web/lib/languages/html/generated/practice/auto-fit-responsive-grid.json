@@ -1,0 +1,117 @@
+[
+  {
+    "key": "auto-fit-responsive-grid",
+    "title": "Canteen menu card grid",
+    "statement": "Make the canteen menu cards fit any screen width. Use one CSS Grid rule with repeat(auto-fit, minmax(...)). Do not use media queries. Cards must have space between them.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\n.menu{}\n.card{border:1px solid #888;padding:1rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><h2>Samosa</h2><p>Rs 10</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 8</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Thali</h2><p>Rs 60</p></article>\n</section>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}\n.card{border:1px solid #888;padding:1rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><h2>Samosa</h2><p>Rs 10</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 8</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Thali</h2><p>Rs 60</p></article>\n</section>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .menu box uses display: grid.",
+        "check": "lc(d.style('.menu', 'display') ?? '') === 'grid'"
+      },
+      {
+        "text": "The .menu columns use repeat(auto-fit, minmax(...)).",
+        "check": "/^repeat\\(\\s*auto-fit\\s*,\\s*minmax\\(/.test(lc(d.style('.menu', 'grid-template-columns') ?? ''))"
+      },
+      {
+        "text": "The minmax() has a minimum width such as 200px and a maximum of 1fr.",
+        "check": "/minmax\\(\\s*[\\d.]+(px|rem|em)\\s*,\\s*1fr\\s*\\)/.test(lc(d.style('.menu', 'grid-template-columns') ?? ''))"
+      },
+      {
+        "text": "The .menu has a gap that is not zero.",
+        "check": "isNonZeroLength(d.styleAny('.menu', ['gap', 'grid-gap', 'column-gap']))"
+      },
+      {
+        "text": "The page uses no media queries.",
+        "check": "!/@media/i.test(d.source)"
+      },
+      {
+        "text": "The head has a viewport meta tag.",
+        "check": "d.one('meta[name=viewport]') !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\n.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}\n.card{border:1px solid #888;padding:1rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><h2>Samosa</h2><p>Rs 10</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 8</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Thali</h2><p>Rs 60</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\n.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}\n@media (max-width:600px){.menu{grid-template-columns:1fr}}\n.card{border:1px solid #888;padding:1rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><h2>Samosa</h2><p>Rs 10</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 8</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Thali</h2><p>Rs 60</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\n.menu{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}\n.card{border:1px solid #888;padding:1rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><h2>Samosa</h2><p>Rs 10</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 8</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Thali</h2><p>Rs 60</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,200px));gap:1rem}\n.card{border:1px solid #888;padding:1rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><h2>Samosa</h2><p>Rs 10</p></article>\n<article class=\"card\"><h2>Tea</h2><p>Rs 8</p></article>\n<article class=\"card\"><h2>Poha</h2><p>Rs 25</p></article>\n<article class=\"card\"><h2>Thali</h2><p>Rs 60</p></article>\n</section>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "auto-fit-responsive-grid",
+    "title": "Canteen menu: a grid that adapts",
+    "statement": "Finish the canteen menu page. The cards must fit any screen width without a media query. Use auto-fit with minmax, a fluid heading with clamp, and aspect-ratio for the photo boxes.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nh1{font-size:5vw}\n.menu{display:grid}\n@media (min-width:600px){.menu{grid-template-columns:1fr 1fr}}\n.card{border:1px solid #888;border-radius:8px;padding:.75rem}\n.photo{height:120px;background:#f4b860;border-radius:6px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>Rs 30</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>Rs 45</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Samosa</h2><p>Rs 15</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}\n.card{border:1px solid #888;border-radius:8px;padding:.75rem}\n.photo{aspect-ratio:4/3;background:#f4b860;border-radius:6px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>Rs 30</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>Rs 45</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Samosa</h2><p>Rs 15</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add the viewport meta tag in the head.",
+        "check": "d.one(\"meta[name=viewport]\") !== null"
+      },
+      {
+        "text": "Make .menu a grid with repeat(auto-fit, minmax(…, 1fr)) columns.",
+        "check": "lc(d.style(\".menu\", \"display\") ?? \"\") === \"grid\" && /repeat\\(\\s*auto-fit\\s*,\\s*minmax\\(\\s*[\\d.]+(px|rem|em)\\s*,\\s*1fr\\s*\\)\\s*\\)/.test(lc(d.style(\".menu\", \"grid-template-columns\") ?? \"\"))"
+      },
+      {
+        "text": "Put a space between the cards with gap on .menu.",
+        "check": "isNonZeroLength(d.styleAny(\".menu\", [\"gap\", \"grid-gap\", \"column-gap\", \"row-gap\"]))"
+      },
+      {
+        "text": "Do not use any @media rule.",
+        "check": "!/@media/.test(d.source)"
+      },
+      {
+        "text": "Give .photo an aspect-ratio and do not set its height.",
+        "check": "/\\d/.test(d.style(\".photo\", \"aspect-ratio\") ?? \"\") && d.style(\".photo\", \"height\") === null"
+      },
+      {
+        "text": "Size the h1 with clamp() and use rem for the minimum and maximum.",
+        "check": "/^clamp\\(/.test(lc(d.style(\"h1\", \"font-size\") ?? \"\")) && (lc(d.style(\"h1\", \"font-size\") ?? \"\").match(/rem/g) ?? []).length >= 2"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}\n.card{border:1px solid #888;border-radius:8px;padding:.75rem}\n.photo{aspect-ratio:4/3;background:#f4b860;border-radius:6px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>Rs 30</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>Rs 45</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Samosa</h2><p>Rs 15</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}\n@media (max-width:600px){.menu{grid-template-columns:1fr}}\n.card{border:1px solid #888;border-radius:8px;padding:.75rem}\n.photo{aspect-ratio:4/3;background:#f4b860;border-radius:6px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>Rs 30</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>Rs 45</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Samosa</h2><p>Rs 15</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}\n.card{border:1px solid #888;border-radius:8px;padding:.75rem}\n.photo{aspect-ratio:4/3;height:120px;background:#f4b860;border-radius:6px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>Rs 30</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>Rs 45</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Samosa</h2><p>Rs 15</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nh1{font-size:5vw}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}\n.card{border:1px solid #888;border-radius:8px;padding:.75rem}\n.photo{aspect-ratio:4/3;background:#f4b860;border-radius:6px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>Rs 30</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>Rs 45</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Samosa</h2><p>Rs 15</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}\n.card{border:1px solid #888;border-radius:8px;padding:.75rem}\n.photo{aspect-ratio:4/3;background:#f4b860;border-radius:6px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<section class=\"menu\">\n<article class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>Rs 30</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>Rs 45</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Samosa</h2><p>Rs 15</p></article>\n<article class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "auto-fit-responsive-grid",
+    "title": "Canteen menu: a grid that adapts",
+    "statement": "The canteen menu page uses flex and fixed sizes. Make it a responsive grid with no media queries. Fix the card photo shape and the heading size too. Edit the CSS and the head of the page.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nh1{font-size:5vw}\n.menu{display:flex;flex-wrap:wrap;gap:12px}\n.card{border:1px solid #888;padding:8px;width:200px}\n.photo{height:120px;background:#fc9}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>₹30</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>₹50</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Vada</h2><p>₹25</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>₹10</p></div>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}\n.card{border:1px solid #888;padding:8px}\n.photo{aspect-ratio:4/3;background:#fc9}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>₹30</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>₹50</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Vada</h2><p>₹25</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>₹10</p></div>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a viewport meta tag in the head.",
+        "check": "d.one(\"meta[name=viewport]\") !== null"
+      },
+      {
+        "text": "Make .menu a grid with repeat(auto-fit, minmax(..., 1fr)) columns.",
+        "check": "lc(d.style(\".menu\", \"display\") ?? \"\") === \"grid\" && /repeat\\(\\s*auto-fit\\s*,\\s*minmax\\(/.test(lc(d.style(\".menu\", \"grid-template-columns\") ?? \"\")) && /1fr/.test(lc(d.style(\".menu\", \"grid-template-columns\") ?? \"\"))"
+      },
+      {
+        "text": "Inside minmax, use min() with 100% and a length, so one column never overflows a narrow screen.",
+        "check": "/minmax\\(\\s*min\\(\\s*(100%\\s*,\\s*[\\d.]+(px|rem|em)|[\\d.]+(px|rem|em)\\s*,\\s*100%)\\s*\\)/.test(lc(d.style(\".menu\", \"grid-template-columns\") ?? \"\"))"
+      },
+      {
+        "text": "Give .photo an aspect-ratio and remove its fixed height.",
+        "check": "d.style(\".photo\", \"aspect-ratio\") !== null && d.styleAny(\".photo\", [\"height\", \"min-height\"]) === null"
+      },
+      {
+        "text": "Size the h1 with clamp(): rem minimum, vw in the middle, rem maximum.",
+        "check": "/^clamp\\(\\s*[\\d.]+rem\\s*,[^,]*vw[^,]*,\\s*[\\d.]+rem\\s*\\)$/.test(lc(d.style(\"h1\", \"font-size\") ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}\n.card{border:1px solid #888;padding:8px}\n.photo{aspect-ratio:4/3;background:#fc9}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>₹30</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>₹50</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Vada</h2><p>₹25</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>₹10</p></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}\n.card{border:1px solid #888;padding:8px}\n.photo{aspect-ratio:4/3;background:#fc9}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>₹30</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>₹50</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Vada</h2><p>₹25</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>₹10</p></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}\n.card{border:1px solid #888;padding:8px}\n.photo{aspect-ratio:4/3;background:#fc9}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>₹30</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>₹50</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Vada</h2><p>₹25</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>₹10</p></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}\n.card{border:1px solid #888;padding:8px}\n.photo{aspect-ratio:4/3;height:120px;background:#fc9}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>₹30</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>₹50</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Vada</h2><p>₹25</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>₹10</p></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nh1{font-size:5vw}\n.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}\n.card{border:1px solid #888;padding:8px}\n.photo{aspect-ratio:4/3;background:#fc9}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"menu\">\n<div class=\"card\"><div class=\"photo\"></div><h2>Idli</h2><p>₹30</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Dosa</h2><p>₹50</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Vada</h2><p>₹25</p></div>\n<div class=\"card\"><div class=\"photo\"></div><h2>Tea</h2><p>₹10</p></div>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

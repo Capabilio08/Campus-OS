@@ -1,0 +1,104 @@
+[
+  {
+    "key": "html-basics",
+    "title": "Create a Clinic Info Page",
+    "statement": "Your boss at the Sunrise Health Clinic asks you to build a simple web page that shows the clinic’s name, a short description, a photo, a list of services, and opening hours in a table. Use only HTML. The page must be valid and follow the lessons on page structure, text, links, images, lists and tables.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n</head>\n<body>\n<h1>Sunrise Health Clinic</h1>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Sunrise Health Clinic</title>\n</head>\n<body>\n<h1>Sunrise Health Clinic</h1>\n<p>We provide affordable medical care to the community, open every day.</p>\n<img src=\"clinic.jpg\" alt=\"Front view of Sunrise Health Clinic\" width=\"300\" height=\"200\">\n<h2>Our Services</h2>\n<ul>\n<li>General Check‑up</li>\n<li>Vaccination</li>\n<li>Dental Care</li>\n</ul>\n<h2>Opening Hours</h2>\n<table>\n<tr><th>Day</th><th>Hours</th></tr>\n<tr><td>Monday‑Friday</td><td>8 am – 6 pm</td></tr>\n<tr><td>Saturday</td><td>9 am – 2 pm</td></tr>\n</table>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Include a main heading (<h1>) and a paragraph with at least 20 characters.",
+        "check": "d.one(\"h1\") !== null && d.one(\"p\") && d.text(d.one(\"p\")).length >= 20"
+      },
+      {
+        "text": "Add an image (<img>) with a non‑empty alt attribute.",
+        "check": "d.one(\"img\") !== null && d.one(\"img\").getAttribute(\"alt\") && d.one(\"img\").getAttribute(\"alt\").trim().length > 0"
+      },
+      {
+        "text": "Create an unordered list (<ul>) with at least three list items.",
+        "check": "d.all(\"ul li\").length >= 3"
+      },
+      {
+        "text": "Add a table with a header row and at least two data rows.",
+        "check": "d.one(\"table\") !== null && d.all(\"table th\").length >= 1 && d.all(\"table tr\").length >= 3"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Clinic</title></head>\n<body>\n<h1>Sunrise Health Clinic</h1>\n<p>We care.</p>\n<img src=\"clinic.jpg\" alt=\"Clinic front\" width=\"300\" height=\"200\">\n<ul><li>Check‑up</li><li>Vaccination</li><li>Dental</li></ul>\n<table><tr><th>Day</th><th>Hours</th></tr><tr><td>Mon‑Fri</td><td>8‑6</td></tr><tr><td>Sat</td><td>9‑2</td></tr></table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Clinic</title></head>\n<body>\n<h1>Sunrise Health Clinic</h1>\n<p>We provide affordable medical care to the community, open every day.</p>\n<img src=\"clinic.jpg\" alt=\"\" width=\"300\" height=\"200\">\n<ul><li>General Check‑up</li><li>Vaccination</li><li>Dental Care</li></ul>\n<table><tr><th>Day</th><th>Hours</th></tr><tr><td>Mon‑Fri</td><td>8‑6</td></tr><tr><td>Sat</td><td>9‑2</td></tr></table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Clinic</title></head>\n<body>\n<h1>Sunrise Health Clinic</h1>\n<p>We provide affordable medical care to the community, open every day.</p>\n<img src=\"clinic.jpg\" alt=\"Clinic front\" width=\"300\" height=\"200\">\n<ul><li>General Check‑up</li><li>Vaccination</li></ul>\n<table><tr><th>Day</th><th>Hours</th></tr><tr><td>Mon‑Fri</td><td>8‑6</td></tr><tr><td>Sat</td><td>9‑2</td></tr></table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Clinic</title></head>\n<body>\n<h1>Sunrise Health Clinic</h1>\n<p>We provide affordable medical care to the community, open every day.</p>\n<img src=\"clinic.jpg\" alt=\"Clinic front\" width=\"300\" height=\"200\">\n<ul><li>General Check‑up</li><li>Vaccination</li><li>Dental Care</li></ul>\n<table><tr><td>Mon‑Fri</td><td>8‑6</td></tr></table>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "html-basics",
+    "title": "Create a Grocery Shop Catalog Page",
+    "statement": "Your manager at Fresh Mart asks you to build a simple online catalog page. The page should show the shop name, a short description, a list of services, and a table of three products with images and prices. Follow the HTML structure rules, include proper links and images, and use lists and tables correctly. Ensure accessibility by adding alt text to images.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Shop Catalog</title>\n</head>\n<body>\n<!-- Add shop name, description, services list, and product table here -->\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fresh Mart Catalog</title>\n<style>\ntable{border-collapse:collapse;width:100%}\nth,td{border:1px solid #333;padding:4px}\nimg{max-width:60px;height:auto}\n</style>\n</head>\n<body>\n<h1>Fresh Mart</h1>\n<p>Local grocery offering fresh produce and daily essentials.</p>\n<ul>\n<li>Home delivery</li>\n<li>Weekly discounts</li>\n<li>Organic produce</li>\n</ul>\n<table>\n<thead>\n<tr><th>Product</th><th>Image</th><th>Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Apples</td><td><img src=\"apple.jpg\" alt=\"Red apples\"></td><td>₹120/kg</td></tr>\n<tr><td>Rice</td><td><img src=\"rice.jpg\" alt=\"Bag of rice\"></td><td>₹50/kg</td></tr>\n<tr><td>Milk</td><td><img src=\"milk.jpg\" alt=\"Carton of milk\"></td><td>₹45/litre</td></tr>\n</tbody>\n</table>\n<p>See full catalog <a href=\"catalog.pdf\" target=\"_blank\">here</a>.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page must start with <!doctype html> and have <html lang=\"en\">.",
+        "check": "d.hasDoctype && d.one('html[lang=en]') !== null"
+      },
+      {
+        "text": "There must be a main heading (<h1>) with the shop name.",
+        "check": "d.one('h1') !== null && d.text(d.one('h1')).trim().length>0"
+      },
+      {
+        "text": "Include an unordered list (<ul>) with at least three list items describing services.",
+        "check": "d.all('ul li').length >= 3"
+      },
+      {
+        "text": "Add a table with a <thead> row of headings and a <tbody> with at least three product rows.",
+        "check": "d.one('table thead th') !== null && d.all('table tbody tr').length >= 3"
+      },
+      {
+        "text": "Each product row must contain an image (<img>) that has a non‑empty alt attribute.",
+        "check": "d.all('table img').length >= 3 && d.all('table img').every(i=>i.getAttribute('alt') && i.getAttribute('alt').trim().length>0)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Fresh Mart Catalog</title>\n</head>\n<body>\n<h1>Fresh Mart</h1>\n<p>Local grocery offering fresh produce.</p>\n<ul>\n<li>Home delivery</li>\n<li>Weekly discounts</li>\n<li>Organic produce</li>\n</ul>\n<table>\n<thead>\n<tr><th>Product</th><th>Image</th><th>Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Apples</td><td><img src=\"apple.jpg\" alt=\"Red apples\"></td><td>₹120/kg</td></tr>\n<tr><td>Rice</td><td><img src=\"rice.jpg\" alt=\"Bag of rice\"></td><td>₹50/kg</td></tr>\n<tr><td>Milk</td><td><img src=\"milk.jpg\" alt=\"Carton of milk\"></td><td>₹45/litre</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fresh Mart Catalog</title>\n</head>\n<body>\n<h2>Fresh Mart</h2>\n<p>Local grocery offering fresh produce.</p>\n<ul>\n<li>Home delivery</li>\n<li>Weekly discounts</li>\n<li>Organic produce</li>\n</ul>\n<table>\n<thead>\n<tr><th>Product</th><th>Image</th><th>Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Apples</td><td><img src=\"apple.jpg\" alt=\"Red apples\"></td><td>₹120/kg</td></tr>\n<tr><td>Rice</td><td><img src=\"rice.jpg\" alt=\"Bag of rice\"></td><td>₹50/kg</td></tr>\n<tr><td>Milk</td><td><img src=\"milk.jpg\" alt=\"Carton of milk\"></td><td>₹45/litre</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fresh Mart Catalog</title>\n</head>\n<body>\n<h1>Fresh Mart</h1>\n<p>Local grocery offering fresh produce.</p>\n<ul>\n<li>Home delivery</li>\n<li>Weekly discounts</li>\n</ul>\n<table>\n<thead>\n<tr><th>Product</th><th>Image</th><th>Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Apples</td><td><img src=\"apple.jpg\" alt=\"Red apples\"></td><td>₹120/kg</td></tr>\n<tr><td>Rice</td><td><img src=\"rice.jpg\" alt=\"Bag of rice\"></td><td>₹50/kg</td></tr>\n<tr><td>Milk</td><td><img src=\"milk.jpg\" alt=\"Carton of milk\"></td><td>₹45/litre</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fresh Mart Catalog</title>\n</head>\n<body>\n<h1>Fresh Mart</h1>\n<p>Local grocery offering fresh produce.</p>\n<ul>\n<li>Home delivery</li>\n<li>Weekly discounts</li>\n<li>Organic produce</li>\n</ul>\n<table>\n<tbody>\n<tr><td>Apples</td><td><img src=\"apple.jpg\" alt=\"Red apples\"></td><td>₹120/kg</td></tr>\n<tr><td>Rice</td><td><img src=\"rice.jpg\" alt=\"Bag of rice\"></td><td>₹50/kg</td></tr>\n<tr><td>Milk</td><td><img src=\"milk.jpg\" alt=\"Carton of milk\"></td><td>₹45/litre</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fresh Mart Catalog</title>\n</head>\n<body>\n<h1>Fresh Mart</h1>\n<p>Local grocery offering fresh produce.</p>\n<ul>\n<li>Home delivery</li>\n<li>Weekly discounts</li>\n<li>Organic produce</li>\n</ul>\n<table>\n<thead>\n<tr><th>Product</th><th>Image</th><th>Price</th></tr>\n</thead>\n<tbody>\n<tr><td>Apples</td><td><img src=\"apple.jpg\"></td><td>₹120/kg</td></tr>\n<tr><td>Rice</td><td><img src=\"rice.jpg\"></td><td>₹50/kg</td></tr>\n<tr><td>Milk</td><td><img src=\"milk.jpg\"></td><td>₹45/litre</td></tr>\n</tbody>\n</table>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "html-basics",
+    "title": "Delivery Service Contact Page",
+    "statement": "Your manager asks you to build a simple contact page for the local delivery service. The page should show the service areas in a table, list phone, email, and WhatsApp links, and display a photo of the delivery van. Use only the HTML elements taught in the module.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Delivery Service</title>\n</head>\n<body>\n<h1>Fast Delivery Co.</h1>\n<!-- Add an image of the van here -->\n<!-- Add a table of service areas -->\n<!-- Add a list of contact methods -->\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fast Delivery Contact</title>\n<style>\n table{border-collapse:collapse;width:100%}\n th,td{border:1px solid #333;padding:4px}\n ul{list-style:none;padding:0}\n li{margin:4px 0}\n</style>\n</head>\n<body>\n<h1>Fast Delivery Co.</h1>\n<img src=\"van.jpg\" alt=\"Red delivery van parked\">\n<table>\n<thead><tr><th>Area</th><th>Charge</th></tr></thead>\n<tbody>\n<tr><td>Downtown</td><td>₹50</td></tr>\n<tr><td>Uptown</td><td>₹70</td></tr>\n<tr><td>Suburbs</td><td>₹90</td></tr>\n</tbody>\n</table>\n<ul>\n<li><a href=\"tel:+911234567890\">Call us</a></li>\n<li><a href=\"mailto:info@fastdelivery.com\">Email us</a></li>\n<li><a href=\"https://wa.me/911234567890\">WhatsApp</a></li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page must start with a proper <!doctype html> declaration.",
+        "check": "d.hasDoctype"
+      },
+      {
+        "text": "Include a meta charset declaration in the head.",
+        "check": "d.one('meta[charset]') !== null"
+      },
+      {
+        "text": "Add an image of the van with a non‑empty alt attribute.",
+        "check": "d.one('img[alt]') !== null && d.one('img').getAttribute('src') !== ''"
+      },
+      {
+        "text": "Create a table with a header row and at least three data rows showing Area and Charge.",
+        "check": "d.all('table').length === 1 && d.all('table tr').length >= 4"
+      },
+      {
+        "text": "Provide an unordered list with at least three contact links: tel:, mailto:, and https://wa.me/.",
+        "check": "d.all('ul li').length >= 3 && d.one('a[href^=\"tel:\"]') !== null && d.one('a[href^=\"mailto:\"]') !== null && d.one('a[href^=\"https://wa.me/\"]') !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fast Delivery Contact</title>\n</head>\n<body>\n<h1>Fast Delivery Co.</h1>\n<img src=\"van.jpg\">\n<table>\n<thead><tr><th>Area</th><th>Charge</th></tr></thead>\n<tbody>\n<tr><td>Downtown</td><td>₹50</td></tr>\n<tr><td>Uptown</td><td>₹70</td></tr>\n<tr><td>Suburbs</td><td>₹90</td></tr>\n</tbody>\n</table>\n<ul>\n<li><a href=\"tel:+911234567890\">Call us</a></li>\n<li><a href=\"mailto:info@fastdelivery.com\">Email us</a></li>\n<li><a href=\"https://wa.me/911234567890\">WhatsApp</a></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fast Delivery Contact</title>\n</head>\n<body>\n<h1>Fast Delivery Co.</h1>\n<img src=\"van.jpg\" alt=\"Red delivery van parked\">\n<table>\n<tbody>\n<tr><td>Downtown</td><td>₹50</td></tr>\n<tr><td>Uptown</td><td>₹70</td></tr>\n</tbody>\n</table>\n<ul>\n<li><a href=\"tel:+911234567890\">Call us</a></li>\n<li><a href=\"mailto:info@fastdelivery.com\">Email us</a></li>\n<li><a href=\"https://wa.me/911234567890\">WhatsApp</a></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Fast Delivery Contact</title>\n</head>\n<body>\n<h1>Fast Delivery Co.</h1>\n<img src=\"van.jpg\" alt=\"Red delivery van parked\">\n<table>\n<thead><tr><th>Area</th><th>Charge</th></tr></thead>\n<tbody>\n<tr><td>Downtown</td><td>₹50</td></tr>\n<tr><td>Uptown</td><td>₹70</td></tr>\n<tr><td>Suburbs</td><td>₹90</td></tr>\n</tbody>\n</table>\n<ol>\n<li><a href=\"+911234567890\">Call us</a></li>\n<li><a href=\"mailto:info@fastdelivery.com\">Email us</a></li>\n<li><a href=\"https://wa.me/911234567890\">WhatsApp</a></li>\n</ol>\n</body>\n</html>",
+      "<html lang=\"en\">\n<head>\n<title>Fast Delivery Contact</title>\n</head>\n<body>\n<h1>Fast Delivery Co.</h1>\n<img src=\"van.jpg\" alt=\"Red delivery van parked\">\n<table>\n<thead><tr><th>Area</th><th>Charge</th></tr></thead>\n<tbody>\n<tr><td>Downtown</td><td>₹50</td></tr>\n<tr><td>Uptown</td><td>₹70</td></tr>\n<tr><td>Suburbs</td><td>₹90</td></tr>\n</tbody>\n</table>\n<ul>\n<li><a href=\"tel:+911234567890\">Call us</a></li>\n<li><a href=\"mailto:info@fastdelivery.com\">Email us</a></li>\n<li><a href=\"https://wa.me/911234567890\">WhatsApp</a></li>\n</ul>\n</body>\n</html>"
+    ]
+  }
+]
