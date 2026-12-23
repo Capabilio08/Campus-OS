@@ -23,7 +23,7 @@ export default async function OrgLayout({ children }: { children: ReactNode }) {
   const approved = await isInstitutionApproved(createServiceClient(), ctx.institutionId);
   return (
     <OrgTheme workspace>
-      <OrgShell approved={approved} institutionName={ctx.institutionName} roleLabel={ROLE_LABEL[ctx.role] ?? ctx.role} groups={campusGroups ?? [...(ctx.kind === "staff" ? [{ label: "Staff", items: [{ label: "Staff portal", href: "/staff" }, { label: "My students", href: "/org/campus/mine" }, { label: "My profile", href: "/org/profile" }] }] : []), ...orgNavGroupsFor(ctx.permissions, ctx.role)]} publicHref={`/o/${ctx.institutionSlug}`}>
+      <OrgShell approved={approved} institutionName={ctx.institutionName} roleLabel={ROLE_LABEL[ctx.role] ?? ctx.role} groups={campusGroups ?? [...(ctx.kind === "staff" ? [{ label: "Staff", items: [{ label: "Staff portal", href: "/staff" }, { label: "My students", href: "/org/campus/mine" }, { label: "My profile", href: "/org/profile" }] }] : []), ...orgNavGroupsFor(ctx.permissions, ctx.role)]}>
         {children}
       </OrgShell>
     </OrgTheme>
