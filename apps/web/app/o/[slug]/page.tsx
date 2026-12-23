@@ -10,7 +10,7 @@ import { PUBLIC_TABS, PublicCollegePage, type PublicTabId } from "@/components/o
 import { OrgTheme } from "@/components/org/OrgTheme";
 import { StudentBar } from "@/components/org/StudentBar";
 
-export const metadata: Metadata = { title: "College — Capabilio AI" };
+export const metadata: Metadata = { title: "College — Campus OS" };
 
 const isTab = (v: string | undefined): v is PublicTabId => PUBLIC_TABS.some((t) => t.id === v);
 
