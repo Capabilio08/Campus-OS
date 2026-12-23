@@ -1,0 +1,117 @@
+[
+  {
+    "key": "modern-css-features",
+    "title": "Canteen menu with dark mode",
+    "statement": "Finish the canteen menu page. Put the colours in CSS variables on :root. Use them with var(). Then change only the variables when the phone or laptop is in dark mode. Also tell the browser the page supports light and dark, so the search box matches.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n/* 1. Add variables --bg, --text, --card on :root */\n/* 2. Use them with var() below */\n/* 3. Dark mode: change the variables only */\n/* 4. Add color-scheme: light dark */\nbody{background:#ffffff;color:#222222;font-family:sans-serif;padding:1rem}\n.card{background:#f0f0f0;padding:1rem;border-radius:8px;max-width:20rem}\ninput{padding:.4rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Today</h2>\n<ul><li>Idli - ₹20</li><li>Poha - ₹25</li><li>Tea - ₹10</li></ul>\n<label for=\"q\">Search item</label>\n<input id=\"q\" type=\"search\">\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--bg:#ffffff;--text:#222222;--card:#f0f0f0;color-scheme:light dark}\n@media (prefers-color-scheme:dark){\n:root{--bg:#121212;--text:#eeeeee;--card:#2a2a2a}\n}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:1rem}\n.card{background:var(--card);padding:1rem;border-radius:8px;max-width:20rem}\ninput{padding:.4rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Today</h2>\n<ul><li>Idli - ₹20</li><li>Poha - ₹25</li><li>Tea - ₹10</li></ul>\n<label for=\"q\">Search item</label>\n<input id=\"q\" type=\"search\">\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define the variables --bg and --text on :root.",
+        "check": "d.customProp(\"--bg\") !== null && d.customProp(\"--text\") !== null && d.customProp(\"--card\") !== null"
+      },
+      {
+        "text": "The body background uses var(--bg) and the body text colour uses var(--text).",
+        "check": "/var\\(\\s*--bg\\s*\\)/.test(d.styleAny(\"body\", [\"background-color\", \"background\"]) ?? \"\") && /var\\(\\s*--text\\s*\\)/.test(d.style(\"body\", \"color\") ?? \"\")"
+      },
+      {
+        "text": "The .card background uses var(--card). Define --card on :root too.",
+        "check": "/var\\(\\s*--card\\s*\\)/.test(d.styleAny(\".card\", [\"background-color\", \"background\"]) ?? \"\")"
+      },
+      {
+        "text": "Inside @media (prefers-color-scheme: dark), set --bg, --text and --card on :root.",
+        "check": "/@media\\s*\\(\\s*prefers-color-scheme\\s*:\\s*dark\\s*\\)\\s*\\{\\s*(:root|html)\\s*\\{(?=[^}]*--bg\\s*:)(?=[^}]*--text\\s*:)(?=[^}]*--card\\s*:)/.test(d.source)"
+      },
+      {
+        "text": "Set color-scheme to light dark on :root.",
+        "check": "/light/.test(lc(d.styleAny(\":root\", [\"color-scheme\"]) ?? \"\")) && /dark/.test(lc(d.styleAny(\":root\", [\"color-scheme\"]) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{color-scheme:light dark}\nbody{background:#ffffff;color:#222222;font-family:sans-serif;padding:1rem}\n.card{background:#f0f0f0;padding:1rem;border-radius:8px;max-width:20rem}\n@media (prefers-color-scheme:dark){\nbody{background:#121212;color:#eeeeee}\n.card{background:#2a2a2a}\n}\ninput{padding:.4rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Today</h2>\n<ul><li>Idli - ₹20</li><li>Poha - ₹25</li><li>Tea - ₹10</li></ul>\n<label for=\"q\">Search item</label>\n<input id=\"q\" type=\"search\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--bg:#ffffff;--text:#222222;--card:#f0f0f0}\n@media (prefers-color-scheme:dark){\n:root{--bg:#121212;--text:#eeeeee;--card:#2a2a2a}\n}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:1rem}\n.card{background:var(--card);padding:1rem;border-radius:8px;max-width:20rem}\ninput{padding:.4rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Today</h2>\n<ul><li>Idli - ₹20</li><li>Poha - ₹25</li><li>Tea - ₹10</li></ul>\n<label for=\"q\">Search item</label>\n<input id=\"q\" type=\"search\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--bg:#ffffff;--text:#222222;--card:#f0f0f0;color-scheme:light dark}\n@media (prefers-color-scheme:dark){\nbody{background:#121212;color:#eeeeee}\n.card{background:#2a2a2a}\n}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:1rem}\n.card{background:var(--card);padding:1rem;border-radius:8px;max-width:20rem}\ninput{padding:.4rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Today</h2>\n<ul><li>Idli - ₹20</li><li>Poha - ₹25</li><li>Tea - ₹10</li></ul>\n<label for=\"q\">Search item</label>\n<input id=\"q\" type=\"search\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--bg:#ffffff;--text:#222222;--card:#f0f0f0;color-scheme:light dark}\n@media (prefers-color-scheme:dark){\n:root{--bg:#121212;--text:#eeeeee;--card:#2a2a2a}\n}\nbody{background:#ffffff;color:#222222;font-family:sans-serif;padding:1rem}\n.card{background:#f0f0f0;padding:1rem;border-radius:8px;max-width:20rem}\ninput{padding:.4rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Today</h2>\n<ul><li>Idli - ₹20</li><li>Poha - ₹25</li><li>Tea - ₹10</li></ul>\n<label for=\"q\">Search item</label>\n<input id=\"q\" type=\"search\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root{--bg:#ffffff;--text:#222222;--card:#f0f0f0;color-scheme:light dark}\n@media (prefers-color-scheme:dark){\n:root{--bg:#121212;--text:#eeeeee}\n}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;padding:1rem}\n.card{background:var(--card);padding:1rem;border-radius:8px;max-width:20rem}\ninput{padding:.4rem}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Today</h2>\n<ul><li>Idli - ₹20</li><li>Poha - ₹25</li><li>Tea - ₹10</li></ul>\n<label for=\"q\">Search item</label>\n<input id=\"q\" type=\"search\">\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "modern-css-features",
+    "title": "Club signup with dark mode",
+    "statement": "Finish the Coding Club signup page. Put the colours in variables, add a dark mode that changes only the variables, and tidy the code with :is() and a logical property. Link the label to its input.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody { background: #ffffff; color: #222222; padding-left: 16px; }\nh1, h2 { color: #0a4d8c; }\n/* TODO: variables on :root, dark mode, color-scheme */\n</style>\n</head>\n<body>\n<h1>Coding Club</h1>\n<h2>Join us</h2>\n<form>\n<label>Your name</label>\n<input id=\"name\" type=\"text\">\n<button>Join</button>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root { color-scheme: light dark; --bg: #ffffff; --text: #222222; --accent: #0a4d8c; }\n@media (prefers-color-scheme: dark) {\n  :root { --bg: #121212; --text: #eeeeee; --accent: #7db7f0; }\n}\nbody { background: var(--bg); color: var(--text); padding-inline: 16px; }\n:is(h1, h2) { color: var(--accent); }\n</style>\n</head>\n<body>\n<h1>Coding Club</h1>\n<h2>Join us</h2>\n<form>\n<label for=\"name\">Your name</label>\n<input id=\"name\" type=\"text\">\n<button>Join</button>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define --bg and --text on :root. The body must use var(--bg) for its background and var(--text) for its text colour.",
+        "check": "d.customProp(\"--bg\") !== null && d.customProp(\"--text\") !== null && lc(d.styleAny(\"body\", [\"background-color\", \"background\"]) ?? \"\").includes(\"var(--bg)\") && lc(d.style(\"body\", \"color\") ?? \"\").includes(\"var(--text)\")"
+      },
+      {
+        "text": "Inside @media (prefers-color-scheme: dark), give --bg a new value. Do not colour the body directly there.",
+        "check": "/prefers-color-scheme:\\s*dark[^{]*\\{[^}]*--bg\\s*:/.test(d.source)"
+      },
+      {
+        "text": "Set color-scheme to light dark on :root, so form controls and scrollbars match the theme.",
+        "check": "/light/.test(lc(d.style(\":root\", \"color-scheme\") ?? \"\")) && /dark/.test(lc(d.style(\":root\", \"color-scheme\") ?? \"\"))"
+      },
+      {
+        "text": "Replace padding-left with a logical property such as padding-inline.",
+        "check": "/(padding|margin|border)-(inline|block)/.test(d.source) && !/padding-left/.test(d.source)"
+      },
+      {
+        "text": "Use :is() once, to style h1 and h2 together.",
+        "check": "/:is\\(/.test(d.source)"
+      },
+      {
+        "text": "Make the label work: its for attribute must point to the name input id.",
+        "check": "labelled(d, \"name\") !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root { color-scheme: light dark; --bg: #ffffff; --text: #222222; --accent: #0a4d8c; }\nbody { background: var(--bg); color: var(--text); padding-inline: 16px; }\n:is(h1, h2) { color: var(--accent); }\n@media (prefers-color-scheme: dark) {\n  body { background: #121212; color: #eeeeee; }\n}\n</style>\n</head>\n<body>\n<h1>Coding Club</h1>\n<h2>Join us</h2>\n<form>\n<label for=\"name\">Your name</label>\n<input id=\"name\" type=\"text\">\n<button>Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root { --bg: #ffffff; --text: #222222; --accent: #0a4d8c; }\n@media (prefers-color-scheme: dark) {\n  :root { --bg: #121212; --text: #eeeeee; --accent: #7db7f0; }\n}\nbody { background: var(--bg); color: var(--text); padding-left: 16px; }\n:is(h1, h2) { color: var(--accent); }\n</style>\n</head>\n<body>\n<h1>Coding Club</h1>\n<h2>Join us</h2>\n<form>\n<label for=\"name\">Your name</label>\n<input id=\"name\" type=\"text\">\n<button>Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root { color-scheme: light dark; --bg: #ffffff; --text: #222222; --accent: #0a4d8c; }\n@media (prefers-color-scheme: dark) {\n  :root { --bg: #121212; --text: #eeeeee; --accent: #7db7f0; }\n}\nbody { background: var(--bg); color: var(--text); padding-inline: 16px; }\nh1, h2 { color: var(--accent); }\n</style>\n</head>\n<body>\n<h1>Coding Club</h1>\n<h2>Join us</h2>\n<form>\n<label>Your name</label>\n<input id=\"name\" type=\"text\">\n<button>Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\n:root { color-scheme: light dark; --bg: #ffffff; --text: #222222; --accent: #0a4d8c; }\n@media (prefers-color-scheme: dark) {\n  :root { --bg: #121212; --text: #eeeeee; --accent: #7db7f0; }\n}\nbody { background: #ffffff; color: #222222; padding-inline: 16px; }\n:is(h1, h2) { color: var(--accent); }\n</style>\n</head>\n<body>\n<h1>Coding Club</h1>\n<h2>Join us</h2>\n<form>\n<label for=\"name\">Your name</label>\n<input id=\"name\" type=\"text\">\n<button>Join</button>\n</form>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "modern-css-features",
+    "title": "Exam notice with a dark mode",
+    "statement": "Make the exam notice page ready for dark mode. Move the colours into variables, reset only those variables for dark mode, and tidy the selectors and the left edge so the page works in any text direction.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{background:#fff;color:#222;font-family:sans-serif;margin:1rem}\nh1,h2{color:#0a5}\n.notice{border-left:6px solid #0a5;padding-left:1rem}\n</style>\n</head>\n<body>\n<h1>Exam notice</h1>\n<div class=\"notice\">\n<h2>Fee last date</h2>\n<p>Pay by 30 June.</p>\n<label for=\"roll\">Roll no</label>\n<input id=\"roll\">\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\n:root{color-scheme:light dark;--bg:#fff;--text:#222;--accent:#0a5}\n@media (prefers-color-scheme:dark){\n:root{--bg:#111;--text:#eee;--accent:#4d8}\n}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;margin:1rem}\n:is(h1,h2){color:var(--accent)}\n.notice{border-inline-start:6px solid var(--accent);padding-inline-start:1rem}\n</style>\n</head>\n<body>\n<h1>Exam notice</h1>\n<div class=\"notice\">\n<h2>Fee last date</h2>\n<p>Pay by 30 June.</p>\n<label for=\"roll\">Roll no</label>\n<input id=\"roll\">\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "On :root, define three variables named --bg, --text and --accent.",
+        "check": "[\"--bg\",\"--text\",\"--accent\"].every(n => d.customProp(n) !== null)"
+      },
+      {
+        "text": "The body background and text colour must both read their colour with var().",
+        "check": "/^var\\(--/.test(lc(d.styleAny(\"body\", [\"background-color\", \"background\"]) ?? \"\")) && /^var\\(--/.test(lc(d.style(\"body\", \"color\") ?? \"\"))"
+      },
+      {
+        "text": "Add a prefers-color-scheme: dark media query. Inside it, change the variables on :root.",
+        "check": "/@media[^{]*prefers-color-scheme\\s*:\\s*dark[^{]*\\{\\s*:root\\s*\\{[^}]*--(bg|text|accent)\\s*:/.test(d.source)"
+      },
+      {
+        "text": "Set color-scheme to light dark on :root, so the input and scrollbars match the theme.",
+        "check": "/light/.test(lc(d.style(\":root\", \"color-scheme\") ?? d.style(\"html\", \"color-scheme\") ?? \"\")) && /dark/.test(lc(d.style(\":root\", \"color-scheme\") ?? d.style(\"html\", \"color-scheme\") ?? \"\"))"
+      },
+      {
+        "text": "Style h1 and h2 together with one :is() rule that colours them with var().",
+        "check": "/:is\\([^)]*h[12][^)]*\\)\\s*\\{[^}]*var\\(--/.test(d.source)"
+      },
+      {
+        "text": "On .notice, replace border-left and padding-left with border-inline-start and padding-inline-start.",
+        "check": "d.styleAny(\".notice\", [\"border-inline-start\", \"border-inline-start-width\"]) != null && isNonZeroLength(d.styleAny(\".notice\", [\"padding-inline-start\", \"padding-inline\"])) && d.styleAny(\".notice\", [\"border-left\", \"padding-left\", \"margin-left\"]) == null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\n:root{color-scheme:light dark;--bg:#fff;--text:#222;--accent:#0a5}\n@media (prefers-color-scheme:dark){\nbody{background:#111;color:#eee}\n}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;margin:1rem}\n:is(h1,h2){color:var(--accent)}\n.notice{border-inline-start:6px solid var(--accent);padding-inline-start:1rem}\n</style>\n</head>\n<body>\n<h1>Exam notice</h1>\n<div class=\"notice\">\n<h2>Fee last date</h2>\n<p>Pay by 30 June.</p>\n<label for=\"roll\">Roll no</label>\n<input id=\"roll\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\n:root{--bg:#fff;--text:#222;--accent:#0a5}\n@media (prefers-color-scheme:dark){\n:root{--bg:#111;--text:#eee;--accent:#4d8}\n}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;margin:1rem}\n:is(h1,h2){color:var(--accent)}\n.notice{border-inline-start:6px solid var(--accent);padding-inline-start:1rem}\n</style>\n</head>\n<body>\n<h1>Exam notice</h1>\n<div class=\"notice\">\n<h2>Fee last date</h2>\n<p>Pay by 30 June.</p>\n<label for=\"roll\">Roll no</label>\n<input id=\"roll\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\n:root{color-scheme:light dark;--background:#fff;--color:#222;--accent:#0a5}\n@media (prefers-color-scheme:dark){\n:root{--background:#111;--color:#eee;--accent:#4d8}\n}\nbody{background:var(--background);color:var(--color);font-family:sans-serif;margin:1rem}\n:is(h1,h2){color:var(--accent)}\n.notice{border-inline-start:6px solid var(--accent);padding-inline-start:1rem}\n</style>\n</head>\n<body>\n<h1>Exam notice</h1>\n<div class=\"notice\">\n<h2>Fee last date</h2>\n<p>Pay by 30 June.</p>\n<label for=\"roll\">Roll no</label>\n<input id=\"roll\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\n:root{color-scheme:light dark;--bg:#fff;--text:#222;--accent:#0a5}\n@media (prefers-color-scheme:dark){\n:root{--bg:#111;--text:#eee;--accent:#4d8}\n}\nbody{background:#fff;color:#222;font-family:sans-serif;margin:1rem}\n:is(h1,h2){color:var(--accent)}\n.notice{border-inline-start:6px solid var(--accent);padding-inline-start:1rem}\n</style>\n</head>\n<body>\n<h1>Exam notice</h1>\n<div class=\"notice\">\n<h2>Fee last date</h2>\n<p>Pay by 30 June.</p>\n<label for=\"roll\">Roll no</label>\n<input id=\"roll\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\n:root{color-scheme:light dark;--bg:#fff;--text:#222;--accent:#0a5}\n@media (prefers-color-scheme:dark){\n:root{--bg:#111;--text:#eee;--accent:#4d8}\n}\nbody{background:var(--bg);color:var(--text);font-family:sans-serif;margin:1rem}\nh1,h2{color:var(--accent)}\n.notice{border-left:6px solid var(--accent);padding-left:1rem}\n</style>\n</head>\n<body>\n<h1>Exam notice</h1>\n<div class=\"notice\">\n<h2>Fee last date</h2>\n<p>Pay by 30 June.</p>\n<label for=\"roll\">Roll no</label>\n<input id=\"roll\">\n</div>\n</body>\n</html>"
+    ]
+  }
+]

@@ -1,0 +1,115 @@
+[
+  {
+    "key": "colour-typography",
+    "title": "Canteen menu: colour and type",
+    "statement": "Style a small canteen menu so it is easy to read. Set one brand colour in a CSS variable. Use rem for the text size and a line height near 1.5. Then use the variable for the heading and the prices.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n/* 1. Make a variable --brand on :root. Use a dark red such as #b3261e. */\n\nbody {\n  font-family: Arial, sans-serif;\n  font-size: 12px;\n  color: #999;\n}\n\n/* 2. Change the body text size to rem. */\n/* 3. Add a line height near 1.5 to body. */\n/* 4. Use var(--brand) for the h1 colour. */\n/* 5. Use var(--brand) for the .price colour. */\nh1 { color: #b3261e; }\n.price { color: #b3261e; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Fresh food every day, 8 am to 5 pm.</p>\n<ul>\n  <li>Idli <span class=\"price\">Rs 20</span></li>\n  <li>Veg thali <span class=\"price\">Rs 60</span></li>\n  <li>Masala chai <span class=\"price\">Rs 10</span></li>\n</ul>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root { --brand: #b3261e; }\n\nbody {\n  font-family: Arial, sans-serif;\n  font-size: 1.125rem;\n  line-height: 1.5;\n  color: #222;\n}\n\nh1 { color: var(--brand); }\n.price { color: var(--brand); font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Fresh food every day, 8 am to 5 pm.</p>\n<ul>\n  <li>Idli <span class=\"price\">Rs 20</span></li>\n  <li>Veg thali <span class=\"price\">Rs 60</span></li>\n  <li>Masala chai <span class=\"price\">Rs 10</span></li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define a custom property named --brand on :root.",
+        "check": "d.customProp(\"--brand\") !== null"
+      },
+      {
+        "text": "Set the body font size in rem, and make it at least 1rem.",
+        "check": "/rem$/.test(lc(d.style(\"body\", \"font-size\") ?? \"\")) && num(d.style(\"body\", \"font-size\")) >= 1"
+      },
+      {
+        "text": "Give body a line height with no unit, from 1.4 to 1.8.",
+        "check": "/^[\\d.]+$/.test(lc(d.style(\"body\", \"line-height\") ?? \"\")) && num(d.style(\"body\", \"line-height\")) >= 1.4 && num(d.style(\"body\", \"line-height\")) <= 1.8"
+      },
+      {
+        "text": "Colour the h1 with var(--brand), not a typed hex value.",
+        "check": "/^var\\(\\s*--brand\\s*\\)$/.test(lc(d.style(\"h1\", \"color\") ?? \"\"))"
+      },
+      {
+        "text": "Colour the .price text with var(--brand) too.",
+        "check": "/^var\\(\\s*--brand\\s*\\)$/.test(lc(d.style(\".price\", \"color\") ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root { --brand: #b3261e; }\nbody { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #222; }\nh1 { color: var(--brand); }\n.price { color: var(--brand); font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Fresh food every day, 8 am to 5 pm.</p>\n<ul>\n  <li>Idli <span class=\"price\">Rs 20</span></li>\n  <li>Veg thali <span class=\"price\">Rs 60</span></li>\n  <li>Masala chai <span class=\"price\">Rs 10</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root { --brand: #b3261e; }\nbody { font-family: Arial, sans-serif; font-size: 1.125rem; line-height: 1.5; color: #222; }\nh1 { color: #b3261e; }\n.price { color: #b3261e; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Fresh food every day, 8 am to 5 pm.</p>\n<ul>\n  <li>Idli <span class=\"price\">Rs 20</span></li>\n  <li>Veg thali <span class=\"price\">Rs 60</span></li>\n  <li>Masala chai <span class=\"price\">Rs 10</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root { --main: #b3261e; }\nbody { font-family: Arial, sans-serif; font-size: 1.125rem; line-height: 24px; color: #222; }\nh1 { color: var(--brand); }\n.price { color: var(--brand); font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Fresh food every day, 8 am to 5 pm.</p>\n<ul>\n  <li>Idli <span class=\"price\">Rs 20</span></li>\n  <li>Veg thali <span class=\"price\">Rs 60</span></li>\n  <li>Masala chai <span class=\"price\">Rs 10</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n:root { --brand: #b3261e; }\nbody { font-family: Arial, sans-serif; font-size: 1.125rem; line-height: 3; color: #222; }\nh1 { color: var(--brand); }\n.price { color: #b3261e; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Fresh food every day, 8 am to 5 pm.</p>\n<ul>\n  <li>Idli <span class=\"price\">Rs 20</span></li>\n  <li>Veg thali <span class=\"price\">Rs 60</span></li>\n  <li>Masala chai <span class=\"price\">Rs 10</span></li>\n</ul>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "colour-typography",
+    "title": "Canteen menu: colour and type",
+    "statement": "Fix the style of this canteen menu page. Keep the brand colour in one CSS variable. Make the text easy to read: scalable size, good line height, dark colour. Add space around the main content.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* TODO 1: make a --brand variable on :root and use it below */\nbody{font-size:14px;line-height:1;color:#999}\nh1{color:#1a4d8f}\nh2{color:#1a4d8f}\n.note{border-left:4px solid #1a4d8f;padding-left:.5rem}\n/* TODO 2: give main some padding */\nmain{}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<p class=\"note\">Prices are for today only.</p>\n<h2>Breakfast</h2>\n<ul><li>Idli, 2 pieces - Rs 20</li><li>Poha - Rs 25</li></ul>\n<h2>Lunch</h2>\n<ul><li>Veg thali - Rs 60</li><li>Curd rice - Rs 35</li></ul>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n:root{--brand:#1a4d8f}\nbody{font-size:1.125rem;line-height:1.5;color:#222;font-family:Arial,sans-serif}\nh1{color:var(--brand)}\nh2{color:var(--brand)}\n.note{border-left:4px solid var(--brand);padding-left:.5rem}\nmain{padding:1rem;max-width:40rem}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<p class=\"note\">Prices are for today only.</p>\n<h2>Breakfast</h2>\n<ul><li>Idli, 2 pieces - Rs 20</li><li>Poha - Rs 25</li></ul>\n<h2>Lunch</h2>\n<ul><li>Veg thali - Rs 60</li><li>Curd rice - Rs 35</li></ul>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define a CSS variable named --brand on :root.",
+        "check": "d.customProp(\"--brand\") !== null"
+      },
+      {
+        "text": "Make h1 and h2 use var(--brand) for colour. Write the brand colour value only once in the page.",
+        "check": "d.customProp(\"--brand\") !== null && d.source.split(d.customProp(\"--brand\")).length === 2 && lc(d.style(\"h1\", \"color\") ?? \"\") === \"var(--brand)\" && lc(d.style(\"h2\", \"color\") ?? \"\") === \"var(--brand)\""
+      },
+      {
+        "text": "Set the body font size in rem (or em or %), not px.",
+        "check": "/^[\\d.]+(rem|em|%)$/.test(lc(d.style(\"body\", \"font-size\") ?? \"\"))"
+      },
+      {
+        "text": "Set the body line height to a plain number between 1.4 and 1.8.",
+        "check": "/^[\\d.]+$/.test(lc(d.style(\"body\", \"line-height\") ?? \"\")) && num(d.style(\"body\", \"line-height\")) >= 1.4 && num(d.style(\"body\", \"line-height\")) <= 1.8"
+      },
+      {
+        "text": "Make the body text colour dark (for example #222 or black), not grey.",
+        "check": "/^(#[0-4][0-9a-f][0-4][0-9a-f][0-4][0-9a-f]|#[0-4]{3}|black)$/.test(lc(d.styleResolved(\"body\", \"color\") ?? \"\"))"
+      },
+      {
+        "text": "Give main a padding greater than zero.",
+        "check": "isNonZeroLength(d.styleAny(\"main\", [\"padding\", \"padding-top\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n:root{--brand:#1a4d8f}\nbody{font-size:14px;line-height:1;color:#222}\nh1{color:var(--brand)}\nh2{color:var(--brand)}\n.note{border-left:4px solid var(--brand);padding-left:.5rem}\nmain{padding:1rem}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<p class=\"note\">Prices are for today only.</p>\n<h2>Breakfast</h2>\n<ul><li>Idli, 2 pieces - Rs 20</li><li>Poha - Rs 25</li></ul>\n<h2>Lunch</h2>\n<ul><li>Veg thali - Rs 60</li><li>Curd rice - Rs 35</li></ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n:root{--brand:#1a4d8f}\nbody{font-size:1.125rem;line-height:1.5;color:#222}\nh1{color:#1a4d8f}\nh2{color:var(--brand)}\n.note{border-left:4px solid var(--brand);padding-left:.5rem}\nmain{padding:1rem}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<p class=\"note\">Prices are for today only.</p>\n<h2>Breakfast</h2>\n<ul><li>Idli, 2 pieces - Rs 20</li><li>Poha - Rs 25</li></ul>\n<h2>Lunch</h2>\n<ul><li>Veg thali - Rs 60</li><li>Curd rice - Rs 35</li></ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n:root{--brand:#1a4d8f}\nbody{font-size:1.125rem;line-height:1.5;color:#999}\nh1{color:var(--brand)}\nh2{color:var(--brand)}\n.note{border-left:4px solid var(--brand);padding-left:.5rem}\nmain{}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<p class=\"note\">Prices are for today only.</p>\n<h2>Breakfast</h2>\n<ul><li>Idli, 2 pieces - Rs 20</li><li>Poha - Rs 25</li></ul>\n<h2>Lunch</h2>\n<ul><li>Veg thali - Rs 60</li><li>Curd rice - Rs 35</li></ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-size:1.125rem;line-height:24px;color:#222}\nh1{color:var(--brand)}\nh2{color:var(--brand)}\n.note{border-left:4px solid var(--brand);padding-left:.5rem}\nmain{padding:1rem}\n</style>\n</head>\n<body>\n<main>\n<h1>Canteen menu</h1>\n<p class=\"note\">Prices are for today only.</p>\n<h2>Breakfast</h2>\n<ul><li>Idli, 2 pieces - Rs 20</li><li>Poha - Rs 25</li></ul>\n<h2>Lunch</h2>\n<ul><li>Veg thali - Rs 60</li><li>Curd rice - Rs 35</li></ul>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "colour-typography",
+    "title": "Canteen menu: colour and type",
+    "statement": "The canteen menu page is hard to read and repeats one orange colour three times. Edit the CSS in the style element. Move the orange into a CSS variable, make the text dark, and size the text in rem with a good line height. Keep the HTML as it is.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody { font-family: Arial, sans-serif; font-size: 14px; color: #999; background: #fff; line-height: 20px; }\nh1 { color: #b34700; }\nth { background: #b34700; color: #fff; }\ntd { font-size: 12px; }\n.price { color: #b34700; }\n.note { font-size: 11px; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Veg thali</td><td class=\"price\">Rs 60</td></tr>\n<tr><td>Dosa</td><td class=\"price\">Rs 40</td></tr>\n</table>\n<p class=\"note\">Prices are for today only.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n:root { --brand: #b34700; --text: #222; }\nbody { font-family: Arial, sans-serif; font-size: 1rem; color: var(--text); background: #fff; line-height: 1.5; }\nh1 { color: var(--brand); }\nth { background: var(--brand); color: #fff; }\n.price { color: var(--brand); }\n.note { font-size: 0.875rem; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Veg thali</td><td class=\"price\">Rs 60</td></tr>\n<tr><td>Dosa</td><td class=\"price\">Rs 40</td></tr>\n</table>\n<p class=\"note\">Prices are for today only.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Define a --brand variable on :root, and write the orange #b34700 only once in the page.",
+        "check": "d.customProp(\"--brand\") !== null && (d.source.toLowerCase().split(\"#b34700\").length - 1) <= 1"
+      },
+      {
+        "text": "Use var(--brand) for the h1 colour, the .price colour and the th background.",
+        "check": "/var\\(\\s*--brand\\s*\\)/.test(d.style(\"h1\", \"color\") ?? \"\") && /var\\(\\s*--brand\\s*\\)/.test(d.style(\".price\", \"color\") ?? \"\") && /var\\(\\s*--brand\\s*\\)/.test(d.styleAny(\"th\", [\"background-color\", \"background\"]) ?? \"\")"
+      },
+      {
+        "text": "Make the body text colour dark, for example #222 or #1a1a1a (not grey).",
+        "check": "/^(black|#[0-5][0-5][0-5]|#[0-5][0-9a-f][0-5][0-9a-f][0-5][0-9a-f])$/.test(lc(d.styleResolved(\"body\", \"color\") ?? \"\"))"
+      },
+      {
+        "text": "Set the body font-size in rem, between 1rem and 1.25rem.",
+        "check": "/^(1|1\\.[0-2]\\d*)(rem|em)$/.test(lc(d.style(\"body\", \"font-size\") ?? \"\"))"
+      },
+      {
+        "text": "Set the body line-height to a number without px, between 1.4 and 1.8.",
+        "check": "/^(1\\.[4-8]\\d*(em)?|1[4-7]\\d%)$/.test(lc(d.style(\"body\", \"line-height\") ?? \"\"))"
+      },
+      {
+        "text": "Do not use px for the font-size of td or .note. Use rem or remove the rule.",
+        "check": "!/px/.test(lc(d.style(\"td\", \"font-size\") ?? \"\")) && !/px/.test(lc(d.style(\".note\", \"font-size\") ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n:root { --brand: #b34700; --text: #222; }\nbody { font-family: Arial, sans-serif; font-size: 1rem; color: var(--text); background: #fff; line-height: 1.5; }\nh1 { color: #b34700; }\nth { background: #b34700; color: #fff; }\n.price { color: #b34700; }\n.note { font-size: 0.875rem; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Veg thali</td><td class=\"price\">Rs 60</td></tr>\n<tr><td>Dosa</td><td class=\"price\">Rs 40</td></tr>\n</table>\n<p class=\"note\">Prices are for today only.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n:root { --brand: #b34700; }\nbody { font-family: Arial, sans-serif; font-size: 1rem; color: #999; background: #fff; line-height: 20px; }\nh1 { color: var(--brand); }\nth { background: var(--brand); color: #fff; }\n.price { color: var(--brand); }\n.note { font-size: 0.875rem; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Veg thali</td><td class=\"price\">Rs 60</td></tr>\n<tr><td>Dosa</td><td class=\"price\">Rs 40</td></tr>\n</table>\n<p class=\"note\">Prices are for today only.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n:root { --brand: #b34700; --text: #222; }\nbody { font-family: Arial, sans-serif; font-size: 16px; color: var(--text); background: #fff; line-height: 1.5; }\nh1 { color: var(--brand); }\nth { background: var(--brand); color: #fff; }\ntd { font-size: 12px; }\n.price { color: var(--brand); }\n.note { font-size: 11px; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Veg thali</td><td class=\"price\">Rs 60</td></tr>\n<tr><td>Dosa</td><td class=\"price\">Rs 40</td></tr>\n</table>\n<p class=\"note\">Prices are for today only.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody { --brand: #b34700; font-family: Arial, sans-serif; font-size: 1rem; color: #222; background: #fff; line-height: 1.5px; }\nh1 { color: var(--brand); }\nth { background: var(--brand); color: #fff; }\n.price { color: var(--brand); }\n.note { font-size: 0.875rem; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<table>\n<tr><th>Item</th><th>Price</th></tr>\n<tr><td>Veg thali</td><td class=\"price\">Rs 60</td></tr>\n<tr><td>Dosa</td><td class=\"price\">Rs 40</td></tr>\n</table>\n<p class=\"note\">Prices are for today only.</p>\n</body>\n</html>"
+    ]
+  }
+]

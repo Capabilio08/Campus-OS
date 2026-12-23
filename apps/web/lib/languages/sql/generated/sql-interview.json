@@ -1,0 +1,207 @@
+{
+  "key": "sql-interview",
+  "kind": "sql",
+  "title": "Second highest distinct salary",
+  "statement": "Table employees has columns id, name, dept and salary. Find the second highest distinct salary over all employees. Return one row with one column named second_highest. If there is no second salary, return NULL (one row, not an empty result). Ignore employees whose salary is NULL.",
+  "mode": "query",
+  "datasets": [
+    [
+      {
+        "name": "employees",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "dept",
+            "type": "text"
+          },
+          {
+            "name": "salary",
+            "type": "number"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Asha",
+            "IT",
+            90000
+          ],
+          [
+            2,
+            "Ravi",
+            "IT",
+            90000
+          ],
+          [
+            3,
+            "Meena",
+            "HR",
+            75000
+          ],
+          [
+            4,
+            "Kiran",
+            "HR",
+            60000
+          ],
+          [
+            5,
+            "Sunil",
+            "Sales",
+            60000
+          ],
+          [
+            6,
+            "Pooja",
+            "Sales",
+            50000
+          ],
+          [
+            7,
+            "Imran",
+            "IT",
+            45000
+          ],
+          [
+            8,
+            "Latha",
+            "HR",
+            45000
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "employees",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "dept",
+            "type": "text"
+          },
+          {
+            "name": "salary",
+            "type": "number"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Arjun",
+            "IT",
+            40000
+          ],
+          [
+            2,
+            "Divya",
+            "HR",
+            40000
+          ],
+          [
+            3,
+            "Farah",
+            "Sales",
+            40000
+          ],
+          [
+            4,
+            "Gopal",
+            "IT",
+            40000
+          ],
+          [
+            5,
+            "Hema",
+            "HR",
+            40000
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "employees",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "dept",
+            "type": "text"
+          },
+          {
+            "name": "salary",
+            "type": "number"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Nisha",
+            "IT",
+            52000
+          ],
+          [
+            2,
+            "Om",
+            "HR",
+            null
+          ],
+          [
+            3,
+            "Preeti",
+            "Sales",
+            45000
+          ],
+          [
+            4,
+            "Qadir",
+            "IT",
+            45000
+          ],
+          [
+            5,
+            "Rohan",
+            "HR",
+            null
+          ],
+          [
+            6,
+            "Sana",
+            "Sales",
+            30000
+          ]
+        ]
+      }
+    ]
+  ],
+  "ordered": false,
+  "reference": "SELECT MAX(salary) AS second_highest FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);",
+  "probes": [],
+  "starter": "-- employees(id, name, dept, salary)\nSELECT ",
+  "commonMistakes": [
+    "SELECT salary AS second_highest FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1; -- Without DISTINCT, a tie at the top is counted twice, so you get the highest salary again. It also returns no row, not NULL, when there is no second salary.",
+    "SELECT DISTINCT salary AS second_highest FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1; -- The distinct part is right. But when there is no second salary, the result is empty. The problem wants one row with NULL.",
+    "SELECT MIN(salary) AS second_highest FROM (SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 2) AS top_two; -- If only one distinct salary exists, the top two list has one value. MIN returns that value, not NULL."
+  ]
+}

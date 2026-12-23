@@ -1,0 +1,57 @@
+{
+  "key": "cs-linq-deep",
+  "title": "Above the Class Average",
+  "statement": "You get n lines. Each line has a student name and marks. Find the average marks of all students, as an exact decimal value. Print every student whose marks are strictly above the average. Sort by marks from high to low. If marks are equal, sort by name from A to Z. If nobody is above the average, print NONE.",
+  "inputFormat": "First line: integer n. Then n lines, each with a name and integer marks, separated by one space.",
+  "outputFormat": "One line per student, in the form \"name marks\". If no student qualifies, print the single word NONE.",
+  "constraints": [
+    "1 <= n <= 100",
+    "Names have 1 to 10 lowercase English letters and are all different",
+    "0 <= marks <= 100, whole numbers"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "Total is 350, so the average is 70. Meena has 90, Asha and Kiran have 80. Ravi has 60 and Zoya has 40, so they are left out. Asha comes before Kiran by name.",
+    "Total is 240, so the average is 60. Rohit and Amit both have 90, so the name decides: amit first. Lea has 50 and Zed has 10, below 60."
+  ],
+  "reference": "import sys\nd = sys.stdin.read().split()\nn = int(d[0])\ns = [(d[1 + 2 * i], int(d[2 + 2 * i])) for i in range(n)]\nt = sum(m for _, m in s)\nr = sorted([x for x in s if x[1] * n > t], key=lambda x: (-x[1], x[0]))\nif r:\n    print(\"\\n\".join(a + \" \" + str(b) for a, b in r))\nelse:\n    print(\"NONE\")\n",
+  "tests": [
+    {
+      "input": "5\nasha 80\nravi 60\nmeena 90\nkiran 80\nzoya 40\n",
+      "output": "meena 90\nasha 80\nkiran 80\n"
+    },
+    {
+      "input": "4\nrohit 90\namit 90\nzed 10\nlea 50\n",
+      "output": "amit 90\nrohit 90\n"
+    },
+    {
+      "input": "1\nraj 55\n",
+      "output": "NONE\n"
+    },
+    {
+      "input": "2\na 70\nb 71\n",
+      "output": "b 71\n"
+    },
+    {
+      "input": "3\namit 50\nbinu 50\nchitra 50\n",
+      "output": "NONE\n"
+    },
+    {
+      "input": "5\nabc 0\nab 100\nzz 100\nq 0\nabd 100\n",
+      "output": "ab 100\nabd 100\nzz 100\n"
+    },
+    {
+      "input": "4\nx 0\ny 0\nz 0\nw 1\n",
+      "output": "w 1\n"
+    },
+    {
+      "input": "6\nd 100\nc 100\nb 100\na 100\ne 100\nf 99\n",
+      "output": "a 100\nb 100\nc 100\nd 100\ne 100\n"
+    },
+    {
+      "input": "20\nan 55\nbo 91\ncy 72\ndi 55\nel 68\nfa 91\ngo 100\nhu 0\nij 72\njo 49\nka 88\nlu 72\nmo 60\nna 91\nol 33\npa 77\nqu 100\nra 64\nsi 81\nta 72\n",
+      "output": "go 100\nqu 100\nbo 91\nfa 91\nna 91\nka 88\nsi 81\npa 77\ncy 72\nij 72\nlu 72\nta 72\n"
+    }
+  ],
+  "solution": "using System;\nusing System.Linq;\n\nclass Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine().Trim());\n        var list = Enumerable.Range(0, n)\n            .Select(_ => Console.ReadLine().Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries))\n            .Select(p => (Name: p[0], Marks: int.Parse(p[1])))\n            .ToList();\n        long sum = list.Sum(x => x.Marks);\n        var result = list\n            .Where(x => (long)x.Marks * n > sum)\n            .OrderByDescending(x => x.Marks)\n            .ThenBy(x => x.Name, StringComparer.Ordinal)\n            .ToList();\n        if (result.Count == 0) Console.WriteLine(\"NONE\");\n        else foreach (var x in result) Console.WriteLine(x.Name + \" \" + x.Marks);\n    }\n}\n"
+}

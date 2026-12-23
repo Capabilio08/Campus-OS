@@ -1,0 +1,112 @@
+[
+  {
+    "key": "position-z-index",
+    "title": "Pin a \"New\" badge on a menu card",
+    "statement": "The canteen menu card has a \"New\" badge, but it sits inside the text. Use position so the badge is pinned to the top right corner of the card.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;padding:20px}\n.card{width:240px;padding:16px;border:1px solid #888;border-radius:8px}\n.badge{background:#c62828;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px}\n/* Add your position rules here */\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">New</span>\n<h2>Veg thali</h2>\n<p>Rice, dal, two rotis. Rs 60.</p>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;padding:20px}\n.card{position:relative;width:240px;padding:16px;border:1px solid #888;border-radius:8px}\n.badge{position:absolute;top:8px;right:8px;background:#c62828;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">New</span>\n<h2>Veg thali</h2>\n<p>Rice, dal, two rotis. Rs 60.</p>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .card has position: relative, so it becomes the anchor for the badge.",
+        "check": "/^(relative|absolute)$/.test(lc(d.style('.card', 'position') ?? ''))"
+      },
+      {
+        "text": "The .badge has position: absolute.",
+        "check": "lc(d.style('.badge', 'position') ?? '') === 'absolute'"
+      },
+      {
+        "text": "The .badge has one up or down offset and one left or right offset, such as top and right.",
+        "check": "d.styleAny('.badge', ['top', 'bottom', 'inset']) !== null && d.styleAny('.badge', ['right', 'left', 'inset']) !== null"
+      },
+      {
+        "text": "The .badge element stays inside the .card element in the HTML.",
+        "check": "d.one('.card .badge') !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;padding:20px}\n.card{width:240px;padding:16px;border:1px solid #888;border-radius:8px}\n.badge{position:absolute;top:8px;right:8px;background:#c62828;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">New</span>\n<h2>Veg thali</h2>\n<p>Rice, dal, two rotis. Rs 60.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;padding:20px}\n.card{position:relative;width:240px;padding:16px;border:1px solid #888;border-radius:8px}\n.badge{top:8px;right:8px;background:#c62828;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">New</span>\n<h2>Veg thali</h2>\n<p>Rice, dal, two rotis. Rs 60.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;padding:20px}\n.card{position:relative;width:240px;padding:16px;border:1px solid #888;border-radius:8px}\n.badge{position:absolute;background:#c62828;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">New</span>\n<h2>Veg thali</h2>\n<p>Rice, dal, two rotis. Rs 60.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;padding:20px}\n.card{position:relative;width:240px;padding:16px;border:1px solid #888;border-radius:8px}\n.badge{position:absolute;top:8px;right:8px;background:#c62828;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px}\n</style>\n</head>\n<body>\n<span class=\"badge\">New</span>\n<div class=\"card\">\n<h2>Veg thali</h2>\n<p>Rice, dal, two rotis. Rs 60.</p>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "position-z-index",
+    "title": "Canteen card with NEW badge",
+    "statement": "Finish the canteen special card. Pin the red NEW badge to the top-right corner of the card. Keep it above the picture. Cut the long dish name to one line that ends with dots. Give the card a fixed width and some padding.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#f4f4f4}\n.card{background:#fff;border:1px solid #ccc}\n.badge{background:#c62828;color:#fff;padding:2px 8px}\n.pic{height:120px;background:#ffb74d}\n.dish{font-size:1.1rem;margin:8px 0 0}\n/* Your CSS goes above this line */\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">NEW</span>\n<div class=\"pic\"></div>\n<p class=\"dish\">Paneer butter masala with butter naan and jeera rice</p>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#f4f4f4}\n.card{position:relative;width:260px;padding:12px;background:#fff;border:1px solid #ccc;border-radius:8px}\n.badge{position:absolute;top:8px;right:8px;z-index:1;background:#c62828;color:#fff;padding:2px 8px}\n.pic{height:120px;background:#ffb74d}\n.dish{font-size:1.1rem;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">NEW</span>\n<div class=\"pic\"></div>\n<p class=\"dish\">Paneer butter masala with butter naan and jeera rice</p>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .card is the reference box for the badge: it has position: relative.",
+        "check": "lc(d.style(\".card\", \"position\") ?? \"\") === \"relative\""
+      },
+      {
+        "text": "The .badge is pinned with position: absolute and at least one vertical and one horizontal offset (for example top and right).",
+        "check": "lc(d.style(\".badge\", \"position\") ?? \"\") === \"absolute\" && d.styleAny(\".badge\", [\"top\", \"bottom\"]) != null && d.styleAny(\".badge\", [\"right\", \"left\"]) != null"
+      },
+      {
+        "text": "The .badge has a z-index of 1 or more.",
+        "check": "num(d.style(\".badge\", \"z-index\") ?? \"\") >= 1"
+      },
+      {
+        "text": "The .dish text stays on one line, is clipped, and ends with dots (nowrap, overflow hidden, ellipsis).",
+        "check": "d.one(\".card .dish\") !== null && lc(d.style(\".dish\", \"white-space\") ?? \"\") === \"nowrap\" && /hidden/.test(lc(d.styleAny(\".dish\", [\"overflow\", \"overflow-x\"]) ?? \"\")) && lc(d.style(\".dish\", \"text-overflow\") ?? \"\") === \"ellipsis\""
+      },
+      {
+        "text": "The .card has a width or max-width, so the text has a limit to run past.",
+        "check": "isNonZeroLength(d.styleAny(\".card\", [\"width\", \"max-width\"]))"
+      },
+      {
+        "text": "The .card has padding greater than zero.",
+        "check": "isNonZeroLength(d.styleAny(\".card\", [\"padding\", \"padding-top\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#f4f4f4}\n.card{width:260px;padding:12px;background:#fff;border:1px solid #ccc;border-radius:8px}\n.badge{position:absolute;top:8px;right:8px;z-index:1;background:#c62828;color:#fff;padding:2px 8px}\n.pic{height:120px;background:#ffb74d}\n.dish{font-size:1.1rem;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">NEW</span>\n<div class=\"pic\"></div>\n<p class=\"dish\">Paneer butter masala with butter naan and jeera rice</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#f4f4f4}\n.card{position:relative;width:260px;padding:12px;background:#fff;border:1px solid #ccc;border-radius:8px}\n.badge{top:8px;right:8px;z-index:1;background:#c62828;color:#fff;padding:2px 8px}\n.pic{height:120px;background:#ffb74d}\n.dish{font-size:1.1rem;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">NEW</span>\n<div class=\"pic\"></div>\n<p class=\"dish\">Paneer butter masala with butter naan and jeera rice</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#f4f4f4}\n.card{position:relative;width:260px;padding:12px;background:#fff;border:1px solid #ccc;border-radius:8px}\n.badge{position:absolute;top:8px;right:8px;z-index:1;background:#c62828;color:#fff;padding:2px 8px}\n.pic{height:120px;background:#ffb74d}\n.dish{font-size:1.1rem;margin:8px 0 0;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">NEW</span>\n<div class=\"pic\"></div>\n<p class=\"dish\">Paneer butter masala with butter naan and jeera rice</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#f4f4f4}\n.card{position:relative;background:#fff;border:1px solid #ccc;border-radius:8px}\n.badge{position:absolute;top:8px;right:8px;background:#c62828;color:#fff;padding:2px 8px}\n.pic{height:120px;background:#ffb74d}\n.dish{font-size:1.1rem;margin:8px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<span class=\"badge\">NEW</span>\n<div class=\"pic\"></div>\n<p class=\"dish\">Paneer butter masala with butter naan and jeera rice</p>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "position-z-index",
+    "title": "Canteen menu: badge, dots, sticky bar",
+    "statement": "Finish the canteen menu page. Pin the \"Special\" badge to the corner of its card. Cut the long dish name with dots (an ellipsis). Make the top bar stay visible when you scroll, and keep it above the badges. Edit only the CSS.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{background:#124;color:#fff;padding:12px}\n.item{width:260px;margin:16px;padding:12px;border:1px solid #999}\n.tag{background:#d33;color:#fff;padding:2px 8px;font-size:14px}\n.name{margin:0}\n/* TODO: badge in the top-right corner of its card */\n/* TODO: one line of dish name, with dots when too long */\n/* TODO: sticky top bar that stays above the badges */\n</style>\n</head>\n<body>\n<header>Canteen menu</header>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Paneer butter masala with butter naan and salad</h2><p>Rs 90</p></div>\n<div class=\"item\"><h2 class=\"name\">Veg biryani with raita and papad</h2><p>Rs 70</p></div>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Masala dosa with coconut chutney and sambar</h2><p>Rs 50</p></div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{position:sticky;top:0;z-index:10;background:#124;color:#fff;padding:12px}\n.item{position:relative;width:260px;margin:16px;padding:12px;border:1px solid #999}\n.tag{position:absolute;top:-8px;right:-8px;background:#d33;color:#fff;padding:2px 8px;font-size:14px}\n.name{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<header>Canteen menu</header>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Paneer butter masala with butter naan and salad</h2><p>Rs 90</p></div>\n<div class=\"item\"><h2 class=\"name\">Veg biryani with raita and papad</h2><p>Rs 70</p></div>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Masala dosa with coconut chutney and sambar</h2><p>Rs 50</p></div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The card (.item) is a positioned box, so the badge can use it as its parent.",
+        "check": "[\"relative\",\"absolute\",\"sticky\",\"fixed\"].includes(lc(d.style(\".item\", \"position\") ?? \"\"))"
+      },
+      {
+        "text": "The badge (.tag) uses position: absolute with a top or bottom offset and a left or right offset.",
+        "check": "lc(d.style(\".tag\", \"position\") ?? \"\") === \"absolute\" && (d.styleAny(\".tag\", [\"top\", \"bottom\"]) ?? \"\") !== \"\" && (d.styleAny(\".tag\", [\"left\", \"right\"]) ?? \"\") !== \"\""
+      },
+      {
+        "text": "The dish name (.name) stays on one line and hides the extra text.",
+        "check": "lc(d.style(\".name\", \"white-space\") ?? \"\") === \"nowrap\" && lc(d.styleAny(\".name\", [\"overflow\", \"overflow-x\"]) ?? \"\") === \"hidden\""
+      },
+      {
+        "text": "The dish name (.name) shows dots with text-overflow: ellipsis.",
+        "check": "lc(d.style(\".name\", \"text-overflow\") ?? \"\") === \"ellipsis\""
+      },
+      {
+        "text": "The header is sticky and has a top offset, so it stays at the top of the screen.",
+        "check": "lc(d.style(\"header\", \"position\") ?? \"\") === \"sticky\" && (d.style(\"header\", \"top\") ?? \"\") !== \"\""
+      },
+      {
+        "text": "The header has a z-index higher than the badge, so badges never cover it.",
+        "check": "num(d.style(\"header\", \"z-index\") ?? \"\") > (num(d.style(\".tag\", \"z-index\") ?? \"0\") || 0)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{position:sticky;top:0;z-index:10;background:#124;color:#fff;padding:12px}\n.item{width:260px;margin:16px;padding:12px;border:1px solid #999}\n.tag{position:absolute;top:-8px;right:-8px;background:#d33;color:#fff;padding:2px 8px;font-size:14px}\n.name{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<header>Canteen menu</header>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Paneer butter masala with butter naan and salad</h2><p>Rs 90</p></div>\n<div class=\"item\"><h2 class=\"name\">Veg biryani with raita and papad</h2><p>Rs 70</p></div>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Masala dosa with coconut chutney and sambar</h2><p>Rs 50</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{position:sticky;top:0;z-index:10;background:#124;color:#fff;padding:12px}\n.item{position:relative;width:260px;margin:16px;padding:12px;border:1px solid #999}\n.tag{top:-8px;right:-8px;background:#d33;color:#fff;padding:2px 8px;font-size:14px}\n.name{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<header>Canteen menu</header>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Paneer butter masala with butter naan and salad</h2><p>Rs 90</p></div>\n<div class=\"item\"><h2 class=\"name\">Veg biryani with raita and papad</h2><p>Rs 70</p></div>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Masala dosa with coconut chutney and sambar</h2><p>Rs 50</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{position:sticky;top:0;z-index:10;background:#124;color:#fff;padding:12px}\n.item{position:relative;width:260px;margin:16px;padding:12px;border:1px solid #999}\n.tag{position:absolute;top:-8px;right:-8px;background:#d33;color:#fff;padding:2px 8px;font-size:14px}\n.name{margin:0;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<header>Canteen menu</header>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Paneer butter masala with butter naan and salad</h2><p>Rs 90</p></div>\n<div class=\"item\"><h2 class=\"name\">Veg biryani with raita and papad</h2><p>Rs 70</p></div>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Masala dosa with coconut chutney and sambar</h2><p>Rs 50</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{position:sticky;top:0;background:#124;color:#fff;padding:12px}\n.item{position:relative;width:260px;margin:16px;padding:12px;border:1px solid #999}\n.tag{position:absolute;top:-8px;right:-8px;background:#d33;color:#fff;padding:2px 8px;font-size:14px}\n.name{margin:0;white-space:nowrap;overflow:hidden}\n</style>\n</head>\n<body>\n<header>Canteen menu</header>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Paneer butter masala with butter naan and salad</h2><p>Rs 90</p></div>\n<div class=\"item\"><h2 class=\"name\">Veg biryani with raita and papad</h2><p>Rs 70</p></div>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Masala dosa with coconut chutney and sambar</h2><p>Rs 50</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{margin:0;font-family:sans-serif}\nheader{position:sticky;z-index:10;background:#124;color:#fff;padding:12px}\n.item{position:relative;width:260px;margin:16px;padding:12px;border:1px solid #999}\n.tag{position:absolute;top:-8px;right:-8px;background:#d33;color:#fff;padding:2px 8px;font-size:14px}\n.name{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n</style>\n</head>\n<body>\n<header>Canteen menu</header>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Paneer butter masala with butter naan and salad</h2><p>Rs 90</p></div>\n<div class=\"item\"><h2 class=\"name\">Veg biryani with raita and papad</h2><p>Rs 70</p></div>\n<div class=\"item\"><span class=\"tag\">Special</span><h2 class=\"name\">Masala dosa with coconut chutney and sambar</h2><p>Rs 50</p></div>\n</body>\n</html>"
+    ]
+  }
+]

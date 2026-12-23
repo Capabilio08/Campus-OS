@@ -1,0 +1,1169 @@
+[
+  {
+    "kind": "sql",
+    "title": "Students with no submissions",
+    "statement": "A coding class keeps a students table and a submissions table. Find the students who have not submitted any task. Return student_id and name. Sort by student_id, smallest first.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Patna"
+            ],
+            [
+              3,
+              "Chitra",
+              "Madurai"
+            ],
+            [
+              4,
+              "Deepak",
+              "Pune"
+            ],
+            [
+              5,
+              "Esha",
+              "Nagpur"
+            ],
+            [
+              6,
+              "Farhan",
+              "Patna"
+            ],
+            [
+              7,
+              "Gita",
+              "Madurai"
+            ],
+            [
+              8,
+              "Harsh",
+              "Nagpur"
+            ]
+          ]
+        },
+        {
+          "name": "submissions",
+          "columns": [
+            {
+              "name": "submission_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "task_no",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              1
+            ],
+            [
+              102,
+              1,
+              2
+            ],
+            [
+              103,
+              2,
+              1
+            ],
+            [
+              104,
+              4,
+              1
+            ],
+            [
+              105,
+              4,
+              2
+            ],
+            [
+              106,
+              4,
+              3
+            ],
+            [
+              107,
+              6,
+              2
+            ],
+            [
+              108,
+              8,
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Ravi",
+              "Kota"
+            ],
+            [
+              2,
+              "Sana",
+              "Kota"
+            ],
+            [
+              3,
+              "Tina",
+              "Indore"
+            ],
+            [
+              4,
+              "Umesh",
+              "Indore"
+            ],
+            [
+              5,
+              "Vijay",
+              "Kota"
+            ],
+            [
+              6,
+              "Wasim",
+              "Bhopal"
+            ]
+          ]
+        },
+        {
+          "name": "submissions",
+          "columns": [
+            {
+              "name": "submission_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "task_no",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              1
+            ],
+            [
+              202,
+              2,
+              1
+            ],
+            [
+              203,
+              2,
+              2
+            ],
+            [
+              204,
+              3,
+              1
+            ],
+            [
+              205,
+              4,
+              1
+            ],
+            [
+              206,
+              6,
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran",
+              "Surat"
+            ],
+            [
+              2,
+              "Lata",
+              "Surat"
+            ],
+            [
+              3,
+              "Manoj",
+              "Vadodara"
+            ],
+            [
+              4,
+              "Nisha",
+              "Rajkot"
+            ],
+            [
+              5,
+              "Omkar",
+              "Rajkot"
+            ]
+          ]
+        },
+        {
+          "name": "submissions",
+          "columns": [
+            {
+              "name": "submission_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "task_no",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              2,
+              1
+            ],
+            [
+              302,
+              2,
+              2
+            ],
+            [
+              303,
+              2,
+              3
+            ],
+            [
+              304,
+              2,
+              4
+            ],
+            [
+              305,
+              2,
+              5
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT st.student_id, st.name FROM students st LEFT JOIN submissions su ON su.student_id = st.student_id WHERE su.submission_id IS NULL ORDER BY st.student_id;",
+    "probes": [],
+    "starter": "-- Tables: students(student_id, name, city), submissions(submission_id, student_id, task_no)\nSELECT st.student_id, st.name\nFROM students st",
+    "commonMistakes": [
+      "SELECT st.student_id, st.name FROM students st JOIN submissions su ON su.student_id = st.student_id WHERE su.submission_id IS NULL ORDER BY st.student_id;",
+      "SELECT st.student_id, st.name FROM students st LEFT JOIN submissions su ON su.student_id = st.student_id ORDER BY st.student_id;",
+      "SELECT st.student_id, st.name FROM students st LEFT JOIN submissions su ON su.student_id = st.student_id GROUP BY st.student_id, st.name HAVING COUNT(*) = 0 ORDER BY st.student_id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Customers who bought every book",
+    "statement": "A shop sells products in categories. Find customers who bought every product in the category 'Book'. Return customer and total_qty (the sum of qty for book purchases only). A customer may buy the same book twice. Sort by customer, A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Algebra",
+              "Book"
+            ],
+            [
+              2,
+              "Physics",
+              "Book"
+            ],
+            [
+              3,
+              "History",
+              "Book"
+            ],
+            [
+              4,
+              "Pen",
+              "Stationery"
+            ],
+            [
+              5,
+              "Ruler",
+              "Stationery"
+            ],
+            [
+              6,
+              "Bag",
+              "Accessory"
+            ]
+          ]
+        },
+        {
+          "name": "purchases",
+          "columns": [
+            {
+              "name": "purchase_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              1,
+              1
+            ],
+            [
+              2,
+              "Asha",
+              2,
+              2
+            ],
+            [
+              3,
+              "Asha",
+              3,
+              1
+            ],
+            [
+              4,
+              "Asha",
+              4,
+              3
+            ],
+            [
+              5,
+              "Bimal",
+              1,
+              1
+            ],
+            [
+              6,
+              "Bimal",
+              1,
+              2
+            ],
+            [
+              7,
+              "Bimal",
+              2,
+              1
+            ],
+            [
+              8,
+              "Chitra",
+              1,
+              1
+            ],
+            [
+              9,
+              "Chitra",
+              2,
+              1
+            ],
+            [
+              10,
+              "Chitra",
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Algebra",
+              "Book"
+            ],
+            [
+              2,
+              "Physics",
+              "Book"
+            ],
+            [
+              3,
+              "Pen",
+              "Stationery"
+            ],
+            [
+              4,
+              "Ruler",
+              "Stationery"
+            ],
+            [
+              5,
+              "Bag",
+              "Accessory"
+            ],
+            [
+              6,
+              "Chemistry",
+              "Book"
+            ]
+          ]
+        },
+        {
+          "name": "purchases",
+          "columns": [
+            {
+              "name": "purchase_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              1,
+              2
+            ],
+            [
+              2,
+              "Dev",
+              2,
+              1
+            ],
+            [
+              3,
+              "Dev",
+              6,
+              null
+            ],
+            [
+              4,
+              "Esha",
+              1,
+              1
+            ],
+            [
+              5,
+              "Esha",
+              1,
+              1
+            ],
+            [
+              6,
+              "Esha",
+              2,
+              1
+            ],
+            [
+              7,
+              "Esha",
+              3,
+              4
+            ],
+            [
+              8,
+              "Farid",
+              6,
+              1
+            ],
+            [
+              9,
+              "Gita",
+              1,
+              1
+            ],
+            [
+              10,
+              "Gita",
+              2,
+              1
+            ],
+            [
+              11,
+              "Gita",
+              6,
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Algebra",
+              "Book"
+            ],
+            [
+              2,
+              "Physics",
+              "Book"
+            ],
+            [
+              3,
+              "Pen",
+              "Stationery"
+            ],
+            [
+              4,
+              "Ruler",
+              "Stationery"
+            ],
+            [
+              5,
+              "Bag",
+              "Accessory"
+            ],
+            [
+              6,
+              "Atlas",
+              "Stationery"
+            ]
+          ]
+        },
+        {
+          "name": "purchases",
+          "columns": [
+            {
+              "name": "purchase_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Hari",
+              1,
+              1
+            ],
+            [
+              2,
+              "Hari",
+              2,
+              1
+            ],
+            [
+              3,
+              "Hari",
+              3,
+              5
+            ],
+            [
+              4,
+              "Indu",
+              1,
+              3
+            ],
+            [
+              5,
+              "Indu",
+              1,
+              1
+            ],
+            [
+              6,
+              "Jaya",
+              2,
+              2
+            ],
+            [
+              7,
+              "Kabir",
+              3,
+              1
+            ],
+            [
+              8,
+              "Kabir",
+              4,
+              1
+            ],
+            [
+              9,
+              "Kabir",
+              5,
+              1
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT pu.customer, SUM(pu.qty) AS total_qty\nFROM purchases pu\nJOIN products pr ON pr.product_id = pu.product_id\nWHERE pr.category = 'Book'\nGROUP BY pu.customer\nHAVING COUNT(DISTINCT pu.product_id) = (SELECT COUNT(*) FROM products WHERE category = 'Book')\nORDER BY pu.customer;",
+    "probes": [],
+    "starter": "-- products(product_id, name, category)\n-- purchases(purchase_id, customer, product_id, qty)\nSELECT pu.customer, SUM(pu.qty) AS total_qty\nFROM purchases pu",
+    "commonMistakes": [
+      "SELECT pu.customer, SUM(pu.qty) AS total_qty FROM purchases pu JOIN products pr ON pr.product_id = pu.product_id WHERE pr.category = 'Book' GROUP BY pu.customer HAVING COUNT(*) = (SELECT COUNT(*) FROM products WHERE category = 'Book') ORDER BY pu.customer;  -- COUNT(*) counts a repeated purchase as a new book.",
+      "SELECT pu.customer, SUM(pu.qty) AS total_qty FROM purchases pu JOIN products pr ON pr.product_id = pu.product_id GROUP BY pu.customer HAVING COUNT(DISTINCT pu.product_id) = (SELECT COUNT(*) FROM products WHERE category = 'Book') ORDER BY pu.customer;  -- No book filter: a pen counts as a distinct product and adds to the sum.",
+      "SELECT pu.customer, SUM(pu.qty) AS total_qty FROM purchases pu JOIN products pr ON pr.product_id = pu.product_id WHERE pr.category = 'Book' GROUP BY pu.customer HAVING COUNT(DISTINCT pu.product_id) = (SELECT COUNT(*) FROM products) ORDER BY pu.customer;  -- Compares with all products, not only books, so books-only buyers are lost.",
+      "SELECT pu.customer, SUM(pu.qty) AS total_qty FROM purchases pu JOIN products pr ON pr.product_id = pu.product_id WHERE pr.category = 'Book' GROUP BY pu.customer HAVING COUNT(DISTINCT pu.product_id) >= 1 ORDER BY pu.customer;  -- Returns anyone who bought at least one book."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Customers who bought every snack",
+    "statement": "A shop sells products in categories. Find customers who bought every product in the category 'Snacks' at least once. Return customer and snack_qty (the total qty of Snacks they bought). Count only Snacks in snack_qty. Sort by customer, A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Chips",
+              "Snacks"
+            ],
+            [
+              2,
+              "Biscuits",
+              "Snacks"
+            ],
+            [
+              3,
+              "Namkeen",
+              "Snacks"
+            ],
+            [
+              4,
+              "Tea",
+              "Drinks"
+            ],
+            [
+              5,
+              "Juice",
+              "Drinks"
+            ],
+            [
+              6,
+              "Soap",
+              "Care"
+            ]
+          ]
+        },
+        {
+          "name": "purchases",
+          "columns": [
+            {
+              "name": "purchase_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              1,
+              2
+            ],
+            [
+              2,
+              "Asha",
+              2,
+              1
+            ],
+            [
+              3,
+              "Asha",
+              3,
+              1
+            ],
+            [
+              4,
+              "Bala",
+              1,
+              1
+            ],
+            [
+              5,
+              "Bala",
+              1,
+              2
+            ],
+            [
+              6,
+              "Bala",
+              2,
+              1
+            ],
+            [
+              7,
+              "Charu",
+              1,
+              1
+            ],
+            [
+              8,
+              "Charu",
+              2,
+              1
+            ],
+            [
+              9,
+              "Charu",
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Chips",
+              "Snacks"
+            ],
+            [
+              2,
+              "Biscuits",
+              "Snacks"
+            ],
+            [
+              3,
+              "Tea",
+              "Drinks"
+            ],
+            [
+              4,
+              "Juice",
+              "Drinks"
+            ],
+            [
+              5,
+              "Soap",
+              "Care"
+            ],
+            [
+              6,
+              "Namkeen",
+              "Snacks"
+            ],
+            [
+              7,
+              "Cola",
+              "Drinks"
+            ]
+          ]
+        },
+        {
+          "name": "purchases",
+          "columns": [
+            {
+              "name": "purchase_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Esha",
+              1,
+              1
+            ],
+            [
+              2,
+              "Esha",
+              2,
+              1
+            ],
+            [
+              3,
+              "Esha",
+              6,
+              2
+            ],
+            [
+              4,
+              "Esha",
+              3,
+              5
+            ],
+            [
+              5,
+              "Farid",
+              1,
+              3
+            ],
+            [
+              6,
+              "Farid",
+              2,
+              1
+            ],
+            [
+              7,
+              "Farid",
+              6,
+              1
+            ],
+            [
+              8,
+              "Farid",
+              1,
+              1
+            ],
+            [
+              9,
+              "Gita",
+              3,
+              1
+            ],
+            [
+              10,
+              "Gita",
+              4,
+              1
+            ],
+            [
+              11,
+              "Gita",
+              7,
+              1
+            ],
+            [
+              12,
+              "Hari",
+              1,
+              1
+            ],
+            [
+              13,
+              "Hari",
+              2,
+              1
+            ],
+            [
+              14,
+              "Hari",
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "product_name",
+              "type": "text"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Chips",
+              "Snacks"
+            ],
+            [
+              2,
+              "Tea",
+              "Drinks"
+            ],
+            [
+              3,
+              "Juice",
+              "Drinks"
+            ],
+            [
+              4,
+              "Soap",
+              "Care"
+            ],
+            [
+              5,
+              "Cola",
+              "Drinks"
+            ]
+          ]
+        },
+        {
+          "name": "purchases",
+          "columns": [
+            {
+              "name": "purchase_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Ila",
+              1,
+              2
+            ],
+            [
+              2,
+              "Ila",
+              1,
+              3
+            ],
+            [
+              3,
+              "Jay",
+              2,
+              1
+            ],
+            [
+              4,
+              "Jay",
+              3,
+              1
+            ],
+            [
+              5,
+              "Kiran",
+              1,
+              1
+            ],
+            [
+              6,
+              "Kiran",
+              2,
+              4
+            ],
+            [
+              7,
+              "Lata",
+              4,
+              1
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT pu.customer, SUM(pu.qty) AS snack_qty\nFROM purchases pu\nJOIN products p ON p.product_id = pu.product_id\nWHERE p.category = 'Snacks'\nGROUP BY pu.customer\nHAVING COUNT(DISTINCT pu.product_id) = (SELECT COUNT(*) FROM products WHERE category = 'Snacks')\nORDER BY pu.customer;",
+    "probes": [],
+    "starter": "-- Tables: products(product_id, product_name, category), purchases(purchase_id, customer, product_id, qty)\nSELECT pu.customer, SUM(pu.qty) AS snack_qty\nFROM purchases pu\n",
+    "commonMistakes": [
+      "SELECT pu.customer, SUM(pu.qty) AS snack_qty FROM purchases pu JOIN products p ON p.product_id = pu.product_id WHERE p.category = 'Snacks' GROUP BY pu.customer HAVING COUNT(*) = (SELECT COUNT(*) FROM products WHERE category = 'Snacks') ORDER BY pu.customer;  -- COUNT(*) counts a repeated purchase as a new product",
+      "SELECT pu.customer, SUM(pu.qty) AS snack_qty FROM purchases pu JOIN products p ON p.product_id = pu.product_id GROUP BY pu.customer HAVING COUNT(DISTINCT pu.product_id) = (SELECT COUNT(*) FROM products WHERE category = 'Snacks') ORDER BY pu.customer;  -- no Snacks filter, so other products are counted and summed",
+      "SELECT pu.customer, SUM(pu.qty) AS snack_qty FROM purchases pu JOIN products p ON p.product_id = pu.product_id WHERE p.category = 'Snacks' GROUP BY pu.customer HAVING COUNT(DISTINCT pu.product_id) = (SELECT COUNT(*) FROM products) ORDER BY pu.customer;  -- compares with all products, not only Snacks",
+      "SELECT pu.customer, COUNT(*) AS snack_qty FROM purchases pu JOIN products p ON p.product_id = pu.product_id WHERE p.category = 'Snacks' GROUP BY pu.customer HAVING COUNT(DISTINCT pu.product_id) = (SELECT COUNT(*) FROM products WHERE category = 'Snacks') ORDER BY pu.customer;  -- counts purchase rows, not the qty"
+    ]
+  }
+]

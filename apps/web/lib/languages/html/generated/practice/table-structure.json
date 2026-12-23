@@ -1,0 +1,121 @@
+[
+  {
+    "key": "table-structure",
+    "title": "Canteen menu table",
+    "statement": "The canteen menu below is a table, but the headings are bold td cells. It has no caption and no row groups. Fix the HTML so it is a proper table. Then add simple CSS so it is easy to read.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* Add your table CSS here */\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<table>\n<tr><td><b>Item</b></td><td><b>Price (Rs)</b></td><td><b>Time</b></td></tr>\n<tr><td>Tea</td><td>10</td><td>All day</td></tr>\n<tr><td>Samosa</td><td>15</td><td>10 am - 4 pm</td></tr>\n<tr><td>Veg meal</td><td>60</td><td>12 pm - 2 pm</td></tr>\n</table>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\ntable { border-collapse: collapse; }\nth, td { border: 1px solid #333; padding: 8px; text-align: left; }\nth { background: #eee; }\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<table>\n<caption>Canteen items, prices and times</caption>\n<thead>\n<tr><th scope=\"col\">Item</th><th scope=\"col\">Price (Rs)</th><th scope=\"col\">Time</th></tr>\n</thead>\n<tbody>\n<tr><td>Tea</td><td>10</td><td>All day</td></tr>\n<tr><td>Samosa</td><td>15</td><td>10 am - 4 pm</td></tr>\n<tr><td>Veg meal</td><td>60</td><td>12 pm - 2 pm</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The table has a caption that is not empty.",
+        "check": "d.one(\"table > caption\") !== null && d.text(d.one(\"table > caption\")).trim().length > 0"
+      },
+      {
+        "text": "A thead holds the heading row with at least 3 th cells.",
+        "check": "d.all(\"table > thead th\").length >= 3"
+      },
+      {
+        "text": "Every th has scope=\"col\" or scope=\"row\".",
+        "check": "d.all(\"th\").length >= 3 && d.all(\"th\").every(h => [\"col\", \"row\"].includes(lc(h.getAttribute(\"scope\") ?? \"\")))"
+      },
+      {
+        "text": "A tbody holds at least 3 data rows.",
+        "check": "d.all(\"table > tbody tr\").length >= 3"
+      },
+      {
+        "text": "The cells (td or th) have padding.",
+        "check": "isNonZeroLength(d.styleAny(\"td\", [\"padding\", \"padding-top\", \"padding-left\"])) || isNonZeroLength(d.styleAny(\"th\", [\"padding\", \"padding-top\", \"padding-left\"]))"
+      },
+      {
+        "text": "The cells (td or th) have a visible border.",
+        "check": "/[1-9]/.test((d.styleAny(\"td\", [\"border\", \"border-width\", \"border-bottom\", \"border-bottom-width\"]) ?? \"\") + (d.styleAny(\"th\", [\"border\", \"border-width\", \"border-bottom\", \"border-bottom-width\"]) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\ntable { border-collapse: collapse; }\nth, td { border: 1px solid #333; padding: 8px; }\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<table>\n<caption>Canteen items, prices and times</caption>\n<tr><td><b>Item</b></td><td><b>Price (Rs)</b></td><td><b>Time</b></td></tr>\n<tr><td>Tea</td><td>10</td><td>All day</td></tr>\n<tr><td>Samosa</td><td>15</td><td>10 am - 4 pm</td></tr>\n<tr><td>Veg meal</td><td>60</td><td>12 pm - 2 pm</td></tr>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\ntable { border-collapse: collapse; }\nth, td { border: 1px solid #333; padding: 8px; }\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<table>\n<thead>\n<tr><th>Item</th><th>Price (Rs)</th><th>Time</th></tr>\n</thead>\n<tbody>\n<tr><td>Tea</td><td>10</td><td>All day</td></tr>\n<tr><td>Samosa</td><td>15</td><td>10 am - 4 pm</td></tr>\n<tr><td>Veg meal</td><td>60</td><td>12 pm - 2 pm</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\ntable { border-collapse: collapse; }\nth, td { border: 1px solid #333; padding: 8px; }\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<table>\n<caption>Canteen items, prices and times</caption>\n<thead>\n<tr><th scope=\"col\">Item</th><th scope=\"col\">Price (Rs)</th><th scope=\"col\">Time</th></tr>\n<tr><td>Tea</td><td>10</td><td>All day</td></tr>\n<tr><td>Samosa</td><td>15</td><td>10 am - 4 pm</td></tr>\n<tr><td>Veg meal</td><td>60</td><td>12 pm - 2 pm</td></tr>\n</thead>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<table>\n<caption>Canteen items, prices and times</caption>\n<thead>\n<tr><th scope=\"col\">Item</th><th scope=\"col\">Price (Rs)</th><th scope=\"col\">Time</th></tr>\n</thead>\n<tbody>\n<tr><td>Tea</td><td>10</td><td>All day</td></tr>\n<tr><td>Samosa</td><td>15</td><td>10 am - 4 pm</td></tr>\n<tr><td>Veg meal</td><td>60</td><td>12 pm - 2 pm</td></tr>\n</tbody>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\ntable { border: 1px solid #333; border-collapse: collapse; }\nth { background: #eee; }\n</style>\n</head>\n<body>\n<h1>College Canteen</h1>\n<table>\n<caption>Canteen items, prices and times</caption>\n<thead>\n<tr><th scope=\"col\">Item</th><th scope=\"col\">Price (Rs)</th><th scope=\"col\">Time</th></tr>\n</thead>\n<tbody>\n<tr><td>Tea</td><td>10</td><td>All day</td></tr>\n<tr><td>Samosa</td><td>15</td><td>10 am - 4 pm</td></tr>\n<tr><td>Veg meal</td><td>60</td><td>12 pm - 2 pm</td></tr>\n</tbody>\n</table>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "table-structure",
+    "title": "Result card table",
+    "statement": "Fix the result card for Asha. The table uses td and bold text for headings and has no caption. Rebuild it as a proper table, merge the last row with colspan, and add simple CSS.",
+    "starter": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title></title>\n</head>\n<body>\n<h1>Result card: Asha</h1>\n<table>\n<tr><td><b>Subject</b></td><td><b>Theory</b></td><td><b>Practical</b></td></tr>\n<tr><td>Maths</td><td>60</td><td>18</td></tr>\n<tr><td>Science</td><td>55</td><td>20</td></tr>\n<tr><td>English</td><td>62</td><td>15</td></tr>\n<tr><td>Result</td><td>Pass</td><td></td></tr>\n</table>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\nthead th{background:#e6eef8}\n</style>\n</head>\n<body>\n<h1>Result card: Asha</h1>\n<table>\n<caption>Semester 1 marks</caption>\n<thead>\n<tr><th scope=\"col\">Subject</th><th scope=\"col\">Theory</th><th scope=\"col\">Practical</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Maths</th><td>60</td><td>18</td></tr>\n<tr><th scope=\"row\">Science</th><td>55</td><td>20</td></tr>\n<tr><th scope=\"row\">English</th><td>62</td><td>15</td></tr>\n</tbody>\n<tfoot>\n<tr><th scope=\"row\">Result</th><td colspan=\"2\">Pass</td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page has a doctype, a lang on html, and a title that is not empty.",
+        "check": "d.hasDoctype && d.one(\"html\") !== null && d.one(\"html\").getAttribute(\"lang\") !== null && d.one(\"title\") !== null && lc(d.text(d.one(\"title\"))).length > 0"
+      },
+      {
+        "text": "The table has a caption that describes it.",
+        "check": "d.one(\"table > caption\") !== null && lc(d.text(d.one(\"table > caption\"))).length > 0"
+      },
+      {
+        "text": "A thead holds the three column headings. Each one is a th with scope=\"col\".",
+        "check": "d.all(\"thead th\").length === 3 && d.all(\"thead th\").every(h => lc(h.getAttribute(\"scope\") ?? \"\") === \"col\")"
+      },
+      {
+        "text": "A tbody holds at least three subject rows. Each subject name is a th with scope=\"row\". No bold tags in cells.",
+        "check": "d.all(\"tbody tr\").length >= 3 && d.all(\"tbody th\").length === d.all(\"tbody tr\").length && d.all(\"tbody th\").every(h => lc(h.getAttribute(\"scope\") ?? \"\") === \"row\") && d.all(\"td b, td strong\").length === 0"
+      },
+      {
+        "text": "A tfoot row has the Result heading and one cell with colspan=\"2\". It has no extra empty cell.",
+        "check": "d.all(\"tfoot tr\").length === 1 && d.one(\"tfoot tr\").children.length === 2 && d.all(\"tfoot [colspan]\").some(c => num(c.getAttribute(\"colspan\")) === 2)"
+      },
+      {
+        "text": "CSS uses border-collapse: collapse, gives cells a border, and gives td some padding.",
+        "check": "lc(d.style(\"table\", \"border-collapse\") ?? \"\") === \"collapse\" && !!d.styleAny(\"td\", [\"border\", \"border-width\", \"border-bottom\"]) && isNonZeroLength(d.styleAny(\"td\", [\"padding\", \"padding-top\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title></title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\n</style>\n</head>\n<body>\n<h1>Result card: Asha</h1>\n<table>\n<caption>Semester 1 marks</caption>\n<thead>\n<tr><th scope=\"col\">Subject</th><th scope=\"col\">Theory</th><th scope=\"col\">Practical</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Maths</th><td>60</td><td>18</td></tr>\n<tr><th scope=\"row\">Science</th><td>55</td><td>20</td></tr>\n<tr><th scope=\"row\">English</th><td>62</td><td>15</td></tr>\n</tbody>\n<tfoot>\n<tr><th scope=\"row\">Result</th><td colspan=\"2\">Pass</td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\n</style>\n</head>\n<body>\n<h1>Result card: Asha</h1>\n<table>\n<thead>\n<tr><th>Subject</th><th>Theory</th><th>Practical</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Maths</th><td>60</td><td>18</td></tr>\n<tr><th scope=\"row\">Science</th><td>55</td><td>20</td></tr>\n<tr><th scope=\"row\">English</th><td>62</td><td>15</td></tr>\n</tbody>\n<tfoot>\n<tr><th scope=\"row\">Result</th><td colspan=\"2\">Pass</td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\n</style>\n</head>\n<body>\n<h1>Result card: Asha</h1>\n<table>\n<caption>Semester 1 marks</caption>\n<thead>\n<tr><th scope=\"col\">Subject</th><th scope=\"col\">Theory</th><th scope=\"col\">Practical</th></tr>\n</thead>\n<tbody>\n<tr><td><b>Maths</b></td><td>60</td><td>18</td></tr>\n<tr><td><b>Science</b></td><td>55</td><td>20</td></tr>\n<tr><td><b>English</b></td><td>62</td><td>15</td></tr>\n</tbody>\n<tfoot>\n<tr><th scope=\"row\">Result</th><td colspan=\"2\">Pass</td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n<style>\ntable{border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\n</style>\n</head>\n<body>\n<h1>Result card: Asha</h1>\n<table>\n<caption>Semester 1 marks</caption>\n<thead>\n<tr><th scope=\"col\">Subject</th><th scope=\"col\">Theory</th><th scope=\"col\">Practical</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Maths</th><td>60</td><td>18</td></tr>\n<tr><th scope=\"row\">Science</th><td>55</td><td>20</td></tr>\n<tr><th scope=\"row\">English</th><td>62</td><td>15</td></tr>\n</tbody>\n<tfoot>\n<tr><th scope=\"row\">Result</th><td colspan=\"2\">Pass</td><td></td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result card</title>\n</head>\n<body>\n<h1>Result card: Asha</h1>\n<table>\n<caption>Semester 1 marks</caption>\n<thead>\n<tr><th scope=\"col\">Subject</th><th scope=\"col\">Theory</th><th scope=\"col\">Practical</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Maths</th><td>60</td><td>18</td></tr>\n<tr><th scope=\"row\">Science</th><td>55</td><td>20</td></tr>\n<tr><th scope=\"row\">English</th><td>62</td><td>15</td></tr>\n</tbody>\n<tfoot>\n<tr><th scope=\"row\">Result</th><td colspan=\"2\">Pass</td></tr>\n</tfoot>\n</table>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "table-structure",
+    "title": "Class timetable table",
+    "statement": "Fix this class timetable. Make it a proper table with a caption, thead, tbody and tfoot. Use th with scope for headings. Count the columns in the row that uses colspan. Add simple CSS.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Timetable</title>\n<style>\ntable{width:100%}\n</style>\n</head>\n<body>\n<h1>Class timetable</h1>\n<table>\n<tr><td>Day</td><td>9:00</td><td>10:00</td><td>11:00</td></tr>\n<tr><td>Mon</td><td>Maths</td><td>Physics</td><td>English</td></tr>\n<tr><td>Tue</td><td>Maths</td><td colspan=\"2\">Lab</td><td>Lab</td></tr>\n</table>\n<!-- Add a last row: \"Lunch break: 1:00 pm\" in one cell across all columns -->\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Timetable</title>\n<style>\ntable{width:100%;border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\nthead th{background:#ddd}\n</style>\n</head>\n<body>\n<h1>Class timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th scope=\"col\">Day</th><th scope=\"col\">9:00</th><th scope=\"col\">10:00</th><th scope=\"col\">11:00</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Mon</th><td>Maths</td><td>Physics</td><td>English</td></tr>\n<tr><th scope=\"row\">Tue</th><td>Maths</td><td colspan=\"2\">Lab</td></tr>\n</tbody>\n<tfoot>\n<tr><td colspan=\"4\">Lunch break: 1:00 pm</td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The table has a caption with some text.",
+        "check": "d.one(\"table caption\") !== null && d.text(d.one(\"table caption\")).trim().length > 0"
+      },
+      {
+        "text": "The thead has four th cells, and each has scope=\"col\".",
+        "check": "d.all(\"thead th\").length === 4 && d.all(\"thead th\").every(h => lc(h.getAttribute(\"scope\") ?? \"\") === \"col\")"
+      },
+      {
+        "text": "Each tbody row starts with a th that has scope=\"row\" (Mon, Tue).",
+        "check": "d.all(\"tbody tr\").length >= 2 && d.all(\"tbody tr\").every(r => r.children.length > 0 && lc(r.children[0].tagName) === \"th\" && lc(r.children[0].getAttribute(\"scope\") ?? \"\") === \"row\")"
+      },
+      {
+        "text": "Every tbody row fills exactly 4 columns, counting colspan.",
+        "check": "d.all(\"tbody tr\").length >= 2 && d.all(\"tbody tr\").every(r => Array.from(r.children).reduce((n, c) => n + (num(c.getAttribute(\"colspan\") ?? \"1\") || 1), 0) === 4)"
+      },
+      {
+        "text": "The tfoot has one cell with colspan=\"4\" for the lunch break.",
+        "check": "d.all(\"tfoot tr\").length === 1 && d.all(\"tfoot td, tfoot th\").length === 1 && num(d.one(\"tfoot td, tfoot th\").getAttribute(\"colspan\") ?? \"1\") === 4"
+      },
+      {
+        "text": "CSS sets border-collapse to collapse on the table and gives td some padding.",
+        "check": "lc(d.style(\"table\", \"border-collapse\") ?? \"\") === \"collapse\" && isNonZeroLength(d.styleAny(\"td\", [\"padding\", \"padding-top\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Timetable</title>\n<style>\ntable{width:100%;border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\n</style>\n</head>\n<body>\n<h1>Class timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th scope=\"col\">Day</th><th scope=\"col\">9:00</th><th scope=\"col\">10:00</th><th scope=\"col\">11:00</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Mon</th><td>Maths</td><td>Physics</td><td>English</td></tr>\n<tr><th scope=\"row\">Tue</th><td>Maths</td><td colspan=\"2\">Lab</td><td>Lab</td></tr>\n</tbody>\n<tfoot>\n<tr><td colspan=\"4\">Lunch break: 1:00 pm</td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Timetable</title>\n<style>\ntable{width:100%;border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\n</style>\n</head>\n<body>\n<h1>Class timetable</h1>\n<table>\n<thead>\n<tr><td><b>Day</b></td><td><b>9:00</b></td><td><b>10:00</b></td><td><b>11:00</b></td></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Mon</th><td>Maths</td><td>Physics</td><td>English</td></tr>\n<tr><th scope=\"row\">Tue</th><td>Maths</td><td colspan=\"2\">Lab</td></tr>\n</tbody>\n<tfoot>\n<tr><td colspan=\"4\">Lunch break: 1:00 pm</td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Timetable</title>\n<style>\ntable{width:100%;border-collapse:collapse}\nth,td{border:1px solid #444;padding:8px;text-align:left}\n</style>\n</head>\n<body>\n<h1>Class timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th scope=\"col\">Day</th><th scope=\"col\">9:00</th><th scope=\"col\">10:00</th><th scope=\"col\">11:00</th></tr>\n</thead>\n<tbody>\n<tr><td>Mon</td><td>Maths</td><td>Physics</td><td>English</td></tr>\n<tr><td>Tue</td><td>Maths</td><td colspan=\"2\">Lab</td></tr>\n</tbody>\n<tfoot>\n<tr><td colspan=\"3\">Lunch break: 1:00 pm</td></tr>\n</tfoot>\n</table>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Timetable</title>\n<style>\ntable{width:100%}\n</style>\n</head>\n<body>\n<h1>Class timetable</h1>\n<table>\n<caption>Timetable for Monday and Tuesday</caption>\n<thead>\n<tr><th>Day</th><th>9:00</th><th>10:00</th><th>11:00</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">Mon</th><td>Maths</td><td>Physics</td><td>English</td></tr>\n<tr><th scope=\"row\">Tue</th><td>Maths</td><td colspan=\"2\">Lab</td></tr>\n</tbody>\n<tfoot>\n<tr><td colspan=\"4\">Lunch break: 1:00 pm</td></tr>\n</tfoot>\n</table>\n</body>\n</html>"
+    ]
+  }
+]

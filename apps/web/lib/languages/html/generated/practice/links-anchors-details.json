@@ -1,0 +1,109 @@
+[
+  {
+    "key": "links-anchors-details",
+    "title": "Exam notice with working links",
+    "statement": "Finish the exam notice page. Add a jump link to the fee section, make the outside link open safely in a new tab, fix the weak link text, and add an open-close help box.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<!-- 1. Add a link here that jumps to the fee dates -->\n<p>Read the rules: <a href=\"https://example.edu/rules\">click here</a></p>\n<h2>Fee dates</h2>\n<p>Last date to pay is 10 March.</p>\n<!-- 2. Add a details box with a summary below -->\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p><a href=\"#fees\">See fee dates</a></p>\n<p>Read the <a href=\"https://example.edu/rules\" target=\"_blank\" rel=\"noopener\">exam rules on the university website</a>.</p>\n<h2 id=\"fees\">Fee dates</h2>\n<p>Last date to pay is 10 March.</p>\n<details>\n<summary>Need help?</summary>\n<p>Ask at the exam office.</p>\n</details>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "A link goes to #fees, and exactly one element on the page has id=\"fees\".",
+        "check": "d.all(\"a\").some(a => a.getAttribute(\"href\") === \"#fees\") && d.all(\"#fees\").length === 1"
+      },
+      {
+        "text": "The link to the https address opens in a new tab (target=\"_blank\").",
+        "check": "d.all(\"a\").some(a => lc(a.getAttribute(\"href\") ?? \"\").startsWith(\"http\") && lc(a.getAttribute(\"target\") ?? \"\") === \"_blank\")"
+      },
+      {
+        "text": "Every link that opens in a new tab also has rel with noopener.",
+        "check": "d.all(\"a[target]\").filter(a => lc(a.getAttribute(\"target\")) === \"_blank\").length > 0 && d.all(\"a[target]\").filter(a => lc(a.getAttribute(\"target\")) === \"_blank\").every(a => lc(a.getAttribute(\"rel\") ?? \"\").split(/\\s+/).includes(\"noopener\"))"
+      },
+      {
+        "text": "No link text is just \"click here\", \"here\" or \"link\". Each says where it goes.",
+        "check": "d.all(\"a\").length > 0 && d.all(\"a\").every(a => !/^(click here|here|link|click)$/.test(lc(d.text(a))) && lc(d.text(a)).length > 4)"
+      },
+      {
+        "text": "The page has a details box. Its summary is the title and it has other text inside.",
+        "check": "d.all(\"details > summary\").length > 0 && lc(d.text(d.one(\"details\"))).length > lc(d.text(d.one(\"details > summary\"))).length"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p><a href=\"#fees\">See fee dates</a></p>\n<p>Read the rules: <a href=\"https://example.edu/rules\" target=\"_blank\" rel=\"noopener\">click here</a></p>\n<h2>Fee dates</h2>\n<p>Last date to pay is 10 March.</p>\n<details>\n<summary>Need help?</summary>\n<p>Ask at the exam office.</p>\n</details>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p><a href=\"#fees\">See fee dates</a></p>\n<p>Read the <a href=\"https://example.edu/rules\" target=\"_blank\">exam rules on the university website</a>.</p>\n<h2 id=\"fees\">Fee dates</h2>\n<p>Last date to pay is 10 March.</p>\n<details>\n<summary>Need help?</summary>\n<p>Ask at the exam office.</p>\n</details>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p><a href=\"#fees\">See fee dates</a></p>\n<p>Read the <a href=\"https://example.edu/rules\" rel=\"noopener\">exam rules on the university website</a>.</p>\n<h2 id=\"fees\">Fee dates</h2>\n<p>Last date to pay is 10 March.</p>\n<details>\n<p>Ask at the exam office.</p>\n</details>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p><a href=\"fees\">See fee dates</a></p>\n<p>Read the <a href=\"https://example.edu/rules\" target=\"_blank\" rel=\"noopener\">exam rules on the university website</a>.</p>\n<h2 id=\"fees\">Fee dates</h2>\n<p>Last date to pay is 10 March.</p>\n<details>\n<summary>Need help?</summary>\n</details>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "links-anchors-details",
+    "title": "Exam notice with safe links",
+    "statement": "Fix the exam notice page. Give every link clear text. Make the new-tab link safe. Make the jump link work. Add an email link. Make the \"What to bring\" box open and close.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p>Exams start on 10 March. <a href=\"#rules\">click here</a></p>\n<p>See the timetable: <a href=\"https://www.example.edu/timetable\" target=\"_blank\">here</a></p>\n<p>Questions? Write to exam@college.example</p>\n<h2>Exam rules</h2>\n<ul>\n<li>Reach the hall 20 minutes early.</li>\n<li>Phones are not allowed.</li>\n</ul>\n<div>\n<b>What to bring</b>\n<p>ID card, pen, hall ticket.</p>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p>Exams start on 10 March. <a href=\"#rules\">Read the exam rules</a></p>\n<p>See the <a href=\"https://www.example.edu/timetable\" target=\"_blank\" rel=\"noopener\">official exam timetable (opens in new tab)</a></p>\n<p>Questions? <a href=\"mailto:exam@college.example\">Email the exam office</a></p>\n<h2 id=\"rules\">Exam rules</h2>\n<ul>\n<li>Reach the hall 20 minutes early.</li>\n<li>Phones are not allowed.</li>\n</ul>\n<details>\n<summary>What to bring</summary>\n<p>ID card, pen, hall ticket.</p>\n</details>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Every link has clear text of at least 12 characters, and the page has at least 3 links.",
+        "check": "d.all(\"a\").length >= 3 && d.all(\"a\").every(a => d.text(a).trim().length >= 12)"
+      },
+      {
+        "text": "Every link that opens in a new tab also has rel with noopener.",
+        "check": "d.all(\"a[target=_blank]\").length >= 1 && d.all(\"a[target=_blank]\").every(a => lc(a.getAttribute(\"rel\") ?? \"\").includes(\"noopener\"))"
+      },
+      {
+        "text": "A jump link points to #rules, and an element with id rules exists.",
+        "check": "d.all(\"a\").some(a => a.getAttribute(\"href\") === \"#rules\") && d.one(\"#rules\") !== null"
+      },
+      {
+        "text": "An email link uses a mailto: address.",
+        "check": "d.one(\"a[href^='mailto:']\") !== null && d.one(\"a[href^='mailto:']\").getAttribute(\"href\").length > 10"
+      },
+      {
+        "text": "The \"What to bring\" box uses details with a summary that has text.",
+        "check": "d.one(\"details > summary\") !== null && d.text(d.one(\"details > summary\")).trim().length > 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p>Exams start on 10 March. <a href=\"#rules\">click here</a></p>\n<p>See the <a href=\"https://www.example.edu/timetable\" target=\"_blank\" rel=\"noopener\">here</a></p>\n<p>Questions? <a href=\"mailto:exam@college.example\">Email the exam office</a></p>\n<h2 id=\"rules\">Exam rules</h2>\n<ul>\n<li>Reach the hall 20 minutes early.</li>\n<li>Phones are not allowed.</li>\n</ul>\n<details>\n<summary>What to bring</summary>\n<p>ID card, pen, hall ticket.</p>\n</details>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p>Exams start on 10 March. <a href=\"#rules\">Read the exam rules</a></p>\n<p>See the <a href=\"https://www.example.edu/timetable\" target=\"_blank\">official exam timetable (opens in new tab)</a></p>\n<p>Questions? <a href=\"mailto:exam@college.example\">Email the exam office</a></p>\n<h2 id=\"rules\">Exam rules</h2>\n<ul>\n<li>Reach the hall 20 minutes early.</li>\n<li>Phones are not allowed.</li>\n</ul>\n<details>\n<summary>What to bring</summary>\n<p>ID card, pen, hall ticket.</p>\n</details>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p>Exams start on 10 March. <a href=\"#rules\">Read the exam rules</a></p>\n<p>See the <a href=\"https://www.example.edu/timetable\" target=\"_blank\" rel=\"noopener\">official exam timetable (opens in new tab)</a></p>\n<p>Questions? Write to exam@college.example</p>\n<h2 id=\"rule\">Exam rules</h2>\n<ul>\n<li>Reach the hall 20 minutes early.</li>\n<li>Phones are not allowed.</li>\n</ul>\n<details>\n<summary>What to bring</summary>\n<p>ID card, pen, hall ticket.</p>\n</details>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p>Exams start on 10 March. <a href=\"#rules\">Read the exam rules</a></p>\n<p>See the <a href=\"https://www.example.edu/timetable\" target=\"_blank\" rel=\"noopener\">official exam timetable (opens in new tab)</a></p>\n<p>Questions? <a href=\"mailto:exam@college.example\">Email the exam office</a></p>\n<h2 id=\"rules\">Exam rules</h2>\n<ul>\n<li>Reach the hall 20 minutes early.</li>\n<li>Phones are not allowed.</li>\n</ul>\n<details>\n<p>What to bring</p>\n<p>ID card, pen, hall ticket.</p>\n</details>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<p>Exams start on 10 March. <a href=\"#rules\">Read the exam rules</a></p>\n<p>See the <a href=\"https://www.example.edu/timetable\" target=\"_blank\" rel=\"noopener\">official exam timetable (opens in new tab)</a></p>\n<p>Questions? <a href=\"exam@college.example\">Email the exam office</a></p>\n<h2 id=\"rules\">Exam rules</h2>\n<ul>\n<li>Reach the hall 20 minutes early.</li>\n<li>Phones are not allowed.</li>\n</ul>\n<div>\n<b>What to bring</b>\n<p>ID card, pen, hall ticket.</p>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "links-anchors-details",
+    "title": "Exam notice with safe links",
+    "statement": "Finish this college exam notice. Make the menu jump to each section, open the hall ticket site safely in a new tab, add an email link, and put the extra advice in an open-close box. Write link text that says where each link goes.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nnav a{margin-right:12px}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<nav>Exam dates | Exam rules</nav>\n<h2>Exam dates</h2>\n<p>Exams start on 4 March.</p>\n<h2>Exam rules</h2>\n<p>Reach the hall 30 minutes early.</p>\n<p>What to bring: your ID card and a pen.</p>\n<p>Get your hall ticket: <a href=\"https://example.edu/hallticket\">click here</a></p>\n<p>Questions? Write to exam@example.edu</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nnav a{margin-right:12px}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<nav>\n<a href=\"#dates\">Exam dates</a>\n<a href=\"#rules\">Exam rules</a>\n</nav>\n<h2 id=\"dates\">Exam dates</h2>\n<p>Exams start on 4 March.</p>\n<h2 id=\"rules\">Exam rules</h2>\n<p>Reach the hall 30 minutes early.</p>\n<details>\n<summary>What to bring</summary>\n<p>Your ID card and a pen.</p>\n</details>\n<p><a href=\"https://example.edu/hallticket\" target=\"_blank\" rel=\"noopener\">Get your hall ticket</a></p>\n<p><a href=\"mailto:exam@example.edu\">Email the exam office</a></p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The menu has at least two links that jump inside the page, and each one matches an id on a heading.",
+        "check": "d.all(\"a[href^='#']\").length >= 2 && d.all(\"a[href^='#']\").every(a => a.getAttribute(\"href\").length > 1 && d.all(\"[id]\").some(e => e.getAttribute(\"id\") === a.getAttribute(\"href\").slice(1)))"
+      },
+      {
+        "text": "The hall ticket link (https address) opens in a new tab and has rel=\"noopener\".",
+        "check": "d.all(\"a[href^='http']\").length >= 1 && d.all(\"a[href^='http']\").every(a => lc(a.getAttribute(\"target\") ?? \"\") === \"_blank\" && /noopener/.test(lc(a.getAttribute(\"rel\") ?? \"\")))"
+      },
+      {
+        "text": "No link text is a empty phrase like \"click here\", \"here\", \"link\" or \"read more\".",
+        "check": "d.all(\"a\").length >= 3 && d.all(\"a\").every(a => !/^(click here|here|link|click|read more|more)$/.test(lc(d.text(a))))"
+      },
+      {
+        "text": "A details element starts with a summary and has a paragraph of advice after it.",
+        "check": "d.all(\"details\").length >= 1 && d.all(\"details\").every(x => x.children.length >= 2 && lc(x.children[0].tagName) === \"summary\" && lc(d.text(x.children[0])).length > 0)"
+      },
+      {
+        "text": "The email address is a mailto link.",
+        "check": "d.all(\"a[href^='mailto:']\").some(a => a.getAttribute(\"href\").includes(\"@\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nnav a{margin-right:12px}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<nav>\n<a href=\"#date\">Exam dates</a>\n<a href=\"#rule\">Exam rules</a>\n</nav>\n<h2 id=\"dates\">Exam dates</h2>\n<p>Exams start on 4 March.</p>\n<h2 id=\"rules\">Exam rules</h2>\n<p>Reach the hall 30 minutes early.</p>\n<details>\n<summary>What to bring</summary>\n<p>Your ID card and a pen.</p>\n</details>\n<p><a href=\"https://example.edu/hallticket\" target=\"_blank\" rel=\"noopener\">Get your hall ticket</a></p>\n<p><a href=\"mailto:exam@example.edu\">Email the exam office</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nnav a{margin-right:12px}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<nav>\n<a href=\"#dates\">Exam dates</a>\n<a href=\"#rules\">Exam rules</a>\n</nav>\n<h2 id=\"dates\">Exam dates</h2>\n<p>Exams start on 4 March.</p>\n<h2 id=\"rules\">Exam rules</h2>\n<p>Reach the hall 30 minutes early.</p>\n<details>\n<summary>What to bring</summary>\n<p>Your ID card and a pen.</p>\n</details>\n<p><a href=\"https://example.edu/hallticket\" target=\"_blank\">Get your hall ticket</a></p>\n<p><a href=\"mailto:exam@example.edu\">Email the exam office</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nnav a{margin-right:12px}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<nav>\n<a href=\"#dates\">Exam dates</a>\n<a href=\"#rules\">Exam rules</a>\n</nav>\n<h2 id=\"dates\">Exam dates</h2>\n<p>Exams start on 4 March.</p>\n<h2 id=\"rules\">Exam rules</h2>\n<p>Reach the hall 30 minutes early.</p>\n<details>\n<summary>What to bring</summary>\n<p>Your ID card and a pen.</p>\n</details>\n<p><a href=\"https://example.edu/hallticket\" target=\"_blank\" rel=\"noopener\">click here</a></p>\n<p><a href=\"mailto:exam@example.edu\">Email the exam office</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nnav a{margin-right:12px}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<nav>\n<a href=\"#dates\">Exam dates</a>\n<a href=\"#rules\">Exam rules</a>\n</nav>\n<h2 id=\"dates\">Exam dates</h2>\n<p>Exams start on 4 March.</p>\n<h2 id=\"rules\">Exam rules</h2>\n<p>Reach the hall 30 minutes early.</p>\n<details>\n<p>What to bring: your ID card and a pen.</p>\n</details>\n<p><a href=\"https://example.edu/hallticket\" target=\"_blank\" rel=\"noopener\">Get your hall ticket</a></p>\n<p><a href=\"mailto:exam@example.edu\">Email the exam office</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam Notice</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nnav a{margin-right:12px}\n</style>\n</head>\n<body>\n<h1>Exam Notice</h1>\n<nav>\n<a href=\"#dates\">Exam dates</a>\n<a href=\"#rules\">Exam rules</a>\n</nav>\n<h2 id=\"dates\">Exam dates</h2>\n<p>Exams start on 4 March.</p>\n<h2 id=\"rules\">Exam rules</h2>\n<p>Reach the hall 30 minutes early.</p>\n<details>\n<summary>What to bring</summary>\n<p>Your ID card and a pen.</p>\n</details>\n<p><a href=\"https://example.edu/hallticket\" target=\"_blank\" rel=\"noopener\">Get your hall ticket</a></p>\n<p><a href=\"exam@example.edu\">Email the exam office</a></p>\n</body>\n</html>"
+    ]
+  }
+]

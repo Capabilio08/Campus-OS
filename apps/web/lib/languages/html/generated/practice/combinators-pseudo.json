@@ -1,0 +1,101 @@
+[
+  {
+    "key": "combinators-pseudo",
+    "title": "Canteen menu: combinators and :hover",
+    "statement": "Style the canteen menu page. Write CSS rules that use the combinators + and >, and the pseudo-classes :first-child and :hover. Do not use ids or classes in your CSS selectors, except #menu.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif}\n/* Write your rules here */\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today</h2>\n<p id=\"a\">Fresh food, made at 8 am.</p>\n<p id=\"b\">Prices include tax.</p>\n<ul id=\"menu\">\n<li id=\"m1\">Samosa</li>\n<li id=\"m2\">Vada Pav</li>\n<li id=\"m3\">Tea\n<ul><li id=\"m4\">Masala</li></ul></li>\n</ul>\n<a href=\"order.html\">Order now</a>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif}\nh2 + p{color:green}\n#menu > li{background:#fff3cd}\n#menu > li:first-child{font-weight:bold}\na:hover,a:focus{text-decoration:underline;color:#b00020}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today</h2>\n<p id=\"a\">Fresh food, made at 8 am.</p>\n<p id=\"b\">Prices include tax.</p>\n<ul id=\"menu\">\n<li id=\"m1\">Samosa</li>\n<li id=\"m2\">Vada Pav</li>\n<li id=\"m3\">Tea\n<ul><li id=\"m4\">Masala</li></ul></li>\n</ul>\n<a href=\"order.html\">Order now</a>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Only the paragraph right after the h2 gets a text colour. The second paragraph gets none.",
+        "check": "d.style('#a','color') !== null && d.style('#b','color') === null"
+      },
+      {
+        "text": "The li items directly inside #menu get a background colour. The nested li (Masala) does not.",
+        "check": "d.styleAny('#m1', ['background-color','background']) !== null && d.styleAny('#m3', ['background-color','background']) !== null && d.styleAny('#m4', ['background-color','background']) === null"
+      },
+      {
+        "text": "Only the first li in #menu is bold. Use :first-child.",
+        "check": "/^(bold|[6-9]00)$/.test(lc(d.style('#m1','font-weight') ?? '')) && !/^(bold|bolder|[6-9]00)$/.test(lc(d.style('#m2','font-weight') ?? ''))"
+      },
+      {
+        "text": "Write a rule with a:hover (or a:focus) that changes the look of the link.",
+        "check": "/\\ba:(hover|focus)[^{]*\\{[^}]*:[^}]*\\}/.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif}\nh2 ~ p{color:green}\n#menu > li{background:#fff3cd}\n#menu > li:first-child{font-weight:bold}\na:hover,a:focus{text-decoration:underline;color:#b00020}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today</h2>\n<p id=\"a\">Fresh food, made at 8 am.</p>\n<p id=\"b\">Prices include tax.</p>\n<ul id=\"menu\">\n<li id=\"m1\">Samosa</li>\n<li id=\"m2\">Vada Pav</li>\n<li id=\"m3\">Tea\n<ul><li id=\"m4\">Masala</li></ul></li>\n</ul>\n<a href=\"order.html\">Order now</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif}\nh2 + p{color:green}\n#menu li{background:#fff3cd}\n#menu > li:first-child{font-weight:bold}\na:hover,a:focus{text-decoration:underline;color:#b00020}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today</h2>\n<p id=\"a\">Fresh food, made at 8 am.</p>\n<p id=\"b\">Prices include tax.</p>\n<ul id=\"menu\">\n<li id=\"m1\">Samosa</li>\n<li id=\"m2\">Vada Pav</li>\n<li id=\"m3\">Tea\n<ul><li id=\"m4\">Masala</li></ul></li>\n</ul>\n<a href=\"order.html\">Order now</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif}\nh2 + p{color:green}\n#menu > li{background:#fff3cd;font-weight:bold}\na:hover,a:focus{text-decoration:underline;color:#b00020}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today</h2>\n<p id=\"a\">Fresh food, made at 8 am.</p>\n<p id=\"b\">Prices include tax.</p>\n<ul id=\"menu\">\n<li id=\"m1\">Samosa</li>\n<li id=\"m2\">Vada Pav</li>\n<li id=\"m3\">Tea\n<ul><li id=\"m4\">Masala</li></ul></li>\n</ul>\n<a href=\"order.html\">Order now</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif}\nh2 + p{color:green}\n#menu > li{background:#fff3cd}\n#menu > li:first-child{font-weight:bold}\na{text-decoration:underline;color:#b00020}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today</h2>\n<p id=\"a\">Fresh food, made at 8 am.</p>\n<p id=\"b\">Prices include tax.</p>\n<ul id=\"menu\">\n<li id=\"m1\">Samosa</li>\n<li id=\"m2\">Vada Pav</li>\n<li id=\"m3\">Tea\n<ul><li id=\"m4\">Masala</li></ul></li>\n</ul>\n<a href=\"order.html\">Order now</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif}\np{color:green}\n#menu li{background:#fff3cd}\n#menu li:first-child{font-weight:bold}\na:hover,a:focus{text-decoration:underline;color:#b00020}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<h2>Today</h2>\n<p id=\"a\">Fresh food, made at 8 am.</p>\n<p id=\"b\">Prices include tax.</p>\n<ul id=\"menu\">\n<li id=\"m1\">Samosa</li>\n<li id=\"m2\">Vada Pav</li>\n<li id=\"m3\">Tea\n<ul><li id=\"m4\">Masala</li></ul></li>\n</ul>\n<a href=\"order.html\">Order now</a>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "combinators-pseudo",
+    "title": "Style an exam notice",
+    "statement": "Finish the CSS for this exam notice. Use the right combinator so only the correct elements change. Add one hover and focus rule for the links. Watch out: a space also reaches inner list items, and ~ reaches every later paragraph.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\n/* write your rules below */\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Exams</a> <a href=\"#\">Contact</a></nav>\n<main>\n<h2>Exam notice</h2>\n<p>Exams start on 5 May.</p>\n<p>Bring your ID card.</p>\n<ul class=\"rules\">\n<li>Come early<ul><li>By 9:30</li></ul></li>\n<li>No phones</li>\n</ul>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav a{padding:6px 10px;color:#0b4f8a}\nnav a:hover,nav a:focus{background:#ffe08a;color:#000}\nh2 + p{font-weight:bold}\n.rules > li{background:#e6f4ea;margin-bottom:6px}\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Exams</a> <a href=\"#\">Contact</a></nav>\n<main>\n<h2>Exam notice</h2>\n<p>Exams start on 5 May.</p>\n<p>Bring your ID card.</p>\n<ul class=\"rules\">\n<li>Come early<ul><li>By 9:30</li></ul></li>\n<li>No phones</li>\n</ul>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Only the paragraph right after the h2 is bold. The second paragraph is not bold.",
+        "check": "[\"bold\",\"bolder\",\"700\",\"800\",\"900\"].includes(lc(d.style(\"h2 + p\", \"font-weight\") ?? \"\")) && ![\"bold\",\"bolder\",\"700\",\"800\",\"900\"].includes(lc(d.style(\"p + p\", \"font-weight\") ?? \"\"))"
+      },
+      {
+        "text": "The direct li items of ul.rules have a background colour. The inner list item does not.",
+        "check": "!/^(none|transparent|initial|unset|inherit)?$/.test(lc(d.styleAny(\".rules > li\", [\"background-color\", \"background\"]) ?? \"\")) && /^(none|transparent|initial|unset|inherit)?$/.test(lc(d.styleAny(\".rules li li\", [\"background-color\", \"background\"]) ?? \"\"))"
+      },
+      {
+        "text": "One rule with a comma styles both a:hover and a:focus for the links.",
+        "check": "/a:hover\\s*,[^{}]*a:focus|a:focus\\s*,[^{}]*a:hover/.test(lc(d.source))"
+      },
+      {
+        "text": "The links inside nav have some padding, so they are easy to tap.",
+        "check": "isNonZeroLength(d.styleAny(\"nav a\", [\"padding\", \"padding-top\", \"padding-left\", \"padding-block\", \"padding-inline\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav a{padding:6px 10px;color:#0b4f8a}\nnav a:hover,nav a:focus{background:#ffe08a;color:#000}\nh2 ~ p{font-weight:bold}\n.rules > li{background:#e6f4ea;margin-bottom:6px}\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Exams</a> <a href=\"#\">Contact</a></nav>\n<main>\n<h2>Exam notice</h2>\n<p>Exams start on 5 May.</p>\n<p>Bring your ID card.</p>\n<ul class=\"rules\">\n<li>Come early<ul><li>By 9:30</li></ul></li>\n<li>No phones</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav a{padding:6px 10px;color:#0b4f8a}\nnav a:hover,nav a:focus{background:#ffe08a;color:#000}\nh2 + p{font-weight:bold}\n.rules li{background:#e6f4ea;margin-bottom:6px}\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Exams</a> <a href=\"#\">Contact</a></nav>\n<main>\n<h2>Exam notice</h2>\n<p>Exams start on 5 May.</p>\n<p>Bring your ID card.</p>\n<ul class=\"rules\">\n<li>Come early<ul><li>By 9:30</li></ul></li>\n<li>No phones</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav a{padding:6px 10px;color:#0b4f8a}\nnav a:hover{background:#ffe08a;color:#000}\nh2 + p{font-weight:bold}\n.rules > li{background:#e6f4ea;margin-bottom:6px}\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Exams</a> <a href=\"#\">Contact</a></nav>\n<main>\n<h2>Exam notice</h2>\n<p>Exams start on 5 May.</p>\n<p>Bring your ID card.</p>\n<ul class=\"rules\">\n<li>Come early<ul><li>By 9:30</li></ul></li>\n<li>No phones</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Exam notice</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav{padding:6px 10px;color:#0b4f8a}\nnav a::hover,nav a:focus{background:#ffe08a;color:#000}\nh2 + p{font-weight:bold}\n.rules > li{background:#e6f4ea;margin-bottom:6px}\n</style>\n</head>\n<body>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Exams</a> <a href=\"#\">Contact</a></nav>\n<main>\n<h2>Exam notice</h2>\n<p>Exams start on 5 May.</p>\n<p>Bring your ID card.</p>\n<ul class=\"rules\">\n<li>Come early<ul><li>By 9:30</li></ul></li>\n<li>No phones</li>\n</ul>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "combinators-pseudo",
+    "title": "Canteen menu: pick the right items",
+    "statement": "Style the canteen menu page using only the CSS in the style element. Do not change the HTML in the body. Use combinators, a pseudo-class and an attribute selector so that only the right elements change. Watch the nested list inside Thali and the sold-out item.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif}\n/* Write your rules here */\n</style>\n</head>\n<body>\n<h2>Today</h2>\n<p>Fresh food till 4 pm.</p>\n<p>Pay at the counter.</p>\n<ul class=\"menu\">\n<li>Idli</li>\n<li class=\"sold\">Dosa</li>\n<li>Thali\n<ul><li>Dal</li><li>Rice</li></ul></li>\n<li>Tea</li>\n</ul>\n<div>\n<a href=\"rules.html\">Rules</a>\n<a href=\"https://example.com/map\" target=\"_blank\" rel=\"noopener\">Map</a>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif}\nh2 + p{font-weight:bold}\n.menu > li{border-bottom:1px solid #999;color:darkgreen}\n.menu > li.sold{color:gray}\n.menu > li:hover{background:#ffc}\na[target]{color:crimson}\n</style>\n</head>\n<body>\n<h2>Today</h2>\n<p>Fresh food till 4 pm.</p>\n<p>Pay at the counter.</p>\n<ul class=\"menu\">\n<li>Idli</li>\n<li class=\"sold\">Dosa</li>\n<li>Thali\n<ul><li>Dal</li><li>Rice</li></ul></li>\n<li>Tea</li>\n</ul>\n<div>\n<a href=\"rules.html\">Rules</a>\n<a href=\"https://example.com/map\" target=\"_blank\" rel=\"noopener\">Map</a>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Only the four top-level menu items get a bottom border. Dal and Rice get none.",
+        "check": "/(^|\\s)[1-9]\\d*(\\.\\d+)?(px|rem|em)/.test(lc(d.styleAny(\".menu > li\", [\"border-bottom\", \"border-bottom-width\", \"border\"]) ?? \"\")) && !/(^|\\s)[1-9]\\d*(\\.\\d+)?(px|rem|em)/.test(lc(d.styleAny(\".menu li li\", [\"border-bottom\", \"border-bottom-width\", \"border\"]) ?? \"\"))"
+      },
+      {
+        "text": "Only the paragraph right after the h2 is bold. The second paragraph is not bold.",
+        "check": "/^(bold|bolder|[6-9]00)$/.test(lc(d.style(\"h2 + p\", \"font-weight\") ?? \"\")) && !/^(bold|bolder|[6-9]00)$/.test(lc(d.style(\"p + p\", \"font-weight\") ?? \"\"))"
+      },
+      {
+        "text": "Idli has a text colour. The sold item shows a different text colour from Idli.",
+        "check": "d.style(\".menu > li\", \"color\") !== null && d.style(\".sold\", \"color\") !== null && lc(d.style(\".sold\", \"color\")) !== lc(d.style(\".menu > li\", \"color\"))"
+      },
+      {
+        "text": "Use :hover on a menu item (li) to change its background colour.",
+        "check": "/li[^{}]*:hover[^{}]*\\{[^}]*background/.test(d.source)"
+      },
+      {
+        "text": "The link with a target attribute has a colour. The Rules link does not share that colour.",
+        "check": "d.style(\"a[target]\", \"color\") !== null && lc(d.style(\"a[target]\", \"color\")) !== lc(d.style(\"a[href='rules.html']\", \"color\") ?? \"\")"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif}\nh2 + p{font-weight:bold}\n.menu li{border-bottom:1px solid #999;color:darkgreen}\n.menu > li.sold{color:gray}\n.menu > li:hover{background:#ffc}\na[target]{color:crimson}\n</style>\n</head>\n<body>\n<h2>Today</h2>\n<p>Fresh food till 4 pm.</p>\n<p>Pay at the counter.</p>\n<ul class=\"menu\">\n<li>Idli</li>\n<li class=\"sold\">Dosa</li>\n<li>Thali\n<ul><li>Dal</li><li>Rice</li></ul></li>\n<li>Tea</li>\n</ul>\n<div>\n<a href=\"rules.html\">Rules</a>\n<a href=\"https://example.com/map\" target=\"_blank\" rel=\"noopener\">Map</a>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif}\nh2 ~ p{font-weight:bold}\n.menu > li{border-bottom:1px solid #999;color:darkgreen}\n.menu > li.sold{color:gray}\n.menu > li:hover{background:#ffc}\na[target]{color:crimson}\n</style>\n</head>\n<body>\n<h2>Today</h2>\n<p>Fresh food till 4 pm.</p>\n<p>Pay at the counter.</p>\n<ul class=\"menu\">\n<li>Idli</li>\n<li class=\"sold\">Dosa</li>\n<li>Thali\n<ul><li>Dal</li><li>Rice</li></ul></li>\n<li>Tea</li>\n</ul>\n<div>\n<a href=\"rules.html\">Rules</a>\n<a href=\"https://example.com/map\" target=\"_blank\" rel=\"noopener\">Map</a>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif}\nh2 + p{font-weight:bold}\n.menu > li{border-bottom:1px solid #999;color:darkgreen}\n.sold{color:gray}\n.menu > li:hover{background:#ffc}\na[target]{color:crimson}\n</style>\n</head>\n<body>\n<h2>Today</h2>\n<p>Fresh food till 4 pm.</p>\n<p>Pay at the counter.</p>\n<ul class=\"menu\">\n<li>Idli</li>\n<li class=\"sold\">Dosa</li>\n<li>Thali\n<ul><li>Dal</li><li>Rice</li></ul></li>\n<li>Tea</li>\n</ul>\n<div>\n<a href=\"rules.html\">Rules</a>\n<a href=\"https://example.com/map\" target=\"_blank\" rel=\"noopener\">Map</a>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif}\nh2 + p{font-weight:bold}\n.menu > li{border-bottom:1px solid #999;color:darkgreen}\n.menu > li.sold{color:gray}\n.menu > li:hover{background:#ffc}\na{color:crimson}\n</style>\n</head>\n<body>\n<h2>Today</h2>\n<p>Fresh food till 4 pm.</p>\n<p>Pay at the counter.</p>\n<ul class=\"menu\">\n<li>Idli</li>\n<li class=\"sold\">Dosa</li>\n<li>Thali\n<ul><li>Dal</li><li>Rice</li></ul></li>\n<li>Tea</li>\n</ul>\n<div>\n<a href=\"rules.html\">Rules</a>\n<a href=\"https://example.com/map\" target=\"_blank\" rel=\"noopener\">Map</a>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif}\nh2 + p{font-weight:bold}\n.menu > li{border-bottom:1px solid #999;color:darkgreen}\n.menu > li.sold{color:gray}\n.menu > li:focus{background:#ffc}\na[target]{color:crimson}\n</style>\n</head>\n<body>\n<h2>Today</h2>\n<p>Fresh food till 4 pm.</p>\n<p>Pay at the counter.</p>\n<ul class=\"menu\">\n<li>Idli</li>\n<li class=\"sold\">Dosa</li>\n<li>Thali\n<ul><li>Dal</li><li>Rice</li></ul></li>\n<li>Tea</li>\n</ul>\n<div>\n<a href=\"rules.html\">Rules</a>\n<a href=\"https://example.com/map\" target=\"_blank\" rel=\"noopener\">Map</a>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

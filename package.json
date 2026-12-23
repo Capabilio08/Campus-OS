@@ -7,5 +7,10 @@
     "dev:web": "pnpm --filter @erp/web dev",
     "dev:api": "pnpm --filter @erp/api dev",
     "dev:mobile": "pnpm --filter @erp/mobile start"
+  },
+  "pnpm": {
+    "overrides": {
+      "@fastify/middie": "9.3.2"
+    }
   }
 }

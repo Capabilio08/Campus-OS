@@ -1,0 +1,875 @@
+[
+  {
+    "kind": "sql",
+    "title": "Open and closed tickets per agent",
+    "statement": "The table tickets has one row per support ticket. Return one row per agent with three columns, in this order: agent, open_count (tickets with status 'Open'), closed_count (tickets with status 'Closed'). Count a missing status as 0, not NULL. Sort by agent A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Open"
+            ],
+            [
+              2,
+              "Asha",
+              "Closed"
+            ],
+            [
+              3,
+              "Asha",
+              "Closed"
+            ],
+            [
+              4,
+              "Ravi",
+              "Open"
+            ],
+            [
+              5,
+              "Ravi",
+              "Pending"
+            ],
+            [
+              6,
+              "Ravi",
+              "Open"
+            ],
+            [
+              7,
+              "Meena",
+              "Closed"
+            ],
+            [
+              8,
+              "Meena",
+              "Closed"
+            ],
+            [
+              9,
+              "Kiran",
+              "Pending"
+            ],
+            [
+              10,
+              "Kiran",
+              "Open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Zoya",
+              "Pending"
+            ],
+            [
+              2,
+              "Dev",
+              "Open"
+            ],
+            [
+              3,
+              "Dev",
+              "Open"
+            ],
+            [
+              4,
+              "Dev",
+              "Open"
+            ],
+            [
+              5,
+              "Dev",
+              "Closed"
+            ],
+            [
+              6,
+              "Neha",
+              "Closed"
+            ],
+            [
+              7,
+              "Neha",
+              "Pending"
+            ],
+            [
+              8,
+              "Neha",
+              "Pending"
+            ],
+            [
+              9,
+              "Omar",
+              "Open"
+            ],
+            [
+              10,
+              "Omar",
+              "Closed"
+            ],
+            [
+              11,
+              "Omar",
+              "Closed"
+            ],
+            [
+              12,
+              "Omar",
+              "Open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Latha",
+              "Open"
+            ],
+            [
+              2,
+              "Latha",
+              "Open"
+            ],
+            [
+              3,
+              "Imran",
+              "Closed"
+            ],
+            [
+              4,
+              "Imran",
+              "Pending"
+            ],
+            [
+              5,
+              "Sunil",
+              "Pending"
+            ],
+            [
+              6,
+              "Sunil",
+              "Pending"
+            ],
+            [
+              7,
+              "Sunil",
+              "Pending"
+            ],
+            [
+              8,
+              "Priya",
+              "Closed"
+            ],
+            [
+              9,
+              "Priya",
+              "Open"
+            ],
+            [
+              10,
+              "Priya",
+              "Closed"
+            ],
+            [
+              11,
+              "Priya",
+              "Open"
+            ],
+            [
+              12,
+              "Priya",
+              "Pending"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT agent,\n       SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count,\n       SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count\nFROM tickets\nGROUP BY agent\nORDER BY agent;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, agent, status)\nSELECT agent,\n       SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count",
+    "commonMistakes": [
+      "SELECT agent, COUNT(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count, COUNT(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count FROM tickets GROUP BY agent ORDER BY agent;  -- COUNT counts every non-NULL value, and 0 is not NULL. So both columns just count all tickets.",
+      "SELECT agent, SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count, SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count FROM tickets WHERE status = 'Open' GROUP BY agent ORDER BY agent;  -- WHERE removes the closed rows first, so closed_count is always 0. Agents with no open ticket vanish.",
+      "SELECT agent, SUM(CASE WHEN status = 'Open' THEN 1 END) AS open_count, SUM(CASE WHEN status = 'Closed' THEN 1 END) AS closed_count FROM tickets GROUP BY agent ORDER BY agent;  -- No ELSE 0. If an agent has no match, SUM gives NULL, not 0.",
+      "SELECT agent, SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open_count, SUM(CASE WHEN status = 'closed' THEN 1 ELSE 0 END) AS closed_count FROM tickets GROUP BY agent ORDER BY agent;  -- The text must match exactly. 'open' is not 'Open' in SQLite, so both columns show 0."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Ticket report: open, closed and percent closed",
+    "statement": "The table tickets has one row per support ticket. The status is 'Open', 'Closed', 'Pending' or NULL (not set). For each agent, return agent, open_count, closed_count and closed_pct, in this order. open_count and closed_count count the tickets with that status. closed_pct is closed tickets as a percent of ALL tickets of that agent, including Pending and NULL status. Round closed_pct to 1 decimal. Keep only agents with at least 2 tickets. Sort by closed_pct from high to low, then by agent from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Open",
+              "High"
+            ],
+            [
+              2,
+              "Asha",
+              "Closed",
+              "Low"
+            ],
+            [
+              3,
+              "Asha",
+              "Closed",
+              "High"
+            ],
+            [
+              4,
+              "Asha",
+              null,
+              "Low"
+            ],
+            [
+              5,
+              "Ravi",
+              "Closed",
+              "Low"
+            ],
+            [
+              6,
+              "Ravi",
+              "Closed",
+              "High"
+            ],
+            [
+              7,
+              "Ravi",
+              "Pending",
+              "Low"
+            ],
+            [
+              8,
+              "Meena",
+              "Open",
+              "High"
+            ],
+            [
+              9,
+              "Meena",
+              "Open",
+              "Low"
+            ],
+            [
+              10,
+              "Kiran",
+              "Closed",
+              "High"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "Closed",
+              "High"
+            ],
+            [
+              2,
+              "Dev",
+              "Closed",
+              "Low"
+            ],
+            [
+              3,
+              "Gita",
+              "Open",
+              "Low"
+            ],
+            [
+              4,
+              "Gita",
+              "Closed",
+              "High"
+            ],
+            [
+              5,
+              "Hari",
+              "Closed",
+              "Low"
+            ],
+            [
+              6,
+              "Hari",
+              "Open",
+              "High"
+            ],
+            [
+              7,
+              "Hari",
+              null,
+              "Low"
+            ],
+            [
+              8,
+              "Hari",
+              "Pending",
+              "High"
+            ],
+            [
+              9,
+              "Imran",
+              "Closed",
+              "Low"
+            ],
+            [
+              10,
+              "Imran",
+              "Open",
+              "Low"
+            ],
+            [
+              11,
+              "Zoya",
+              "Open",
+              "High"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Open",
+              "High"
+            ],
+            [
+              2,
+              "Lata",
+              null,
+              "Low"
+            ],
+            [
+              3,
+              "Mohan",
+              "Pending",
+              "Low"
+            ],
+            [
+              4,
+              "Mohan",
+              "Pending",
+              "High"
+            ],
+            [
+              5,
+              "Mohan",
+              "Open",
+              "Low"
+            ],
+            [
+              6,
+              "Nita",
+              "Closed",
+              "High"
+            ],
+            [
+              7,
+              "Omar",
+              "Closed",
+              "Low"
+            ],
+            [
+              8,
+              "Omar",
+              "Closed",
+              "High"
+            ],
+            [
+              9,
+              "Omar",
+              null,
+              "Low"
+            ],
+            [
+              10,
+              "Omar",
+              null,
+              "High"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT agent,\n  SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count,\n  SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count,\n  ROUND(100.0 * SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) / COUNT(*), 1) AS closed_pct\nFROM tickets\nGROUP BY agent\nHAVING COUNT(*) >= 2\nORDER BY closed_pct DESC, agent;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, agent, status, priority)\nSELECT agent,\n  SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count",
+    "commonMistakes": [
+      "SELECT agent,\n  SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count,\n  SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count,\n  ROUND(100.0 * SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) / COUNT(*), 1) AS closed_pct\nFROM tickets\nWHERE status = 'Closed'\nGROUP BY agent\nHAVING COUNT(*) >= 2\nORDER BY closed_pct DESC, agent;\n-- WHERE removes Open, Pending and NULL rows first. open_count becomes 0 and the percent is always 100.",
+      "SELECT agent,\n  COUNT(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count,\n  COUNT(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count,\n  ROUND(100.0 * SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) / COUNT(*), 1) AS closed_pct\nFROM tickets\nGROUP BY agent\nHAVING COUNT(*) >= 2\nORDER BY closed_pct DESC, agent;\n-- COUNT counts every non-NULL value, and 0 is not NULL. So both counts equal the number of tickets.",
+      "SELECT agent,\n  SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count,\n  SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count,\n  ROUND(100 * SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) / COUNT(*), 1) AS closed_pct\nFROM tickets\nGROUP BY agent\nHAVING COUNT(*) >= 2\nORDER BY closed_pct DESC, agent;\n-- 100 is a whole number, so the division cuts the decimals. 2 of 3 gives 66, not 66.7.",
+      "SELECT agent,\n  SUM(CASE WHEN status = 'Open' THEN 1 ELSE 0 END) AS open_count,\n  SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count,\n  ROUND(100.0 * SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) / COUNT(status), 1) AS closed_pct\nFROM tickets\nGROUP BY agent\nHAVING COUNT(*) >= 2\nORDER BY closed_pct DESC, agent;\n-- COUNT(status) skips NULL status. The total is too small, so the percent is too high."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Support teams: speed and urgent backlog",
+    "statement": "Table tickets has ticket_id, team, priority, status and hours_taken. Status is 'Open' or 'Closed'. hours_taken is NULL for open tickets. For each team with at least 3 tickets in total, return team, closed_count (Closed tickets), fast_pct (percent of Closed tickets with hours_taken <= 24, rounded to 1 decimal, NULL if no Closed tickets) and urgent_open (Open tickets with priority 'Urgent'). Sort by team A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_taken",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Billing",
+              "Urgent",
+              "Closed",
+              10
+            ],
+            [
+              2,
+              "Billing",
+              "Normal",
+              "Closed",
+              30
+            ],
+            [
+              3,
+              "Billing",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              4,
+              "Billing",
+              "Normal",
+              "Closed",
+              24
+            ],
+            [
+              5,
+              "Network",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              6,
+              "Network",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              7,
+              "Network",
+              "Normal",
+              "Open",
+              null
+            ],
+            [
+              8,
+              "Login",
+              "Normal",
+              "Closed",
+              5
+            ],
+            [
+              9,
+              "Login",
+              "Urgent",
+              "Closed",
+              50
+            ],
+            [
+              10,
+              "Support",
+              "Normal",
+              "Open",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_taken",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Alpha",
+              "Urgent",
+              "Closed",
+              24
+            ],
+            [
+              2,
+              "Alpha",
+              "Urgent",
+              "Closed",
+              24
+            ],
+            [
+              3,
+              "Alpha",
+              "Normal",
+              "Closed",
+              25
+            ],
+            [
+              4,
+              "Beta",
+              "Normal",
+              "Open",
+              null
+            ],
+            [
+              5,
+              "Beta",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              6,
+              "Beta",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              7,
+              "Gamma",
+              "Urgent",
+              "Closed",
+              3
+            ],
+            [
+              8,
+              "Delta",
+              "Normal",
+              "Closed",
+              8
+            ],
+            [
+              9,
+              "Delta",
+              "Normal",
+              "Closed",
+              20
+            ],
+            [
+              10,
+              "Delta",
+              "Urgent",
+              "Closed",
+              12
+            ],
+            [
+              11,
+              "Delta",
+              "Normal",
+              "Open",
+              null
+            ],
+            [
+              12,
+              "Gamma",
+              "Normal",
+              "Open",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_taken",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Alpha",
+              "Normal",
+              "Closed",
+              40
+            ],
+            [
+              2,
+              "Alpha",
+              "Normal",
+              "Closed",
+              50
+            ],
+            [
+              3,
+              "Alpha",
+              "Urgent",
+              "Closed",
+              60
+            ],
+            [
+              4,
+              "Beta",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              5,
+              "Beta",
+              "Urgent",
+              "Closed",
+              1
+            ],
+            [
+              6,
+              "Beta",
+              "Normal",
+              "Closed",
+              2
+            ],
+            [
+              7,
+              "Beta",
+              "Normal",
+              "Closed",
+              100
+            ],
+            [
+              8,
+              "Beta",
+              "Normal",
+              "Closed",
+              7
+            ],
+            [
+              9,
+              "Gamma",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              10,
+              "Gamma",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              11,
+              "Gamma",
+              "Urgent",
+              "Open",
+              null
+            ],
+            [
+              12,
+              "Zeta",
+              "Normal",
+              "Closed",
+              5
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT team,\n  SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count,\n  ROUND(100.0 * SUM(CASE WHEN status = 'Closed' AND hours_taken <= 24 THEN 1 ELSE 0 END)\n    / NULLIF(SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END), 0), 1) AS fast_pct,\n  SUM(CASE WHEN status = 'Open' AND priority = 'Urgent' THEN 1 ELSE 0 END) AS urgent_open\nFROM tickets\nGROUP BY team\nHAVING COUNT(*) >= 3\nORDER BY team;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, team, priority, status, hours_taken)\nSELECT team,\n  SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count",
+    "commonMistakes": [
+      "SELECT team, COUNT(status) AS closed_count, ROUND(100.0 * SUM(CASE WHEN status = 'Closed' AND hours_taken <= 24 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END), 0), 1) AS fast_pct, SUM(CASE WHEN status = 'Open' AND priority = 'Urgent' THEN 1 ELSE 0 END) AS urgent_open FROM tickets GROUP BY team HAVING COUNT(*) >= 3 ORDER BY team;  -- COUNT(status) counts open tickets too, not only Closed.",
+      "SELECT team, SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count, ROUND(100 * SUM(CASE WHEN status = 'Closed' AND hours_taken <= 24 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END), 0), 1) AS fast_pct, SUM(CASE WHEN status = 'Open' AND priority = 'Urgent' THEN 1 ELSE 0 END) AS urgent_open FROM tickets GROUP BY team HAVING COUNT(*) >= 3 ORDER BY team;  -- 100 is a whole number, so the division cuts off the decimals.",
+      "SELECT team, SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count, ROUND(100.0 * SUM(CASE WHEN status = 'Closed' AND hours_taken <= 24 THEN 1 ELSE 0 END) / COUNT(*), 1) AS fast_pct, SUM(CASE WHEN status = 'Open' AND priority = 'Urgent' THEN 1 ELSE 0 END) AS urgent_open FROM tickets GROUP BY team HAVING COUNT(*) >= 3 ORDER BY team;  -- Divides by all tickets, not only Closed ones. Also gives 0.0 instead of NULL when none are Closed.",
+      "SELECT team, SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END) AS closed_count, ROUND(100.0 * SUM(CASE WHEN status = 'Closed' AND hours_taken <= 24 THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN status = 'Closed' THEN 1 ELSE 0 END), 0), 1) AS fast_pct, SUM(CASE WHEN status = 'Open' AND priority = 'Urgent' THEN 1 ELSE 0 END) AS urgent_open FROM tickets GROUP BY team ORDER BY team;  -- Missing HAVING, so teams with fewer than 3 tickets appear."
+    ]
+  }
+]

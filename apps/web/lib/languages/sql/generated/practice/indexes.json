@@ -1,0 +1,782 @@
+[
+  {
+    "kind": "sql",
+    "title": "Unique index on student email",
+    "statement": "Table students(id, roll_no, name, email, city) is given. The college looks up students by email often. Two students must never share an email. Write a script. First, create a UNIQUE index named ux_students_email on the email column. Second, add one student: id 99, roll_no 'R099', name 'Zoya', email NULL, city 'Pune'. Some students may already have a NULL email. Do not change other rows.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "roll_no",
+              "type": "text"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "R001",
+              "Asha",
+              "asha@mail.in",
+              "Jaipur"
+            ],
+            [
+              2,
+              "R002",
+              "Bilal",
+              "bilal@mail.in",
+              "Lucknow"
+            ],
+            [
+              3,
+              "R003",
+              "Charu",
+              null,
+              "Jaipur"
+            ],
+            [
+              4,
+              "R004",
+              "Deepak",
+              "deepak@mail.in",
+              "Patna"
+            ],
+            [
+              5,
+              "R005",
+              "Esha",
+              "esha@mail.in",
+              "Pune"
+            ],
+            [
+              6,
+              "R006",
+              "Farhan",
+              "farhan@mail.in",
+              "Lucknow"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "roll_no",
+              "type": "text"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "R001",
+              "Gita",
+              null,
+              "Nagpur"
+            ],
+            [
+              2,
+              "R002",
+              "Harsh",
+              null,
+              "Nagpur"
+            ],
+            [
+              3,
+              "R003",
+              "Imran",
+              "imran@mail.in",
+              "Pune"
+            ],
+            [
+              4,
+              "R004",
+              "Jaya",
+              null,
+              "Pune"
+            ],
+            [
+              5,
+              "R005",
+              "Kiran",
+              "kiran@mail.in",
+              "Indore"
+            ],
+            [
+              7,
+              "R007",
+              "Lata",
+              "lata@mail.in",
+              "Indore"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "roll_no",
+              "type": "text"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "R010",
+              "Manoj",
+              "manoj@mail.in",
+              "Kota"
+            ],
+            [
+              11,
+              "R011",
+              "Neha",
+              "neha@mail.in",
+              "Kota"
+            ],
+            [
+              12,
+              "R012",
+              "Omkar",
+              "omkar@mail.in",
+              "Kota"
+            ],
+            [
+              13,
+              "R013",
+              "Pooja",
+              "pooja@mail.in",
+              "Kota"
+            ],
+            [
+              14,
+              "R014",
+              "Qadir",
+              "qadir@mail.in",
+              "Kota"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "CREATE UNIQUE INDEX ux_students_email ON students(email);\nINSERT INTO students (id, roll_no, name, email, city) VALUES (99, 'R099', 'Zoya', NULL, 'Pune');",
+    "probes": [
+      "SELECT id, roll_no, name, email, city FROM students ORDER BY id;",
+      "SELECT name, \"unique\" AS is_unique FROM pragma_index_list('students') ORDER BY name;",
+      "SELECT name FROM sqlite_master WHERE type = 'index' AND tbl_name = 'students' AND name NOT LIKE 'sqlite_%' ORDER BY name;",
+      "SELECT seqno, name FROM pragma_index_info('ux_students_email') ORDER BY seqno;"
+    ],
+    "starter": "-- Table: students(id, roll_no, name, email, city)\nCREATE UNIQUE INDEX ",
+    "commonMistakes": [
+      "CREATE INDEX ux_students_email ON students(email);\nINSERT INTO students (id, roll_no, name, email, city) VALUES (99, 'R099', 'Zoya', NULL, 'Pune');\n-- Forgot UNIQUE: the index speeds up search but does not block duplicate emails.",
+      "CREATE UNIQUE INDEX ux_students_email ON students(roll_no);\nINSERT INTO students (id, roll_no, name, email, city) VALUES (99, 'R099', 'Zoya', NULL, 'Pune');\n-- Indexed the wrong column. The name matches, but the index is not on email.",
+      "CREATE UNIQUE INDEX ux_students_email ON students(email);\n-- Created the index but never added the new student Zoya.",
+      "CREATE UNIQUE INDEX ux_students_email ON students(email);\nINSERT INTO students (id, roll_no, name, email, city) VALUES (99, 'R099', 'Zoya', '', 'Pune');\n-- Used an empty text instead of NULL. These are different values."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Clean duplicates, then lock emails with an index",
+    "statement": "Table students(id, name, email, college) has repeated emails. Some emails are NULL. First, delete extra rows so each non-NULL email appears once. Keep the row with the smallest id. Keep every row with a NULL email. Then create a UNIQUE index named ux_students_email on students(email). Write a script of statements, not a SELECT.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "college",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "asha@mail.in",
+              "Nashik Arts"
+            ],
+            [
+              2,
+              "Ravi",
+              "ravi@mail.in",
+              "Nashik Arts"
+            ],
+            [
+              3,
+              "Asha K",
+              "asha@mail.in",
+              "Pune Science"
+            ],
+            [
+              4,
+              "Meena",
+              null,
+              "Pune Science"
+            ],
+            [
+              5,
+              "Imran",
+              "imran@mail.in",
+              "Nashik Arts"
+            ],
+            [
+              6,
+              "Ravi S",
+              "ravi@mail.in",
+              "Pune Science"
+            ],
+            [
+              7,
+              "Joseph",
+              null,
+              "Nashik Arts"
+            ],
+            [
+              8,
+              "Asha P",
+              "asha@mail.in",
+              "Nashik Arts"
+            ],
+            [
+              9,
+              "Kavya",
+              "kavya@mail.in",
+              "Pune Science"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "college",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "Sunil",
+              "sunil@mail.in",
+              "Agra Commerce"
+            ],
+            [
+              4,
+              "Sunil R",
+              "sunil@mail.in",
+              "Agra Commerce"
+            ],
+            [
+              7,
+              "Tara",
+              "tara@mail.in",
+              "Agra Commerce"
+            ],
+            [
+              12,
+              "Sunil D",
+              "sunil@mail.in",
+              "Jaipur Arts"
+            ],
+            [
+              5,
+              "Uma",
+              null,
+              "Jaipur Arts"
+            ],
+            [
+              9,
+              "Vijay",
+              null,
+              "Agra Commerce"
+            ],
+            [
+              2,
+              "Tara N",
+              "tara@mail.in",
+              "Jaipur Arts"
+            ],
+            [
+              15,
+              "Wasim",
+              null,
+              "Jaipur Arts"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "college",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Deepa",
+              "deepa@mail.in",
+              "Patna Law"
+            ],
+            [
+              2,
+              "Karan",
+              "karan@mail.in",
+              "Patna Law"
+            ],
+            [
+              3,
+              "Lata",
+              null,
+              "Gaya Science"
+            ],
+            [
+              4,
+              "Mohan",
+              "mohan@mail.in",
+              "Gaya Science"
+            ],
+            [
+              5,
+              "Nisha",
+              "nisha@mail.in",
+              "Patna Law"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "DELETE FROM students WHERE email IS NOT NULL AND id NOT IN (SELECT MIN(id) FROM students WHERE email IS NOT NULL GROUP BY email);\nCREATE UNIQUE INDEX ux_students_email ON students(email);",
+    "probes": [
+      "SELECT id, name, email FROM students ORDER BY id;",
+      "SELECT name, tbl_name, sql LIKE 'CREATE UNIQUE INDEX%' AS is_unique FROM sqlite_master WHERE type = 'index' AND name = 'ux_students_email';",
+      "SELECT COUNT(*) AS total_rows, COUNT(email) AS with_email, COUNT(DISTINCT email) AS distinct_email FROM students;"
+    ],
+    "starter": "-- Table: students(id, name, email, college)\n-- Step 1: delete the extra rows with the same email.\nDELETE FROM students WHERE ",
+    "commonMistakes": [
+      "DELETE FROM students WHERE id NOT IN (SELECT MIN(id) FROM students GROUP BY email);\nCREATE UNIQUE INDEX ux_students_email ON students(email);\nGROUP BY puts all NULL emails in one group. So only one NULL row stays. The others are deleted by mistake, but a UNIQUE index allows many NULLs.",
+      "DELETE FROM students WHERE email IS NOT NULL AND id NOT IN (SELECT MAX(id) FROM students WHERE email IS NOT NULL GROUP BY email);\nCREATE UNIQUE INDEX ux_students_email ON students(email);\nMAX keeps the newest row. The problem says to keep the smallest id.",
+      "DELETE FROM students WHERE email IN (SELECT email FROM students GROUP BY email HAVING COUNT(*) > 1);\nCREATE UNIQUE INDEX ux_students_email ON students(email);\nThis deletes every copy, including the one to keep. Students with repeated emails vanish completely.",
+      "DELETE FROM students WHERE email IS NOT NULL AND id NOT IN (SELECT MIN(id) FROM students WHERE email IS NOT NULL GROUP BY email);\nCREATE INDEX ux_students_email ON students(email);\nThe rows are cleaned, but the index is not UNIQUE. It will not block new duplicate emails."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Clean duplicates, then lock emails with an index",
+    "statement": "Table members(id, email, city) has repeated emails. Some emails are NULL. Write a script with three steps. (1) Delete repeated emails: keep only the row with the smallest id for each email. Keep every row whose email is NULL. (2) Create a UNIQUE index named ux_members_email on members(email). (3) Insert into members every row of new_signups (id, email, city) whose email is not already in members. Do not use a different id.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "asha@x.in",
+              "Pune"
+            ],
+            [
+              2,
+              "ravi@x.in",
+              "Delhi"
+            ],
+            [
+              3,
+              "asha@x.in",
+              "Pune"
+            ],
+            [
+              4,
+              null,
+              "Jaipur"
+            ],
+            [
+              5,
+              "meena@x.in",
+              "Patna"
+            ],
+            [
+              6,
+              "ravi@x.in",
+              "Agra"
+            ],
+            [
+              7,
+              null,
+              "Surat"
+            ],
+            [
+              8,
+              "asha@x.in",
+              "Kochi"
+            ]
+          ]
+        },
+        {
+          "name": "new_signups",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              "meena@x.in",
+              "Patna"
+            ],
+            [
+              102,
+              "kiran@x.in",
+              "Nagpur"
+            ],
+            [
+              103,
+              "ravi@x.in",
+              "Delhi"
+            ],
+            [
+              104,
+              "tara@x.in",
+              "Indore"
+            ],
+            [
+              105,
+              "omar@x.in",
+              "Bhopal"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "a@x.in",
+              "Pune"
+            ],
+            [
+              2,
+              "b@x.in",
+              "Delhi"
+            ],
+            [
+              3,
+              "c@x.in",
+              "Agra"
+            ],
+            [
+              4,
+              "b@x.in",
+              "Delhi"
+            ],
+            [
+              5,
+              "d@x.in",
+              "Surat"
+            ],
+            [
+              6,
+              "e@x.in",
+              "Goa"
+            ]
+          ]
+        },
+        {
+          "name": "new_signups",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              "a@x.in",
+              "Pune"
+            ],
+            [
+              202,
+              "e@x.in",
+              "Goa"
+            ],
+            [
+              203,
+              "d@x.in",
+              "Surat"
+            ],
+            [
+              204,
+              "c@x.in",
+              "Agra"
+            ],
+            [
+              205,
+              "b@x.in",
+              "Delhi"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              null,
+              "Mumbai"
+            ],
+            [
+              2,
+              null,
+              "Thane"
+            ],
+            [
+              3,
+              null,
+              "Nashik"
+            ],
+            [
+              4,
+              "p@x.in",
+              "Pune"
+            ],
+            [
+              5,
+              "q@x.in",
+              "Pune"
+            ],
+            [
+              6,
+              "q@x.in",
+              "Sangli"
+            ],
+            [
+              7,
+              "u@x.in",
+              "Satara"
+            ]
+          ]
+        },
+        {
+          "name": "new_signups",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              "r@x.in",
+              "Kolhapur"
+            ],
+            [
+              302,
+              "p@x.in",
+              "Pune"
+            ],
+            [
+              303,
+              "s@x.in",
+              "Satara"
+            ],
+            [
+              304,
+              "q@x.in",
+              "Sangli"
+            ],
+            [
+              305,
+              "t@x.in",
+              "Solapur"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "DELETE FROM members WHERE email IS NOT NULL AND id NOT IN (SELECT MIN(id) FROM members WHERE email IS NOT NULL GROUP BY email);\nCREATE UNIQUE INDEX ux_members_email ON members(email);\nINSERT INTO members (id, email, city) SELECT n.id, n.email, n.city FROM new_signups n WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.email = n.email);",
+    "probes": [
+      "SELECT id, email, city FROM members ORDER BY id;",
+      "SELECT COUNT(*) AS total_rows, COUNT(email) AS with_email, COUNT(DISTINCT email) AS distinct_emails FROM members;",
+      "SELECT COUNT(*) AS unique_index_found FROM sqlite_master WHERE type = 'index' AND name = 'ux_members_email' AND UPPER(sql) LIKE '%UNIQUE%' AND sql LIKE '%(email)%';"
+    ],
+    "starter": "-- Tables: members(id, email, city), new_signups(id, email, city)\n-- Step 1: delete repeated emails (keep the smallest id, keep NULL emails)\nDELETE FROM members WHERE ",
+    "commonMistakes": [
+      "DELETE FROM members WHERE id NOT IN (SELECT MIN(id) FROM members GROUP BY email);\nCREATE UNIQUE INDEX ux_members_email ON members(email);\nINSERT INTO members (id, email, city) SELECT n.id, n.email, n.city FROM new_signups n WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.email = n.email);\n-- No NULL check: GROUP BY makes one group for all NULLs, so extra NULL-email rows are deleted.",
+      "DELETE FROM members WHERE email IS NOT NULL AND id NOT IN (SELECT MAX(id) FROM members WHERE email IS NOT NULL GROUP BY email);\nCREATE UNIQUE INDEX ux_members_email ON members(email);\nINSERT INTO members (id, email, city) SELECT n.id, n.email, n.city FROM new_signups n WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.email = n.email);\n-- MAX keeps the newest row, not the smallest id.",
+      "DELETE FROM members WHERE email IS NOT NULL AND id NOT IN (SELECT MIN(id) FROM members WHERE email IS NOT NULL GROUP BY email);\nCREATE UNIQUE INDEX ux_members_email ON members(email);\nINSERT INTO members (id, email, city) SELECT id, email, city FROM new_signups WHERE email NOT IN (SELECT email FROM members);\n-- NOT IN returns nothing when the list has a NULL, so no new rows are inserted.",
+      "DELETE FROM members WHERE email IS NOT NULL AND id NOT IN (SELECT MIN(id) FROM members WHERE email IS NOT NULL GROUP BY email);\nCREATE INDEX ux_members_email ON members(email);\nINSERT INTO members (id, email, city) SELECT n.id, n.email, n.city FROM new_signups n WHERE NOT EXISTS (SELECT 1 FROM members m WHERE m.email = n.email);\n-- A plain index speeds searches but does not block duplicates."
+    ]
+  }
+]

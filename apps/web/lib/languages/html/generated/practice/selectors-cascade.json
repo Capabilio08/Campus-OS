@@ -1,0 +1,109 @@
+[
+  {
+    "key": "selectors-cascade",
+    "title": "Canteen menu: make one item stand out",
+    "statement": "Style a small canteen menu page. Colour the heading. Then use a class selector to make the \"special\" item bold and a different colour from the other items. The plain li rule is already there. Your class rule must win over it, without !important and without ids.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n/* 1. Add a rule for h1 that sets a colour. */\n/* 2. Add a rule for the class \"special\": bold text, a different colour. */\nli { color: #333; font-weight: normal; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<ul>\n<li>Idli</li>\n<li>Poha</li>\n<li class=\"special\">Masala dosa (today's special)</li>\n<li>Tea</li>\n</ul>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nh1 { color: darkgreen; }\nli { color: #333; font-weight: normal; }\n.special { color: crimson; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<ul>\n<li>Idli</li>\n<li>Poha</li>\n<li class=\"special\">Masala dosa (today's special)</li>\n<li>Tea</li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The h1 heading gets a colour from a CSS rule.",
+        "check": "d.styleAny(\"h1\", [\"color\"]) !== null"
+      },
+      {
+        "text": "The li with class special is bold.",
+        "check": "/^(bold|bolder|[6-9]00)$/.test(lc(d.style(\"li.special\", \"font-weight\") ?? \"\"))"
+      },
+      {
+        "text": "The special li has a different colour from the other li items.",
+        "check": "lc(d.style(\"li.special\", \"color\") ?? \"\") !== \"\" && lc(d.style(\"li.special\", \"color\") ?? \"\") !== lc(d.style(\"li\", \"color\") ?? \"\")"
+      },
+      {
+        "text": "The other li items are not bold. Only the special one is.",
+        "check": "!/^(bold|bolder|[6-9]00)$/.test(lc(d.style(\"li\", \"font-weight\") ?? \"\"))"
+      },
+      {
+        "text": "The page uses no !important and no id attributes.",
+        "check": "!/!\\s*important/i.test(d.source) && d.all(\"[id]\").length === 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nh1 { color: darkgreen; }\nli { color: #333; font-weight: normal; }\nspecial { color: crimson; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<ul>\n<li>Idli</li>\n<li>Poha</li>\n<li class=\"special\">Masala dosa (today's special)</li>\n<li>Tea</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nh1 { color: darkgreen; }\nli { color: #333; font-weight: bold; }\n.special { color: crimson; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<ul>\n<li>Idli</li>\n<li>Poha</li>\n<li class=\"special\">Masala dosa (today's special)</li>\n<li>Tea</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nh1 { color: darkgreen; }\nli { color: #333; font-weight: normal; }\n#special { color: crimson; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<ul>\n<li>Idli</li>\n<li>Poha</li>\n<li id=\"special\">Masala dosa (today's special)</li>\n<li>Tea</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nh1 { colour: darkgreen; }\nli { color: #333; font-weight: normal; }\n.special { color: crimson; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<ul>\n<li>Idli</li>\n<li>Poha</li>\n<li class=\"special\">Masala dosa (today's special)</li>\n<li>Tea</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nh1 { color: darkgreen; }\nli { color: #333; font-weight: normal; }\n.special { color: #333; font-weight: normal; }\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<ul>\n<li>Idli</li>\n<li>Poha</li>\n<li class=\"special\">Masala dosa (today's special)</li>\n<li>Tea</li>\n</ul>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "selectors-cascade",
+    "title": "Canteen menu: make the special stand out",
+    "statement": "Fix the canteen menu page. Use header and main. Make the \"Masala dosa\" item look different (colour and bold) from other items. An old id rule blocks it. Fix the cause. Do not use !important.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n#menu li { color: #333; }\n/* .special rule goes here */\n</style>\n</head>\n<body>\n<div>\n<h1>Canteen menu</h1>\n</div>\n<div>\n<ul id=\"menu\">\n<li>Tea</li>\n<li class=\"special\">Masala dosa</li>\n<li>Samosa</li>\n</ul>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nli { color: #333; }\n.special { color: #c00; font-weight: bold; }\n</style>\n</head>\n<body>\n<header>\n<h1>Canteen menu</h1>\n</header>\n<main>\n<ul>\n<li>Tea</li>\n<li class=\"special\">Masala dosa</li>\n<li>Samosa</li>\n</ul>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page has a doctype, a header with the h1 inside it, and a main with a list of at least 3 items.",
+        "check": "d.hasDoctype && d.one(\"header h1\") !== null && d.all(\"main ul li\").length >= 3"
+      },
+      {
+        "text": "The item with class special has a text colour different from the first list item.",
+        "check": "d.style(\".special\", \"color\") !== null && lc(d.style(\".special\", \"color\")) !== lc(d.style(\"li\", \"color\") ?? \"\")"
+      },
+      {
+        "text": "The item with class special is bold.",
+        "check": "lc(d.style(\".special\", \"font-weight\") ?? \"\") === \"bold\" || num(d.style(\".special\", \"font-weight\") ?? \"\") >= 600"
+      },
+      {
+        "text": "The page does not use !important anywhere.",
+        "check": "!/!\\s*important/i.test(d.source)"
+      },
+      {
+        "text": "No CSS selector uses the id #menu. Use element and class selectors instead.",
+        "check": "!/#menu\\b/.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n#menu li { color: #333; }\n.special { color: #c00; font-weight: bold; }\n</style>\n</head>\n<body>\n<header>\n<h1>Canteen menu</h1>\n</header>\n<main>\n<ul id=\"menu\">\n<li>Tea</li>\n<li class=\"special\">Masala dosa</li>\n<li>Samosa</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n#menu li { color: #333; }\n.special { color: #c00 !important; font-weight: bold; }\n</style>\n</head>\n<body>\n<header>\n<h1>Canteen menu</h1>\n</header>\n<main>\n<ul id=\"menu\">\n<li>Tea</li>\n<li class=\"special\">Masala dosa</li>\n<li>Samosa</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\n#menu li { color: #333; }\n#menu .special { color: #c00; font-weight: bold; }\n</style>\n</head>\n<body>\n<header>\n<h1>Canteen menu</h1>\n</header>\n<main>\n<ul id=\"menu\">\n<li>Tea</li>\n<li class=\"special\">Masala dosa</li>\n<li>Samosa</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nli { color: #333; }\n.special { color: #c00 font-weight: bold; }\n</style>\n</head>\n<body>\n<header>\n<h1>Canteen menu</h1>\n</header>\n<main>\n<ul>\n<li>Tea</li>\n<li class=\"special\">Masala dosa</li>\n<li>Samosa</li>\n</ul>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nli { color: #333; }\n.special { color: #c00; font-weight: bold; }\n</style>\n</head>\n<body>\n<div>\n<h1>Canteen menu</h1>\n</div>\n<div>\n<ul>\n<li>Tea</li>\n<li class=\"special\">Masala dosa</li>\n<li>Samosa</li>\n</ul>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "selectors-cascade",
+    "title": "Canteen menu: make the colours win",
+    "statement": "A canteen menu has colour rules, but they do not work. Special items should be green. Sold-out items should be red. A dish that is both special and sold out should be red. Fix the CSS without !important.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n#menu li { color: black; }\nli { color: gray; }\n.sold-out { color: red; }\n.special { color: green; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul id=\"menu\">\n<li>Idli</li>\n<li class=\"special\">Masala Dosa</li>\n<li class=\"sold-out\">Poori</li>\n<li class=\"special sold-out\">Vada</li>\n</ul>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nli { color: gray; }\n.special { color: green; }\n.sold-out { color: red; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul id=\"menu\">\n<li>Idli</li>\n<li class=\"special\">Masala Dosa</li>\n<li class=\"sold-out\">Poori</li>\n<li class=\"special sold-out\">Vada</li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The Masala Dosa item (class special) is green. Use the word green.",
+        "check": "lc(d.style(\"li.special\", \"color\") ?? \"\") === \"green\""
+      },
+      {
+        "text": "The Poori item (class sold-out) is red. Use the word red.",
+        "check": "lc(d.style(\"li.sold-out\", \"color\") ?? \"\") === \"red\""
+      },
+      {
+        "text": "The Vada item has both classes special and sold-out. It must be red, not green.",
+        "check": "lc(d.style(\"li.special.sold-out\", \"color\") ?? \"\") === \"red\""
+      },
+      {
+        "text": "Do not use !important anywhere in the page.",
+        "check": "!/!\\s*important/i.test(d.source)"
+      },
+      {
+        "text": "Do not use the id selector #menu in your CSS. Class and tag selectors are enough.",
+        "check": "!/#menu/i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n#menu li { color: black; }\nli { color: gray; }\n.sold-out { color: red !important; }\n.special { color: green !important; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul id=\"menu\">\n<li>Idli</li>\n<li class=\"special\">Masala Dosa</li>\n<li class=\"sold-out\">Poori</li>\n<li class=\"special sold-out\">Vada</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nli { color: gray; }\n.sold-out { color: red; }\n.special { color: green; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul id=\"menu\">\n<li>Idli</li>\n<li class=\"special\">Masala Dosa</li>\n<li class=\"sold-out\">Poori</li>\n<li class=\"special sold-out\">Vada</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\n#menu li { color: black; }\n#menu li.sold-out { color: red; }\n#menu li.special { color: green; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul id=\"menu\">\n<li>Idli</li>\n<li class=\"special\">Masala Dosa</li>\n<li class=\"sold-out\">Poori</li>\n<li class=\"special sold-out\">Vada</li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nli { color: gray; }\nspecial { color: green; }\nsold-out { color: red; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<ul id=\"menu\">\n<li>Idli</li>\n<li class=\"special\">Masala Dosa</li>\n<li class=\"sold-out\">Poori</li>\n<li class=\"special sold-out\">Vada</li>\n</ul>\n</body>\n</html>"
+    ]
+  }
+]

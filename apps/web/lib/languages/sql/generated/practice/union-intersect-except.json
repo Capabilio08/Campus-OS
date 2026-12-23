@@ -1,0 +1,824 @@
+[
+  {
+    "kind": "sql",
+    "title": "Quiz entries without a debate entry",
+    "statement": "A college has two tables: quiz_entries and debate_entries. Both have student_id and student_name. Find students who are in quiz_entries but NOT in debate_entries. Return student_id and student_name, in this order. Show each student once. Sort by student_id from small to large.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "quiz_entries",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha"
+            ],
+            [
+              2,
+              "Bimal"
+            ],
+            [
+              3,
+              "Chitra"
+            ],
+            [
+              4,
+              "Dev"
+            ],
+            [
+              5,
+              "Esha"
+            ],
+            [
+              6,
+              "Farid"
+            ]
+          ]
+        },
+        {
+          "name": "debate_entries",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              2,
+              "Bimal"
+            ],
+            [
+              4,
+              "Dev"
+            ],
+            [
+              7,
+              "Gita"
+            ],
+            [
+              8,
+              "Hari"
+            ],
+            [
+              9,
+              "Indu"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "quiz_entries",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              "Kiran"
+            ],
+            [
+              11,
+              "Kiran"
+            ],
+            [
+              12,
+              "Latha"
+            ],
+            [
+              13,
+              "Manoj"
+            ],
+            [
+              14,
+              "Neha"
+            ],
+            [
+              15,
+              "Omar"
+            ]
+          ]
+        },
+        {
+          "name": "debate_entries",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              12,
+              "Latha"
+            ],
+            [
+              16,
+              "Pooja"
+            ],
+            [
+              17,
+              "Qadir"
+            ],
+            [
+              18,
+              "Ravi"
+            ],
+            [
+              19,
+              "Sana"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "quiz_entries",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              21,
+              "Uma"
+            ],
+            [
+              22,
+              "Vijay"
+            ],
+            [
+              23,
+              "Wasim"
+            ],
+            [
+              24,
+              "Xena"
+            ],
+            [
+              25,
+              "Yash"
+            ]
+          ]
+        },
+        {
+          "name": "debate_entries",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              21,
+              "Uma"
+            ],
+            [
+              22,
+              "Vijay"
+            ],
+            [
+              23,
+              "Wasim"
+            ],
+            [
+              24,
+              "Xena"
+            ],
+            [
+              26,
+              "Zoya"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT student_id, student_name FROM quiz_entries EXCEPT SELECT student_id, student_name FROM debate_entries ORDER BY student_id;",
+    "probes": [],
+    "starter": "-- Tables: quiz_entries(student_id, student_name), debate_entries(student_id, student_name)\nSELECT student_id, student_name FROM quiz_entries",
+    "commonMistakes": [
+      "SELECT student_id, student_name FROM debate_entries EXCEPT SELECT student_id, student_name FROM quiz_entries ORDER BY student_id;",
+      "SELECT student_id, student_name FROM quiz_entries INTERSECT SELECT student_id, student_name FROM debate_entries ORDER BY student_id;",
+      "SELECT student_id, student_name FROM quiz_entries UNION SELECT student_id, student_name FROM debate_entries ORDER BY student_id;",
+      "SELECT student_id, student_name FROM quiz_entries WHERE student_id NOT IN (SELECT student_id FROM debate_entries) ORDER BY student_id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Cities with morning students only",
+    "statement": "A coaching centre has two batches. Table morning_batch and table evening_batch both list students with a city. Some cities are NULL (not known). Return one column named city: the cities that have at least one student in the morning batch but no student in the evening batch. Show a NULL city as 'Unknown'. Treat 'Unknown' like any other city name in both tables. Each city appears once. Sort by city A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "morning_batch",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Nagpur"
+            ],
+            [
+              3,
+              "Meena",
+              "Pune"
+            ],
+            [
+              4,
+              "Imran",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Kiran",
+              "Nagpur"
+            ],
+            [
+              6,
+              "Divya",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "evening_batch",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              "Ravi",
+              "Nagpur"
+            ],
+            [
+              12,
+              "Tara",
+              "Pune"
+            ],
+            [
+              13,
+              "Sunil",
+              "Indore"
+            ],
+            [
+              14,
+              "Asha",
+              "Pune"
+            ],
+            [
+              15,
+              "Neha",
+              "Indore"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "morning_batch",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              null
+            ],
+            [
+              3,
+              "Meena",
+              "Pune"
+            ],
+            [
+              4,
+              "Imran",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Kiran",
+              "Jaipur"
+            ],
+            [
+              6,
+              "Divya",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "evening_batch",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              "Tara",
+              "Pune"
+            ],
+            [
+              12,
+              "Sunil",
+              "Indore"
+            ],
+            [
+              13,
+              "Neha",
+              "Surat"
+            ],
+            [
+              14,
+              "Om",
+              "Indore"
+            ],
+            [
+              15,
+              "Zoya",
+              "Pune"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "morning_batch",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Nagpur"
+            ],
+            [
+              2,
+              "Ravi",
+              null
+            ],
+            [
+              3,
+              "Meena",
+              "Nagpur"
+            ],
+            [
+              4,
+              "Imran",
+              "Agra"
+            ],
+            [
+              5,
+              "Kiran",
+              "Agra"
+            ]
+          ]
+        },
+        {
+          "name": "evening_batch",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              "Tara",
+              "Nagpur"
+            ],
+            [
+              12,
+              "Sunil",
+              null
+            ],
+            [
+              13,
+              "Neha",
+              "Nagpur"
+            ],
+            [
+              14,
+              "Om",
+              "Delhi"
+            ],
+            [
+              15,
+              "Zoya",
+              "Delhi"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT COALESCE(city, 'Unknown') AS city FROM morning_batch EXCEPT SELECT COALESCE(city, 'Unknown') FROM evening_batch ORDER BY city;",
+    "probes": [],
+    "starter": "-- Tables: morning_batch(student_id, student_name, city), evening_batch(student_id, student_name, city)\nSELECT COALESCE(city, 'Unknown') AS city\nFROM morning_batch",
+    "commonMistakes": [
+      "SELECT COALESCE(city, 'Unknown') AS city FROM evening_batch EXCEPT SELECT COALESCE(city, 'Unknown') FROM morning_batch ORDER BY city;",
+      "SELECT city FROM morning_batch EXCEPT SELECT city FROM evening_batch ORDER BY city;",
+      "SELECT DISTINCT COALESCE(city, 'Unknown') AS city FROM morning_batch WHERE city NOT IN (SELECT city FROM evening_batch) ORDER BY city;",
+      "SELECT COALESCE(city, 'Unknown') AS city FROM morning_batch UNION SELECT COALESCE(city, 'Unknown') FROM evening_batch ORDER BY city;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Order days without a login",
+    "statement": "A shop app stores logins(user_name, login_day) and orders(user_name, order_day). Find days when a user placed an order but did not log in on that same day. Return user_name and no_login_days, the number of different such days. Skip users with 0. Sort by no_login_days descending, then user_name ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "logins",
+          "columns": [
+            {
+              "name": "user_name",
+              "type": "text"
+            },
+            {
+              "name": "login_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              "asha",
+              "2024-05-01"
+            ],
+            [
+              "asha",
+              "2024-05-02"
+            ],
+            [
+              "ravi",
+              "2024-05-01"
+            ],
+            [
+              "ravi",
+              "2024-05-03"
+            ],
+            [
+              "meena",
+              "2024-05-02"
+            ],
+            [
+              "meena",
+              "2024-05-02"
+            ],
+            [
+              "john",
+              "2024-05-04"
+            ],
+            [
+              "kiran",
+              "2024-05-01"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "user_name",
+              "type": "text"
+            },
+            {
+              "name": "order_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              "asha",
+              "2024-05-01"
+            ],
+            [
+              "asha",
+              "2024-05-03"
+            ],
+            [
+              "asha",
+              "2024-05-03"
+            ],
+            [
+              "ravi",
+              "2024-05-02"
+            ],
+            [
+              "ravi",
+              "2024-05-04"
+            ],
+            [
+              "meena",
+              "2024-05-02"
+            ],
+            [
+              "john",
+              "2024-05-05"
+            ],
+            [
+              "tara",
+              "2024-05-01"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "logins",
+          "columns": [
+            {
+              "name": "user_name",
+              "type": "text"
+            },
+            {
+              "name": "login_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              "bina",
+              "2024-06-01"
+            ],
+            [
+              "bina",
+              "2024-06-02"
+            ],
+            [
+              "chetan",
+              "2024-06-01"
+            ],
+            [
+              "divya",
+              "2024-06-03"
+            ],
+            [
+              "divya",
+              "2024-06-04"
+            ],
+            [
+              "esha",
+              "2024-06-02"
+            ],
+            [
+              "farid",
+              "2024-06-05"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "user_name",
+              "type": "text"
+            },
+            {
+              "name": "order_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              "bina",
+              "2024-06-01"
+            ],
+            [
+              "bina",
+              "2024-06-02"
+            ],
+            [
+              "chetan",
+              "2024-06-02"
+            ],
+            [
+              "chetan",
+              "2024-06-03"
+            ],
+            [
+              "divya",
+              "2024-06-03"
+            ],
+            [
+              "esha",
+              "2024-06-04"
+            ],
+            [
+              "esha",
+              "2024-06-04"
+            ],
+            [
+              "gita",
+              "2024-06-01"
+            ],
+            [
+              "gita",
+              "2024-06-02"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "logins",
+          "columns": [
+            {
+              "name": "user_name",
+              "type": "text"
+            },
+            {
+              "name": "login_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              "hari",
+              "2024-07-01"
+            ],
+            [
+              "hari",
+              "2024-07-01"
+            ],
+            [
+              "isha",
+              "2024-07-02"
+            ],
+            [
+              "jay",
+              "2024-07-03"
+            ],
+            [
+              "jay",
+              "2024-07-04"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "user_name",
+              "type": "text"
+            },
+            {
+              "name": "order_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              "hari",
+              "2024-07-01"
+            ],
+            [
+              "isha",
+              "2024-07-02"
+            ],
+            [
+              "isha",
+              "2024-07-03"
+            ],
+            [
+              "jay",
+              "2024-07-04"
+            ],
+            [
+              "kabir",
+              "2024-07-01"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH x AS (SELECT user_name, order_day FROM orders EXCEPT SELECT user_name, login_day FROM logins) SELECT user_name, COUNT(*) AS no_login_days FROM x GROUP BY user_name ORDER BY no_login_days DESC, user_name;",
+    "probes": [],
+    "starter": "-- Tables: logins(user_name, login_day), orders(user_name, order_day)\n-- Step 1: find (user, day) pairs in orders but not in logins.\nWITH x AS (\n  SELECT user_name, order_day FROM orders\n  ",
+    "commonMistakes": [
+      "WITH x AS (SELECT user_name, order_day FROM orders WHERE order_day NOT IN (SELECT login_day FROM logins)) SELECT user_name, COUNT(*) AS no_login_days FROM x GROUP BY user_name ORDER BY no_login_days DESC, user_name; -- Checks only the day, not the same user. Another user's login hides the order.",
+      "WITH x AS (SELECT user_name, login_day FROM logins EXCEPT SELECT user_name, order_day FROM orders) SELECT user_name, COUNT(*) AS no_login_days FROM x GROUP BY user_name ORDER BY no_login_days DESC, user_name; -- The two queries are swapped. This finds login days without an order.",
+      "WITH x AS (SELECT user_name FROM orders EXCEPT SELECT user_name FROM logins) SELECT user_name, COUNT(*) AS no_login_days FROM x GROUP BY user_name ORDER BY no_login_days DESC, user_name; -- Compares only names, not days. It finds users who never logged in at all, and every count is 1.",
+      "SELECT o.user_name, COUNT(*) AS no_login_days FROM orders o LEFT JOIN logins l ON l.user_name = o.user_name AND l.login_day = o.order_day WHERE l.user_name IS NULL GROUP BY o.user_name ORDER BY no_login_days DESC, o.user_name; -- Counts orders, not different days. Two orders on one day count twice."
+    ]
+  }
+]

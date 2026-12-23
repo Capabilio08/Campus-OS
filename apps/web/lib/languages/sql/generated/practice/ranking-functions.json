@@ -1,0 +1,953 @@
+[
+  {
+    "kind": "sql",
+    "title": "Rank students inside each class",
+    "statement": "Table exam_marks has one row per student. Show name, class_name, marks and a column rank_in_class. Rank students inside their own class by marks, highest first. Equal marks must get the same rank, and the next rank must skip numbers. Sort by class_name, then rank_in_class, then name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "exam_marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "A",
+              90
+            ],
+            [
+              2,
+              "Ravi",
+              "A",
+              85
+            ],
+            [
+              3,
+              "Meena",
+              "A",
+              85
+            ],
+            [
+              4,
+              "Kiran",
+              "A",
+              70
+            ],
+            [
+              5,
+              "Sunil",
+              "B",
+              88
+            ],
+            [
+              6,
+              "Pooja",
+              "B",
+              88
+            ],
+            [
+              7,
+              "Deepa",
+              "B",
+              88
+            ],
+            [
+              8,
+              "Imran",
+              "B",
+              60
+            ],
+            [
+              9,
+              "Neha",
+              "C",
+              75
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Tara",
+              "A",
+              92
+            ],
+            [
+              2,
+              "Vijay",
+              "A",
+              92
+            ],
+            [
+              3,
+              "Lata",
+              "A",
+              80
+            ],
+            [
+              4,
+              "Mohan",
+              "A",
+              80
+            ],
+            [
+              5,
+              "Zoya",
+              "A",
+              70
+            ],
+            [
+              6,
+              "Omkar",
+              "B",
+              95
+            ],
+            [
+              7,
+              "Farah",
+              "C",
+              60
+            ],
+            [
+              8,
+              "Gopal",
+              "C",
+              60
+            ],
+            [
+              9,
+              "Hari",
+              "C",
+              55
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_marks",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Anil",
+              "P",
+              50
+            ],
+            [
+              2,
+              "Bina",
+              "P",
+              75
+            ],
+            [
+              3,
+              "Chetan",
+              "P",
+              75
+            ],
+            [
+              4,
+              "Dev",
+              "P",
+              75
+            ],
+            [
+              5,
+              "Esha",
+              "P",
+              60
+            ],
+            [
+              6,
+              "Fiza",
+              "P",
+              40
+            ],
+            [
+              7,
+              "Gita",
+              "Q",
+              82
+            ],
+            [
+              8,
+              "Hemant",
+              "Q",
+              82
+            ],
+            [
+              9,
+              "Ila",
+              "R",
+              90
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT name, class_name, marks, RANK() OVER (PARTITION BY class_name ORDER BY marks DESC) AS rank_in_class FROM exam_marks ORDER BY class_name, rank_in_class, name;",
+    "probes": [],
+    "starter": "-- Table: exam_marks(student_id, name, class_name, marks)\nSELECT name, class_name, marks,\n  ",
+    "commonMistakes": [
+      "SELECT name, class_name, marks, ROW_NUMBER() OVER (PARTITION BY class_name ORDER BY marks DESC) AS rank_in_class FROM exam_marks ORDER BY class_name, rank_in_class, name; -- ROW_NUMBER never repeats, so tied students get different numbers.",
+      "SELECT name, class_name, marks, DENSE_RANK() OVER (PARTITION BY class_name ORDER BY marks DESC) AS rank_in_class FROM exam_marks ORDER BY class_name, rank_in_class, name; -- DENSE_RANK does not skip numbers after a tie, but the question asks for skipping.",
+      "SELECT name, class_name, marks, RANK() OVER (ORDER BY marks DESC) AS rank_in_class FROM exam_marks ORDER BY class_name, rank_in_class, name; -- No PARTITION BY, so all classes are ranked together.",
+      "SELECT name, class_name, marks, RANK() OVER (PARTITION BY class_name ORDER BY marks) AS rank_in_class FROM exam_marks ORDER BY class_name, rank_in_class, name; -- Missing DESC, so the lowest marks get rank 1."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Top two score levels per branch",
+    "statement": "Tables: students (one row per student) and exams (one row per exam; score is NULL if the student was absent). For each branch, find the students whose total score is in the top 2 score levels of that branch. Tied students share a level. Treat no exams or only NULL scores as total 0. Return branch, student_name, total_score, level_no (the level number, starting at 1). Sort by branch, level_no, student_name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "CSE"
+            ],
+            [
+              2,
+              "Ravi",
+              "CSE"
+            ],
+            [
+              3,
+              "Meena",
+              "CSE"
+            ],
+            [
+              4,
+              "Kiran",
+              "CSE"
+            ],
+            [
+              5,
+              "Joy",
+              "ECE"
+            ],
+            [
+              6,
+              "Sana",
+              "ECE"
+            ],
+            [
+              7,
+              "Tej",
+              "ECE"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              80
+            ],
+            [
+              2,
+              1,
+              70
+            ],
+            [
+              3,
+              2,
+              90
+            ],
+            [
+              4,
+              2,
+              60
+            ],
+            [
+              5,
+              3,
+              100
+            ],
+            [
+              6,
+              4,
+              null
+            ],
+            [
+              7,
+              5,
+              120
+            ],
+            [
+              8,
+              6,
+              50
+            ],
+            [
+              9,
+              3,
+              40
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "MECH"
+            ],
+            [
+              2,
+              "Ravi",
+              "CIVIL"
+            ],
+            [
+              3,
+              "Meena",
+              "CIVIL"
+            ],
+            [
+              4,
+              "Kiran",
+              "CIVIL"
+            ],
+            [
+              5,
+              "Joy",
+              "CIVIL"
+            ],
+            [
+              6,
+              "Sana",
+              "EEE"
+            ],
+            [
+              7,
+              "Tej",
+              "EEE"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              75
+            ],
+            [
+              2,
+              2,
+              60
+            ],
+            [
+              3,
+              3,
+              60
+            ],
+            [
+              4,
+              4,
+              90
+            ],
+            [
+              5,
+              5,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "branch",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "IT"
+            ],
+            [
+              2,
+              "Ravi",
+              "IT"
+            ],
+            [
+              3,
+              "Meena",
+              "IT"
+            ],
+            [
+              4,
+              "Kiran",
+              "IT"
+            ],
+            [
+              5,
+              "Joy",
+              "IT"
+            ],
+            [
+              6,
+              "Sana",
+              "AI"
+            ]
+          ]
+        },
+        {
+          "name": "exams",
+          "columns": [
+            {
+              "name": "exam_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              100
+            ],
+            [
+              2,
+              2,
+              100
+            ],
+            [
+              3,
+              3,
+              100
+            ],
+            [
+              4,
+              4,
+              50
+            ],
+            [
+              5,
+              5,
+              50
+            ],
+            [
+              6,
+              6,
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT branch, student_name, total_score, level_no FROM (SELECT s.branch, s.student_name, COALESCE(SUM(e.score), 0) AS total_score, DENSE_RANK() OVER (PARTITION BY s.branch ORDER BY COALESCE(SUM(e.score), 0) DESC) AS level_no FROM students s LEFT JOIN exams e ON e.student_id = s.student_id GROUP BY s.student_id, s.branch, s.student_name) t WHERE level_no <= 2 ORDER BY branch, level_no, student_name;",
+    "probes": [],
+    "starter": "-- students(student_id, student_name, branch)\n-- exams(exam_id, student_id, score)\nSELECT branch, student_name, total_score, level_no\nFROM (\n  -- total per student, then DENSE_RANK per branch\n) t",
+    "commonMistakes": [
+      "SELECT branch, student_name, total_score, level_no FROM (SELECT s.branch, s.student_name, COALESCE(SUM(e.score), 0) AS total_score, RANK() OVER (PARTITION BY s.branch ORDER BY COALESCE(SUM(e.score), 0) DESC) AS level_no FROM students s LEFT JOIN exams e ON e.student_id = s.student_id GROUP BY s.student_id, s.branch, s.student_name) t WHERE level_no <= 2 ORDER BY branch, level_no, student_name;",
+      "SELECT branch, student_name, total_score, level_no FROM (SELECT s.branch, s.student_name, COALESCE(SUM(e.score), 0) AS total_score, ROW_NUMBER() OVER (PARTITION BY s.branch ORDER BY COALESCE(SUM(e.score), 0) DESC, s.student_name) AS level_no FROM students s LEFT JOIN exams e ON e.student_id = s.student_id GROUP BY s.student_id, s.branch, s.student_name) t WHERE level_no <= 2 ORDER BY branch, level_no, student_name;",
+      "SELECT branch, student_name, total_score, level_no FROM (SELECT s.branch, s.student_name, SUM(e.score) AS total_score, DENSE_RANK() OVER (PARTITION BY s.branch ORDER BY SUM(e.score) DESC) AS level_no FROM students s LEFT JOIN exams e ON e.student_id = s.student_id GROUP BY s.student_id, s.branch, s.student_name) t WHERE level_no <= 2 ORDER BY branch, level_no, student_name;",
+      "SELECT branch, student_name, total_score, level_no FROM (SELECT s.branch, s.student_name, COALESCE(SUM(e.score), 0) AS total_score, DENSE_RANK() OVER (PARTITION BY s.branch ORDER BY COALESCE(SUM(e.score), 0) DESC) AS level_no FROM students s INNER JOIN exams e ON e.student_id = s.student_id GROUP BY s.student_id, s.branch, s.student_name) t WHERE level_no <= 2 ORDER BY branch, level_no, student_name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Second-best seller in each region",
+    "statement": "Tables: employees(emp_id, name, region) and sales(sale_id, emp_id, amount). Find the employees whose total sales are the second highest distinct total in their own region. An employee with no sales has total 0 and still counts. If two people tie for first, the next lower total is second. Return region, name, total. Sort by region, then name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "region",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "North"
+            ],
+            [
+              2,
+              "Bala",
+              "North"
+            ],
+            [
+              3,
+              "Chitra",
+              "North"
+            ],
+            [
+              4,
+              "Dev",
+              "North"
+            ],
+            [
+              5,
+              "Esha",
+              "South"
+            ],
+            [
+              6,
+              "Farid",
+              "South"
+            ],
+            [
+              7,
+              "Gita",
+              "South"
+            ],
+            [
+              8,
+              "Hari",
+              "East"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              500
+            ],
+            [
+              2,
+              1,
+              300
+            ],
+            [
+              3,
+              2,
+              800
+            ],
+            [
+              4,
+              3,
+              600
+            ],
+            [
+              5,
+              4,
+              100
+            ],
+            [
+              6,
+              5,
+              900
+            ],
+            [
+              7,
+              6,
+              400
+            ],
+            [
+              8,
+              6,
+              100
+            ],
+            [
+              9,
+              8,
+              200
+            ],
+            [
+              10,
+              4,
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "region",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Ravi",
+              "West"
+            ],
+            [
+              2,
+              "Sana",
+              "West"
+            ],
+            [
+              3,
+              "Tara",
+              "West"
+            ],
+            [
+              4,
+              "Uma",
+              "West"
+            ],
+            [
+              5,
+              "Vijay",
+              "East"
+            ],
+            [
+              6,
+              "Wasim",
+              "East"
+            ],
+            [
+              7,
+              "Yash",
+              "East"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              700
+            ],
+            [
+              2,
+              2,
+              700
+            ],
+            [
+              3,
+              3,
+              700
+            ],
+            [
+              4,
+              4,
+              50
+            ],
+            [
+              5,
+              5,
+              100
+            ],
+            [
+              6,
+              5,
+              200
+            ],
+            [
+              7,
+              6,
+              300
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "region",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran",
+              "North"
+            ],
+            [
+              2,
+              "Lata",
+              "North"
+            ],
+            [
+              3,
+              "Manoj",
+              "South"
+            ],
+            [
+              4,
+              "Nisha",
+              "South"
+            ],
+            [
+              5,
+              "Om",
+              "South"
+            ],
+            [
+              6,
+              "Pari",
+              "Central"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              400
+            ],
+            [
+              2,
+              2,
+              250
+            ],
+            [
+              3,
+              3,
+              250
+            ],
+            [
+              4,
+              4,
+              150
+            ],
+            [
+              5,
+              4,
+              100
+            ],
+            [
+              6,
+              5,
+              100
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT region, name, total FROM (SELECT e.region, e.name, COALESCE(SUM(s.amount), 0) AS total, DENSE_RANK() OVER (PARTITION BY e.region ORDER BY COALESCE(SUM(s.amount), 0) DESC) AS rk FROM employees e LEFT JOIN sales s ON s.emp_id = e.emp_id GROUP BY e.emp_id, e.region, e.name) t WHERE rk = 2 ORDER BY region, name;",
+    "probes": [],
+    "starter": "-- employees(emp_id, name, region)\n-- sales(sale_id, emp_id, amount)\n-- Step 1: total per employee. Step 2: rank in a region. Step 3: filter outside.\nSELECT region, name, total\nFROM (\n  SELECT ",
+    "commonMistakes": [
+      "SELECT region, name, total FROM (SELECT e.region, e.name, COALESCE(SUM(s.amount), 0) AS total, RANK() OVER (PARTITION BY e.region ORDER BY COALESCE(SUM(s.amount), 0) DESC) AS rk FROM employees e LEFT JOIN sales s ON s.emp_id = e.emp_id GROUP BY e.emp_id, e.region, e.name) t WHERE rk = 2 ORDER BY region, name;",
+      "SELECT region, name, total FROM (SELECT e.region, e.name, SUM(s.amount) AS total, DENSE_RANK() OVER (PARTITION BY e.region ORDER BY SUM(s.amount) DESC) AS rk FROM employees e JOIN sales s ON s.emp_id = e.emp_id GROUP BY e.emp_id, e.region, e.name) t WHERE rk = 2 ORDER BY region, name;",
+      "SELECT region, name, total FROM (SELECT e.region, e.name, COALESCE(SUM(s.amount), 0) AS total, ROW_NUMBER() OVER (PARTITION BY e.region ORDER BY COALESCE(SUM(s.amount), 0) DESC, e.name) AS rk FROM employees e LEFT JOIN sales s ON s.emp_id = e.emp_id GROUP BY e.emp_id, e.region, e.name) t WHERE rk = 2 ORDER BY region, name;",
+      "SELECT region, name, total FROM (SELECT e.region, e.name, COALESCE(SUM(s.amount), 0) AS total, DENSE_RANK() OVER (ORDER BY COALESCE(SUM(s.amount), 0) DESC) AS rk FROM employees e LEFT JOIN sales s ON s.emp_id = e.emp_id GROUP BY e.emp_id, e.region, e.name) t WHERE rk = 2 ORDER BY region, name;"
+    ]
+  }
+]

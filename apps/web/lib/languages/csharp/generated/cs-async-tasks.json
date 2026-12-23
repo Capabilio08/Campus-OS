@@ -1,0 +1,54 @@
+{
+  "key": "cs-async-tasks",
+  "title": "Finish Order of Parallel Tasks",
+  "statement": "Several tasks start at the same moment. Each task has a name and a delay in milliseconds. A task finishes when its delay is over. Print the task names in the order they finish. A shorter delay finishes first. If two delays are equal, the task that came earlier in the input finishes first.",
+  "inputFormat": "First line: integer n. Then n lines, each with a task name and an integer delay, separated by one space.",
+  "outputFormat": "n lines. Each line has one task name, in finishing order.",
+  "constraints": [
+    "1 <= n <= 1000",
+    "Name has 1 to 10 lowercase letters. Names may repeat.",
+    "0 <= delay <= 1000000",
+    "Compare delays as numbers, not as text."
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "Delays are 300, 100 and 200. So b finishes first, then c, then a.",
+    "send has delay 10, so it is first. The other three tie at 50, so they keep input order: save, load, log."
+  ],
+  "reference": "import sys\ndata = sys.stdin.read().split()\nn = int(data[0])\ntasks = []\nfor i in range(n):\n    name = data[1 + 2 * i]\n    delay = int(data[2 + 2 * i])\n    tasks.append((delay, i, name))\ntasks.sort()\nprint(\"\\n\".join(t[2] for t in tasks))",
+  "tests": [
+    {
+      "input": "3\na 300\nb 100\nc 200\n",
+      "output": "b\nc\na\n"
+    },
+    {
+      "input": "4\nsave 50\nload 50\nsend 10\nlog 50\n",
+      "output": "send\nsave\nload\nlog\n"
+    },
+    {
+      "input": "1\nsolo 0\n",
+      "output": "solo\n"
+    },
+    {
+      "input": "5\nx 9\ny 10\nz 100\nw 1000000\nv 0\n",
+      "output": "v\nx\ny\nz\nw\n"
+    },
+    {
+      "input": "4\na 5\nb 5\nc 5\nd 5\n",
+      "output": "a\nb\nc\nd\n"
+    },
+    {
+      "input": "6\nf 6\ne 5\nd 4\nc 3\nb 2\na 1\n",
+      "output": "a\nb\nc\nd\ne\nf\n"
+    },
+    {
+      "input": "5\nping 20\nping 10\npong 10\nping 20\npong 5\n",
+      "output": "pong\nping\npong\nping\nping\n"
+    },
+    {
+      "input": "3\nzeta 7\nalpha 7\nmid 2\n",
+      "output": "mid\nzeta\nalpha\n"
+    }
+  ],
+  "solution": "using System;\nusing System.Linq;\n\nclass Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine().Trim());\n        var items = Enumerable.Range(0, n).Select(i =>\n        {\n            var p = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\n            return (name: p[0], d: long.Parse(p[1]));\n        }).ToList();\n        foreach (var x in items.OrderBy(x => x.d))\n            Console.WriteLine(x.name);\n    }\n}"
+}

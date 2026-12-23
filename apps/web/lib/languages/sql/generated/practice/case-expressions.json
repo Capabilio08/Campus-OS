@@ -1,0 +1,704 @@
+[
+  {
+    "kind": "sql",
+    "title": "Label each booking by length of stay",
+    "statement": "The table bookings has one row per hotel booking. Return booking_id, guest and a new column stay_type. Use 'Long' for 7 or more nights. Use 'Medium' for 3 to 6 nights. Use 'Short' for fewer than 3 nights. Sort by booking_id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "guest",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              1,
+              2500
+            ],
+            [
+              2,
+              "Ravi",
+              3,
+              7200
+            ],
+            [
+              3,
+              "Meena",
+              7,
+              15400
+            ],
+            [
+              4,
+              "Imran",
+              5,
+              11000
+            ],
+            [
+              5,
+              "Kiran",
+              2,
+              4800
+            ],
+            [
+              6,
+              "Sunita",
+              10,
+              21000
+            ],
+            [
+              7,
+              "Deepak",
+              6,
+              13200
+            ],
+            [
+              8,
+              "Farah",
+              4,
+              9000
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "guest",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              "Lata",
+              7,
+              14000
+            ],
+            [
+              12,
+              "Mohan",
+              3,
+              6000
+            ],
+            [
+              13,
+              "Neha",
+              2,
+              4000
+            ],
+            [
+              14,
+              "Omkar",
+              1,
+              2100
+            ],
+            [
+              15,
+              "Pooja",
+              30,
+              50000
+            ],
+            [
+              16,
+              "Rahul",
+              6,
+              12600
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "guest",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              21,
+              "Sana",
+              1,
+              2000
+            ],
+            [
+              22,
+              "Tarun",
+              1,
+              2200
+            ],
+            [
+              23,
+              "Uma",
+              2,
+              4100
+            ],
+            [
+              24,
+              "Vijay",
+              2,
+              3900
+            ],
+            [
+              25,
+              "Yash",
+              1,
+              1800
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT booking_id, guest, CASE WHEN nights >= 7 THEN 'Long' WHEN nights >= 3 THEN 'Medium' ELSE 'Short' END AS stay_type FROM bookings ORDER BY booking_id;",
+    "probes": [],
+    "starter": "-- Table: bookings(booking_id, guest, nights, amount)\nSELECT booking_id, guest,\n  CASE\n    WHEN ",
+    "commonMistakes": [
+      "SELECT booking_id, guest, CASE WHEN nights >= 3 THEN 'Medium' WHEN nights >= 7 THEN 'Long' ELSE 'Short' END AS stay_type FROM bookings ORDER BY booking_id;",
+      "SELECT booking_id, guest, CASE WHEN nights >= 7 THEN 'Long' WHEN nights >= 3 THEN 'Medium' END AS stay_type FROM bookings ORDER BY booking_id;",
+      "SELECT booking_id, guest, CASE WHEN nights > 7 THEN 'Long' WHEN nights > 3 THEN 'Medium' ELSE 'Short' END AS stay_type FROM bookings ORDER BY booking_id;",
+      "SELECT booking_id, guest, CASE WHEN nights >= 7 THEN 'Long' ELSE 'Short' END AS stay_type FROM bookings ORDER BY booking_id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Fast, slow and open tickets per agent",
+    "statement": "The table tickets has one row per support ticket. The column hours_taken is the time to close the ticket. It is NULL if the ticket is still open. For each agent, return these columns in this order: agent, total (all tickets), fast (hours_taken at most 24), slow (hours_taken more than 24), open_tickets (hours_taken is NULL). Sort by total from high to low, then by agent from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "hours_taken",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              10
+            ],
+            [
+              2,
+              "Asha",
+              30
+            ],
+            [
+              3,
+              "Asha",
+              null
+            ],
+            [
+              4,
+              "Ravi",
+              24
+            ],
+            [
+              5,
+              "Ravi",
+              50
+            ],
+            [
+              6,
+              "Meena",
+              5
+            ],
+            [
+              7,
+              "Meena",
+              8
+            ],
+            [
+              8,
+              "Meena",
+              20
+            ],
+            [
+              9,
+              "Ravi",
+              null
+            ],
+            [
+              10,
+              "Kiran",
+              72
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "hours_taken",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              12
+            ],
+            [
+              2,
+              "Dev",
+              12
+            ],
+            [
+              3,
+              "Zoya",
+              null
+            ],
+            [
+              4,
+              "Zoya",
+              null
+            ],
+            [
+              5,
+              "Imran",
+              25
+            ],
+            [
+              6,
+              "Imran",
+              100
+            ],
+            [
+              7,
+              "Imran",
+              24
+            ],
+            [
+              8,
+              "Dev",
+              48
+            ],
+            [
+              9,
+              "Tara",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "hours_taken",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              3
+            ],
+            [
+              2,
+              "Neha",
+              24
+            ],
+            [
+              3,
+              "Om",
+              25
+            ],
+            [
+              4,
+              "Om",
+              null
+            ],
+            [
+              5,
+              "Pooja",
+              30
+            ],
+            [
+              6,
+              "Pooja",
+              31
+            ],
+            [
+              7,
+              "Pooja",
+              90
+            ],
+            [
+              8,
+              "Quasim",
+              1
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT agent, COUNT(*) AS total, SUM(CASE WHEN hours_taken <= 24 THEN 1 ELSE 0 END) AS fast, SUM(CASE WHEN hours_taken > 24 THEN 1 ELSE 0 END) AS slow, SUM(CASE WHEN hours_taken IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY agent ORDER BY total DESC, agent;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, agent, hours_taken)\nSELECT agent, COUNT(*) AS total\nFROM tickets\nGROUP BY agent;",
+    "commonMistakes": [
+      "SELECT agent, COUNT(*) AS total, COUNT(CASE WHEN hours_taken <= 24 THEN 1 ELSE 0 END) AS fast, COUNT(CASE WHEN hours_taken > 24 THEN 1 ELSE 0 END) AS slow, COUNT(CASE WHEN hours_taken IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY agent ORDER BY total DESC, agent;  -- ELSE 0 inside COUNT: COUNT counts 0 too, so every column equals total.",
+      "SELECT agent, COUNT(*) AS total, SUM(CASE WHEN hours_taken <= 24 THEN 1 ELSE 0 END) AS fast, SUM(CASE WHEN hours_taken <= 24 THEN 0 ELSE 1 END) AS slow, SUM(CASE WHEN hours_taken IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY agent ORDER BY total DESC, agent;  -- ELSE 1 makes open tickets (NULL) count as slow too.",
+      "SELECT agent, COUNT(*) AS total, SUM(CASE WHEN hours_taken <= 24 THEN 1 ELSE 0 END) AS fast, SUM(CASE WHEN hours_taken > 24 THEN 1 ELSE 0 END) AS slow, SUM(CASE WHEN hours_taken IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets WHERE hours_taken IS NOT NULL GROUP BY agent ORDER BY total DESC, agent;  -- WHERE removes open tickets, so open_tickets is always 0 and totals are too small.",
+      "SELECT agent, COUNT(*) AS total, SUM(CASE WHEN hours_taken < 24 THEN 1 ELSE 0 END) AS fast, SUM(CASE WHEN hours_taken > 24 THEN 1 ELSE 0 END) AS slow, SUM(CASE WHEN hours_taken IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY agent ORDER BY total DESC, agent;  -- Uses < instead of <=, so a ticket of exactly 24 hours is lost from both fast and slow."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Agent workload from open tickets",
+    "statement": "Table tickets has one row per support ticket. Only status 'open' counts as open. Any other status is not open. Each open ticket gives points: 'high' = 3, 'medium' = 2, any other priority (including NULL) = 1. Tickets that are not open give 0 points. For each agent, return agent, open_tickets (number of open tickets), points (sum of points) and workload. workload is 'Heavy' if points >= 7, 'Medium' if points >= 4, else 'Light'. Sort by points from high to low, then by agent A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "high",
+              "open"
+            ],
+            [
+              2,
+              "Asha",
+              "medium",
+              "open"
+            ],
+            [
+              3,
+              "Asha",
+              "low",
+              "closed"
+            ],
+            [
+              4,
+              "Ravi",
+              "high",
+              "open"
+            ],
+            [
+              5,
+              "Ravi",
+              "high",
+              "open"
+            ],
+            [
+              6,
+              "Ravi",
+              "medium",
+              "open"
+            ],
+            [
+              7,
+              "Meena",
+              "low",
+              "closed"
+            ],
+            [
+              8,
+              "Meena",
+              "high",
+              "closed"
+            ],
+            [
+              9,
+              "Kiran",
+              "medium",
+              "open"
+            ],
+            [
+              10,
+              "Kiran",
+              "low",
+              "open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "high",
+              "open"
+            ],
+            [
+              2,
+              "Dev",
+              null,
+              "open"
+            ],
+            [
+              3,
+              "Dev",
+              "low",
+              "open"
+            ],
+            [
+              4,
+              "Isha",
+              "medium",
+              "open"
+            ],
+            [
+              5,
+              "Isha",
+              "medium",
+              "open"
+            ],
+            [
+              6,
+              "Tara",
+              "high",
+              "pending"
+            ],
+            [
+              7,
+              "Omar",
+              "urgent",
+              "open"
+            ],
+            [
+              8,
+              "Omar",
+              "low",
+              "closed"
+            ],
+            [
+              9,
+              "Zoya",
+              "high",
+              "open"
+            ],
+            [
+              10,
+              "Zoya",
+              "medium",
+              "open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neel",
+              "high",
+              "open"
+            ],
+            [
+              2,
+              "Neel",
+              "high",
+              "open"
+            ],
+            [
+              3,
+              "Neel",
+              "low",
+              "open"
+            ],
+            [
+              4,
+              "Pooja",
+              "medium",
+              "closed"
+            ],
+            [
+              5,
+              "Pooja",
+              "medium",
+              "closed"
+            ],
+            [
+              6,
+              "Sam",
+              null,
+              "open"
+            ],
+            [
+              7,
+              "Sam",
+              "high",
+              "closed"
+            ],
+            [
+              8,
+              "Lata",
+              "medium",
+              "open"
+            ],
+            [
+              9,
+              "Lata",
+              "medium",
+              "open"
+            ],
+            [
+              10,
+              "Lata",
+              "low",
+              "open"
+            ],
+            [
+              11,
+              "Ben",
+              "low",
+              "open"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT agent,\n  SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open_tickets,\n  SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) AS points,\n  CASE\n    WHEN SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) >= 7 THEN 'Heavy'\n    WHEN SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) >= 4 THEN 'Medium'\n    ELSE 'Light'\n  END AS workload\nFROM tickets\nGROUP BY agent\nORDER BY points DESC, agent;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, agent, priority, status)\nSELECT agent,\n  SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open_tickets\nFROM tickets\nGROUP BY agent;",
+    "commonMistakes": [
+      "SELECT agent, SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open_tickets, SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 WHEN priority = 'low' THEN 1 END) AS points, CASE WHEN SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 WHEN priority = 'low' THEN 1 END) >= 7 THEN 'Heavy' WHEN SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 WHEN priority = 'low' THEN 1 END) >= 4 THEN 'Medium' ELSE 'Light' END AS workload FROM tickets GROUP BY agent ORDER BY points DESC, agent;  -- no ELSE 1: NULL or unknown priority gets no points",
+      "SELECT agent, COUNT(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open_tickets, SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) AS points, CASE WHEN SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) >= 7 THEN 'Heavy' WHEN SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) >= 4 THEN 'Medium' ELSE 'Light' END AS workload FROM tickets GROUP BY agent ORDER BY points DESC, agent;  -- COUNT with ELSE 0 counts every ticket",
+      "SELECT agent, SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) AS open_tickets, SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) AS points, CASE WHEN SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) >= 4 THEN 'Medium' WHEN SUM(CASE WHEN status <> 'open' THEN 0 WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) >= 7 THEN 'Heavy' ELSE 'Light' END AS workload FROM tickets GROUP BY agent ORDER BY points DESC, agent;  -- broad condition first, so Heavy is never reached",
+      "SELECT agent, COUNT(*) AS open_tickets, SUM(CASE WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) AS points, CASE WHEN SUM(CASE WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) >= 7 THEN 'Heavy' WHEN SUM(CASE WHEN priority = 'high' THEN 3 WHEN priority = 'medium' THEN 2 ELSE 1 END) >= 4 THEN 'Medium' ELSE 'Light' END AS workload FROM tickets WHERE status = 'open' GROUP BY agent ORDER BY points DESC, agent;  -- WHERE removes agents with no open tickets"
+    ]
+  }
+]

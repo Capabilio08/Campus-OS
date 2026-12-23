@@ -1,0 +1,1154 @@
+[
+  {
+    "kind": "sql",
+    "title": "Different customers helped by each agent",
+    "statement": "The table tickets has one row per support ticket. The same customer can raise many tickets with the same agent. Return two columns: agent and customers_helped. customers_helped is the number of different customers (customer_id) that agent handled. Return one row per agent. Sort by customers_helped from high to low. Then sort by agent from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              101,
+              "billing"
+            ],
+            [
+              2,
+              "Asha",
+              102,
+              "login"
+            ],
+            [
+              3,
+              "Asha",
+              101,
+              "login"
+            ],
+            [
+              4,
+              "Ravi",
+              103,
+              "billing"
+            ],
+            [
+              5,
+              "Ravi",
+              103,
+              "billing"
+            ],
+            [
+              6,
+              "Ravi",
+              103,
+              "refund"
+            ],
+            [
+              7,
+              "Meena",
+              104,
+              "refund"
+            ],
+            [
+              8,
+              "Meena",
+              105,
+              "login"
+            ],
+            [
+              9,
+              "Meena",
+              106,
+              "billing"
+            ],
+            [
+              10,
+              "Ravi",
+              101,
+              "login"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran",
+              201,
+              "billing"
+            ],
+            [
+              2,
+              "Kiran",
+              null,
+              "login"
+            ],
+            [
+              3,
+              "Kiran",
+              201,
+              "refund"
+            ],
+            [
+              4,
+              "Kiran",
+              null,
+              "billing"
+            ],
+            [
+              5,
+              "Divya",
+              202,
+              "login"
+            ],
+            [
+              6,
+              "Divya",
+              203,
+              "login"
+            ],
+            [
+              7,
+              "Divya",
+              204,
+              "refund"
+            ],
+            [
+              8,
+              "Farid",
+              205,
+              "billing"
+            ],
+            [
+              9,
+              "Farid",
+              205,
+              "billing"
+            ],
+            [
+              10,
+              "Gita",
+              null,
+              "refund"
+            ],
+            [
+              11,
+              "Omar",
+              206,
+              "login"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Zoya",
+              301,
+              "login"
+            ],
+            [
+              2,
+              "Zoya",
+              302,
+              "billing"
+            ],
+            [
+              3,
+              "Zoya",
+              302,
+              "refund"
+            ],
+            [
+              4,
+              "Imran",
+              301,
+              "login"
+            ],
+            [
+              5,
+              "Imran",
+              302,
+              "login"
+            ],
+            [
+              6,
+              "Tara",
+              303,
+              "billing"
+            ],
+            [
+              7,
+              "Tara",
+              303,
+              "login"
+            ],
+            [
+              8,
+              "Tara",
+              303,
+              "refund"
+            ],
+            [
+              9,
+              "Imran",
+              null,
+              "refund"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT agent, COUNT(DISTINCT customer_id) AS customers_helped FROM tickets GROUP BY agent ORDER BY customers_helped DESC, agent;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, agent, customer_id, category)\nSELECT agent,",
+    "commonMistakes": [
+      "SELECT agent, COUNT(*) AS customers_helped FROM tickets GROUP BY agent ORDER BY customers_helped DESC, agent; -- counts tickets, not different customers",
+      "SELECT agent, COUNT(customer_id) AS customers_helped FROM tickets GROUP BY agent ORDER BY customers_helped DESC, agent; -- no DISTINCT, so repeated customers are counted again",
+      "SELECT agent, COUNT(DISTINCT category) AS customers_helped FROM tickets GROUP BY agent ORDER BY customers_helped DESC, agent; -- counts different categories, not customers",
+      "SELECT agent, COUNT(DISTINCT COALESCE(customer_id, 0)) AS customers_helped FROM tickets GROUP BY agent ORDER BY customers_helped DESC, agent; -- turns NULL into 0 and counts it as a customer"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Distinct orders and products per city",
+    "statement": "Tables: orders (one row per order) and order_items (one row per item in an order). Join them with an inner join on order_id. For each city, return city, order_count (different orders), and product_count (different products). Keep only cities with at least 2 different orders. Sort by order_count from high to low, then city A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pune",
+              "2024-01-05"
+            ],
+            [
+              2,
+              "Pune",
+              "2024-01-09"
+            ],
+            [
+              3,
+              "Nashik",
+              "2024-01-10"
+            ],
+            [
+              4,
+              "Nashik",
+              "2024-01-12"
+            ],
+            [
+              5,
+              "Nashik",
+              "2024-01-15"
+            ],
+            [
+              6,
+              "Jaipur",
+              "2024-01-16"
+            ],
+            [
+              7,
+              "Jaipur",
+              "2024-01-18"
+            ]
+          ]
+        },
+        {
+          "name": "order_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Notebook"
+            ],
+            [
+              2,
+              1,
+              "Pen"
+            ],
+            [
+              3,
+              2,
+              "Pen"
+            ],
+            [
+              4,
+              3,
+              "Pen"
+            ],
+            [
+              5,
+              3,
+              "Bag"
+            ],
+            [
+              6,
+              3,
+              "Bag"
+            ],
+            [
+              7,
+              4,
+              "Pen"
+            ],
+            [
+              8,
+              5,
+              null
+            ],
+            [
+              9,
+              6,
+              "Pen"
+            ],
+            [
+              10,
+              6,
+              "Bag"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Delhi",
+              "2024-02-01"
+            ],
+            [
+              2,
+              "Delhi",
+              "2024-02-03"
+            ],
+            [
+              3,
+              "Agra",
+              "2024-02-04"
+            ],
+            [
+              4,
+              "Agra",
+              "2024-02-06"
+            ],
+            [
+              5,
+              "Surat",
+              "2024-02-07"
+            ],
+            [
+              6,
+              "Kota",
+              "2024-02-08"
+            ],
+            [
+              7,
+              "Kota",
+              "2024-02-09"
+            ],
+            [
+              8,
+              "Kota",
+              "2024-02-11"
+            ]
+          ]
+        },
+        {
+          "name": "order_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Pen"
+            ],
+            [
+              2,
+              2,
+              "Pen"
+            ],
+            [
+              3,
+              3,
+              "Bag"
+            ],
+            [
+              4,
+              4,
+              "Bag"
+            ],
+            [
+              5,
+              4,
+              "Pen"
+            ],
+            [
+              6,
+              5,
+              "Pen"
+            ],
+            [
+              7,
+              6,
+              null
+            ],
+            [
+              8,
+              7,
+              null
+            ],
+            [
+              9,
+              8,
+              "Bag"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Goa",
+              "2024-03-01"
+            ],
+            [
+              2,
+              "Goa",
+              "2024-03-02"
+            ],
+            [
+              3,
+              "Goa",
+              "2024-03-05"
+            ],
+            [
+              4,
+              "Mumbai",
+              "2024-03-06"
+            ],
+            [
+              5,
+              "Mumbai",
+              "2024-03-07"
+            ],
+            [
+              6,
+              "Mumbai",
+              "2024-03-08"
+            ],
+            [
+              7,
+              "Mumbai",
+              "2024-03-10"
+            ],
+            [
+              8,
+              "Rewa",
+              "2024-03-12"
+            ]
+          ]
+        },
+        {
+          "name": "order_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Pen"
+            ],
+            [
+              2,
+              1,
+              "Pen"
+            ],
+            [
+              3,
+              1,
+              "Pen"
+            ],
+            [
+              4,
+              2,
+              "Pen"
+            ],
+            [
+              5,
+              4,
+              "Bag"
+            ],
+            [
+              6,
+              5,
+              null
+            ],
+            [
+              7,
+              6,
+              null
+            ],
+            [
+              8,
+              7,
+              null
+            ],
+            [
+              9,
+              7,
+              "Pen"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT o.city, COUNT(DISTINCT o.order_id) AS order_count, COUNT(DISTINCT i.product) AS product_count FROM orders o JOIN order_items i ON i.order_id = o.order_id GROUP BY o.city HAVING COUNT(DISTINCT o.order_id) >= 2 ORDER BY order_count DESC, o.city;",
+    "probes": [],
+    "starter": "-- orders(order_id, city, order_date)\n-- order_items(item_id, order_id, product)\nSELECT o.city,\n       ",
+    "commonMistakes": [
+      "SELECT o.city, COUNT(*) AS order_count, COUNT(DISTINCT i.product) AS product_count FROM orders o JOIN order_items i ON i.order_id = o.order_id GROUP BY o.city HAVING COUNT(*) >= 2 ORDER BY order_count DESC, o.city;  -- COUNT(*) counts joined rows, not orders. An order with 3 items is counted 3 times.",
+      "SELECT o.city, COUNT(DISTINCT o.order_id) AS order_count, COUNT(i.product) AS product_count FROM orders o JOIN order_items i ON i.order_id = o.order_id GROUP BY o.city HAVING COUNT(DISTINCT o.order_id) >= 2 ORDER BY order_count DESC, o.city;  -- COUNT(i.product) without DISTINCT counts repeated products. It only skips NULL.",
+      "SELECT o.city, COUNT(DISTINCT o.order_id) AS order_count, COUNT(DISTINCT i.product) AS product_count FROM orders o JOIN order_items i ON i.order_id = o.order_id GROUP BY o.city HAVING COUNT(DISTINCT i.product) >= 2 ORDER BY order_count DESC, o.city;  -- The HAVING test uses products, not orders. A city with 2 orders and 1 product is lost.",
+      "SELECT o.city, COUNT(DISTINCT o.order_id) AS order_count, COUNT(DISTINCT i.product) AS product_count FROM orders o LEFT JOIN order_items i ON i.order_id = o.order_id GROUP BY o.city HAVING COUNT(DISTINCT o.order_id) >= 2 ORDER BY order_count DESC, o.city;  -- LEFT JOIN keeps orders that have no items. The problem asks for an inner join."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Customers and products per city",
+    "statement": "Tables: orders (one row per order) and order_items (one row per item in an order). Use only items with qty above 0 from orders dated 2024-01-01 or later. Return city, customers (different customer_id values) and products (different products). Keep only cities with at least 2 customers. Sort by products highest first, then city A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "2024-01-05",
+              "Pune"
+            ],
+            [
+              2,
+              101,
+              "2024-02-10",
+              "Pune"
+            ],
+            [
+              3,
+              102,
+              "2024-02-11",
+              "Pune"
+            ],
+            [
+              4,
+              103,
+              "2024-03-01",
+              "Jaipur"
+            ],
+            [
+              5,
+              null,
+              "2024-03-02",
+              "Jaipur"
+            ],
+            [
+              6,
+              104,
+              "2023-12-30",
+              "Jaipur"
+            ],
+            [
+              7,
+              105,
+              "2024-03-05",
+              "Indore"
+            ],
+            [
+              8,
+              106,
+              "2024-03-09",
+              "Indore"
+            ]
+          ]
+        },
+        {
+          "name": "order_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product",
+              "type": "text"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "pen",
+              2
+            ],
+            [
+              2,
+              1,
+              "book",
+              1
+            ],
+            [
+              3,
+              2,
+              "pen",
+              1
+            ],
+            [
+              4,
+              3,
+              "book",
+              3
+            ],
+            [
+              5,
+              3,
+              "bag",
+              0
+            ],
+            [
+              6,
+              4,
+              "pen",
+              1
+            ],
+            [
+              7,
+              5,
+              "pen",
+              2
+            ],
+            [
+              8,
+              6,
+              "bag",
+              1
+            ],
+            [
+              9,
+              7,
+              "bag",
+              1
+            ],
+            [
+              10,
+              8,
+              "bag",
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              "2024-04-01",
+              "Nashik"
+            ],
+            [
+              2,
+              202,
+              "2024-04-02",
+              "Nashik"
+            ],
+            [
+              3,
+              203,
+              "2024-04-03",
+              "Nashik"
+            ],
+            [
+              4,
+              201,
+              "2024-05-01",
+              "Surat"
+            ],
+            [
+              5,
+              204,
+              "2024-05-02",
+              "Surat"
+            ],
+            [
+              6,
+              null,
+              "2024-05-03",
+              "Surat"
+            ],
+            [
+              7,
+              null,
+              "2024-05-04",
+              "Agra"
+            ],
+            [
+              8,
+              null,
+              "2024-05-05",
+              "Agra"
+            ],
+            [
+              9,
+              205,
+              "2024-01-01",
+              "Agra"
+            ],
+            [
+              10,
+              206,
+              "2023-06-01",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "order_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product",
+              "type": "text"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "pen",
+              1
+            ],
+            [
+              2,
+              2,
+              "pen",
+              1
+            ],
+            [
+              3,
+              3,
+              "book",
+              2
+            ],
+            [
+              4,
+              4,
+              "bag",
+              1
+            ],
+            [
+              5,
+              5,
+              "bag",
+              1
+            ],
+            [
+              6,
+              5,
+              "pen",
+              1
+            ],
+            [
+              7,
+              6,
+              "bag",
+              1
+            ],
+            [
+              8,
+              7,
+              "pen",
+              1
+            ],
+            [
+              9,
+              8,
+              "pen",
+              2
+            ],
+            [
+              10,
+              9,
+              "book",
+              1
+            ],
+            [
+              11,
+              10,
+              "book",
+              3
+            ],
+            [
+              12,
+              10,
+              "pen",
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              "2024-06-01",
+              "Kota"
+            ],
+            [
+              2,
+              302,
+              "2024-06-02",
+              "Kota"
+            ],
+            [
+              3,
+              301,
+              "2024-06-03",
+              "Bhopal"
+            ],
+            [
+              4,
+              301,
+              "2024-06-04",
+              "Bhopal"
+            ],
+            [
+              5,
+              303,
+              "2025-01-01",
+              "Ranchi"
+            ],
+            [
+              6,
+              304,
+              "2025-01-02",
+              "Ranchi"
+            ]
+          ]
+        },
+        {
+          "name": "order_items",
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "product",
+              "type": "text"
+            },
+            {
+              "name": "qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "pen",
+              0
+            ],
+            [
+              2,
+              2,
+              "book",
+              1
+            ],
+            [
+              3,
+              3,
+              "pen",
+              1
+            ],
+            [
+              4,
+              4,
+              "pen",
+              2
+            ],
+            [
+              5,
+              5,
+              "bag",
+              1
+            ],
+            [
+              6,
+              5,
+              "bag",
+              2
+            ],
+            [
+              7,
+              6,
+              "bag",
+              1
+            ],
+            [
+              8,
+              2,
+              "book",
+              2
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT o.city, COUNT(DISTINCT o.customer_id) AS customers, COUNT(DISTINCT i.product) AS products FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_date >= '2024-01-01' AND i.qty > 0 GROUP BY o.city HAVING COUNT(DISTINCT o.customer_id) >= 2 ORDER BY products DESC, o.city ASC;",
+    "probes": [],
+    "starter": "-- orders(order_id, customer_id, order_date, city)\n-- order_items(item_id, order_id, product, qty)\nSELECT o.city\nFROM orders o\nJOIN order_items i ON i.order_id = o.order_id",
+    "commonMistakes": [
+      "SELECT o.city, COUNT(o.customer_id) AS customers, COUNT(DISTINCT i.product) AS products FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_date >= '2024-01-01' AND i.qty > 0 GROUP BY o.city HAVING COUNT(o.customer_id) >= 2 ORDER BY products DESC, o.city ASC;",
+      "SELECT o.city, COUNT(DISTINCT o.customer_id) AS customers, COUNT(DISTINCT i.product) AS products FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_date >= '2024-01-01' AND i.qty > 0 GROUP BY o.city ORDER BY products DESC, o.city ASC;",
+      "SELECT o.city, COUNT(DISTINCT o.customer_id) AS customers, COUNT(i.product) AS products FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_date >= '2024-01-01' AND i.qty > 0 GROUP BY o.city HAVING COUNT(DISTINCT o.customer_id) >= 2 ORDER BY products DESC, o.city ASC;",
+      "SELECT o.city, COUNT(DISTINCT o.customer_id) AS customers, COUNT(DISTINCT i.product) AS products FROM orders o JOIN order_items i ON i.order_id = o.order_id WHERE o.order_date >= '2024-01-01' GROUP BY o.city HAVING COUNT(DISTINCT o.customer_id) >= 2 ORDER BY products DESC, o.city ASC;"
+    ]
+  }
+]

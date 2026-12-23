@@ -1,0 +1,791 @@
+[
+  {
+    "kind": "sql",
+    "title": "Medicine price and expiry status report",
+    "statement": "The clinic wants a list of all medicines with their price shown as a rupee amount rounded to two decimals, and a clear expiry status. Show the medicine name, the formatted price, and the expiry status. Use CASE to label rows as 'Expired', 'Expiring soon', 'Fresh', or 'Unknown' when the expiry date is missing. Order the result by expiry status alphabetically and then by medicine name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "medicines",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "expiry_date",
+              "type": "date"
+            },
+            {
+              "name": "stock_qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Paracetamol",
+              12.5,
+              "2022-12-15",
+              100
+            ],
+            [
+              2,
+              "Ibuprofen",
+              23.99,
+              "2023-02-20",
+              50
+            ],
+            [
+              3,
+              "Cough Syrup",
+              150,
+              "2023-07-10",
+              30
+            ],
+            [
+              4,
+              "Vitamin C",
+              45.75,
+              null,
+              200
+            ],
+            [
+              5,
+              "Antibiotic",
+              300.5,
+              "2023-01-05",
+              10
+            ],
+            [
+              6,
+              "Antacid",
+              18,
+              "2022-11-30",
+              0
+            ],
+            [
+              7,
+              "Eye Drops",
+              75.25,
+              "2023-04-01",
+              15
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "medicines",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "expiry_date",
+              "type": "date"
+            },
+            {
+              "name": "stock_qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Aspirin",
+              10,
+              "2023-01-01",
+              20
+            ],
+            [
+              2,
+              "Calcium",
+              55.555,
+              "2023-03-31",
+              5
+            ],
+            [
+              3,
+              "Dextromethorphan",
+              99.999,
+              "2022-12-31",
+              8
+            ],
+            [
+              4,
+              "Echinacea",
+              30,
+              null,
+              12
+            ],
+            [
+              5,
+              "Folic Acid",
+              20.1234,
+              "2023-04-15",
+              25
+            ],
+            [
+              6,
+              "Glucose",
+              5,
+              "2023-03-15",
+              100
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "medicines",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            },
+            {
+              "name": "expiry_date",
+              "type": "date"
+            },
+            {
+              "name": "stock_qty",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "HerbX",
+              250.9876,
+              "2022-10-10",
+              2
+            ],
+            [
+              2,
+              "Iodine",
+              75,
+              "2023-04-01",
+              10
+            ],
+            [
+              3,
+              "Jasmine Oil",
+              120.5,
+              "2023-03-31",
+              0
+            ],
+            [
+              4,
+              "Kelp",
+              45,
+              null,
+              5
+            ],
+            [
+              5,
+              "Lactulose",
+              33.3333,
+              "2023-02-28",
+              7
+            ],
+            [
+              6,
+              "Moringa",
+              60,
+              "2023-05-20",
+              15
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT name AS medicine_name,\n       '₹' || ROUND(price, 2) AS formatted_price,\n       CASE\n         WHEN expiry_date IS NULL THEN 'Unknown'\n         WHEN expiry_date < '2023-01-01' THEN 'Expired'\n         WHEN expiry_date <= '2023-03-31' THEN 'Expiring soon'\n         ELSE 'Fresh'\n       END AS expiry_status\nFROM medicines\nORDER BY expiry_status, medicine_name;",
+    "probes": [],
+    "starter": "-- Table: medicines(id, name, price, expiry_date, stock_qty)\nSELECT name,",
+    "commonMistakes": [
+      "SELECT name AS medicine_name,\n       '₹' || ROUND(price,2) AS formatted_price,\n       CASE WHEN expiry_date < '2023-01-01' THEN 'Expired' ELSE 'Fresh' END AS expiry_status\nFROM medicines\nORDER BY medicine_name;",
+      "SELECT name AS medicine_name,\n       '₹' || ROUND(price,2) AS formatted_price,\n       CASE WHEN expiry_date IS NULL THEN 'Unknown' WHEN expiry_date < '2023-01-01' THEN 'Expired' WHEN expiry_date <= '2023-03-31' THEN 'Expiring soon' ELSE 'Fresh' END AS expiry_status\nFROM medicines\nWHERE expiry_date IS NOT NULL\nORDER BY expiry_status, medicine_name;",
+      "SELECT name AS medicine_name,\n       ROUND(price,2) || '₹' AS formatted_price,\n       CASE WHEN COALESCE(expiry_date, '1900-01-01') < '2023-01-01' THEN 'Expired' WHEN expiry_date <= '2023-03-31' THEN 'Expiring soon' ELSE 'Fresh' END AS expiry_status\nFROM medicines\nORDER BY expiry_status, medicine_name;",
+      "SELECT name AS medicine_name,\n       '₹' || price AS formatted_price,\n       CASE WHEN expiry_date IS NULL THEN 'Unknown' WHEN expiry_date < '2023-01-01' THEN 'Expired' WHEN expiry_date <= '2023-03-31' THEN 'Expiring soon' ELSE 'Fresh' END AS expiry_status\nFROM medicines\nORDER BY expiry_status, medicine_name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Clinic appointment summary with payment and fee labels",
+    "statement": "The clinic wants a report of every appointment. Show the patient name in uppercase, the appointment date, the fee, the paid amount (use 0 if it is NULL), a payment status label, and a fee category label. Order the rows by appointment date descending, then by patient name ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "appointments",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "patient_name",
+              "type": "text"
+            },
+            {
+              "name": "appointment_date",
+              "type": "date"
+            },
+            {
+              "name": "fee",
+              "type": "number"
+            },
+            {
+              "name": "paid_amount",
+              "type": "number"
+            },
+            {
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Ravi Kumar",
+              "2023-09-10",
+              500,
+              500,
+              "First visit"
+            ],
+            [
+              2,
+              "Anita Singh",
+              "2023-09-12",
+              300,
+              150,
+              null
+            ],
+            [
+              3,
+              "Sunil Patel",
+              "2023-09-12",
+              0,
+              null,
+              "Free checkup"
+            ],
+            [
+              4,
+              "Meena Joshi",
+              "2023-09-08",
+              800,
+              0,
+              null
+            ],
+            [
+              5,
+              "Deepak Rao",
+              "2023-09-10",
+              200,
+              200,
+              "Follow-up"
+            ],
+            [
+              6,
+              "Lakshmi Nair",
+              "2023-09-15",
+              450,
+              null,
+              "New patient"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "appointments",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "patient_name",
+              "type": "text"
+            },
+            {
+              "name": "appointment_date",
+              "type": "date"
+            },
+            {
+              "name": "fee",
+              "type": "number"
+            },
+            {
+              "name": "paid_amount",
+              "type": "number"
+            },
+            {
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit Verma",
+              "2023-10-01",
+              600,
+              600,
+              "Routine"
+            ],
+            [
+              2,
+              "Bina Shah",
+              "2023-10-01",
+              600,
+              null,
+              null
+            ],
+            [
+              3,
+              "Chandra Rao",
+              null,
+              400,
+              200,
+              "Late entry"
+            ],
+            [
+              4,
+              "Deepa Kulkarni",
+              "2023-09-30",
+              0,
+              0,
+              "Free service"
+            ],
+            [
+              5,
+              "Esha Gupta",
+              "2023-09-29",
+              250,
+              250,
+              null
+            ],
+            [
+              6,
+              "Firoz Ali",
+              "2023-09-28",
+              900,
+              450,
+              "Partial payment"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "appointments",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "patient_name",
+              "type": "text"
+            },
+            {
+              "name": "appointment_date",
+              "type": "date"
+            },
+            {
+              "name": "fee",
+              "type": "number"
+            },
+            {
+              "name": "paid_amount",
+              "type": "number"
+            },
+            {
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gopal Menon",
+              "2023-08-20",
+              350,
+              0,
+              null
+            ],
+            [
+              2,
+              "Hema Iyer",
+              "2023-08-20",
+              350,
+              350,
+              "Paid in full"
+            ],
+            [
+              3,
+              "Ishaan Das",
+              "2023-08-19",
+              0,
+              null,
+              "Free check"
+            ],
+            [
+              4,
+              "Jaya Singh",
+              "2023-08-18",
+              1200,
+              1200,
+              "High fee"
+            ],
+            [
+              5,
+              "Kiran Patel",
+              "2023-08-17",
+              150,
+              null,
+              null
+            ],
+            [
+              6,
+              "Lalita Rao",
+              "2023-08-16",
+              150,
+              75,
+              "Half paid"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT UPPER(patient_name) AS patient_name_upper,\n       appointment_date,\n       fee,\n       COALESCE(paid_amount, 0) AS paid_amount_display,\n       CASE\n         WHEN fee = 0 THEN 'Free'\n         WHEN paid_amount IS NULL THEN 'Unknown'\n         WHEN paid_amount = 0 THEN 'Unpaid'\n         WHEN paid_amount < fee THEN 'Partial'\n         ELSE 'Paid'\n       END AS payment_status,\n       CASE\n         WHEN fee = 0 THEN 'Free'\n         WHEN fee <= 300 THEN 'Low'\n         WHEN fee <= 600 THEN 'Medium'\n         ELSE 'High'\n       END AS fee_category\nFROM appointments\nORDER BY appointment_date DESC, patient_name ASC;",
+    "probes": [],
+    "starter": "-- Table: appointments\nSELECT ",
+    "commonMistakes": [
+      "SELECT UPPER(patient_name) AS patient_name_upper,\n       appointment_date,\n       fee,\n       COALESCE(paid_amount, 0) AS paid_amount_display,\n       CASE\n         WHEN paid_amount IS NULL THEN 'Unknown'\n         WHEN paid_amount = 0 THEN 'Unpaid'\n         WHEN paid_amount < fee THEN 'Partial'\n         ELSE 'Paid'\n       END AS payment_status,\n       CASE\n         WHEN fee <= 300 THEN 'Low'\n         WHEN fee <= 600 THEN 'Medium'\n         ELSE 'High'\n       END AS fee_category\nFROM appointments\nORDER BY appointment_date DESC, patient_name ASC;",
+      "SELECT UPPER(patient_name) AS patient_name_upper,\n       appointment_date,\n       fee,\n       COALESCE(paid_amount, 0) AS paid_amount_display,\n       CASE\n         WHEN fee = 0 THEN 'Free'\n         WHEN COALESCE(paid_amount, 0) = 0 THEN 'Unpaid'\n         WHEN COALESCE(paid_amount, 0) < fee THEN 'Partial'\n         ELSE 'Paid'\n       END AS payment_status,\n       CASE\n         WHEN fee = 0 THEN 'Free'\n         WHEN fee <= 300 THEN 'Low'\n         WHEN fee <= 600 THEN 'Medium'\n         ELSE 'High'\n       END AS fee_category\nFROM appointments\nORDER BY appointment_date DESC, patient_name ASC;",
+      "SELECT UPPER(patient_name) AS patient_name_upper,\n       appointment_date,\n       fee,\n       COALESCE(paid_amount, 0) AS paid_amount_display,\n       CASE\n         WHEN fee = 0 THEN 'Free'\n         WHEN paid_amount IS NULL THEN 'Unknown'\n         WHEN paid_amount < fee THEN 'Partial'\n         ELSE 'Paid'\n       END AS payment_status,\n       CASE\n         WHEN fee = 0 THEN 'Free'\n         WHEN fee <= 300 THEN 'Low'\n         WHEN fee <= 600 THEN 'Medium'\n         ELSE 'High'\n       END AS fee_category\nFROM appointments\nWHERE paid_amount IS NOT NULL\nORDER BY appointment_date DESC, patient_name ASC;",
+      "SELECT UPPER(patient_name) AS patient_name_upper,\n       appointment_date,\n       fee,\n       COALESCE(paid_amount, 0) AS paid_amount_display,\n       CASE\n         WHEN fee = 0 THEN 'Free'\n         WHEN paid_amount IS NULL THEN 'Unknown'\n         WHEN paid_amount = 0 THEN 'Unpaid'\n         WHEN paid_amount < fee THEN 'Partial'\n         ELSE 'Paid'\n       END AS payment_status,\n       CASE\n         WHEN fee = 0 THEN 'Free'\n         WHEN fee <= 300 THEN 'Low'\n         WHEN fee <= 600 THEN 'Medium'\n         ELSE 'High'\n       END AS fee_category\nFROM appointments\nORDER BY patient_name ASC;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Delivery order status and final amount report",
+    "statement": "The delivery company needs a report of every order. Return order_id, the customer name in title case, the final amount after applying any discount (treat NULL or 0 as no discount), the number of days between order_date and delivery_date (NULL if not delivered), and a status label: 'Pending' when delivery_date is NULL, 'On time' when delivered within 7 days of order_date, otherwise 'Late'. Sort the rows by status alphabetically and then by final amount descending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_name",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "delivery_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "discount",
+              "type": "number"
+            },
+            {
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "ram sharma",
+              "2023-01-01",
+              "2023-01-05",
+              1000,
+              0.1,
+              "first"
+            ],
+            [
+              2,
+              "sita devi",
+              "2023-01-03",
+              "2023-01-12",
+              1500,
+              null,
+              "late"
+            ],
+            [
+              3,
+              "alok",
+              "2023-01-05",
+              null,
+              800,
+              0,
+              "pending"
+            ],
+            [
+              4,
+              "geeta",
+              "2023-01-07",
+              "2023-01-14",
+              2000,
+              0.2,
+              "late"
+            ],
+            [
+              5,
+              "rahul",
+              "2023-01-10",
+              "2023-01-15",
+              500,
+              0,
+              "on time"
+            ],
+            [
+              6,
+              "neha",
+              "2023-01-12",
+              "2023-01-18",
+              1200,
+              null,
+              "on time"
+            ],
+            [
+              7,
+              "amit",
+              "2023-01-15",
+              "2023-01-20",
+              1000,
+              0.1,
+              "on time"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_name",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "delivery_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "discount",
+              "type": "number"
+            },
+            {
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "kiran",
+              "2023-02-01",
+              null,
+              700,
+              null,
+              "pending"
+            ],
+            [
+              2,
+              "lata",
+              "2023-02-03",
+              null,
+              900,
+              0,
+              "pending"
+            ],
+            [
+              3,
+              "mohan",
+              "2023-02-05",
+              null,
+              1100,
+              0.05,
+              "pending"
+            ],
+            [
+              4,
+              "pooja",
+              "2023-02-07",
+              null,
+              500,
+              null,
+              "pending"
+            ],
+            [
+              5,
+              "raj",
+              "2023-02-09",
+              null,
+              1300,
+              0.1,
+              "pending"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_name",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "delivery_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "discount",
+              "type": "number"
+            },
+            {
+              "name": "notes",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "sanjay",
+              "2023-03-01",
+              "2023-03-05",
+              1000,
+              null,
+              "on time"
+            ],
+            [
+              2,
+              "preeti",
+              "2023-03-02",
+              "2023-03-10",
+              1000,
+              0,
+              "late"
+            ],
+            [
+              3,
+              "vijay",
+              "2023-03-03",
+              "2023-03-12",
+              1000,
+              0.1,
+              "late"
+            ],
+            [
+              4,
+              "deepa",
+              "2023-03-04",
+              "2023-03-04",
+              800,
+              0,
+              "on time"
+            ],
+            [
+              5,
+              "ashok",
+              "2023-03-05",
+              null,
+              1500,
+              null,
+              "pending"
+            ],
+            [
+              6,
+              "nisha",
+              "2023-03-06",
+              "2023-03-15",
+              1200,
+              0.2,
+              "late"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT o.order_id,\n       (UPPER(SUBSTR(o.customer_name,1,1)) || LOWER(SUBSTR(o.customer_name,2))) AS customer_name_formatted,\n       ROUND(o.amount * (1 - COALESCE(NULLIF(o.discount,0),0)),2) AS final_amount,\n       CASE WHEN o.delivery_date IS NULL THEN NULL\n            ELSE CAST(JULIANDAY(o.delivery_date) - JULIANDAY(o.order_date) AS INTEGER)\n       END AS days_to_deliver,\n       CASE WHEN o.delivery_date IS NULL THEN 'Pending'\n            WHEN JULIANDAY(o.delivery_date) - JULIANDAY(o.order_date) <= 7 THEN 'On time'\n            ELSE 'Late'\n       END AS status\nFROM orders o\nORDER BY status ASC, final_amount DESC;",
+    "probes": [],
+    "starter": "-- Table: orders\nSELECT ",
+    "commonMistakes": [
+      "SELECT o.order_id,\n       (UPPER(SUBSTR(o.customer_name,1,1)) || LOWER(SUBSTR(o.customer_name,2))) AS customer_name_formatted,\n       ROUND(o.amount * (1 - COALESCE(NULLIF(o.discount,0),0)),2) AS final_amount,\n       CAST(JULIANDAY(o.delivery_date) - JULIANDAY(o.order_date) AS INTEGER) AS days_to_deliver,\n       CASE WHEN JULIANDAY(o.delivery_date) - JULIANDAY(o.order_date) <= 7 THEN 'On time' ELSE 'Late' END AS status\nFROM orders o\nWHERE o.delivery_date IS NOT NULL\nORDER BY status ASC, final_amount DESC;",
+      "SELECT o.order_id,\n       (UPPER(SUBSTR(o.customer_name,1,1)) || LOWER(SUBSTR(o.customer_name,2))) AS customer_name_formatted,\n       ROUND(o.amount * (1 - o.discount),2) AS final_amount,\n       CASE WHEN o.delivery_date IS NULL THEN NULL ELSE CAST(JULIANDAY(o.delivery_date) - JULIANDAY(o.order_date) AS INTEGER) END AS days_to_deliver,\n       CASE WHEN o.delivery_date IS NULL THEN 'Pending' WHEN JULIANDAY(o.delivery_date) - JULIANDAY(o.order_date) <= 7 THEN 'On time' ELSE 'Late' END AS status\nFROM orders o\nORDER BY status ASC, final_amount DESC;",
+      "SELECT o.order_id,\n       (UPPER(SUBSTR(o.customer_name,1,1)) || LOWER(SUBSTR(o.customer_name,2))) AS customer_name_formatted,\n       ROUND(o.amount * (1 - COALESCE(NULLIF(o.discount,0),0)),2) AS final_amount,\n       CASE WHEN o.delivery_date IS NULL THEN NULL ELSE CAST(JULIANDAY(o.order_date) - JULIANDAY(o.delivery_date) AS INTEGER) END AS days_to_deliver,\n       CASE WHEN o.delivery_date IS NULL THEN 'Pending' WHEN JULIANDAY(o.delivery_date) - JULIANDAY(o.order_date) <= 7 THEN 'On time' ELSE 'Late' END AS status\nFROM orders o\nORDER BY status ASC, final_amount ASC;"
+    ]
+  }
+]

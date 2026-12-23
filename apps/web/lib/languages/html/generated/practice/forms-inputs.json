@@ -1,0 +1,108 @@
+[
+  {
+    "key": "forms-inputs",
+    "title": "Photo club signup form",
+    "statement": "The college photo club needs a signup form. Fix the starter: connect each label to its field, use the right input type, give every field a name, put the two batch radio buttons in one group, and add a submit button.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Signup</title>\n</head>\n<body>\n<h1>Photo Club Signup</h1>\n<form action=\"/join\" method=\"post\">\n<p><input placeholder=\"Name\"></p>\n<p><input type=\"text\" placeholder=\"Email\"></p>\n<p>Batch:</p>\n<p><input type=\"radio\" name=\"a\"> Morning</p>\n<p><input type=\"radio\" name=\"b\"> Evening</p>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Signup</title>\n</head>\n<body>\n<h1>Photo Club Signup</h1>\n<form action=\"/join\" method=\"post\">\n<p><label for=\"n\">Name</label>\n<input id=\"n\" name=\"fullname\"></p>\n<p><label for=\"e\">Email</label>\n<input id=\"e\" type=\"email\" name=\"email\"></p>\n<p>Batch:</p>\n<p><input id=\"m\" type=\"radio\" name=\"batch\" value=\"morning\">\n<label for=\"m\">Morning</label></p>\n<p><input id=\"v\" type=\"radio\" name=\"batch\" value=\"evening\">\n<label for=\"v\">Evening</label></p>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The Name and Email fields each have a label connected with for and id.",
+        "check": "labelled(d, \"name\") !== null && labelled(d, \"email\") !== null"
+      },
+      {
+        "text": "The Email field uses type=\"email\".",
+        "check": "lc(labelled(d, \"email\")?.getAttribute(\"type\") ?? \"\") === \"email\""
+      },
+      {
+        "text": "The Name and Email fields each have a name attribute that is not empty.",
+        "check": "(labelled(d, \"name\")?.getAttribute(\"name\") ?? \"\") !== \"\" && (labelled(d, \"email\")?.getAttribute(\"name\") ?? \"\") !== \"\""
+      },
+      {
+        "text": "Morning and Evening are radio buttons with labels, and both share the same name.",
+        "check": "lc(labelled(d, \"morning\")?.getAttribute(\"type\") ?? \"\") === \"radio\" && lc(labelled(d, \"evening\")?.getAttribute(\"type\") ?? \"\") === \"radio\" && (labelled(d, \"morning\")?.getAttribute(\"name\") ?? \"\") !== \"\" && labelled(d, \"morning\")?.getAttribute(\"name\") === labelled(d, \"evening\")?.getAttribute(\"name\")"
+      },
+      {
+        "text": "The form has a submit button.",
+        "check": "d.one(\"form button:not([type=button]):not([type=reset]), form input[type=submit]\") !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Signup</title>\n</head>\n<body>\n<h1>Photo Club Signup</h1>\n<form action=\"/join\" method=\"post\">\n<p><input name=\"fullname\" placeholder=\"Name\"></p>\n<p><input type=\"email\" name=\"email\" placeholder=\"Email\"></p>\n<p>Batch:</p>\n<p><input id=\"m\" type=\"radio\" name=\"batch\" value=\"morning\">\n<label for=\"m\">Morning</label></p>\n<p><input id=\"v\" type=\"radio\" name=\"batch\" value=\"evening\">\n<label for=\"v\">Evening</label></p>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Signup</title>\n</head>\n<body>\n<h1>Photo Club Signup</h1>\n<form action=\"/join\" method=\"post\">\n<p><label for=\"n\">Name</label>\n<input id=\"n\" name=\"fullname\"></p>\n<p><label for=\"e\">Email</label>\n<input id=\"e\" type=\"text\"></p>\n<p>Batch:</p>\n<p><input id=\"m\" type=\"radio\" name=\"batch\" value=\"morning\">\n<label for=\"m\">Morning</label></p>\n<p><input id=\"v\" type=\"radio\" name=\"batch\" value=\"evening\">\n<label for=\"v\">Evening</label></p>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Signup</title>\n</head>\n<body>\n<h1>Photo Club Signup</h1>\n<form action=\"/join\" method=\"post\">\n<p><label for=\"n\">Name</label>\n<input id=\"n\" name=\"fullname\"></p>\n<p><label for=\"e\">Email</label>\n<input id=\"e\" type=\"email\" name=\"email\"></p>\n<p>Batch:</p>\n<p><input id=\"m\" type=\"radio\" name=\"morning\" value=\"morning\">\n<label for=\"m\">Morning</label></p>\n<p><input id=\"v\" type=\"radio\" name=\"evening\" value=\"evening\">\n<label for=\"v\">Evening</label></p>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Signup</title>\n</head>\n<body>\n<h1>Photo Club Signup</h1>\n<form action=\"/join\" method=\"post\">\n<p><label for=\"n\">Name</label>\n<input id=\"n\"></p>\n<p><label for=\"e\">Email</label>\n<input id=\"e\" type=\"email\" name=\"email\"></p>\n<p>Batch:</p>\n<p><input id=\"m\" type=\"radio\" name=\"batch\" value=\"morning\">\n<label for=\"m\">Morning</label></p>\n<p><input id=\"v\" type=\"radio\" name=\"batch\" value=\"evening\">\n<label for=\"v\">Evening</label></p>\n</form>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "forms-inputs",
+    "title": "Coding Club signup form",
+    "statement": "Finish the Coding Club signup page. Give the logo alt text. Give every field a real label, a name and the right type. Make the year choices one radio group. Add a submit button.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:400px;margin:20px auto}\nlabel{display:block;margin-top:10px}\n</style>\n</head>\n<body>\n<h1>Coding Club Signup</h1>\n<img src=\"logo.jpg\" width=\"80\" height=\"80\">\n<form action=\"/join\" method=\"post\">\n<input type=\"text\" placeholder=\"Full name\">\n<input type=\"text\" placeholder=\"Email\">\n<p>Your year:</p>\n<label><input type=\"radio\" name=\"y1\"> First year</label>\n<label><input type=\"radio\" name=\"y2\"> Second year</label>\n<label><input type=\"radio\" name=\"y3\"> Third year</label>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:400px;margin:20px auto}\nlabel{display:block;margin-top:10px}\n</style>\n</head>\n<body>\n<h1>Coding Club Signup</h1>\n<img src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"80\" height=\"80\">\n<form action=\"/join\" method=\"post\">\n<label for=\"n\">Full name</label>\n<input id=\"n\" name=\"fullname\" type=\"text\" required>\n<label for=\"e\">Email</label>\n<input id=\"e\" name=\"email\" type=\"email\" required>\n<p>Your year:</p>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n<label><input type=\"radio\" name=\"year\" value=\"3\"> Third year</label>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page has an h1, and every image has a non-empty alt text.",
+        "check": "d.one(\"h1\") !== null && d.all(\"img\").length > 0 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\") !== \"\")"
+      },
+      {
+        "text": "The full name field has a label with the words \"name\" and a name attribute.",
+        "check": "labelled(d, \"name\") !== null && lc(labelled(d, \"name\").getAttribute(\"type\") ?? \"text\") === \"text\" && !!labelled(d, \"name\").getAttribute(\"name\")"
+      },
+      {
+        "text": "The email field has a label, type=\"email\" and a name attribute.",
+        "check": "labelled(d, \"email\") !== null && lc(labelled(d, \"email\").getAttribute(\"type\") ?? \"\") === \"email\" && !!labelled(d, \"email\").getAttribute(\"name\")"
+      },
+      {
+        "text": "There are 3 or more radio buttons. They share one name and each has a value.",
+        "check": "d.all(\"input[type=radio]\").length >= 3 && d.all(\"input[type=radio]\").every(r => !!r.getAttribute(\"name\") && r.getAttribute(\"name\") === d.all(\"input[type=radio]\")[0].getAttribute(\"name\") && !!r.getAttribute(\"value\"))"
+      },
+      {
+        "text": "The form has a submit button.",
+        "check": "d.one(\"form button\") !== null && lc(d.one(\"form button\").getAttribute(\"type\") ?? \"submit\") === \"submit\""
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n</head>\n<body>\n<h1>Coding Club Signup</h1>\n<img src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"80\" height=\"80\">\n<form action=\"/join\" method=\"post\">\n<input name=\"fullname\" type=\"text\" placeholder=\"Full name\">\n<input name=\"email\" type=\"email\" placeholder=\"Email\">\n<p>Your year:</p>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n<label><input type=\"radio\" name=\"year\" value=\"3\"> Third year</label>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n</head>\n<body>\n<h1>Coding Club Signup</h1>\n<img src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"80\" height=\"80\">\n<form action=\"/join\" method=\"post\">\n<label for=\"n\">Full name</label>\n<input id=\"n\" name=\"fullname\" type=\"text\" required>\n<label for=\"e\">Email</label>\n<input id=\"e\" name=\"email\" type=\"email\" required>\n<p>Your year:</p>\n<label><input type=\"radio\" name=\"y1\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"y2\" value=\"2\"> Second year</label>\n<label><input type=\"radio\" name=\"y3\" value=\"3\"> Third year</label>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n</head>\n<body>\n<h1>Coding Club Signup</h1>\n<img src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"80\" height=\"80\">\n<form action=\"/join\" method=\"post\">\n<label for=\"n\">Full name</label>\n<input id=\"n\" type=\"text\" required>\n<label for=\"e\">Email</label>\n<input id=\"e\" type=\"text\">\n<p>Your year:</p>\n<label><input type=\"radio\" name=\"year\"> First year</label>\n<label><input type=\"radio\" name=\"year\"> Second year</label>\n<label><input type=\"radio\" name=\"year\"> Third year</label>\n<button type=\"submit\">Join</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n</head>\n<body>\n<h1>Coding Club Signup</h1>\n<img src=\"logo.jpg\" width=\"80\" height=\"80\">\n<form action=\"/join\" method=\"post\">\n<label for=\"n\">Full name</label>\n<input id=\"n\" name=\"fullname\" type=\"text\" required>\n<label for=\"e\">Email</label>\n<input id=\"e\" name=\"email\" type=\"email\" required>\n<p>Your year:</p>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n<label><input type=\"radio\" name=\"year\" value=\"3\"> Third year</label>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Signup</title>\n</head>\n<body>\n<h2>Coding Club Signup</h2>\n<img src=\"logo.jpg\" alt=\"Coding Club logo\" width=\"80\" height=\"80\">\n<form action=\"/join\" method=\"post\">\n<label for=\"n\">Full name</label>\n<input id=\"n\" name=\"fullname\" type=\"text\" required>\n<label for=\"e\">Email</label>\n<input id=\"e\" name=\"email\" type=\"email\" required>\n<p>Your year:</p>\n<label><input type=\"radio\" name=\"year\" value=\"1\"> First year</label>\n<label><input type=\"radio\" name=\"year\" value=\"2\"> Second year</label>\n<label><input type=\"radio\" name=\"year\" value=\"3\"> Third year</label>\n<button type=\"button\">Join</button>\n</form>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "forms-inputs",
+    "title": "Club signup form",
+    "statement": "The Tech Club signup form is half done. Fix it so every field has a connected label, the right type and a name. Students must be able to pick only one event, and each event must send its own value.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Tech Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\np{margin:10px 0}\n</style>\n</head>\n<body>\n<h1>Join the Tech Club</h1>\n<form action=\"/join\" method=\"post\">\n<p><input type=\"text\" placeholder=\"Full name\"></p>\n<p><input type=\"text\" placeholder=\"Email address\"></p>\n<p>Choose one event:</p>\n<p><input type=\"radio\" name=\"a\"> Coding</p>\n<p><input type=\"radio\" name=\"b\"> Design</p>\n<p><input type=\"radio\" name=\"c\"> Quiz</p>\n<p><button type=\"submit\">Join</button></p>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Tech Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\np{margin:10px 0}\n</style>\n</head>\n<body>\n<h1>Join the Tech Club</h1>\n<form action=\"/join\" method=\"post\">\n<p><label for=\"n\">Full name</label><br>\n<input id=\"n\" name=\"fullname\" type=\"text\"></p>\n<p><label for=\"m\">Email address</label><br>\n<input id=\"m\" name=\"email\" type=\"email\"></p>\n<fieldset>\n<legend>Choose one event</legend>\n<p><input id=\"e1\" type=\"radio\" name=\"event\" value=\"coding\">\n<label for=\"e1\">Coding</label></p>\n<p><input id=\"e2\" type=\"radio\" name=\"event\" value=\"design\">\n<label for=\"e2\">Design</label></p>\n<p><input id=\"e3\" type=\"radio\" name=\"event\" value=\"quiz\">\n<label for=\"e3\">Quiz</label></p>\n</fieldset>\n<p><button type=\"submit\">Join</button></p>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The full name field has a label with the words \"Full name\" connected to it, and the field has a name.",
+        "check": "!!labelled(d, \"full name\") && !!labelled(d, \"full name\").getAttribute(\"name\")"
+      },
+      {
+        "text": "The email field uses type=\"email\", has a name, and has a connected label with the word \"Email\".",
+        "check": "!!labelled(d, \"email\") && lc(labelled(d, \"email\").getAttribute(\"type\") ?? \"\") === \"email\" && !!labelled(d, \"email\").getAttribute(\"name\")"
+      },
+      {
+        "text": "There are three radio buttons and they all share the same name, so only one can be picked.",
+        "check": "d.all(\"input[type=radio]\").length === 3 && !!d.all(\"input[type=radio]\")[0].getAttribute(\"name\") && d.all(\"input[type=radio]\").every(r => r.getAttribute(\"name\") === d.all(\"input[type=radio]\")[0].getAttribute(\"name\"))"
+      },
+      {
+        "text": "Each radio button has a connected label: Coding, Design and Quiz.",
+        "check": "[\"coding\", \"design\", \"quiz\"].every(w => !!labelled(d, w) && lc(labelled(d, w).getAttribute(\"type\") ?? \"\") === \"radio\")"
+      },
+      {
+        "text": "Each radio button has its own non-empty value, so the server can tell the events apart.",
+        "check": "d.all(\"input[type=radio]\").length >= 2 && d.all(\"input[type=radio]\").every((r, i, a) => !!r.getAttribute(\"value\") && a.findIndex(x => x.getAttribute(\"value\") === r.getAttribute(\"value\")) === i)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Tech Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\np{margin:10px 0}\n</style>\n</head>\n<body>\n<h1>Join the Tech Club</h1>\n<form action=\"/join\" method=\"post\">\n<p><input name=\"fullname\" type=\"text\" placeholder=\"Full name\"></p>\n<p><input name=\"email\" type=\"email\" placeholder=\"Email address\"></p>\n<fieldset>\n<legend>Choose one event</legend>\n<p><input id=\"e1\" type=\"radio\" name=\"event\" value=\"coding\">\n<label for=\"e1\">Coding</label></p>\n<p><input id=\"e2\" type=\"radio\" name=\"event\" value=\"design\">\n<label for=\"e2\">Design</label></p>\n<p><input id=\"e3\" type=\"radio\" name=\"event\" value=\"quiz\">\n<label for=\"e3\">Quiz</label></p>\n</fieldset>\n<p><button type=\"submit\">Join</button></p>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Tech Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\np{margin:10px 0}\n</style>\n</head>\n<body>\n<h1>Join the Tech Club</h1>\n<form action=\"/join\" method=\"post\">\n<p><label for=\"n\">Full name</label><br>\n<input id=\"n\" type=\"text\"></p>\n<p><label for=\"m\">Email address</label><br>\n<input id=\"m\" name=\"email\" type=\"text\"></p>\n<fieldset>\n<legend>Choose one event</legend>\n<p><input id=\"e1\" type=\"radio\" name=\"event\" value=\"coding\">\n<label for=\"e1\">Coding</label></p>\n<p><input id=\"e2\" type=\"radio\" name=\"event\" value=\"design\">\n<label for=\"e2\">Design</label></p>\n<p><input id=\"e3\" type=\"radio\" name=\"event\" value=\"quiz\">\n<label for=\"e3\">Quiz</label></p>\n</fieldset>\n<p><button type=\"submit\">Join</button></p>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Tech Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\np{margin:10px 0}\n</style>\n</head>\n<body>\n<h1>Join the Tech Club</h1>\n<form action=\"/join\" method=\"post\">\n<p><label for=\"n\">Full name</label><br>\n<input id=\"n\" name=\"fullname\" type=\"text\"></p>\n<p><label for=\"m\">Email address</label><br>\n<input id=\"m\" name=\"email\" type=\"email\"></p>\n<fieldset>\n<legend>Choose one event</legend>\n<p><input id=\"e1\" type=\"radio\" name=\"event1\" value=\"coding\">\n<label for=\"e1\">Coding</label></p>\n<p><input id=\"e2\" type=\"radio\" name=\"event2\" value=\"design\">\n<label for=\"e2\">Design</label></p>\n<p><input id=\"e3\" type=\"radio\" name=\"event3\" value=\"quiz\">\n<label for=\"e3\">Quiz</label></p>\n</fieldset>\n<p><button type=\"submit\">Join</button></p>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Tech Club Signup</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\np{margin:10px 0}\n</style>\n</head>\n<body>\n<h1>Join the Tech Club</h1>\n<form action=\"/join\" method=\"post\">\n<p><label for=\"n\">Full name</label><br>\n<input id=\"n\" name=\"fullname\" type=\"text\"></p>\n<p><label for=\"m\">Email address</label><br>\n<input id=\"m\" name=\"email\" type=\"email\"></p>\n<fieldset>\n<legend>Choose one event</legend>\n<p><input id=\"e1\" type=\"radio\" name=\"event\">\n<label for=\"x1\">Coding</label></p>\n<p><input id=\"e2\" type=\"radio\" name=\"event\">\n<label for=\"x2\">Design</label></p>\n<p><input id=\"e3\" type=\"radio\" name=\"event\">\n<label for=\"x3\">Quiz</label></p>\n</fieldset>\n<p><button type=\"submit\">Join</button></p>\n</form>\n</body>\n</html>"
+    ]
+  }
+]

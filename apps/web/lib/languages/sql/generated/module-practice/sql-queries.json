@@ -1,0 +1,1026 @@
+[
+  {
+    "kind": "sql",
+    "title": "Doctor fee summary for clinic",
+    "statement": "Return each doctor's name, department, and average consultation fee. Show 'No data' when the doctor has no consultations. Include only doctors whose average fee is greater than 200 or who have no consultations. Order by average fee descending, putting 'No data' rows last.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "department",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. A",
+              "Cardiology"
+            ],
+            [
+              2,
+              "Dr. B",
+              "Neurology"
+            ],
+            [
+              3,
+              "Dr. C",
+              "Orthopedics"
+            ],
+            [
+              4,
+              "Dr. D",
+              "Pediatrics"
+            ],
+            [
+              5,
+              "Dr. E",
+              "Dermatology"
+            ]
+          ]
+        },
+        {
+          "name": "consultations",
+          "columns": [
+            {
+              "name": "consult_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "fee",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              250
+            ],
+            [
+              2,
+              1,
+              300
+            ],
+            [
+              3,
+              2,
+              180
+            ],
+            [
+              4,
+              3,
+              null
+            ],
+            [
+              5,
+              3,
+              220
+            ],
+            [
+              6,
+              4,
+              210
+            ],
+            [
+              7,
+              5,
+              null
+            ],
+            [
+              8,
+              5,
+              null
+            ],
+            [
+              9,
+              2,
+              190
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "department",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. A",
+              "Cardiology"
+            ],
+            [
+              2,
+              "Dr. B",
+              "Neurology"
+            ],
+            [
+              3,
+              "Dr. C",
+              "Orthopedics"
+            ],
+            [
+              4,
+              "Dr. D",
+              "Pediatrics"
+            ],
+            [
+              5,
+              "Dr. E",
+              "Dermatology"
+            ]
+          ]
+        },
+        {
+          "name": "consultations",
+          "columns": [
+            {
+              "name": "consult_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "fee",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              250
+            ],
+            [
+              2,
+              1,
+              250
+            ],
+            [
+              3,
+              2,
+              250
+            ],
+            [
+              4,
+              2,
+              250
+            ],
+            [
+              5,
+              3,
+              null
+            ],
+            [
+              6,
+              4,
+              200
+            ],
+            [
+              7,
+              4,
+              200
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "doctors",
+          "columns": [
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "department",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dr. A",
+              "Cardiology"
+            ],
+            [
+              2,
+              "Dr. B",
+              "Neurology"
+            ],
+            [
+              3,
+              "Dr. C",
+              "Orthopedics"
+            ],
+            [
+              4,
+              "Dr. D",
+              "Pediatrics"
+            ],
+            [
+              5,
+              "Dr. E",
+              "Dermatology"
+            ]
+          ]
+        },
+        {
+          "name": "consultations",
+          "columns": [
+            {
+              "name": "consult_id",
+              "type": "number"
+            },
+            {
+              "name": "doctor_id",
+              "type": "number"
+            },
+            {
+              "name": "fee",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              150
+            ],
+            [
+              2,
+              1,
+              180
+            ],
+            [
+              3,
+              2,
+              190
+            ],
+            [
+              4,
+              2,
+              170
+            ],
+            [
+              5,
+              3,
+              null
+            ],
+            [
+              6,
+              4,
+              199
+            ],
+            [
+              7,
+              4,
+              199
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT d.name, d.department, CASE WHEN AVG(c.fee) IS NULL THEN 'No data' ELSE printf('%.2f', AVG(c.fee)) END AS avg_fee FROM doctors d LEFT JOIN consultations c ON d.doctor_id = c.doctor_id GROUP BY d.doctor_id, d.name, d.department HAVING AVG(c.fee) > 200 OR AVG(c.fee) IS NULL ORDER BY CASE WHEN AVG(c.fee) IS NULL THEN 1 ELSE 0 END, AVG(c.fee) DESC, d.name ASC;",
+    "probes": [],
+    "starter": "-- tables: doctors, consultations\nSELECT ",
+    "commonMistakes": [
+      "SELECT d.name, d.department, AVG(c.fee) FROM doctors d INNER JOIN consultations c ON d.doctor_id = c.doctor_id GROUP BY d.doctor_id HAVING AVG(c.fee) > 200 ORDER BY AVG(c.fee) DESC;",
+      "SELECT d.name, d.department, CASE WHEN AVG(c.fee) IS NULL THEN 'No data' ELSE printf('%.2f', AVG(c.fee)) END FROM doctors d LEFT JOIN consultations c ON d.doctor_id = c.doctor_id WHERE AVG(c.fee) > 200 GROUP BY d.doctor_id;",
+      "SELECT d.name, d.department, CASE WHEN AVG(c.fee) IS NULL THEN 'No data' ELSE printf('%.2f', AVG(c.fee)) END FROM doctors d LEFT JOIN consultations c ON d.doctor_id = c.doctor_id GROUP BY d.doctor_id HAVING AVG(c.fee) > 200 ORDER BY AVG(c.fee) DESC;",
+      "SELECT d.name, d.department, CASE WHEN AVG(c.fee) IS NULL THEN 'No data' ELSE printf('%.2f', AVG(c.fee)) END FROM doctors d LEFT JOIN consultations c ON d.doctor_id = c.doctor_id GROUP BY d.doctor_id HAVING AVG(c.fee) > 200 OR AVG(c.fee) IS NULL ORDER BY AVG(c.fee) DESC;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Monthly sales summary by product category",
+    "statement": "Write a SELECT that returns each product category, the total sales amount (price × quantity summed), and the average sales amount per transaction. Include only categories whose average sales amount is greater than 100. Sort the result by total sales descending, and break ties by category name ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Beverages",
+              20
+            ],
+            [
+              2,
+              "Beverages",
+              30
+            ],
+            [
+              3,
+              "Snacks",
+              15
+            ],
+            [
+              4,
+              "Snacks",
+              25
+            ],
+            [
+              5,
+              "Stationery",
+              50
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              5
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              10
+            ],
+            [
+              4,
+              4,
+              1
+            ],
+            [
+              5,
+              5,
+              3
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Beverages",
+              20
+            ],
+            [
+              2,
+              "Beverages",
+              30
+            ],
+            [
+              3,
+              "Snacks",
+              15
+            ],
+            [
+              4,
+              "Snacks",
+              25
+            ],
+            [
+              5,
+              "Stationery",
+              50
+            ],
+            [
+              6,
+              "Gadgets",
+              100
+            ],
+            [
+              7,
+              "Gadgets",
+              200
+            ],
+            [
+              8,
+              "Office",
+              150
+            ],
+            [
+              9,
+              "Office",
+              150
+            ],
+            [
+              10,
+              "Misc",
+              40
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              5
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              10
+            ],
+            [
+              4,
+              4,
+              1
+            ],
+            [
+              5,
+              5,
+              3
+            ],
+            [
+              6,
+              6,
+              1
+            ],
+            [
+              7,
+              7,
+              1
+            ],
+            [
+              8,
+              8,
+              1
+            ],
+            [
+              9,
+              9,
+              1
+            ],
+            [
+              10,
+              10,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "products",
+          "columns": [
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "category",
+              "type": "text"
+            },
+            {
+              "name": "price",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Beverages",
+              20
+            ],
+            [
+              2,
+              "Beverages",
+              30
+            ],
+            [
+              3,
+              "Snacks",
+              15
+            ],
+            [
+              4,
+              "Snacks",
+              25
+            ],
+            [
+              5,
+              "Stationery",
+              50
+            ],
+            [
+              6,
+              "Gadgets",
+              100
+            ],
+            [
+              7,
+              "Gadgets",
+              200
+            ],
+            [
+              8,
+              "Office",
+              150
+            ],
+            [
+              9,
+              "Office",
+              150
+            ],
+            [
+              10,
+              "Misc",
+              40
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "product_id",
+              "type": "number"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              5
+            ],
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              3,
+              3,
+              10
+            ],
+            [
+              4,
+              4,
+              1
+            ],
+            [
+              5,
+              5,
+              3
+            ],
+            [
+              6,
+              6,
+              1
+            ],
+            [
+              7,
+              7,
+              1
+            ],
+            [
+              8,
+              8,
+              1
+            ],
+            [
+              9,
+              9,
+              1
+            ],
+            [
+              10,
+              10,
+              null
+            ],
+            [
+              11,
+              99,
+              5
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT p.category,\n       SUM(p.price * s.quantity) AS total_sales,\n       AVG(p.price * s.quantity) AS avg_sale_amount\nFROM products p\nJOIN sales s ON p.product_id = s.product_id\nGROUP BY p.category\nHAVING AVG(p.price * s.quantity) > 100\nORDER BY total_sales DESC, p.category ASC;",
+    "probes": [],
+    "starter": "-- tables: products, sales\nSELECT ",
+    "commonMistakes": [
+      "Use WHERE AVG(p.price * s.quantity) > 100 instead of HAVING; the filter runs before grouping and returns no rows.",
+      "Select SUM(p.price) instead of SUM(p.price * s.quantity); this ignores quantity and gives wrong totals.",
+      "Omit the tie‑breaker in ORDER BY, writing only ORDER BY total_sales DESC; rows with equal totals may appear in any order.",
+      "Group by both p.category and p.price, e.g., GROUP BY p.category, p.price; this splits categories into multiple rows."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "City delivery performance report",
+    "statement": "The logistics manager needs a report of every city that handled at least three deliveries. For each city show the city name, total number of deliveries (including pending), the average number of days for delivered orders, and a column 'delayed' that says 'Yes' if any delivery for that city is still pending (days is NULL) otherwise 'No'. Sort the result by the average delivery days in descending order.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "days",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Mumbai",
+              "delivered",
+              2
+            ],
+            [
+              2,
+              "Mumbai",
+              "delivered",
+              3
+            ],
+            [
+              3,
+              "Mumbai",
+              "pending",
+              null
+            ],
+            [
+              4,
+              "Delhi",
+              "delivered",
+              5
+            ],
+            [
+              5,
+              "Delhi",
+              "delivered",
+              6
+            ],
+            [
+              6,
+              "Delhi",
+              "delivered",
+              4
+            ],
+            [
+              7,
+              "Bengaluru",
+              "delivered",
+              1
+            ],
+            [
+              8,
+              "Bengaluru",
+              "pending",
+              null
+            ],
+            [
+              9,
+              "Chennai",
+              "delivered",
+              2
+            ],
+            [
+              10,
+              "Chennai",
+              "delivered",
+              3
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "days",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              "Kolkata",
+              "delivered",
+              4
+            ],
+            [
+              12,
+              "Kolkata",
+              "delivered",
+              4
+            ],
+            [
+              13,
+              "Kolkata",
+              "pending",
+              null
+            ],
+            [
+              14,
+              "Pune",
+              "delivered",
+              2
+            ],
+            [
+              15,
+              "Pune",
+              "delivered",
+              2
+            ],
+            [
+              16,
+              "Pune",
+              "delivered",
+              2
+            ],
+            [
+              17,
+              "Ahmedabad",
+              "delivered",
+              5
+            ],
+            [
+              18,
+              "Ahmedabad",
+              "pending",
+              null
+            ],
+            [
+              19,
+              "Ahmedabad",
+              "pending",
+              null
+            ],
+            [
+              20,
+              "Jaipur",
+              "delivered",
+              3
+            ],
+            [
+              21,
+              "Surat",
+              "pending",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "days",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              22,
+              "Hyderabad",
+              "delivered",
+              3
+            ],
+            [
+              23,
+              "Hyderabad",
+              "delivered",
+              5
+            ],
+            [
+              24,
+              "Hyderabad",
+              "delivered",
+              7
+            ],
+            [
+              25,
+              "Hyderabad",
+              "pending",
+              null
+            ],
+            [
+              26,
+              "Lucknow",
+              "delivered",
+              1
+            ],
+            [
+              27,
+              "Lucknow",
+              "delivered",
+              1
+            ],
+            [
+              28,
+              "Lucknow",
+              "delivered",
+              1
+            ],
+            [
+              29,
+              "Indore",
+              "pending",
+              null
+            ],
+            [
+              30,
+              "Indore",
+              "pending",
+              null
+            ],
+            [
+              31,
+              "Indore",
+              "pending",
+              null
+            ],
+            [
+              32,
+              "Bhopal",
+              "delivered",
+              2
+            ],
+            [
+              33,
+              "Nagpur",
+              "delivered",
+              4
+            ],
+            [
+              34,
+              "Nagpur",
+              "pending",
+              null
+            ],
+            [
+              35,
+              "Nagpur",
+              "delivered",
+              6
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT city,\n       COUNT(*) AS total_deliveries,\n       AVG(CASE WHEN status='delivered' THEN days END) AS avg_days,\n       CASE WHEN SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) > 0 THEN 'Yes' ELSE 'No' END AS delayed\nFROM deliveries\nWHERE city IS NOT NULL\nGROUP BY city\nHAVING COUNT(*) >= 3\nORDER BY avg_days DESC;",
+    "probes": [],
+    "starter": "-- Table: deliveries\nSELECT ",
+    "commonMistakes": [
+      "SELECT city, COUNT(*) AS total_deliveries, AVG(days) AS avg_days,\n       CASE WHEN SUM(CASE WHEN days IS NULL THEN 1 ELSE 0 END) > 0 THEN 'Yes' ELSE 'No' END AS delayed\nFROM deliveries\nWHERE status='delivered' AND city IS NOT NULL\nGROUP BY city\nHAVING COUNT(*) >= 3\nORDER BY avg_days DESC;",
+      "SELECT city, COUNT(*) AS total_deliveries, AVG(days) AS avg_days,\n       CASE WHEN SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) > 0 THEN 'Yes' ELSE 'No' END AS delayed\nFROM deliveries\nWHERE city IS NOT NULL\nGROUP BY city\nHAVING COUNT(CASE WHEN status='delivered' THEN 1 END) >= 3\nORDER BY avg_days DESC;",
+      "SELECT city, COUNT(*) AS total_deliveries, AVG(CASE WHEN status='delivered' THEN days END) AS avg_days,\n       CASE WHEN SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) > 0 THEN 'Yes' ELSE 'No' END AS delayed\nFROM deliveries\nWHERE city IS NOT NULL\nGROUP BY city\nHAVING COUNT(*) >= 3\nORDER BY city ASC;",
+      "SELECT city, COUNT(*) AS total_deliveries, AVG(CASE WHEN status='delivered' THEN days END) AS avg_days,\n       CASE WHEN SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) > 0 THEN 'Yes' ELSE 'No' END AS delayed\nFROM deliveries\nWHERE city IS NOT NULL\nGROUP BY city\nHAVING COUNT(*) >= 3;"
+    ]
+  }
+]

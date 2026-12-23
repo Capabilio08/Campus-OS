@@ -1,0 +1,212 @@
+{
+  "key": "sql-transactions-indexes",
+  "kind": "sql",
+  "title": "Add status, mark graduates, remove no-email rows",
+  "statement": "The table students(id, name, year, email) already exists. Write a script with three statements, in this order. (1) Add a column status of type TEXT with DEFAULT 'active'. (2) Set status to 'graduated' for students with year = 4. (3) Delete students whose email is NULL. An empty text '' is not NULL, so keep those rows. Do not change any other rows. Read-only probe queries will check the rows and statuses.",
+  "mode": "script",
+  "datasets": [
+    [
+      {
+        "name": "students",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "year",
+            "type": "number"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Asha",
+            4,
+            "asha@college.in"
+          ],
+          [
+            2,
+            "Ravi",
+            2,
+            null
+          ],
+          [
+            3,
+            "Meena",
+            4,
+            null
+          ],
+          [
+            4,
+            "Kiran",
+            1,
+            "kiran@college.in"
+          ],
+          [
+            5,
+            "Sana",
+            3,
+            "sana@college.in"
+          ],
+          [
+            6,
+            "Imran",
+            4,
+            "imran@college.in"
+          ],
+          [
+            7,
+            "Pooja",
+            2,
+            "pooja@college.in"
+          ],
+          [
+            8,
+            "Dev",
+            3,
+            null
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "students",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "year",
+            "type": "number"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Lata",
+            1,
+            "lata@college.in"
+          ],
+          [
+            2,
+            "Omar",
+            null,
+            null
+          ],
+          [
+            3,
+            "John",
+            2,
+            "john@college.in"
+          ],
+          [
+            4,
+            "Zoya",
+            3,
+            "zoya@college.in"
+          ],
+          [
+            5,
+            "Nikhil",
+            1,
+            null
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "students",
+        "columns": [
+          {
+            "name": "id",
+            "type": "number"
+          },
+          {
+            "name": "name",
+            "type": "text"
+          },
+          {
+            "name": "year",
+            "type": "number"
+          },
+          {
+            "name": "email",
+            "type": "text"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "Tara",
+            4,
+            "tara@college.in"
+          ],
+          [
+            2,
+            "Vijay",
+            4,
+            null
+          ],
+          [
+            3,
+            "Uma",
+            5,
+            "uma@college.in"
+          ],
+          [
+            4,
+            "Waqar",
+            3,
+            ""
+          ],
+          [
+            5,
+            "Yash",
+            4,
+            "yash@college.in"
+          ],
+          [
+            6,
+            "Zeen",
+            5,
+            null
+          ]
+        ]
+      }
+    ]
+  ],
+  "ordered": false,
+  "reference": "ALTER TABLE students ADD COLUMN status TEXT DEFAULT 'active';\nUPDATE students SET status = 'graduated' WHERE year = 4;\nDELETE FROM students WHERE email IS NULL;",
+  "probes": [
+    "SELECT id, name, year, email, status FROM students ORDER BY id;",
+    "SELECT status, COUNT(*) AS n FROM students GROUP BY status ORDER BY status;",
+    "SELECT COUNT(*) AS total FROM students WHERE email IS NULL;"
+  ],
+  "starter": "-- Table: students(id, name, year, email)\n-- Write three statements, each ending with a semicolon.\nALTER TABLE students ADD COLUMN status TEXT DEFAULT 'active';\n",
+  "commonMistakes": [
+    "ALTER TABLE students ADD COLUMN status TEXT DEFAULT 'active';\nUPDATE students SET status = 'graduated' WHERE year = 4;\nDELETE FROM students WHERE email = NULL;\n-- Wrong: email = NULL is never true. Use IS NULL. Nothing is deleted.",
+    "ALTER TABLE students ADD COLUMN status TEXT DEFAULT 'active';\nUPDATE students SET status = 'graduated';\nDELETE FROM students WHERE email IS NULL;\n-- Wrong: the UPDATE has no WHERE, so every student becomes 'graduated'.",
+    "ALTER TABLE students ADD COLUMN status TEXT;\nUPDATE students SET status = 'graduated' WHERE year = 4;\nDELETE FROM students WHERE email IS NULL;\n-- Wrong: no DEFAULT, so students who are not in year 4 get NULL status, not 'active'.",
+    "ALTER TABLE students ADD COLUMN status TEXT DEFAULT 'active';\nUPDATE students SET status = 'graduated' WHERE year >= 4;\nDELETE FROM students WHERE email IS NULL OR email = '';\n-- Wrong: year >= 4 also marks year 5, and the DELETE also removes empty-text emails."
+  ]
+}

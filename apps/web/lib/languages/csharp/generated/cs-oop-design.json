@@ -1,0 +1,58 @@
+{
+  "key": "cs-oop-design",
+  "title": "Total Per Name",
+  "statement": "You get n lines. Each line has a name and a whole-number amount. Add up the amounts for each name. Print one line per distinct name, as 'name total'. Sort the lines by name in alphabetical order. A shorter name comes before a longer name that starts with it. A name whose total is 0 is still printed.",
+  "inputFormat": "The first line has the integer n. Each of the next n lines has a name, one space, and an integer amount.",
+  "outputFormat": "One line per distinct name, sorted by name: the name, one space, then its total.",
+  "constraints": [
+    "1 <= n <= 1000",
+    "Each name has 1 to 10 lowercase letters a-z",
+    "-1000000000 <= amount <= 1000000000",
+    "Totals can be larger than 2^31, so use a 64-bit integer"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "asha has 100 and 25, total 125. ravi has 50 and -20, total 30. meena has 70. Sorted: asha, meena, ravi.",
+    "Only one name appears, kiran. Its amounts 10, 20 and 30 add to 60, so there is one output line."
+  ],
+  "reference": "import sys\nt = sys.stdin.read().split()\nn = int(t[0])\nd = {}\nfor i in range(n):\n    name = t[1 + 2 * i]\n    amt = int(t[2 + 2 * i])\n    d[name] = d.get(name, 0) + amt\nfor k in sorted(d):\n    print(k, d[k])",
+  "tests": [
+    {
+      "input": "5\nasha 100\nravi 50\nasha 25\nmeena 70\nravi -20\n",
+      "output": "asha 125\nmeena 70\nravi 30\n"
+    },
+    {
+      "input": "3\nkiran 10\nkiran 20\nkiran 30\n",
+      "output": "kiran 60\n"
+    },
+    {
+      "input": "1\nx 0\n",
+      "output": "x 0\n"
+    },
+    {
+      "input": "3\nbig 1000000000\nbig 1000000000\nbig 1000000000\n",
+      "output": "big 3000000000\n"
+    },
+    {
+      "input": "4\nzed -5\namit -1000000000\nzed -7\namit 3\n",
+      "output": "amit -999999997\nzed -12\n"
+    },
+    {
+      "input": "4\nb 1\nab 2\na 3\naa 4\n",
+      "output": "a 3\naa 4\nab 2\nb 1\n"
+    },
+    {
+      "input": "2\nroy 5\nroy -5\n",
+      "output": "roy 0\n"
+    },
+    {
+      "input": "6\nc 1\nb 2\na 3\nc 4\nb 5\na 6\n",
+      "output": "a 9\nb 7\nc 5\n"
+    },
+    {
+      "input": "5\nabcdefghij -1000000000\nabcdefghij -1000000000\nabcdefghi 1000000000\nabcdefghij -1000000000\nz 7\n",
+      "output": "abcdefghi 1000000000\nabcdefghij -3000000000\nz 7\n"
+    }
+  ],
+  "solution": "using System;\nusing System.Collections.Generic;\n\nclass Ledger\n{\n    private readonly SortedDictionary<string, long> totals =\n        new SortedDictionary<string, long>(StringComparer.Ordinal);\n\n    public void Add(string name, long amount)\n    {\n        if (!totals.ContainsKey(name)) totals[name] = 0;\n        totals[name] += amount;\n    }\n\n    public void Print()\n    {\n        foreach (var kv in totals)\n            Console.WriteLine(kv.Key + \" \" + kv.Value);\n    }\n}\n\nclass Program\n{\n    static void Main()\n    {\n        int n = int.Parse(Console.ReadLine().Trim());\n        var ledger = new Ledger();\n        for (int i = 0; i < n; i++)\n        {\n            var p = Console.ReadLine().Split(' ', StringSplitOptions.RemoveEmptyEntries);\n            ledger.Add(p[0], long.Parse(p[1]));\n        }\n        ledger.Print();\n    }\n}"
+}

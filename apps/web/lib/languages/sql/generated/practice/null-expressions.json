@@ -1,0 +1,680 @@
+[
+  {
+    "kind": "sql",
+    "title": "Mark absent students with CASE",
+    "statement": "The table exam_results has student_id, name and marks. marks is NULL when the student was absent. Return two columns: name and result. result is 'Absent' if marks is NULL, 'Pass' if marks is 40 or more, and 'Fail' otherwise. Sort by student_id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "exam_results",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              72
+            ],
+            [
+              2,
+              "Ravi",
+              null
+            ],
+            [
+              3,
+              "Meena",
+              40
+            ],
+            [
+              4,
+              "Imran",
+              35
+            ],
+            [
+              5,
+              "Kavita",
+              0
+            ],
+            [
+              6,
+              "Suresh",
+              null
+            ],
+            [
+              7,
+              "Divya",
+              91
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_results",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              39
+            ],
+            [
+              2,
+              "Arjun",
+              40
+            ],
+            [
+              3,
+              "Pooja",
+              null
+            ],
+            [
+              4,
+              "Vikram",
+              41
+            ],
+            [
+              5,
+              "Sana",
+              null
+            ],
+            [
+              6,
+              "Rohit",
+              0
+            ],
+            [
+              7,
+              "Lata",
+              40
+            ],
+            [
+              8,
+              "Dev",
+              100
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_results",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "Karan",
+              null
+            ],
+            [
+              11,
+              "Tina",
+              55
+            ],
+            [
+              12,
+              "Gopal",
+              null
+            ],
+            [
+              13,
+              "Farah",
+              null
+            ],
+            [
+              14,
+              "Mohan",
+              39
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT name, CASE WHEN marks IS NULL THEN 'Absent' WHEN marks >= 40 THEN 'Pass' ELSE 'Fail' END AS result FROM exam_results ORDER BY student_id;",
+    "probes": [],
+    "starter": "-- Table: exam_results(student_id, name, marks)\nSELECT name,\n  CASE\n    WHEN ",
+    "commonMistakes": [
+      "SELECT name, CASE WHEN marks = NULL THEN 'Absent' WHEN marks >= 40 THEN 'Pass' ELSE 'Fail' END AS result FROM exam_results ORDER BY student_id; -- marks = NULL is never true, so absent students become 'Fail'. Use IS NULL.",
+      "SELECT name, CASE WHEN marks >= 40 THEN 'Pass' ELSE 'Fail' END AS result FROM exam_results ORDER BY student_id; -- No test for NULL. Absent students fall into ELSE and show 'Fail'.",
+      "SELECT name, CASE WHEN marks IS NULL THEN 'Absent' WHEN marks > 40 THEN 'Pass' ELSE 'Fail' END AS result FROM exam_results ORDER BY student_id; -- Uses > instead of >=. A student with exactly 40 marks wrongly gets 'Fail'.",
+      "SELECT name, CASE WHEN marks < 40 THEN 'Fail' WHEN marks >= 40 THEN 'Pass' END AS result FROM exam_results ORDER BY student_id; -- Both tests are unknown for NULL, and there is no ELSE. Absent students get NULL instead of 'Absent'."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Support tickets: open, closed and missing hours",
+    "statement": "Table tickets holds support tickets. Return ticket_id, customer, state and hours. state is 'Open' when resolved_on is NULL, else 'Closed'. hours is hours_spent, or 0 when it is NULL. Skip tickets with priority 'Low', but keep tickets with no priority. Sort by hours high to low, then ticket_id low to high.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "High",
+              4,
+              "2024-03-02"
+            ],
+            [
+              2,
+              "Bilal",
+              "Low",
+              2,
+              "2024-03-03"
+            ],
+            [
+              3,
+              "Charu",
+              null,
+              6,
+              null
+            ],
+            [
+              4,
+              "Deepak",
+              "Medium",
+              null,
+              null
+            ],
+            [
+              5,
+              "Esha",
+              "Low",
+              null,
+              null
+            ],
+            [
+              6,
+              "Farhan",
+              "High",
+              6,
+              "2024-03-05"
+            ],
+            [
+              7,
+              "Gita",
+              null,
+              null,
+              "2024-03-06"
+            ],
+            [
+              8,
+              "Hari",
+              "Medium",
+              0,
+              "2024-03-07"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Imran",
+              "Low",
+              3,
+              "2024-04-01"
+            ],
+            [
+              2,
+              "Jaya",
+              "Low",
+              null,
+              null
+            ],
+            [
+              3,
+              "Kiran",
+              null,
+              0,
+              null
+            ],
+            [
+              4,
+              "Lata",
+              "Low",
+              5,
+              "2024-04-03"
+            ],
+            [
+              5,
+              "Manoj",
+              "High",
+              0,
+              "2024-04-04"
+            ],
+            [
+              6,
+              "Neha",
+              "Medium",
+              0,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Om",
+              "High",
+              8,
+              "2024-05-01"
+            ],
+            [
+              2,
+              "Pooja",
+              "High",
+              8,
+              null
+            ],
+            [
+              3,
+              "Qadir",
+              "Medium",
+              null,
+              "2024-05-03"
+            ],
+            [
+              4,
+              "Ravi",
+              null,
+              2,
+              null
+            ],
+            [
+              5,
+              "Sana",
+              "Low",
+              9,
+              "2024-05-05"
+            ],
+            [
+              6,
+              "Tara",
+              "Medium",
+              1,
+              "2024-05-06"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT ticket_id, customer, CASE WHEN resolved_on IS NULL THEN 'Open' ELSE 'Closed' END AS state, COALESCE(hours_spent, 0) AS hours FROM tickets WHERE priority IS NULL OR priority <> 'Low' ORDER BY hours DESC, ticket_id;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, customer, priority, hours_spent, resolved_on)\nSELECT ticket_id, customer",
+    "commonMistakes": [
+      "SELECT ticket_id, customer, CASE WHEN resolved_on IS NULL THEN 'Open' ELSE 'Closed' END AS state, COALESCE(hours_spent, 0) AS hours FROM tickets WHERE priority <> 'Low' ORDER BY hours DESC, ticket_id; -- priority <> 'Low' is unknown for NULL, so tickets with no priority are lost.",
+      "SELECT ticket_id, customer, CASE WHEN resolved_on IS NULL THEN 'Open' ELSE 'Closed' END AS state, hours_spent AS hours FROM tickets WHERE priority IS NULL OR priority <> 'Low' ORDER BY hours DESC, ticket_id; -- No COALESCE, so missing hours show as NULL instead of 0.",
+      "SELECT ticket_id, customer, CASE WHEN resolved_on = NULL THEN 'Open' ELSE 'Closed' END AS state, COALESCE(hours_spent, 0) AS hours FROM tickets WHERE priority IS NULL OR priority <> 'Low' ORDER BY hours DESC, ticket_id; -- resolved_on = NULL is never true, so every ticket becomes 'Closed'. Use IS NULL.",
+      "SELECT ticket_id, customer, CASE WHEN resolved_on IS NULL THEN 'Open' ELSE 'Closed' END AS state, COALESCE(hours_spent, 0) AS hours FROM tickets WHERE priority IS NULL OR priority <> 'Low' ORDER BY hours, ticket_id; -- Sorts hours low to high. The question asks for high to low."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Pass or fail on tests actually taken",
+    "statement": "Table exam_scores has three test marks per student. A NULL mark means the student did not take that test. Return student_id, name, total and result. total adds the marks, counting NULL as 0. result is 'No test' if all three marks are NULL. Otherwise it is 'Pass' if the average of the tests taken is 40 or more, else 'Fail'. Sort by total DESC, then student_id.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "test1",
+              "type": "number"
+            },
+            {
+              "name": "test2",
+              "type": "number"
+            },
+            {
+              "name": "test3",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              50,
+              40,
+              null
+            ],
+            [
+              2,
+              "Bala",
+              30,
+              null,
+              null
+            ],
+            [
+              3,
+              "Chitra",
+              null,
+              null,
+              null
+            ],
+            [
+              4,
+              "Deepak",
+              40,
+              40,
+              40
+            ],
+            [
+              5,
+              "Esha",
+              0,
+              null,
+              60
+            ],
+            [
+              6,
+              "Farhan",
+              80,
+              null,
+              null
+            ],
+            [
+              7,
+              "Gita",
+              45,
+              35,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "test1",
+              "type": "number"
+            },
+            {
+              "name": "test2",
+              "type": "number"
+            },
+            {
+              "name": "test3",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Hari",
+              null,
+              null,
+              null
+            ],
+            [
+              2,
+              "Indu",
+              null,
+              null,
+              null
+            ],
+            [
+              3,
+              "Jai",
+              100,
+              null,
+              null
+            ],
+            [
+              4,
+              "Kavya",
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              "Lata",
+              39,
+              null,
+              41
+            ],
+            [
+              6,
+              "Mohan",
+              null,
+              40,
+              null
+            ],
+            [
+              7,
+              "Nisha",
+              20,
+              30,
+              90
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "test1",
+              "type": "number"
+            },
+            {
+              "name": "test2",
+              "type": "number"
+            },
+            {
+              "name": "test3",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Om",
+              null,
+              55,
+              null
+            ],
+            [
+              2,
+              "Pooja",
+              40,
+              null,
+              41
+            ],
+            [
+              3,
+              "Qadir",
+              10,
+              10,
+              null
+            ],
+            [
+              4,
+              "Ravi",
+              null,
+              null,
+              null
+            ],
+            [
+              5,
+              "Sana",
+              60,
+              60,
+              60
+            ],
+            [
+              6,
+              "Tara",
+              null,
+              null,
+              39
+            ],
+            [
+              7,
+              "Uma",
+              30,
+              50,
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT student_id, name,\n  COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) AS total,\n  CASE\n    WHEN test1 IS NULL AND test2 IS NULL AND test3 IS NULL THEN 'No test'\n    WHEN COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) >=\n      40 * (CASE WHEN test1 IS NULL THEN 0 ELSE 1 END\n          + CASE WHEN test2 IS NULL THEN 0 ELSE 1 END\n          + CASE WHEN test3 IS NULL THEN 0 ELSE 1 END) THEN 'Pass'\n    ELSE 'Fail'\n  END AS result\nFROM exam_scores\nORDER BY total DESC, student_id;",
+    "probes": [],
+    "starter": "-- exam_scores(student_id, name, test1, test2, test3)\nSELECT student_id, name,\n  COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) AS total\nFROM exam_scores",
+    "commonMistakes": [
+      "SELECT student_id, name, test1 + test2 + test3 AS total, CASE WHEN test1 IS NULL AND test2 IS NULL AND test3 IS NULL THEN 'No test' WHEN test1 + test2 + test3 >= 120 THEN 'Pass' ELSE 'Fail' END AS result FROM exam_scores ORDER BY total DESC, student_id;",
+      "SELECT student_id, name, COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) AS total, CASE WHEN COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) >= 120 THEN 'Pass' WHEN test1 IS NULL AND test2 IS NULL AND test3 IS NULL THEN 'No test' ELSE 'Fail' END AS result FROM exam_scores ORDER BY total DESC, student_id;",
+      "SELECT student_id, name, COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) AS total, CASE WHEN COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) >= 40 * (CASE WHEN test1 IS NULL THEN 0 ELSE 1 END + CASE WHEN test2 IS NULL THEN 0 ELSE 1 END + CASE WHEN test3 IS NULL THEN 0 ELSE 1 END) THEN 'Pass' ELSE 'Fail' END AS result FROM exam_scores ORDER BY total DESC, student_id;",
+      "SELECT student_id, name, COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) AS total, CASE WHEN test1 = NULL AND test2 = NULL AND test3 = NULL THEN 'No test' WHEN COALESCE(test1, 0) + COALESCE(test2, 0) + COALESCE(test3, 0) > 40 * (CASE WHEN test1 IS NULL THEN 0 ELSE 1 END + CASE WHEN test2 IS NULL THEN 0 ELSE 1 END + CASE WHEN test3 IS NULL THEN 0 ELSE 1 END) THEN 'Pass' ELSE 'Fail' END AS result FROM exam_scores ORDER BY total DESC, student_id;"
+    ]
+  }
+]

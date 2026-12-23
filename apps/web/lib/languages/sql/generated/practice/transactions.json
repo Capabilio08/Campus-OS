@@ -1,0 +1,832 @@
+[
+  {
+    "kind": "sql",
+    "title": "Bank transfer: all steps or none",
+    "statement": "Account 1 sends 500 rupees to account 2. Write the script for the three steps of this one transfer. Subtract 500 from account 1. Add 500 to account 2. Insert a row into transfers: transfer_id 100, from_account 1, to_account 2, amount 500. Change only these rows.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "account_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              1500
+            ],
+            [
+              2,
+              "Ravi",
+              300
+            ],
+            [
+              3,
+              "Meena",
+              800
+            ],
+            [
+              4,
+              "Imran",
+              2000
+            ],
+            [
+              5,
+              "Sunita",
+              0
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_account",
+              "type": "number"
+            },
+            {
+              "name": "to_account",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              95,
+              2,
+              5,
+              40
+            ],
+            [
+              96,
+              1,
+              3,
+              300
+            ],
+            [
+              97,
+              3,
+              4,
+              200
+            ],
+            [
+              98,
+              4,
+              1,
+              100
+            ],
+            [
+              99,
+              5,
+              2,
+              50
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "account_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              500
+            ],
+            [
+              2,
+              "Ravi",
+              0
+            ],
+            [
+              3,
+              "Meena",
+              800
+            ],
+            [
+              4,
+              "Imran",
+              2000
+            ],
+            [
+              5,
+              "Sunita",
+              0
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_account",
+              "type": "number"
+            },
+            {
+              "name": "to_account",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              3,
+              4,
+              100
+            ],
+            [
+              20,
+              4,
+              5,
+              250
+            ],
+            [
+              30,
+              5,
+              3,
+              75
+            ],
+            [
+              40,
+              3,
+              1,
+              60
+            ],
+            [
+              50,
+              4,
+              2,
+              10
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "account_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              800
+            ],
+            [
+              2,
+              "Ravi",
+              5000
+            ],
+            [
+              3,
+              "Meena",
+              5000
+            ],
+            [
+              4,
+              "Imran",
+              1
+            ],
+            [
+              5,
+              "Sunita",
+              999
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_account",
+              "type": "number"
+            },
+            {
+              "name": "to_account",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              2,
+              500
+            ],
+            [
+              2,
+              2,
+              1,
+              500
+            ],
+            [
+              3,
+              3,
+              4,
+              1
+            ],
+            [
+              4,
+              5,
+              3,
+              1
+            ],
+            [
+              99,
+              4,
+              5,
+              20
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": false,
+    "reference": "UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;\nUPDATE accounts SET balance = balance + 500 WHERE account_id = 2;\nINSERT INTO transfers (transfer_id, from_account, to_account, amount) VALUES (100, 1, 2, 500);",
+    "probes": [
+      "SELECT account_id, owner, balance FROM accounts ORDER BY account_id;",
+      "SELECT transfer_id, from_account, to_account, amount FROM transfers ORDER BY transfer_id;",
+      "SELECT SUM(balance) AS total_money FROM accounts;"
+    ],
+    "starter": "-- Tables: accounts(account_id, owner, balance), transfers(transfer_id, from_account, to_account, amount)\n-- Step 1: subtract 500 from account 1\nUPDATE accounts SET balance = balance - 500 WHERE account_id = 1;",
+    "commonMistakes": [
+      "UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;\nINSERT INTO transfers (transfer_id, from_account, to_account, amount) VALUES (100, 1, 2, 500);\n-- Half-done: account 2 never gets the 500 rupees, so money disappears.",
+      "UPDATE accounts SET balance = balance - 500;\nUPDATE accounts SET balance = balance + 500 WHERE account_id = 2;\nINSERT INTO transfers (transfer_id, from_account, to_account, amount) VALUES (100, 1, 2, 500);\n-- The first UPDATE has no WHERE, so every account loses 500.",
+      "UPDATE accounts SET balance = balance - 500 WHERE account_id = 1;\nUPDATE accounts SET balance = balance + 500 WHERE account_id = 2;\n-- The transfer record is missing, so the history is incomplete.",
+      "UPDATE accounts SET balance = balance + 500 WHERE account_id = 1;\nUPDATE accounts SET balance = balance - 500 WHERE account_id = 2;\nINSERT INTO transfers (transfer_id, from_account, to_account, amount) VALUES (100, 1, 2, 500);\n-- The direction is reversed: account 1 gains and account 2 loses."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Bank transfer: both steps or none",
+    "statement": "Table accounts holds bank balances. Move 500 rupees from account 1 to account 2. Treat it as one all-or-nothing transfer. Do it only if account 1 has at least 500 and account 2 exists. If not, change nothing. A NULL balance means no money yet. Write only UPDATE statements, each ending with a semicolon. Do not use BEGIN or COMMIT. Make the two updates agree, so both happen or neither happens.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              500
+            ],
+            [
+              2,
+              "Bilal",
+              null
+            ],
+            [
+              3,
+              "Charu",
+              1500
+            ],
+            [
+              4,
+              "Dev",
+              0
+            ],
+            [
+              5,
+              "Esha",
+              250
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              400
+            ],
+            [
+              2,
+              "Bilal",
+              300
+            ],
+            [
+              3,
+              "Charu",
+              null
+            ],
+            [
+              4,
+              "Dev",
+              100
+            ],
+            [
+              5,
+              "Esha",
+              250
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              900
+            ],
+            [
+              3,
+              "Charu",
+              1500
+            ],
+            [
+              4,
+              "Dev",
+              null
+            ],
+            [
+              5,
+              "Esha",
+              250
+            ],
+            [
+              6,
+              "Farah",
+              75
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "UPDATE accounts SET balance = COALESCE(balance, 0) + 500 WHERE id = 2 AND EXISTS (SELECT 1 FROM accounts WHERE id = 1 AND balance >= 500);\nUPDATE accounts SET balance = balance - 500 WHERE id = 1 AND balance >= 500 AND EXISTS (SELECT 1 FROM accounts WHERE id = 2);",
+    "probes": [
+      "SELECT id, owner, balance FROM accounts ORDER BY id;",
+      "SELECT SUM(balance) AS total_money FROM accounts;",
+      "SELECT COUNT(*) AS accounts_with_null FROM accounts WHERE balance IS NULL;"
+    ],
+    "starter": "-- Table: accounts(id, owner, balance)\n-- Step 1: add 500 to account 2, only if the transfer is allowed.\nUPDATE accounts SET balance = ",
+    "commonMistakes": [
+      "UPDATE accounts SET balance = balance + 500 WHERE id = 2 AND EXISTS (SELECT 1 FROM accounts WHERE id = 1 AND balance >= 500);\nUPDATE accounts SET balance = balance - 500 WHERE id = 1 AND balance >= 500 AND EXISTS (SELECT 1 FROM accounts WHERE id = 2);\n-- NULL + 500 is NULL, so a NULL balance stays NULL. The money is lost.",
+      "UPDATE accounts SET balance = COALESCE(balance, 0) + 500 WHERE id = 2 AND EXISTS (SELECT 1 FROM accounts WHERE id = 1 AND balance > 500);\nUPDATE accounts SET balance = balance - 500 WHERE id = 1 AND balance > 500 AND EXISTS (SELECT 1 FROM accounts WHERE id = 2);\n-- Uses > instead of >=. A balance of exactly 500 is refused.",
+      "UPDATE accounts SET balance = COALESCE(balance, 0) + 500 WHERE id = 2 AND EXISTS (SELECT 1 FROM accounts WHERE id = 1 AND balance >= 500);\nUPDATE accounts SET balance = balance - 500 WHERE id = 1 AND balance >= 500;\n-- Does not check that account 2 exists. If it is missing, account 1 loses money and nobody gets it.",
+      "UPDATE accounts SET balance = balance - 500 WHERE id = 1 AND balance >= 500 AND EXISTS (SELECT 1 FROM accounts WHERE id = 2);\nUPDATE accounts SET balance = COALESCE(balance, 0) + 500 WHERE id = 2 AND EXISTS (SELECT 1 FROM accounts WHERE id = 1 AND balance >= 500);\n-- Debit runs first, so the check in step 2 sees the new balance. The credit can be skipped."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Bank batch: move money all or nothing",
+    "statement": "Table transfers has pending money moves. Every status starts as 'pending'. Each sender appears in at most one transfer. A transfer is allowed only if the sender's balance, before any move in this batch, is at least the amount. For an allowed transfer, set status to 'done', subtract the amount from the sender and add it to the receiver. For all others, set status to 'failed' and change no balance. Write a script of UPDATE statements. Never leave a transfer half done.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "account_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              "Asha",
+              5000
+            ],
+            [
+              102,
+              "Ravi",
+              1200
+            ],
+            [
+              103,
+              "Meena",
+              800
+            ],
+            [
+              104,
+              "Imran",
+              3000
+            ],
+            [
+              105,
+              "Kavya",
+              0
+            ],
+            [
+              106,
+              "Dev",
+              400
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_acct",
+              "type": "number"
+            },
+            {
+              "name": "to_acct",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              102,
+              2000,
+              "pending"
+            ],
+            [
+              2,
+              102,
+              103,
+              1500,
+              "pending"
+            ],
+            [
+              3,
+              104,
+              105,
+              3000,
+              "pending"
+            ],
+            [
+              4,
+              103,
+              101,
+              900,
+              "pending"
+            ],
+            [
+              5,
+              106,
+              103,
+              400,
+              "pending"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "account_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              "Anil",
+              100
+            ],
+            [
+              202,
+              "Bina",
+              100
+            ],
+            [
+              203,
+              "Chetan",
+              50
+            ],
+            [
+              204,
+              "Divya",
+              10
+            ],
+            [
+              205,
+              "Esha",
+              500
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_acct",
+              "type": "number"
+            },
+            {
+              "name": "to_acct",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              205,
+              100,
+              "pending"
+            ],
+            [
+              2,
+              202,
+              205,
+              101,
+              "pending"
+            ],
+            [
+              3,
+              203,
+              205,
+              50,
+              "pending"
+            ],
+            [
+              4,
+              204,
+              201,
+              20,
+              "pending"
+            ],
+            [
+              5,
+              205,
+              202,
+              600,
+              "pending"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "accounts",
+          "columns": [
+            {
+              "name": "account_id",
+              "type": "number"
+            },
+            {
+              "name": "owner",
+              "type": "text"
+            },
+            {
+              "name": "balance",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              "Tara",
+              10
+            ],
+            [
+              302,
+              "Uma",
+              20
+            ],
+            [
+              303,
+              "Vikram",
+              30
+            ],
+            [
+              304,
+              "Wasim",
+              40
+            ],
+            [
+              305,
+              "Xena",
+              0
+            ]
+          ]
+        },
+        {
+          "name": "transfers",
+          "columns": [
+            {
+              "name": "transfer_id",
+              "type": "number"
+            },
+            {
+              "name": "from_acct",
+              "type": "number"
+            },
+            {
+              "name": "to_acct",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              302,
+              11,
+              "pending"
+            ],
+            [
+              2,
+              302,
+              303,
+              21,
+              "pending"
+            ],
+            [
+              3,
+              303,
+              304,
+              31,
+              "pending"
+            ],
+            [
+              4,
+              304,
+              301,
+              41,
+              "pending"
+            ],
+            [
+              5,
+              305,
+              301,
+              1,
+              "pending"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "UPDATE transfers SET status = CASE WHEN amount <= (SELECT balance FROM accounts WHERE account_id = transfers.from_acct) THEN 'done' ELSE 'failed' END;\nUPDATE accounts SET balance = balance - (SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.account_id AND status = 'done') WHERE account_id IN (SELECT from_acct FROM transfers WHERE status = 'done');\nUPDATE accounts SET balance = balance + (SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.account_id AND status = 'done') WHERE account_id IN (SELECT to_acct FROM transfers WHERE status = 'done');",
+    "probes": [
+      "SELECT account_id, balance FROM accounts ORDER BY account_id;",
+      "SELECT transfer_id, status FROM transfers ORDER BY transfer_id;",
+      "SELECT SUM(balance) AS total_money FROM accounts;"
+    ],
+    "starter": "-- Tables: accounts(account_id, owner, balance), transfers(transfer_id, from_acct, to_acct, amount, status)\n-- Step 1: decide status for every transfer, using the starting balances.\nUPDATE transfers SET status = ",
+    "commonMistakes": [
+      "UPDATE transfers SET status = 'done';\nUPDATE accounts SET balance = balance - (SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.account_id) WHERE account_id IN (SELECT from_acct FROM transfers);\nUPDATE accounts SET balance = balance + (SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.account_id) WHERE account_id IN (SELECT to_acct FROM transfers);\n-- This moves money for every transfer. It never checks the sender's balance.",
+      "UPDATE transfers SET status = CASE WHEN amount <= (SELECT balance FROM accounts WHERE account_id = transfers.from_acct) THEN 'done' ELSE 'failed' END;\nUPDATE accounts SET balance = balance - (SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.account_id AND status = 'done') WHERE account_id IN (SELECT from_acct FROM transfers WHERE status = 'done');\nUPDATE accounts SET balance = balance + (SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.account_id) WHERE account_id IN (SELECT to_acct FROM transfers);\n-- The credit step forgot the status filter. Failed transfers still add money to receivers.",
+      "UPDATE transfers SET status = CASE WHEN amount < (SELECT balance FROM accounts WHERE account_id = transfers.from_acct) THEN 'done' ELSE 'failed' END;\nUPDATE accounts SET balance = balance - (SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.account_id AND status = 'done') WHERE account_id IN (SELECT from_acct FROM transfers WHERE status = 'done');\nUPDATE accounts SET balance = balance + (SELECT SUM(amount) FROM transfers WHERE to_acct = accounts.account_id AND status = 'done') WHERE account_id IN (SELECT to_acct FROM transfers WHERE status = 'done');\n-- It uses < instead of <=. A sender with exactly the amount is wrongly refused.",
+      "UPDATE transfers SET status = CASE WHEN amount <= (SELECT balance FROM accounts WHERE account_id = transfers.from_acct) THEN 'done' ELSE 'failed' END;\nUPDATE accounts SET balance = balance - (SELECT SUM(amount) FROM transfers WHERE from_acct = accounts.account_id AND status = 'done') WHERE account_id IN (SELECT from_acct FROM transfers WHERE status = 'done');\n-- The credit step is missing. Money leaves the sender but never reaches the receiver: a half-done transfer."
+    ]
+  }
+]

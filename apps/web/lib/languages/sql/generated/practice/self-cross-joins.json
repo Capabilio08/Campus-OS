@@ -1,0 +1,770 @@
+[
+  {
+    "kind": "sql",
+    "title": "Employee and manager names",
+    "statement": "The table employees has id, name and manager_id. The manager_id points to the id of another employee. Return two columns: employee (the employee's name) and manager (the manager's name). Keep every employee. The manager is NULL when manager_id is NULL. Sort by employee A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              null
+            ],
+            [
+              2,
+              "Ravi",
+              1
+            ],
+            [
+              3,
+              "Meena",
+              1
+            ],
+            [
+              4,
+              "Kiran",
+              2
+            ],
+            [
+              5,
+              "Divya",
+              2
+            ],
+            [
+              6,
+              "Farah",
+              3
+            ],
+            [
+              7,
+              "Imran",
+              4
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Zoya",
+              null
+            ],
+            [
+              2,
+              "Bala",
+              null
+            ],
+            [
+              3,
+              "Chitra",
+              1
+            ],
+            [
+              4,
+              "Anil",
+              1
+            ],
+            [
+              5,
+              "Esha",
+              2
+            ],
+            [
+              6,
+              "Dev",
+              3
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Omar",
+              null
+            ],
+            [
+              2,
+              "Pooja",
+              1
+            ],
+            [
+              3,
+              "Neha",
+              1
+            ],
+            [
+              4,
+              "Lata",
+              2
+            ],
+            [
+              5,
+              "Gita",
+              2
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY e.name;",
+    "probes": [],
+    "starter": "-- Table: employees(id, name, manager_id)\nSELECT e.name AS employee, m.name AS manager\nFROM employees e",
+    "commonMistakes": [
+      "SELECT e.name AS employee, m.name AS manager FROM employees e JOIN employees m ON e.manager_id = m.id ORDER BY e.name;",
+      "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON m.manager_id = e.id ORDER BY e.name;",
+      "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY m.name, e.name;",
+      "SELECT e.name AS employee, m.name AS manager FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY e.id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Employees, managers and who earns more",
+    "statement": "The table employees has one row per person. manager_id holds the id of that person's manager. The top person has NULL. Return employee (the name), manager (the manager's name, or 'None' if no manager) and earns_more ('Yes' if the salary is strictly higher than the manager's salary, else 'No'). Keep every employee. Sort by employee name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            },
+            {
+              "name": "salary",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              null,
+              90000
+            ],
+            [
+              2,
+              "Ravi",
+              1,
+              70000
+            ],
+            [
+              3,
+              "Meena",
+              1,
+              95000
+            ],
+            [
+              4,
+              "Kiran",
+              2,
+              50000
+            ],
+            [
+              5,
+              "Joy",
+              2,
+              50000
+            ],
+            [
+              6,
+              "Sana",
+              3,
+              60000
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            },
+            {
+              "name": "salary",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              null,
+              80000
+            ],
+            [
+              2,
+              "Lata",
+              1,
+              80000
+            ],
+            [
+              3,
+              "Omkar",
+              2,
+              40000
+            ],
+            [
+              4,
+              "Pria",
+              2,
+              45000
+            ],
+            [
+              5,
+              "Zoya",
+              null,
+              60000
+            ],
+            [
+              6,
+              "Hari",
+              5,
+              70000
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "manager_id",
+              "type": "number"
+            },
+            {
+              "name": "salary",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              null,
+              100000
+            ],
+            [
+              2,
+              "Ivan",
+              1,
+              60000
+            ],
+            [
+              3,
+              "Tara",
+              1,
+              60000
+            ],
+            [
+              4,
+              "Uma",
+              3,
+              60000
+            ],
+            [
+              5,
+              "Vik",
+              4,
+              30000
+            ],
+            [
+              6,
+              "Bela",
+              4,
+              65000
+            ],
+            [
+              7,
+              "Chen",
+              2,
+              55000
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT e.name AS employee, COALESCE(m.name, 'None') AS manager, CASE WHEN e.salary > m.salary THEN 'Yes' ELSE 'No' END AS earns_more FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY e.name;",
+    "probes": [],
+    "starter": "-- Table: employees(id, name, manager_id, salary)\nSELECT e.name AS employee\nFROM employees e",
+    "commonMistakes": [
+      "SELECT e.name AS employee, COALESCE(m.name, 'None') AS manager, CASE WHEN e.salary > m.salary THEN 'Yes' ELSE 'No' END AS earns_more FROM employees e JOIN employees m ON e.manager_id = m.id ORDER BY e.name; -- inner JOIN drops the top person, who has a NULL manager_id.",
+      "SELECT e.name AS employee, m.name AS manager, CASE WHEN e.salary > m.salary THEN 'Yes' ELSE 'No' END AS earns_more FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY e.name; -- forgot COALESCE, so the top person shows NULL instead of 'None'.",
+      "SELECT e.name AS employee, COALESCE(m.name, 'None') AS manager, CASE WHEN e.salary >= m.salary THEN 'Yes' ELSE 'No' END AS earns_more FROM employees e LEFT JOIN employees m ON e.manager_id = m.id ORDER BY e.name; -- >= counts a tie as 'Yes', but the problem says strictly higher.",
+      "SELECT e.name AS employee, COALESCE(m.name, 'None') AS manager, CASE WHEN e.salary > m.salary THEN 'Yes' ELSE 'No' END AS earns_more FROM employees e LEFT JOIN employees m ON m.manager_id = e.id ORDER BY e.name; -- the join is reversed, so m is a report of e, not the manager."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Who is free on which day?",
+    "statement": "A hospital keeps three tables: staff, days and duty. A row in duty means that staff member works on that day. Return every pair (staff name, day_date) where the person has NO duty on that day. Return columns name, day_date. Sort by name, then day_date.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "staff",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha"
+            ],
+            [
+              2,
+              "Bilal"
+            ],
+            [
+              3,
+              "Chitra"
+            ],
+            [
+              4,
+              "Dev"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "days",
+          "columns": [
+            {
+              "name": "day_date",
+              "type": "date"
+            },
+            {
+              "name": "day_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              "2024-03-04",
+              "Mon"
+            ],
+            [
+              "2024-03-05",
+              "Tue"
+            ],
+            [
+              "2024-03-06",
+              "Wed"
+            ],
+            [
+              "2024-03-07",
+              "Thu"
+            ],
+            [
+              "2024-03-08",
+              "Fri"
+            ]
+          ]
+        },
+        {
+          "name": "duty",
+          "columns": [
+            {
+              "name": "staff_id",
+              "type": "number"
+            },
+            {
+              "name": "day_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-03-04"
+            ],
+            [
+              1,
+              "2024-03-05"
+            ],
+            [
+              2,
+              "2024-03-05"
+            ],
+            [
+              2,
+              "2024-03-06"
+            ],
+            [
+              3,
+              "2024-03-06"
+            ],
+            [
+              3,
+              "2024-03-07"
+            ],
+            [
+              4,
+              "2024-03-07"
+            ],
+            [
+              4,
+              "2024-03-08"
+            ],
+            [
+              5,
+              "2024-03-08"
+            ],
+            [
+              1,
+              "2024-03-08"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "staff",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita"
+            ],
+            [
+              2,
+              "Hari"
+            ],
+            [
+              3,
+              "Imran"
+            ],
+            [
+              4,
+              "Jaya"
+            ],
+            [
+              5,
+              "Kiran"
+            ]
+          ]
+        },
+        {
+          "name": "days",
+          "columns": [
+            {
+              "name": "day_date",
+              "type": "date"
+            },
+            {
+              "name": "day_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              "2024-03-04",
+              "Mon"
+            ],
+            [
+              "2024-03-05",
+              "Tue"
+            ],
+            [
+              "2024-03-06",
+              "Wed"
+            ],
+            [
+              "2024-03-07",
+              "Thu"
+            ],
+            [
+              "2024-03-08",
+              "Fri"
+            ]
+          ]
+        },
+        {
+          "name": "duty",
+          "columns": [
+            {
+              "name": "staff_id",
+              "type": "number"
+            },
+            {
+              "name": "day_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-03-04"
+            ],
+            [
+              1,
+              "2024-03-05"
+            ],
+            [
+              2,
+              "2024-03-04"
+            ],
+            [
+              3,
+              "2024-03-08"
+            ],
+            [
+              3,
+              "2024-03-04"
+            ],
+            [
+              2,
+              "2024-03-08"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "staff",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata"
+            ],
+            [
+              2,
+              "Manoj"
+            ],
+            [
+              3,
+              "Neha"
+            ],
+            [
+              4,
+              "Omar"
+            ],
+            [
+              5,
+              "Pooja"
+            ]
+          ]
+        },
+        {
+          "name": "days",
+          "columns": [
+            {
+              "name": "day_date",
+              "type": "date"
+            },
+            {
+              "name": "day_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              "2024-03-04",
+              "Mon"
+            ],
+            [
+              "2024-03-05",
+              "Tue"
+            ],
+            [
+              "2024-03-06",
+              "Wed"
+            ],
+            [
+              "2024-03-07",
+              "Thu"
+            ],
+            [
+              "2024-03-08",
+              "Fri"
+            ]
+          ]
+        },
+        {
+          "name": "duty",
+          "columns": [
+            {
+              "name": "staff_id",
+              "type": "number"
+            },
+            {
+              "name": "day_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-03-04"
+            ],
+            [
+              1,
+              "2024-03-05"
+            ],
+            [
+              1,
+              "2024-03-06"
+            ],
+            [
+              1,
+              "2024-03-07"
+            ],
+            [
+              1,
+              "2024-03-08"
+            ],
+            [
+              2,
+              "2024-03-04"
+            ],
+            [
+              2,
+              "2024-03-05"
+            ],
+            [
+              2,
+              "2024-03-07"
+            ],
+            [
+              2,
+              "2024-03-08"
+            ],
+            [
+              3,
+              "2024-03-04"
+            ],
+            [
+              3,
+              "2024-03-06"
+            ],
+            [
+              4,
+              "2024-03-08"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT s.name, d.day_date FROM staff s CROSS JOIN days d LEFT JOIN duty u ON u.staff_id = s.id AND u.day_date = d.day_date WHERE u.staff_id IS NULL ORDER BY s.name, d.day_date;",
+    "probes": [],
+    "starter": "-- Tables: staff(id, name), days(day_date, day_name), duty(staff_id, day_date)\n-- Step 1: make every staff-day pair. Step 2: look for duty. Step 3: keep the misses.\nSELECT s.name, d.day_date\nFROM staff s\nCROSS JOIN days d",
+    "commonMistakes": [
+      "SELECT s.name, d.day_date FROM staff s CROSS JOIN days d WHERE d.day_date NOT IN (SELECT day_date FROM duty) ORDER BY s.name, d.day_date;",
+      "SELECT s.name, d.day_date FROM staff s CROSS JOIN days d JOIN duty u ON u.staff_id = s.id AND u.day_date = d.day_date ORDER BY s.name, d.day_date;",
+      "SELECT s.name, d.day_date FROM staff s CROSS JOIN days d LEFT JOIN duty u ON u.staff_id = s.id WHERE u.day_date IS NULL ORDER BY s.name, d.day_date;"
+    ]
+  }
+]
