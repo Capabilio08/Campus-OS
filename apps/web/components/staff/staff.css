@@ -1,0 +1,153 @@
+/*
+ * Staff portal skin. It sits INSIDE the org workspace theme (.org-theme.org-ws) and re-declares every token the workspace derives
+ * from --m-*, because a custom property that points at another one is resolved where it is declared, not where it is used.
+ * NOTE: in this theme --color-white is the INK, so never use bg-white / text-white here. Use #fff in arbitrary values instead.
+ */
+.org-theme.org-ws .staff-ui {
+  --m-ink: #0f1f1b;
+  --m-ground: #eef1ed;
+  --m-sheet: #ffffff;
+  --m-rule: #d5ddd6;
+  --m-muted: #4a5a54;
+  --m-soft: #b9c7bf;
+  --m-off: #86978f;
+  --m-accent: #1f7a63;
+  --m-accent-ink: #0f4d3f;
+  --m-accent-soft: #d8ece5;
+  --app-background: var(--m-ground);
+  --app-card: var(--m-sheet);
+  --app-charcoal: var(--m-ink);
+  --app-muted: var(--m-muted);
+  --app-border: var(--m-rule);
+  --app-orange: #8a5a00;
+  --app-orange-container: #f6e9b8;
+  --app-blue: #0f6a73;
+  --app-blue-container: rgba(15, 106, 115, 0.1);
+  --app-success: #0c7650;
+  --app-success-container: rgba(12, 118, 80, 0.1);
+  --app-warning: #a8480a;
+  --app-warning-container: rgba(168, 72, 10, 0.1);
+  --app-rose: #c3213a;
+  --app-rose-container: rgba(195, 33, 58, 0.09);
+  --o-gradient: linear-gradient(135deg, #2a8a72, #17594a);
+  --o-ink-on-gold: #ffffff;
+  --o-line-strong: var(--m-soft);
+  --st-mark: #f6df7a;
+  --st-margin: #e8a0a0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60% 40% at 8% -5%, rgba(31, 122, 99, 0.12), transparent 70%),
+    var(--m-ground);
+  color: var(--m-ink);
+}
+.org-theme.org-ws .staff-ui .st-serif {
+  font-family: "Literata", "Iowan Old Style", Georgia, serif;
+  letter-spacing: -0.01em;
+}
+.org-theme.org-ws .staff-ui .o-btn {
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 6px 14px -6px rgb(15 77 63 / 0.6);
+}
+.org-theme.org-ws .staff-ui .o-input:focus {
+  box-shadow: 0 0 0 3px rgba(31, 122, 99, 0.28);
+}
+.org-theme.org-ws .staff-ui .ws-pill {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), 0 12px 32px -14px rgb(15 40 32 / 0.3);
+}
+.org-theme.org-ws .staff-ui .ws-thumb {
+  box-shadow: 0 1px 2px rgb(15 40 32 / 0.16), 0 6px 14px -6px rgb(15 40 32 / 0.34);
+}
+
+/* a sheet of paper: the one surface the portal uses for content */
+.staff-ui .st-sheet {
+  background: var(--m-sheet);
+  border: 1px solid var(--m-rule);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgb(15 40 32 / 0.04), 0 14px 30px -22px rgb(15 40 32 / 0.35);
+}
+/* the lecture sheet adds a notebook margin rule */
+.staff-ui .st-lecture {
+  position: relative;
+  padding-left: 44px;
+  background-image: linear-gradient(to right, transparent 31px, var(--st-margin) 31px, var(--st-margin) 32px, transparent 32px);
+}
+/* highlighter on a key idea */
+.staff-ui .st-mark {
+  background: linear-gradient(transparent 58%, var(--st-mark) 58%);
+  padding: 0 2px;
+}
+/* mastery ticks: one per syllabus topic */
+.staff-ui .st-tick {
+  height: 26px;
+  min-width: 10px;
+  flex: 1;
+  border-radius: 4px;
+  background: var(--m-rule);
+  transition: transform 0.15s ease-out;
+}
+.staff-ui .st-tick:hover {
+  transform: translateY(-2px);
+}
+.staff-ui .st-tick[data-level="strong"] { background: #17594a; }
+.staff-ui .st-tick[data-level="solid"] { background: #52a58d; }
+.staff-ui .st-tick[data-level="revisit"] { background: #e3a008; }
+.staff-ui .st-tick[data-level="gap"] { background: #c3213a; }
+.staff-ui .st-tick[data-level="untested"] { background: repeating-linear-gradient(45deg, #d5ddd6, #d5ddd6 3px, #e6ece7 3px, #e6ece7 6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .staff-ui .st-tick { transition: none; }
+}
+
+/* learning map: the dark masthead, the progress ring and one coloured route per track */
+.staff-ui .st-night { background: radial-gradient(90% 140% at 100% 0%, #1f5c4c, transparent 60%), #0f2a23; color: #f1f7f4; }
+.staff-ui .st-ring {
+  display: grid; place-items: center; width: 116px; height: 116px; flex-shrink: 0; border-radius: 50%;
+  background: radial-gradient(closest-side, #123329 80%, transparent 81%), conic-gradient(#8fe0c4 calc(var(--p) * 1turn), rgb(255 255 255 / 0.16) 0);
+}
+.staff-ui .st-route { display: grid; gap: 4px; }
+.staff-ui .st-route li { position: relative; }
+.staff-ui .st-station { display: flex; gap: 12px; align-items: flex-start; border-radius: 12px; padding: 8px; height: 100%; }
+.staff-ui .st-stop {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
+  border: 3px solid var(--line); background: var(--m-sheet); color: var(--line); font-size: 13px; font-weight: 800;
+}
+.staff-ui .st-stop[data-state="done"] { background: var(--line); color: #fff; }
+.staff-ui .st-stop[data-state="locked"] { border-color: var(--m-soft); color: var(--m-off); }
+.staff-ui .st-stop[data-here] { box-shadow: 0 0 0 6px color-mix(in srgb, var(--line) 22%, transparent); }
+/* the track itself: down the stops on a phone, across them on a wide screen */
+.staff-ui .st-route li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 42px; bottom: -12px; width: 4px; background: var(--m-rule); }
+.staff-ui .st-route li[data-state="done"]:not(:last-child)::after { background: var(--line); }
+@media (min-width: 768px) {
+  .staff-ui .st-route { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+  .staff-ui .st-station { flex-direction: column; gap: 8px; }
+  .staff-ui .st-route li:not(:last-child)::after { left: 42px; right: -8px; top: 23px; bottom: auto; width: auto; height: 4px; }
+}
+
+/* print: notes and slides become clean pages; the app chrome disappears */
+@media print {
+  .org-theme.org-ws .staff-ui { background: #fff !important; min-height: 0; }
+  .staff-ui .ws-topbar { display: none !important; }
+  .staff-ui main { max-width: none !important; padding: 0 !important; }
+  .staff-ui .st-sheet { box-shadow: none !important; border: none !important; }
+  .staff-ui .st-lecture { background-image: none !important; padding-left: 0 !important; }
+  .staff-ui .st-mark { background: none !important; font-weight: 700; text-decoration: underline; text-decoration-color: #d4b800; text-underline-offset: 3px; }
+  .staff-ui .st-print-slide {
+    break-after: page;
+    page-break-after: always;
+    border: 2px solid #123f34;
+    border-radius: 12px;
+    padding: 28px 36px;
+    margin-bottom: 18px;
+    min-height: 60vh;
+  }
+  .staff-ui .st-print-slide h2 { font-family: "Literata", Georgia, serif; font-size: 26pt; font-weight: 600; margin: 0 0 14px; }
+  .staff-ui .st-print-slide li { font-size: 16pt; margin: 6px 0; }
+  .staff-ui .st-print-slide .notes { margin-top: 18px; font-size: 10pt; color: #444; }
+  .staff-ui .st-no-print { display: none !important; }
+}
+
+/* the staff skin used inside the college workspace shell (profile tab): keep the tokens, drop the page-level background */
+.org-theme.org-ws .staff-ui.staff-embed {
+  min-height: 0;
+  background: none;
+}
