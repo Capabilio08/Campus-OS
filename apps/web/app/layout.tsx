@@ -3,24 +3,23 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  title: "Capabilio AI — The Career Operating System Where Proof Beats Resume",
-  description:
-    "Capabilio AI is the career operating system for India and the rest of the world. Build skills, practice on real challenges, and carry a Skill Passport anyone can verify.",
+  title: "Campus OS",
+  description: "Campus OS runs every office of a college from a single record: admissions, students, attendance, results, finance, hostel, library and more.",
   // Transparent "C." mark: dark letter on light browser chrome, white on dark chrome
   icons: {
     icon: [
       {
-        url: "/brand/icon-light.png",
+        url: "/brand/campus-os-logo.png",
         type: "image/png",
         media: "(prefers-color-scheme: light)",
       },
       {
-        url: "/brand/icon-dark.png",
+        url: "/brand/campus-os-logo.png",
         type: "image/png",
         media: "(prefers-color-scheme: dark)",
       },
     ],
-    apple: "/brand/icon-light.png",
+    apple: "/brand/campus-os-logo.png",
   },
 };
 
