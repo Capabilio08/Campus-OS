@@ -1,0 +1,99 @@
+.cap {
+  font-family: var(--font-cap-body);
+  background: var(--cap-paper);
+  color: var(--cap-ink);
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: var(--cap-indigo) var(--cap-mist);
+}
+.cap ::selection { background: var(--cap-orange); color: var(--cap-ink); }
+.cap :focus-visible { outline: 2px solid var(--cap-indigo); outline-offset: 3px; border-radius: 6px; }
+.cap-night :focus-visible, .cap-dawn :focus-visible { outline-color: var(--cap-apricot); }
+.cap a { text-underline-offset: 4px; }
+
+.cap-marquee { display: flex; width: max-content; animation: cap-marquee 46s linear infinite; }
+.cap-marquee-wrap:hover .cap-marquee { animation-play-state: paused; }
+.cap-fade-x { mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+@keyframes cap-marquee { to { transform: translateX(-50%); } }
+
+.cap-bar { transform-origin: left; animation: cap-bar var(--cap-dur, 7s) linear forwards; }
+.cap-paused .cap-bar { animation-play-state: paused; }
+@keyframes cap-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.cap-pulse { animation: cap-pulse 2.2s ease-out infinite; }
+@keyframes cap-pulse { 0% { box-shadow: 0 0 0 0 rgba(23, 120, 74, 0.5); } 100% { box-shadow: 0 0 0 10px rgba(23, 120, 74, 0); } }
+
+.cap-wave span { transform-origin: bottom; animation: cap-wave 1.1s ease-in-out infinite alternate; }
+@keyframes cap-wave { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+
+.cap-win { box-shadow: 0 1px 0 rgba(12,16,32,.06), 0 18px 40px -12px rgba(12,16,32,.28), 0 4px 10px -2px rgba(12,16,32,.12); }
+.cap-flag { box-shadow: 0 8px 18px -6px rgba(12,16,32,.4), 0 2px 5px rgba(12,16,32,.15); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cap-marquee, .cap-bar, .cap-pulse, .cap-wave span { animation: none !important; }
+  .cap-bar { transform: scaleX(1); }
+}
+
+/* Scroll reveal is pure CSS: content is visible by default and only animates where scroll-driven animations exist. */
+@keyframes cap-rise { from { opacity: 0; transform: translateY(28px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cap [data-rise] { animation: cap-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+.cap-marquee-rev { animation-direction: reverse; animation-duration: 58s; }
+
+.cap-scan { background: linear-gradient(90deg, transparent, rgba(255, 230, 210, 0.35), transparent); animation: cap-scan 8s linear infinite; }
+@keyframes cap-scan { from { transform: translateX(-10vw); } to { transform: translateX(110vw); } }
+@media (prefers-reduced-motion: reduce) { .cap-scan { display: none; } }
+
+.cap-strike { transform: scaleX(0); animation: cap-strike 0.45s 1.5s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes cap-strike { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .cap-strike { animation: none; transform: scaleX(1); } }
+
+.cap-float { animation: cap-float 4.5s ease-in-out infinite; }
+@keyframes cap-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) { .cap-float { animation: none; } }
+
+/* Auth pages: restyle the older lp-* form markup from here so every auth form shares the Daybreak look. */
+.cap-auth .font-lp-body, .cap-auth .font-lp-mono { font-family: var(--font-cap-body); }
+.cap-auth .font-lp-display { font-family: var(--font-cap-display); letter-spacing: -0.02em; }
+.cap-auth [class*="border-lp-border"] { border-color: rgba(12, 16, 32, 0.16) !important; }
+.cap-auth input:not([type="checkbox"]):not([type="radio"]),
+.cap-auth select,
+.cap-auth textarea { border: 1px solid rgba(255, 255, 255, 0.85) !important; border-radius: 0.9rem !important; background: rgba(255, 255, 255, 0.5) !important; color: var(--cap-ink); backdrop-filter: blur(8px); box-shadow: inset 0 1px 2px rgba(12, 16, 32, 0.06), 0 1px 0 rgba(255, 255, 255, 0.7); transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.cap-auth input::placeholder, .cap-auth textarea::placeholder { color: rgba(12, 16, 32, 0.52); }
+.cap-auth input:not([type="checkbox"]):not([type="radio"]):hover, .cap-auth select:hover { background: rgba(255, 255, 255, 0.72) !important; }
+.cap-auth input:not([type="checkbox"]):not([type="radio"]):focus,
+.cap-auth select:focus,
+.cap-auth textarea:focus { border-color: var(--cap-indigo) !important; background: rgba(255, 255, 255, 0.92) !important; box-shadow: 0 0 0 4px rgba(74, 88, 240, 0.2), 0 8px 20px -10px rgba(74, 88, 240, 0.5) !important; outline: none; }
+.cap-auth button[type="submit"] { position: relative; overflow: hidden; border-radius: 9999px !important; background: var(--cap-orange) !important; color: var(--cap-ink) !important; font-weight: 700; box-shadow: 0 12px 24px -10px rgba(255, 87, 1, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45); transition: transform 0.2s cubic-bezier(.22,1,.36,1), filter 0.2s ease, box-shadow 0.2s ease; }
+.cap-auth button[type="submit"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%); transform: translateX(-120%); }
+.cap-auth button[type="submit"]:hover:not(:disabled)::after { transform: translateX(120%); transition: transform 0.7s cubic-bezier(.22,1,.36,1); }
+.cap-auth button[type="submit"]:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-2px); box-shadow: 0 18px 30px -12px rgba(255, 87, 1, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.45); }
+.cap-auth button[type="submit"]:active:not(:disabled) { transform: translateY(0) scale(0.99); }
+.cap-auth a.bg-lp-text-ink { border-radius: 9999px; background: var(--cap-ink); color: var(--cap-paper); }
+.cap-auth label:has(input:checked)[class*="border-lp-border"] { border-color: var(--cap-indigo) !important; background: var(--cap-indigo-soft); }
+
+/* Glass panel for every auth card: frosted, specular top edge, pointer-follow sheen. */
+.cap-glass { position: relative; isolation: isolate; background: linear-gradient(160deg, rgba(255,255,255,0.66), rgba(255,255,255,0.42)); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6); border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 -1px 0 rgba(255,255,255,0.25) inset, 0 40px 80px -24px rgba(18,22,52,0.45), 0 8px 24px -8px rgba(18,22,52,0.2); }
+.cap-glass::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.75), transparent 60%); opacity: 0; transition: opacity 0.35s ease; pointer-events: none; }
+.cap-glass:hover::before { opacity: 1; }
+@supports not (backdrop-filter: blur(1px)) { .cap-glass { background: rgba(255,255,255,0.92); } }
+@media (prefers-reduced-transparency: reduce) { .cap-glass { background: #fff; backdrop-filter: none; } }
+
+/* Staggered reveal of the form's rows once the card lands. */
+.cap-glass form > *, .cap-glass fieldset { animation: cap-rise-in 0.6s cubic-bezier(.22,1,.36,1) both; }
+.cap-glass form > :nth-child(1) { animation-delay: 0.12s; } .cap-glass form > :nth-child(2) { animation-delay: 0.17s; }
+.cap-glass form > :nth-child(3) { animation-delay: 0.22s; } .cap-glass form > :nth-child(4) { animation-delay: 0.27s; }
+.cap-glass form > :nth-child(5) { animation-delay: 0.32s; } .cap-glass form > :nth-child(n+6) { animation-delay: 0.37s; }
+/* The entrance animation makes every form row its own stacking layer; lift the focused row so an open autocomplete list paints over the rows below it. */
+.cap-glass form > *:focus-within { position: relative; z-index: 30; }
+@keyframes cap-rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Aurora behind the glass so the blur has something to refract. */
+.cap-aurora span { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.7; animation: cap-drift 18s ease-in-out infinite alternate; }
+@keyframes cap-drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(6vw,-5vh,0) scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .cap-aurora span, .cap-glass form > *, .cap-glass fieldset { animation: none; } }
+
+/* Password strength meter */
+.cap-meter i { height: 4px; flex: 1; border-radius: 9999px; background: rgba(12,16,32,0.12); transition: background 0.3s ease; }
