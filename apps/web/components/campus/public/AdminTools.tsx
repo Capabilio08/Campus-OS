@@ -2,8 +2,9 @@
 
 /* eslint-disable @next/next/no-img-element -- /_next/image is not served on this host, so pictures are plain <img> */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CalendarPlus, EyeOff, ImagePlus, MoreHorizontal, Pencil, Pin, PinOff, Trash2, Trophy, Upload, X } from "lucide-react";
-import { PageSettingsForm, PostComposer } from "@/components/campus/PublicPageForms";
+import { EyeOff, MoreHorizontal, Pencil, Pin, PinOff, Sparkles, Trash2, Upload, X } from "lucide-react";
+import { PageSettingsForm } from "@/components/campus/PublicPageForms";
+import { KIND_ICON, PostStudio } from "./PostStudio";
 import { postOpAction } from "@/app/org/campus/public/actions";
 import { KIND_META, type PostKind } from "@/lib/campus/public-page";
 import type { PublicCollege, PublicPost } from "@/lib/campus/public-db";
@@ -52,30 +53,37 @@ export function PostAdminMenu({ postId, pinned, status }: { postId: string; pinn
   );
 }
 
-/** The box at the top of the feed: "Start a post" opens the full composer right there. */
-export function StartPost({ name, logoUrl, initials }: { name: string; logoUrl: string | null; initials: string }) {
+/** The card at the top of the feed. Colourful tiles start a post of that kind; the full creator opens right here. */
+export function StartPost({ name, logoUrl, initials, followers }: { name: string; logoUrl: string | null; initials: string; followers: number }) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<PostKind>("update");
   const done = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => setOpen(false), []);
   const begin = (k: PostKind) => { setKind(k); setOpen(true); };
-  if (open) {
-    return (
-      <section className="pp-card pp-compose" aria-label="Create a post">
-        <header><h2>Create a post</h2><button type="button" className="cos-glass-btn" data-tip="Close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} aria-hidden /></button></header>
-        <PostComposer key={kind} initialKind={kind} onPosted={done} />
-      </section>
-    );
-  }
+  if (open) return <PostStudio key={kind} collegeName={name} initials={initials} logoUrl={logoUrl} initialKind={kind} onPosted={done} onClose={close} />;
+  const tiles: PostKind[] = ["campus", "event", "achievement", "admission", "placement", "news"];
   return (
-    <section className="pp-card pp-start" aria-label="Start a post">
-      <div className="pp-start-row">
+    <section className="pp-startx" aria-label="Start a post">
+      <div className="pp-startx-bar" aria-hidden />
+      <div className="pp-startx-head">
         <div className="pp-av">{logoUrl ? <img src={logoUrl} alt="" width={48} height={48} /> : initials}</div>
-        <button type="button" className="pp-start-input" onClick={() => begin("update")}>Share something with your followers, {name.split(" ")[0]}…</button>
+        <div>
+          <strong>Share something with your followers</strong>
+          <small>{followers > 0 ? `${followers.toLocaleString("en-IN")} ${followers === 1 ? "person" : "people"} will see it.` : "Photos, news, events and wins: this is your college's voice."}</small>
+        </div>
       </div>
-      <div className="pp-start-quick">
-        <button type="button" onClick={() => begin("campus")}><ImagePlus size={17} style={{ color: "#1098ad" }} aria-hidden /> Photos</button>
-        <button type="button" onClick={() => begin("event")}><CalendarPlus size={17} style={{ color: "#d6336c" }} aria-hidden /> Event</button>
-        <button type="button" onClick={() => begin("achievement")}><Trophy size={17} style={{ color: "#d9480f" }} aria-hidden /> Achievement</button>
+      <button type="button" className="pp-startx-input" onClick={() => begin("update")}><Sparkles size={18} aria-hidden /> What is happening at {name.split(" ")[0]}?</button>
+      <div className="pp-tiles">
+        {tiles.map((k) => {
+          const m = KIND_META[k];
+          const I = KIND_ICON[k];
+          return (
+            <button key={k} type="button" className="pp-tile" style={{ "--tc": m.color, "--ts": m.soft } as React.CSSProperties} onClick={() => begin(k)}>
+              <span><I size={20} aria-hidden /></span>
+              {k === "campus" ? "Photos" : m.label}
+            </button>
+          );
+        })}
       </div>
     </section>
   );

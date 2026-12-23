@@ -322,7 +322,7 @@ export function CampusShell({
 
             <div className="cos-glass">
               {publicHref && (
-                <TopAction href={publicHref} label="Public page">
+                <TopAction href="/org/campus/public" label="Public page">
                   <Eye size={17} strokeWidth={1.9} />
                 </TopAction>
               )}
