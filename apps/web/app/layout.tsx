@@ -5,22 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 export const metadata: Metadata = {
   title: "Campus OS",
   description: "Campus OS runs every office of a college from a single record: admissions, students, attendance, results, finance, hostel, library and more.",
-  // Transparent "C." mark: dark letter on light browser chrome, white on dark chrome
-  icons: {
-    icon: [
-      {
-        url: "/brand/campus-os-logo.png",
-        type: "image/png",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/brand/campus-os-logo.png",
-        type: "image/png",
-        media: "(prefers-color-scheme: dark)",
-      },
-    ],
-    apple: "/brand/campus-os-logo.png",
-  },
 };
 
 export default function RootLayout({

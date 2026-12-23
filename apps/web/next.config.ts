@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // the host does not serve /_next/image for this project, so images are served as they are
+  images: { unoptimized: true },
   // photos and PDFs go up through server actions (4 MB limit enforced in lib/uploads/limits)
   experimental: { serverActions: { bodySizeLimit: "6mb" } },
   // pdf-parse (pdfjs) must load from node_modules at runtime, not be bundled

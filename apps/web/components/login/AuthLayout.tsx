@@ -1,5 +1,4 @@
 import { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { display } from "@/components/landing/fonts";
 import "@/components/landing/landing.css";
@@ -13,7 +12,7 @@ const RIDGE: Palette = { far: "#f7c6c0", mid: "#6b5fd1", near: "#121634", crest:
 function Brand({ className = "" }: { className?: string }) {
   return (
     <Link href="/" className={`inline-flex items-center gap-2.5 ${className}`}>
-      <Image src="/brand/campus-os-logo.png" alt="" width={30} height={30} className="h-[30px] w-[30px]" priority />
+      <img src="/icon.svg" alt="" width={30} height={30} className="h-[30px] w-[30px]" />
       <span className="font-cap-display text-xl font-semibold tracking-tight text-cap-ink">Campus OS</span>
     </Link>
   );
