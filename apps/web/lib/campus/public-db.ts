@@ -113,6 +113,11 @@ export async function gallery(collegeId: string, limit = 60): Promise<{ path: st
     `select img path, id "postId", title from campus_ops.public_posts, unnest(images) img where college_id = $1 and status = 'published' order by published_at desc limit ${limit}`, [collegeId]);
 }
 
+/** Posts not yet published: only the college's own admin ever sees these. */
+export async function adminDrafts(collegeId: string): Promise<PublicPost[]> {
+  return campusQueryParams<PublicPost>(`select ${postCols(2)} from campus_ops.public_posts p where college_id = $1 and status = 'draft' order by created_at desc limit 50`, [collegeId, null]);
+}
+
 /** Everything the college's own admin sees, drafts included. */
 export async function adminPosts(collegeId: string): Promise<PublicPost[]> {
   return campusQueryParams<PublicPost>(`select ${postCols(2)} from campus_ops.public_posts p where college_id = $1 order by (status = 'draft') desc, pinned desc, coalesce(published_at, created_at) desc limit 200`, [collegeId, null]);
