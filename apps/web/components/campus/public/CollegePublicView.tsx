@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- /_next/image is not served on this host, so pictures are plain <img> */
 import Link from "next/link";
-import { ArrowRight, Building2, CalendarDays, Globe, LayoutDashboard, Mail, MapPin, Phone, Search, ShieldCheck, Users } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, ExternalLink, Globe, LayoutDashboard, Mail, MapPin, Phone, Search, ShieldCheck, Users } from "lucide-react";
 import { campusFonts } from "@/components/campus/font";
 import { KIND_META, POST_KINDS, compact, dateParts, excerpt, type PostKind } from "@/lib/campus/public-page";
 import { PAGE_SIZE, mediaUrl, type PublicCollege, type PublicPost } from "@/lib/campus/public-db";
@@ -49,13 +49,13 @@ export function PublicFrame({ college, signedIn, admin = false, q, children }: {
   );
 }
 
-const feedHref = (slug: string, p: { k?: string; q?: string; page?: number }) => {
+const feedHref = (base: string, p: { k?: string; q?: string; page?: number }) => {
   const sp = new URLSearchParams();
   if (p.k) sp.set("k", p.k);
   if (p.q) sp.set("q", p.q);
   if (p.page && p.page > 1) sp.set("page", String(p.page));
   const s = sp.toString();
-  return `/college/${slug}${s ? `?${s}` : ""}`;
+  return `${base}${s ? `?${s}` : ""}`;
 };
 
 export interface ViewProps {
@@ -63,6 +63,9 @@ export interface ViewProps {
   tab: TabId;
   signedIn: boolean;
   admin: boolean;
+  /** shown inside the workspace (sidebar and top bar stay), so links stay inside it too */
+  embedded: boolean;
+  basePath: string;
   drafts: PublicPost[];
   followers: number;
   following: boolean;
@@ -84,9 +87,9 @@ function EventRow({ e, slug }: { e: PublicPost; slug: string }) {
 }
 
 export function CollegePublicView(v: ViewProps) {
-  const { college, tab, signedIn, admin, drafts, followers, following, programmes, upcoming, past, photos, feed } = v;
+  const { college, tab, signedIn, admin, embedded, drafts, followers, following, programmes, upcoming, past, photos, feed } = v;
   const place = [college.city, college.state].filter(Boolean).join(", ");
-  const base = `/college/${college.slug}`;
+  const base = v.basePath;
   const pages = Math.max(1, Math.ceil(feed.total / PAGE_SIZE));
   const all = Object.values(feed.counts).reduce((a, b) => a + b, 0);
   const host = college.website ? new URL(college.website).host.replace(/^www\./, "") : null;
@@ -105,8 +108,8 @@ export function CollegePublicView(v: ViewProps) {
     </aside>
   );
 
-  return (
-    <PublicFrame college={college} signedIn={signedIn} admin={admin} q={feed.q}>
+  const body = (
+    <>
       <div className="pp-wrap">
         <section className="pp-profile">
           <div className={`pp-cover${college.coverPath ? " has-img" : ""}`}>{college.coverPath && <img src={mediaUrl(college.coverPath)} alt="" />}{admin && <div className="pp-cover-tools"><EditPageTrigger variant="cover" /></div>}</div>
@@ -124,7 +127,7 @@ export function CollegePublicView(v: ViewProps) {
                 </div>
               </div>
               <div className="pp-actions">
-                <FollowButton slug={college.slug} following={following} signedIn={signedIn} />
+                {embedded ? <a className="pp-btn primary" href={`/college/${college.slug}`} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} aria-hidden /> View as visitor</a> : <FollowButton slug={college.slug} following={following} signedIn={signedIn} />}
                 {college.website && <a className="pp-btn" href={college.website} target="_blank" rel="noopener noreferrer"><Globe size={16} aria-hidden /> {host}</a>}
               </div>
             </div>
@@ -137,12 +140,12 @@ export function CollegePublicView(v: ViewProps) {
         {tab === "home" && (
           <div className="pp-grid">
             <main>
-              {admin && <StartPost name={college.name} logoUrl={college.logoPath ? mediaUrl(college.logoPath) : null} initials={initialsOf(college.name)} />}
+              {admin && <StartPost name={college.name} logoUrl={college.logoPath ? mediaUrl(college.logoPath) : null} initials={initialsOf(college.name)} followers={followers} />}
               {admin && <DraftsPanel drafts={drafts} />}
               <nav className="pp-kinds" aria-label="Filter posts">
-                <Link href={feedHref(college.slug, { q: feed.q })} className="pp-kindchip" aria-current={!feed.kind}>All posts · {all}</Link>
+                <Link href={feedHref(base, { q: feed.q })} className="pp-kindchip" aria-current={!feed.kind}>All posts · {all}</Link>
                 {POST_KINDS.filter((k) => (feed.counts[k] ?? 0) > 0 || feed.kind === k).map((k) => (
-                  <Link key={k} href={feedHref(college.slug, { k, q: feed.q })} className="pp-kindchip" aria-current={feed.kind === k}><i style={{ background: KIND_META[k].color }} />{KIND_META[k].plural} · {feed.counts[k] ?? 0}</Link>
+                  <Link key={k} href={feedHref(base, { k, q: feed.q })} className="pp-kindchip" aria-current={feed.kind === k}><i style={{ background: KIND_META[k].color }} />{KIND_META[k].plural} · {feed.counts[k] ?? 0}</Link>
                 ))}
               </nav>
               {(feed.q || feed.kind) && <p style={{ margin: "0 0 12px", fontSize: 14, color: "#5b6075" }}>{feed.total} {feed.total === 1 ? "result" : "results"}{feed.q ? ` for “${feed.q}”` : ""} · <Link href={base} style={{ color: "#4361ee", fontWeight: 700 }}>Clear</Link></p>}
@@ -153,8 +156,8 @@ export function CollegePublicView(v: ViewProps) {
               )}
               {pages > 1 && (
                 <div className="pp-pager">
-                  {feed.page > 1 && <Link className="pp-btn" href={feedHref(college.slug, { k: feed.kind, q: feed.q, page: feed.page - 1 })}>← Newer</Link>}
-                  {feed.page < pages && <Link className="pp-btn primary" href={feedHref(college.slug, { k: feed.kind, q: feed.q, page: feed.page + 1 })}>Older posts <ArrowRight size={14} aria-hidden /></Link>}
+                  {feed.page > 1 && <Link className="pp-btn" href={feedHref(base, { k: feed.kind, q: feed.q, page: feed.page - 1 })}>← Newer</Link>}
+                  {feed.page < pages && <Link className="pp-btn primary" href={feedHref(base, { k: feed.kind, q: feed.q, page: feed.page + 1 })}>Older posts <ArrowRight size={14} aria-hidden /></Link>}
                 </div>
               )}
             </main>
@@ -213,6 +216,7 @@ export function CollegePublicView(v: ViewProps) {
         )}
       </div>
       {admin && <EditPageDialog college={college} />}
-    </PublicFrame>
+    </>
   );
+  return embedded ? <div className={`pp pp-embedded ${campusFonts}`}>{body}</div> : <PublicFrame college={college} signedIn={signedIn} admin={admin} q={feed.q}>{body}</PublicFrame>;
 }
