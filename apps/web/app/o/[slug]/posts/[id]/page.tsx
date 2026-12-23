@@ -9,7 +9,7 @@ import { OrgTheme } from "@/components/org/OrgTheme";
 import { StudentBar } from "@/components/org/StudentBar";
 import { PostCard } from "@/components/org/PostCard";
 
-export const metadata: Metadata = { title: "Post — Capabilio AI" };
+export const metadata: Metadata = { title: "Post — Campus OS" };
 
 const UUID = /^[0-9a-f-]{36}$/i;
 

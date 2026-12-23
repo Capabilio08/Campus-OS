@@ -58,7 +58,7 @@ export function OrgAccountMenu({ institutionName, roleLabel, publicHref, initial
             <p className="relative text-[12.5px] text-[#fff]/70">{roleLabel}</p>
             {approved && (
               <p className="relative mt-2 flex items-center gap-1.5 text-[12px] font-semibold text-[#5eead4]">
-                <BadgeCheck size={14} aria-hidden /> Approved by Capabilio
+                <BadgeCheck size={14} aria-hidden /> Approved by Campus OS
               </p>
             )}
           </div>
