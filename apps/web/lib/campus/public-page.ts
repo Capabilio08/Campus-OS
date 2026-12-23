@@ -1,23 +1,28 @@
 // The college's public page: what a post is, how it is checked, and small text helpers. No database here, so it is safe anywhere.
 import { z } from "zod";
 
-export const POST_KINDS = ["circular", "news", "insight", "event", "notice", "update"] as const;
+export const POST_KINDS = ["update", "news", "achievement", "event", "admission", "placement", "campus", "insight"] as const;
 export type PostKind = (typeof POST_KINDS)[number];
 
-/** Each kind has one colour, used for its date block, its label and its filter. */
+/** Each kind has one colour, used for its label and its filter. The public page promotes the college, so there are no exam or circular kinds. */
 export const KIND_META: Record<PostKind, { label: string; plural: string; color: string; soft: string; hint: string }> = {
-  circular: { label: "Circular", plural: "Circulars", color: "#ff5701", soft: "#fff0e6", hint: "Official orders and instructions" },
-  news: { label: "News", plural: "News", color: "#4361ee", soft: "#eaedff", hint: "What happened at the college" },
-  insight: { label: "Insight", plural: "Insights", color: "#0f9d8a", soft: "#e3f6f2", hint: "Results, trends and learnings" },
-  event: { label: "Event", plural: "Events", color: "#d6336c", soft: "#fde8f0", hint: "Things happening on a date" },
-  notice: { label: "Notice", plural: "Notices", color: "#0c1020", soft: "#ececf0", hint: "Short notices for students and staff" },
-  update: { label: "Update", plural: "Updates", color: "#7048e8", soft: "#efe9fd", hint: "Anything else worth knowing" },
+  update: { label: "Update", plural: "Updates", color: "#7048e8", soft: "#efe9fd", hint: "Anything worth sharing" },
+  news: { label: "News", plural: "News", color: "#4361ee", soft: "#eaedff", hint: "Coverage and happenings at the college" },
+  achievement: { label: "Achievement", plural: "Achievements", color: "#d9480f", soft: "#fff0e0", hint: "Awards, rankings and student wins" },
+  event: { label: "Event", plural: "Events", color: "#d6336c", soft: "#fde8f0", hint: "Fests, workshops, talks and visits on a date" },
+  admission: { label: "Admissions", plural: "Admissions", color: "#ff5701", soft: "#fff0e6", hint: "Admissions open, courses and deadlines" },
+  placement: { label: "Placement", plural: "Placements", color: "#0f9d8a", soft: "#e3f6f2", hint: "Companies, offers and placed students" },
+  campus: { label: "Campus life", plural: "Campus life", color: "#1098ad", soft: "#e0f4f8", hint: "Labs, sports, clubs and student life" },
+  insight: { label: "Insight", plural: "Insights", color: "#0c1020", soft: "#ececf0", hint: "Ideas and learnings from faculty and students" },
 };
 
 export const isKind = (v: unknown): v is PostKind => typeof v === "string" && (POST_KINDS as readonly string[]).includes(v);
 
-export const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
-export const ATTACHMENT_TYPES = ["application/pdf", "image/png", "image/jpeg", "image/webp"];
+/** Vercel accepts a request body of 4.5 MB, so a whole post (all photos and the file) must fit in 4 MB. The browser shrinks photos first. */
+export const MAX_POST_BYTES = 4_000_000;
+export const MAX_IMAGES = 6;
+export const IMAGE_TYPES = ["image/png", "image/jpeg", "image/webp"];
+export const ATTACHMENT_TYPES = ["application/pdf", ...IMAGE_TYPES];
 
 const text = (min: number, max: number, what: string) => z.string().trim().min(min, `${what} is too short`).max(max, `${what} is too long`);
 
@@ -36,6 +41,7 @@ export const PostInput = z.object({
 
 export const PageInput = z.object({
   isPublic: z.boolean(),
+  collegeType: z.string().trim().max(60, "The college type is too long").transform((v) => v || null),
   tagline: z.string().trim().max(140, "The tagline is too long").transform((v) => v || null),
   about: z.string().trim().max(2000, "The about text is too long").transform((v) => v || null),
   website: z.string().trim().max(200).refine((v) => v === "" || /^https?:\/\/[^\s]+$/i.test(v), "The website must start with http:// or https://").transform((v) => v || null),
@@ -88,3 +94,17 @@ export function linkify(line: string): { text: string; href?: string }[] {
   if (last < line.length) out.push({ text: line.slice(last) });
   return out;
 }
+
+/** "just now", "5 min ago", "3 h ago", "2 d ago", then a date. */
+export function timeAgo(iso: string | null, now = Date.now()): string {
+  if (!iso) return "";
+  const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000));
+  if (s < 60) return "just now";
+  if (s < 3600) return `${Math.floor(s / 60)} min ago`;
+  if (s < 86_400) return `${Math.floor(s / 3600)} h ago`;
+  if (s < 7 * 86_400) return `${Math.floor(s / 86_400)} d ago`;
+  return dateParts(iso).long;
+}
+
+/** A short number: 1.2K, 3.4M. */
+export const compact = (n: number): string => (n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M` : n >= 1000 ? `${(n / 1000).toFixed(1).replace(/\.0$/, "")}K` : String(n));

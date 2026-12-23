@@ -1,46 +1,43 @@
+/* eslint-disable @next/next/no-img-element -- /_next/image is not served on this host, so pictures are plain <img> */
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Globe, Mail, MapPin, Phone, Rss, Search } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, Globe, Mail, MapPin, Phone, Search, Users } from "lucide-react";
 import { campusFonts } from "@/components/campus/font";
-import { KIND_META, POST_KINDS, dateParts, type PostKind } from "@/lib/campus/public-page";
-import { PAGE_SIZE, type PublicCollege, type PublicPost } from "@/lib/campus/public-db";
-import { DateBlock, PostCard } from "./PostCard";
+import { KIND_META, POST_KINDS, compact, dateParts, excerpt, type PostKind } from "@/lib/campus/public-page";
+import { PAGE_SIZE, mediaUrl, type PublicCollege, type PublicPost } from "@/lib/campus/public-db";
+import { FollowButton } from "./ActionButtons";
+import { PostCard, initialsOf } from "./PostCard";
 import "./public-page.css";
 
-export const initialsOf = (name: string): string => name.split(/[^A-Za-z]+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "C";
+export type TabId = "home" | "about" | "events" | "photos";
+export const TABS: { id: TabId; label: string }[] = [
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "events", label: "Events" },
+  { id: "photos", label: "Photos" },
+];
+export const isTab = (v: unknown): v is TabId => TABS.some((t) => t.id === v);
 
-/** The top bar and footer shared by the feed and a single post. */
-export function PublicFrame({ college, q, children, showSearch = true }: { college: PublicCollege; q?: string; children: React.ReactNode; showSearch?: boolean }) {
+/** The slim bar and footer around every public page. */
+export function PublicFrame({ college, signedIn, q, children }: { college: PublicCollege; signedIn: boolean; q?: string; children: React.ReactNode }) {
   return (
     <div className={`pp ${campusFonts}`}>
       <header className="pp-top">
         <div className="pp-wrap">
-          <Link href={`/college/${college.slug}`} className="pp-brand"><b>{initialsOf(college.name)}</b><span>{college.name}</span></Link>
-          {showSearch && (
-            <form className="pp-search" action={`/college/${college.slug}`} role="search">
-              <Search size={15} aria-hidden style={{ color: "#8a8fa3" }} />
-              <input name="q" defaultValue={q ?? ""} placeholder="Search notices and news" aria-label="Search notices and news" maxLength={80} />
-            </form>
-          )}
-          <a href={`/college/${college.slug}/feed.xml`} className="pp-feedlink" style={showSearch ? undefined : { marginLeft: "auto" }}><Rss size={14} aria-hidden /> Follow</a>
+          <Link href="/login" className="pp-mark" aria-label="Campus OS">
+            <svg viewBox="0 0 64 64" aria-hidden><rect width="64" height="64" rx="15" fill="#0c1020" /><text x="14" y="46" fontFamily="Georgia,serif" fontSize="44" fontWeight="700" fill="#fff">C</text><path d="M30 8 C32 26 42 34 58 32.5" fill="none" stroke="#ff5701" strokeWidth="3" strokeLinecap="round" /><circle cx="52" cy="54" r="3.6" fill="#ff5701" /></svg>
+            Campus OS
+          </Link>
+          <form className="pp-search" action={`/college/${college.slug}`} role="search">
+            <Search size={15} aria-hidden style={{ color: "#8a8fa3" }} />
+            <input name="q" defaultValue={q ?? ""} placeholder="Search this page" aria-label="Search this page" maxLength={80} />
+          </form>
+          {!signedIn && <Link href="/login" className="pp-signin">Sign in</Link>}
         </div>
       </header>
       {children}
-      <footer className="pp-foot">
-        <div className="pp-wrap">{college.name} · Notices and updates published with <a href="/login">Campus OS</a></div>
-      </footer>
+      <footer className="pp-site-foot">{college.name} · Page powered by <Link href="/login">Campus OS</Link></footer>
     </div>
   );
-}
-
-export interface FeedProps {
-  college: PublicCollege;
-  rows: PublicPost[];
-  total: number;
-  counts: Record<string, number>;
-  events: PublicPost[];
-  kind?: PostKind;
-  q?: string;
-  page: number;
 }
 
 const feedHref = (slug: string, p: { k?: string; q?: string; page?: number }) => {
@@ -52,94 +49,155 @@ const feedHref = (slug: string, p: { k?: string; q?: string; page?: number }) =>
   return `/college/${slug}${s ? `?${s}` : ""}`;
 };
 
-export function CollegePublicView({ college, rows, total, counts, events, kind, q, page }: FeedProps) {
-  const all = Object.values(counts).reduce((a, b) => a + b, 0);
-  const important = page === 1 && !kind && !q ? rows.filter((r) => r.important && !r.pinned).slice(0, 3) : [];
-  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const place = [college.city, college.state].filter(Boolean).join(", ");
-  const host = college.website ? new URL(college.website).host.replace(/^www\./, "") : null;
+export interface ViewProps {
+  college: PublicCollege;
+  tab: TabId;
+  signedIn: boolean;
+  followers: number;
+  following: boolean;
+  programmes: string[];
+  upcoming: PublicPost[];
+  past: PublicPost[];
+  photos: { path: string; postId: string; title: string }[];
+  feed: { rows: PublicPost[]; total: number; counts: Record<string, number>; kind?: PostKind; q?: string; page: number };
+}
+
+function EventRow({ e, slug }: { e: PublicPost; slug: string }) {
+  const d = e.eventOn ? dateParts(e.eventOn) : null;
   return (
-    <PublicFrame college={college} q={q}>
-      <section className="pp-hero">
-        <div className="pp-wrap">
-          <div className="pp-chips">
-            {college.established && <span className="pp-chip"><i /> Since {college.established}</span>}
-            {place && <span className="pp-chip"><MapPin size={13} aria-hidden /> {place}</span>}
-            {host && <a className="pp-chip" href={college.website!} target="_blank" rel="noopener noreferrer"><Globe size={13} aria-hidden /> {host}</a>}
-          </div>
-          <h1>{college.name}</h1>
-          {college.tagline && <p className="pp-tag">{college.tagline}</p>}
-          <div className="pp-stats">
-            <div className="pp-stat"><b>{all}</b><span>posts published</span></div>
-            <div className="pp-stat"><b>{counts.circular ?? 0}</b><span>circulars</span></div>
-            <div className="pp-stat"><b>{events.length}</b><span>upcoming events</span></div>
-          </div>
+    <div className="pp-ev">
+      <div className="pp-date"><b>{d?.day ?? "—"}</b><span>{d?.month ?? ""}</span></div>
+      <div><Link href={`/college/${slug}/p/${e.id}`}>{e.title}</Link><small>{d ? `${d.long}, ${d.time}` : ""}</small></div>
+    </div>
+  );
+}
+
+export function CollegePublicView(v: ViewProps) {
+  const { college, tab, signedIn, followers, following, programmes, upcoming, past, photos, feed } = v;
+  const place = [college.city, college.state].filter(Boolean).join(", ");
+  const base = `/college/${college.slug}`;
+  const pages = Math.max(1, Math.ceil(feed.total / PAGE_SIZE));
+  const all = Object.values(feed.counts).reduce((a, b) => a + b, 0);
+  const host = college.website ? new URL(college.website).host.replace(/^www\./, "") : null;
+
+  const side = (
+    <aside className="pp-side" aria-label="About this college">
+      {upcoming.length > 0 && (
+        <div className="pp-card">
+          <h2 style={{ display: "flex", alignItems: "center", gap: 7 }}><CalendarDays size={16} aria-hidden /> Upcoming events</h2>
+          {upcoming.slice(0, 3).map((e) => <EventRow key={e.id} e={e} slug={college.slug} />)}
+          {upcoming.length > 3 && <Link href={`${base}?tab=events`} className="pp-seemore">See all events <ArrowRight size={13} aria-hidden style={{ display: "inline" }} /></Link>}
         </div>
-      </section>
+      )}
+      {college.about && <div className="pp-card"><h2>About</h2><p className="pp-about">{excerpt(college.about, 260)}</p><Link href={`${base}?tab=about`} className="pp-seemore">Read more</Link></div>}
+      {programmes.length > 0 && <div className="pp-card"><h2>Programmes</h2><div className="pp-chips">{programmes.slice(0, 10).map((p) => <span key={p} className="pp-chip">{p}</span>)}{programmes.length > 10 && <Link href={`${base}?tab=about`} className="pp-chip">+{programmes.length - 10} more</Link>}</div></div>}
+    </aside>
+  );
 
-      <div className="pp-wrap pp-grid">
-        <aside className="pp-side pp-left" aria-label="Browse by kind">
-          <div className="pp-card">
-            <h2>Browse</h2>
-            <nav className="pp-channels">
-              <Link href={feedHref(college.slug, { q })} className="pp-channel" aria-current={!kind}><span className="dot" style={{ background: "#c9c6bb" }} />Everything<em>{all}</em></Link>
-              {POST_KINDS.map((k) => (
-                <Link key={k} href={feedHref(college.slug, { k, q })} className="pp-channel" aria-current={kind === k}>
-                  <span className="dot" style={{ background: KIND_META[k].color }} />{KIND_META[k].plural}<em>{counts[k] ?? 0}</em>
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </aside>
-
-        <main>
-          {(q || kind) && (
-            <p style={{ margin: "0 0 14px", fontSize: 14, color: "#5b6075" }}>
-              {total} {total === 1 ? "result" : "results"}{kind ? ` in ${KIND_META[kind].plural}` : ""}{q ? ` for “${q}”` : ""} · <Link href={feedHref(college.slug, {})} style={{ color: "#4361ee", fontWeight: 650 }}>Clear</Link>
-            </p>
-          )}
-          {important.length > 0 && (
-            <div className="pp-alert" role="region" aria-label="Important">
-              <h2><span className="pp-pulse" /> Important</h2>
-              {important.map((p) => <Link key={p.id} href={`/college/${college.slug}/p/${p.id}`}>{p.title}</Link>)}
-            </div>
-          )}
-          {rows.length === 0 ? (
-            <div className="pp-empty"><b>{q || kind ? "Nothing matches" : "No posts yet"}</b>{q || kind ? "Try another word or choose Everything." : "Circulars, news and updates will appear here as soon as the college posts them."}</div>
-          ) : (
-            <div className="pp-feed">{rows.map((p) => <PostCard key={p.id} post={p} slug={college.slug} />)}</div>
-          )}
-          {pages > 1 && (
-            <div className="pp-more">
-              {page > 1 && <Link className="pp-btn" href={feedHref(college.slug, { k: kind, q, page: page - 1 })}>← Newer</Link>}
-              <span className="pp-btn" aria-hidden style={{ cursor: "default" }}>Page {page} of {pages}</span>
-              {page < pages && <Link className="pp-btn dark" href={feedHref(college.slug, { k: kind, q, page: page + 1 })}>Older <ArrowRight size={14} aria-hidden /></Link>}
-            </div>
-          )}
-        </main>
-
-        <aside className="pp-side" aria-label="About the college">
-          <div className="pp-card">
-            <h2 style={{ display: "flex", alignItems: "center", gap: 7 }}><CalendarDays size={16} aria-hidden /> Upcoming</h2>
-            {events.length === 0 ? <p style={{ margin: 0, fontSize: 13.5, color: "#5b6075" }}>No events scheduled right now.</p> : events.map((e) => (
-              <div className="pp-ev" key={e.id}>
-                <DateBlock post={e} />
-                <div><Link href={`/college/${college.slug}/p/${e.id}`}>{e.title}</Link><small>{e.eventOn ? dateParts(e.eventOn).time : ""}</small></div>
+  return (
+    <PublicFrame college={college} signedIn={signedIn} q={feed.q}>
+      <div className="pp-wrap">
+        <section className="pp-profile">
+          <div className={`pp-cover${college.coverPath ? " has-img" : ""}`}>{college.coverPath && <img src={mediaUrl(college.coverPath)} alt="" />}</div>
+          <div className="pp-head">
+            <div className="pp-logo">{college.logoPath ? <img src={mediaUrl(college.logoPath)} alt={`${college.name} logo`} /> : <b>{initialsOf(college.name)}</b>}</div>
+            <div className="pp-id">
+              <div>
+                <h1>{college.name}</h1>
+                {college.tagline && <p className="pp-tag">{college.tagline}</p>}
+                <div className="pp-meta">
+                  {college.collegeType && <span><Building2 size={14} aria-hidden /> {college.collegeType}</span>}
+                  {place && <span><MapPin size={14} aria-hidden /> {place}</span>}
+                  <span><Users size={14} aria-hidden /> <b>{compact(followers)}</b> {followers === 1 ? "follower" : "followers"}</span>
+                  {college.established && <span>Since {college.established}</span>}
+                </div>
               </div>
-            ))}
-          </div>
-          {college.about && <div className="pp-card"><h2>About</h2><p className="pp-about" style={{ margin: 0 }}>{college.about.length > 420 ? `${college.about.slice(0, 420).replace(/\s+\S*$/, "")}…` : college.about}</p></div>}
-          {(college.email || college.phone || college.address) && (
-            <div className="pp-card">
-              <h2>Contact</h2>
-              <div className="pp-contact">
-                {college.address && <div style={{ display: "flex", gap: 8 }}><MapPin size={15} aria-hidden style={{ flex: "none", marginTop: 2 }} />{college.address}</div>}
-                {college.phone && <div style={{ display: "flex", gap: 8 }}><Phone size={15} aria-hidden style={{ flex: "none", marginTop: 2 }} />{college.phone}</div>}
-                {college.email && <a href={`mailto:${college.email}`} style={{ display: "flex", gap: 8 }}><Mail size={15} aria-hidden style={{ flex: "none", marginTop: 2 }} />{college.email}</a>}
+              <div className="pp-actions">
+                <FollowButton slug={college.slug} following={following} signedIn={signedIn} />
+                {college.website && <a className="pp-btn" href={college.website} target="_blank" rel="noopener noreferrer"><Globe size={16} aria-hidden /> {host}</a>}
               </div>
             </div>
-          )}
-        </aside>
+          </div>
+          <nav className="pp-tabs" aria-label="Page sections">
+            {TABS.map((t) => <Link key={t.id} href={t.id === "home" ? base : `${base}?tab=${t.id}`} className="pp-tab" aria-current={t.id === tab ? "page" : undefined}>{t.label}</Link>)}
+          </nav>
+        </section>
+
+        {tab === "home" && (
+          <div className="pp-grid">
+            <main>
+              <nav className="pp-kinds" aria-label="Filter posts">
+                <Link href={feedHref(college.slug, { q: feed.q })} className="pp-kindchip" aria-current={!feed.kind}>All posts · {all}</Link>
+                {POST_KINDS.filter((k) => (feed.counts[k] ?? 0) > 0 || feed.kind === k).map((k) => (
+                  <Link key={k} href={feedHref(college.slug, { k, q: feed.q })} className="pp-kindchip" aria-current={feed.kind === k}><i style={{ background: KIND_META[k].color }} />{KIND_META[k].plural} · {feed.counts[k] ?? 0}</Link>
+                ))}
+              </nav>
+              {(feed.q || feed.kind) && <p style={{ margin: "0 0 12px", fontSize: 14, color: "#5b6075" }}>{feed.total} {feed.total === 1 ? "result" : "results"}{feed.q ? ` for “${feed.q}”` : ""} · <Link href={base} style={{ color: "#4361ee", fontWeight: 700 }}>Clear</Link></p>}
+              {feed.rows.length === 0 ? (
+                <div className="pp-empty"><b>{feed.q || feed.kind ? "Nothing matches" : "No posts yet"}</b>{feed.q || feed.kind ? "Try another word or choose All posts." : "This college has not posted anything yet. Follow the page to see its updates here."}</div>
+              ) : (
+                <div className="pp-feed">{feed.rows.map((p) => <PostCard key={p.id} post={p} college={college} signedIn={signedIn} />)}</div>
+              )}
+              {pages > 1 && (
+                <div className="pp-pager">
+                  {feed.page > 1 && <Link className="pp-btn" href={feedHref(college.slug, { k: feed.kind, q: feed.q, page: feed.page - 1 })}>← Newer</Link>}
+                  {feed.page < pages && <Link className="pp-btn primary" href={feedHref(college.slug, { k: feed.kind, q: feed.q, page: feed.page + 1 })}>Older posts <ArrowRight size={14} aria-hidden /></Link>}
+                </div>
+              )}
+            </main>
+            {side}
+          </div>
+        )}
+
+        {tab === "about" && (
+          <div className="pp-grid">
+            <main style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <section className="pp-card">
+                <h2>Overview</h2>
+                <p className="pp-about">{college.about ?? "This college has not added an overview yet."}</p>
+              </section>
+              <section className="pp-card">
+                <h2>Details</h2>
+                <dl className="pp-dl">
+                  {college.website && <><dt>Website</dt><dd><a href={college.website} target="_blank" rel="noopener noreferrer">{college.website}</a></dd></>}
+                  <dt>Industry</dt><dd>Higher education</dd>
+                  {college.collegeType && <><dt>Type</dt><dd>{college.collegeType}</dd></>}
+                  {college.established && <><dt>Founded</dt><dd>{college.established}</dd></>}
+                  {place && <><dt>Location</dt><dd>{place}</dd></>}
+                  {college.address && <><dt>Address</dt><dd>{college.address}</dd></>}
+                  <dt>Followers</dt><dd>{followers.toLocaleString("en-IN")}</dd>
+                </dl>
+              </section>
+              {programmes.length > 0 && <section className="pp-card"><h2>Programmes offered</h2><div className="pp-chips">{programmes.map((p) => <span key={p} className="pp-chip">{p}</span>)}</div></section>}
+            </main>
+            <aside className="pp-side">
+              {(college.email || college.phone) && (
+                <div className="pp-card"><h2>Contact</h2><div className="pp-contact">
+                  {college.phone && <div style={{ display: "flex", gap: 8 }}><Phone size={15} aria-hidden style={{ flex: "none", marginTop: 2 }} />{college.phone}</div>}
+                  {college.email && <a href={`mailto:${college.email}`} style={{ display: "flex", gap: 8 }}><Mail size={15} aria-hidden style={{ flex: "none", marginTop: 2 }} />{college.email}</a>}
+                </div></div>
+              )}
+            </aside>
+          </div>
+        )}
+
+        {tab === "events" && (
+          <div className="pp-grid">
+            <main style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              <section className="pp-card"><h2>Upcoming events</h2>{upcoming.length === 0 ? <p style={{ margin: 0, color: "#5b6075", fontSize: 14 }}>No events are scheduled right now.</p> : upcoming.map((e) => <EventRow key={e.id} e={e} slug={college.slug} />)}</section>
+              {past.length > 0 && <section className="pp-card"><h2>Past events</h2>{past.map((e) => <EventRow key={e.id} e={e} slug={college.slug} />)}</section>}
+            </main>
+            <aside className="pp-side" />
+          </div>
+        )}
+
+        {tab === "photos" && (
+          <div style={{ padding: "20px 0 70px" }}>
+            {photos.length === 0 ? <div className="pp-empty"><b>No photos yet</b>Photos from the college&apos;s posts will appear here.</div> : (
+              <div className="pp-photos">{photos.map((p) => <Link key={p.path} href={`${base}/p/${p.postId}`} aria-label={p.title}><img src={mediaUrl(p.path)} alt={p.title} loading="lazy" decoding="async" /></Link>)}</div>
+            )}
+          </div>
+        )}
       </div>
     </PublicFrame>
   );

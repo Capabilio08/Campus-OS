@@ -18,7 +18,7 @@ export function ShareBar({ title }: { title: string }) {
   }
   return (
     <div className="pp-share">
-      <button type="button" className="pp-btn dark" onClick={copy}>{copied ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}{copied ? "Link copied" : "Copy link"}</button>
+      <button type="button" className="pp-btn on" onClick={copy}>{copied ? <Check size={15} aria-hidden /> : <Link2 size={15} aria-hidden />}{copied ? "Link copied" : "Copy link"}</button>
       <a className="pp-btn" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`${title}\n`)}`} onClick={(e) => { e.currentTarget.href = `https://wa.me/?text=${encodeURIComponent(`${title}\n${url()}`)}`; }}><Share2 size={15} aria-hidden />Share on WhatsApp</a>
       <button type="button" className="pp-btn" onClick={() => window.print()}><Printer size={15} aria-hidden />Print</button>
     </div>

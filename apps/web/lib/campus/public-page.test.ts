@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PageInput, PostInput, dateParts, excerpt, isFresh, linkify, paragraphs, readingMinutes, safeFileName } from "./public-page";
+import { POST_KINDS, PageInput, PostInput, compact, dateParts, excerpt, isFresh, linkify, paragraphs, readingMinutes, safeFileName, timeAgo } from "./public-page";
 
 const post = { kind: "news", title: "Open day on Saturday", body: "Everyone is welcome.", important: false, pinned: false, eventOn: "", publish: true };
 
@@ -13,15 +13,20 @@ describe("public page posts", () => {
     expect(PostInput.safeParse({ ...post, kind: "event", eventOn: "not a date" }).success).toBe(false);
     expect(PostInput.safeParse({ ...post, kind: "event", eventOn: "2026-12-30T10:00" }).success).toBe(true);
   });
+  it("has no exam or circular kinds on the public page", () => {
+    expect(POST_KINDS).not.toContain("circular");
+    expect(POST_KINDS).not.toContain("notice");
+    expect(PostInput.safeParse({ ...post, kind: "notice" }).success).toBe(false);
+  });
   it("rejects a short title, an unknown kind and an empty text", () => {
     expect(PostInput.safeParse({ ...post, title: "Hi" }).success).toBe(false);
-    expect(PostInput.safeParse({ ...post, kind: "gossip" }).success).toBe(false);
+    expect(PostInput.safeParse({ ...post, kind: "circular" }).success).toBe(false);
     expect(PostInput.safeParse({ ...post, body: "   " }).success).toBe(false);
   });
 });
 
 describe("page settings", () => {
-  const base = { isPublic: true, tagline: "", about: "", website: "", email: "", phone: "", address: "", established: "" };
+  const base = { isPublic: true, collegeType: "", tagline: "", about: "", website: "", email: "", phone: "", address: "", established: "" };
   it("turns blanks into null and the year into a number", () => {
     expect(PageInput.parse({ ...base, established: "2002", website: "https://mictech.edu.in" })).toMatchObject({ established: 2002, tagline: null, website: "https://mictech.edu.in" });
   });
@@ -62,5 +67,18 @@ describe("text helpers", () => {
   });
   it("formats dates in Indian time", () => {
     expect(dateParts("2026-12-23T20:00:00Z")).toMatchObject({ day: "24", month: "DEC" });
+  });
+  it("says how long ago a post was made", () => {
+    const now = Date.parse("2026-12-23T10:00:00Z");
+    expect(timeAgo("2026-12-23T09:59:40Z", now)).toBe("just now");
+    expect(timeAgo("2026-12-23T09:30:00Z", now)).toBe("30 min ago");
+    expect(timeAgo("2026-12-23T04:00:00Z", now)).toBe("6 h ago");
+    expect(timeAgo("2026-12-21T10:00:00Z", now)).toBe("2 d ago");
+    expect(timeAgo(null, now)).toBe("");
+  });
+  it("shortens big numbers", () => {
+    expect(compact(950)).toBe("950");
+    expect(compact(1200)).toBe("1.2K");
+    expect(compact(3_000_000)).toBe("3M");
   });
 });
