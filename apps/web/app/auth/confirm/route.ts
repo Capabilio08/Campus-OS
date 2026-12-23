@@ -1,36 +1,21 @@
-import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { createServiceClient } from "@/lib/supabase/service";
-import { confirmDomainVerification } from "@/lib/org/signup";
+import type { EmailOtpType } from '@supabase/supabase-js';
+import { NextResponse, type NextRequest } from 'next/server';
+import { safeNext } from '../../../lib/safe-next';
+import { createClient } from '../../../lib/supabase/server';
 
+const TYPES: readonly EmailOtpType[] = ['invite', 'recovery', 'email', 'signup', 'magiclink'];
+
+// Invite and password-reset emails link here. The token is exchanged for a session, then the person picks a password.
 export async function GET(request: NextRequest) {
-  const { searchParams, origin } = new URL(request.url);
-  const code = searchParams.get("code");
-  const requestedNext = searchParams.get("next") ?? "/";
-  // same-origin paths only ("//host" would be protocol-relative)
-  const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//") ? requestedNext : "/";
+  const { searchParams, origin } = request.nextUrl;
+  const tokenHash = searchParams.get('token_hash');
+  const type = searchParams.get('type') as EmailOtpType | null;
+  const next = safeNext(searchParams.get('next'), '/set-password');
 
-  if (code) {
+  if (tokenHash && type && TYPES.includes(type)) {
     const supabase = await createClient();
-    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) {
-      // the address is now proven, so a college's email domain can be trusted for auto-verification
-      if (data.user?.email_confirmed_at && !next.startsWith("/reset-password")) {
-        // never let a failure here skip the sign-out below
-        try { await confirmDomainVerification(createServiceClient(), data.user); } catch (e) { console.error("[auth/confirm] domain verification", e); }
-      }
-      // Password reset needs the session exchangeCodeForSession just created
-      // (updateUser requires an active session). Every other confirmation
-      // link (signup verification, resent verification) must not leave the
-      // visitor signed in — the product requires an explicit login step
-      // after verifying, so the session is dropped before redirecting.
-      if (!next.startsWith("/reset-password")) {
-        await supabase.auth.signOut({ scope: "local" }); // only this browser: following a link must not sign the user out everywhere
-      }
-      return NextResponse.redirect(`${origin}${next}`);
-    }
+    const { error } = await supabase.auth.verifyOtp({ type, token_hash: tokenHash });
+    if (!error) return NextResponse.redirect(new URL(next, origin));
   }
-
-  // a reset link that fails needs a new reset; any other link (sign-up verification) usually means it was opened twice, and the first open verified the email
-  return NextResponse.redirect(`${origin}/login?error=${next.startsWith("/reset-password") ? "auth-link-invalid" : "auth-link-used"}`);
+  return NextResponse.redirect(new URL('/login?error=link', origin));
 }

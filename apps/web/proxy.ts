@@ -1,17 +1,27 @@
-import { type NextRequest } from "next/server";
-import { updateSession } from "@/lib/supabase/middleware";
+import { createServerClient } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
 
+// Keeps the login session fresh and sends signed-out visitors away from /app.
 export async function proxy(request: NextRequest) {
-  return updateSession(request);
+  let response = NextResponse.next({ request });
+  const supabase = createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll: (list) => {
+        list.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        list.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/login';
+    url.search = '';
+    return NextResponse.redirect(url);
+  }
+  return response;
 }
 
-export const config = {
-  // /api/* is excluded: every route handler already calls
-  // supabase.auth.getUser() itself via requireUser() (a real network round
-  // trip to Auth — getUser() always re-verifies server-side, unlike
-  // getSession()), so middleware doing the same check first was a second,
-  // fully redundant auth round trip on every single API request.
-  matcher: [
-    "/((?!api/|_next/static|_next/image|favicon.ico|logo-mark.jpg|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
-};
+export const config = { matcher: ['/app/:path*', '/set-password'] };
