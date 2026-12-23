@@ -1,0 +1,113 @@
+[
+  {
+    "key": "images-responsive",
+    "title": "Photo Club poster: images and caption",
+    "statement": "Fix the Photo Club poster. Give both images alt text, width and height. Put the fort photo in a figure with a caption. Make only the fort photo load lazily.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club</h1>\n<img src=\"banner.jpg\">\n<p>Join us every Friday at 4 pm in Room 12.</p>\n<p>Last year's trip to the fort:</p>\n<img src=\"fort.jpg\">\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club</h1>\n<img src=\"banner.jpg\" alt=\"Photo Club members holding cameras\" width=\"600\" height=\"200\">\n<p>Join us every Friday at 4 pm in Room 12.</p>\n<p>Last year's trip to the fort:</p>\n<figure>\n<img src=\"fort.jpg\" alt=\"Six students standing on the fort wall\" width=\"600\" height=\"400\" loading=\"lazy\">\n<figcaption>Photo Club trip to the fort, 2024</figcaption>\n</figure>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "There are at least two img elements, and each has useful alt text (not empty, not just \"image\" or a file name).",
+        "check": "d.all(\"img\").length >= 2 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\").length >= 5 && !/^(image|photo|picture|img)$/.test(lc(i.getAttribute(\"alt\") ?? \"\")) && !/\\.(jpe?g|png|webp|gif)/.test(lc(i.getAttribute(\"alt\") ?? \"\")))"
+      },
+      {
+        "text": "Every img has a width attribute and a height attribute with a number above 0.",
+        "check": "d.all(\"img\").length >= 2 && d.all(\"img\").every(i => num(i.getAttribute(\"width\") ?? \"\") > 0 && num(i.getAttribute(\"height\") ?? \"\") > 0)"
+      },
+      {
+        "text": "The fort photo is inside a figure element, and the figure has a figcaption with some text.",
+        "check": "d.all(\"figure img\").length >= 1 && d.one(\"figure figcaption\") !== null && d.text(d.one(\"figure figcaption\")).trim().length > 0"
+      },
+      {
+        "text": "The image inside the figure has loading=\"lazy\".",
+        "check": "d.one(\"figure img\") !== null && lc(d.one(\"figure img\").getAttribute(\"loading\") ?? \"\") === \"lazy\""
+      },
+      {
+        "text": "The first image at the top of the page (the banner) does not use loading=\"lazy\".",
+        "check": "d.all(\"img\").length > 0 && lc(d.all(\"img\")[0].getAttribute(\"loading\") ?? \"\") !== \"lazy\""
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club</h1>\n<img src=\"banner.jpg\" width=\"600\" height=\"200\">\n<p>Join us every Friday at 4 pm in Room 12.</p>\n<p>Last year's trip to the fort:</p>\n<figure>\n<img src=\"fort.jpg\" width=\"600\" height=\"400\" loading=\"lazy\">\n<figcaption>Photo Club trip to the fort, 2024</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club</h1>\n<img src=\"banner.jpg\" alt=\"Photo Club members holding cameras\" width=\"600\">\n<p>Join us every Friday at 4 pm in Room 12.</p>\n<p>Last year's trip to the fort:</p>\n<figure>\n<img src=\"fort.jpg\" alt=\"image\" width=\"600\" height=\"400\" loading=\"lazy\">\n<figcaption>Photo Club trip to the fort, 2024</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club</h1>\n<img src=\"banner.jpg\" alt=\"Photo Club members holding cameras\" width=\"600\" height=\"200\">\n<p>Join us every Friday at 4 pm in Room 12.</p>\n<p>Last year's trip to the fort:</p>\n<figure>\n<img src=\"fort.jpg\" alt=\"Six students standing on the fort wall\" width=\"600\" height=\"400\">\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club</h1>\n<img src=\"banner.jpg\" alt=\"Photo Club members holding cameras\" width=\"600\" height=\"200\" loading=\"lazy\">\n<p>Join us every Friday at 4 pm in Room 12.</p>\n<p>Last year's trip to the fort:</p>\n<figure>\n<img src=\"fort.jpg\" alt=\"Six students standing on the fort wall\" width=\"600\" height=\"400\" loading=\"lazy\">\n<figcaption>Photo Club trip to the fort, 2024</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Photo Club Poster</title>\n<style>\nbody{font-family:sans-serif;max-width:600px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Photo Club</h1>\n<img src=\"banner.jpg\" alt=\"Photo Club members holding cameras\" width=\"600\" height=\"200\" loading=\"lazy\">\n<p>Join us every Friday at 4 pm in Room 12.</p>\n<p>Last year's trip to the fort:</p>\n<img src=\"fort.jpg\" alt=\"Six students standing on the fort wall\" width=\"600\" height=\"400\">\n<figure>\n<figcaption>Photo Club trip to the fort, 2024</figcaption>\n</figure>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "images-responsive",
+    "title": "Canteen menu with a dosa photo",
+    "statement": "Finish the canteen menu page. Fix both images so they have good alt text and size. Put the dosa photo in a figure with a caption. Send small and large files with srcset and sizes. Use lazy loading only where it is safe.",
+    "starter": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nimg{max-width:100%}\n</style>\n</head>\n<body>\n<header>\n<img src=\"banner.jpg\" loading=\"lazy\">\n<h1>College Canteen</h1>\n</header>\n<main>\n<p>Today: dosa, rice and dal.</p>\n<img src=\"dosa-800.jpg\">\n<p>Masala dosa with chutney, Rs 40.</p>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nimg{max-width:100%;height:auto}\nfigure{margin:0}\nfigcaption{font-size:.9rem}\n</style>\n</head>\n<body>\n<header>\n<img src=\"banner.jpg\" alt=\"College canteen hall with tables\" width=\"800\" height=\"200\">\n<h1>College Canteen</h1>\n</header>\n<main>\n<p>Today: dosa, rice and dal.</p>\n<figure>\n<img src=\"dosa-800.jpg\" srcset=\"dosa-400.jpg 400w, dosa-800.jpg 800w\" sizes=\"(min-width: 600px) 400px, 100vw\" alt=\"Golden dosa folded on a steel plate with two chutneys\" width=\"400\" height=\"300\" loading=\"lazy\">\n<figcaption>Masala dosa with chutney, Rs 40.</figcaption>\n</figure>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Every img has a useful alt text: not a file name and not a very short word like image.",
+        "check": "d.all(\"img\").length >= 2 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\").length >= 8 && !/\\.(jpe?g|png|webp|gif)/.test(lc(i.getAttribute(\"alt\") ?? \"\")))"
+      },
+      {
+        "text": "Every img has a width and a height attribute with a number above 0.",
+        "check": "d.all(\"img\").length >= 2 && d.all(\"img\").every(i => num(i.getAttribute(\"width\") ?? \"\") > 0 && num(i.getAttribute(\"height\") ?? \"\") > 0)"
+      },
+      {
+        "text": "The top banner image is not lazy. The dosa image has loading=\"lazy\".",
+        "check": "d.all(\"img\").length >= 2 && d.all(\"figure img\").length < d.all(\"img\").length && lc(d.all(\"img\")[0].getAttribute(\"loading\") ?? \"\") !== \"lazy\" && d.one(\"figure img\") !== null && lc(d.one(\"figure img\").getAttribute(\"loading\") ?? \"\") === \"lazy\""
+      },
+      {
+        "text": "The dosa image is inside a figure with a figcaption. The alt text is different from the caption.",
+        "check": "d.one(\"figure img\") !== null && d.one(\"figure figcaption\") !== null && d.text(d.one(\"figure figcaption\")).trim().length > 0 && lc(d.one(\"figure img\").getAttribute(\"alt\") ?? \"\") !== lc(d.text(d.one(\"figure figcaption\")))"
+      },
+      {
+        "text": "The dosa image has a srcset with two files using w sizes, and a sizes attribute.",
+        "check": "d.one(\"figure img\") !== null && (d.one(\"figure img\").getAttribute(\"srcset\") ?? \"\").match(/\\s\\d+w\\b/g)?.length >= 2 && (d.one(\"figure img\").getAttribute(\"sizes\") ?? \"\").trim().length > 0"
+      },
+      {
+        "text": "The html element has a lang attribute, and the head has a viewport meta tag.",
+        "check": "lc(d.one(\"html\").getAttribute(\"lang\") ?? \"\").length > 0 && d.one(\"meta[name=viewport]\") !== null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<header>\n<img src=\"banner.jpg\" alt=\"banner.jpg\" width=\"800\" height=\"200\">\n<h1>College Canteen</h1>\n</header>\n<main>\n<p>Today: dosa, rice and dal.</p>\n<figure>\n<img src=\"dosa-800.jpg\" srcset=\"dosa-400.jpg 400w, dosa-800.jpg 800w\" sizes=\"(min-width: 600px) 400px, 100vw\" alt=\"image\" width=\"400\" height=\"300\" loading=\"lazy\">\n<figcaption>Masala dosa with chutney, Rs 40.</figcaption>\n</figure>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<header>\n<img src=\"banner.jpg\" alt=\"College canteen hall with tables\">\n<h1>College Canteen</h1>\n</header>\n<main>\n<p>Today: dosa, rice and dal.</p>\n<figure>\n<img src=\"dosa-800.jpg\" srcset=\"dosa-400.jpg 400w, dosa-800.jpg 800w\" sizes=\"(min-width: 600px) 400px, 100vw\" alt=\"Golden dosa folded on a steel plate with two chutneys\" width=\"400\" height=\"300\" loading=\"lazy\">\n<figcaption>Masala dosa with chutney, Rs 40.</figcaption>\n</figure>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<header>\n<img src=\"banner.jpg\" alt=\"College canteen hall with tables\" width=\"800\" height=\"200\" loading=\"lazy\">\n<h1>College Canteen</h1>\n</header>\n<main>\n<p>Today: dosa, rice and dal.</p>\n<figure>\n<img src=\"dosa-800.jpg\" srcset=\"dosa-400.jpg 400w, dosa-800.jpg 800w\" sizes=\"(min-width: 600px) 400px, 100vw\" alt=\"Golden dosa folded on a steel plate with two chutneys\" width=\"400\" height=\"300\">\n<figcaption>Masala dosa with chutney, Rs 40.</figcaption>\n</figure>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<header>\n<img src=\"banner.jpg\" alt=\"College canteen hall with tables\" width=\"800\" height=\"200\">\n<h1>College Canteen</h1>\n</header>\n<main>\n<p>Today: dosa, rice and dal.</p>\n<figure>\n<img src=\"dosa-800.jpg\" srcset=\"dosa-400.jpg 400w, dosa-800.jpg 800w\" sizes=\"(min-width: 600px) 400px, 100vw\" alt=\"Masala dosa with chutney, Rs 40.\" width=\"400\" height=\"300\" loading=\"lazy\">\n</figure>\n<figcaption>Masala dosa with chutney, Rs 40.</figcaption>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:1rem}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<header>\n<img src=\"banner.jpg\" alt=\"College canteen hall with tables\" width=\"800\" height=\"200\">\n<h1>College Canteen</h1>\n</header>\n<main>\n<p>Today: dosa, rice and dal.</p>\n<figure>\n<img src=\"dosa-800.jpg\" srcset=\"dosa-400.jpg, dosa-800.jpg\" alt=\"Golden dosa folded on a steel plate with two chutneys\" width=\"400\" height=\"300\" loading=\"lazy\">\n<figcaption>Masala dosa with chutney, Rs 40.</figcaption>\n</figure>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "images-responsive",
+    "title": "Canteen menu with smart images",
+    "statement": "Fix the canteen menu page in three steps. First, make the top banner a picture that gives a wide file on big screens. Second, turn the thali photo into a figure with a caption. Third, let the browser choose the thali file by screen, and load it late.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nimg{max-width:100%;height:auto}\nfigcaption{font-size:.9em;color:#444}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<!-- Step 1: banner-small.jpg (400x200) for phones, banner-wide.jpg (800x400) from 700px wide -->\n<img src=\"banner-small.jpg\">\n<p>Today: veg thali, tea and samosa.</p>\n<h2>Lunch special</h2>\n<!-- Step 2 and 3: thali-400.jpg (400x300) and thali-800.jpg (800x600) -->\n<img src=\"thali-400.jpg\">\n<p>Today's veg thali</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nimg{max-width:100%;height:auto}\nfigure{margin:0 0 1em}\nfigcaption{font-size:.9em;color:#444}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<picture>\n<source media=\"(min-width:700px)\" srcset=\"banner-wide.jpg\">\n<img src=\"banner-small.jpg\" alt=\"Students eating lunch in the canteen\" width=\"400\" height=\"200\">\n</picture>\n<p>Today: veg thali, tea and samosa.</p>\n<h2>Lunch special</h2>\n<figure>\n<img src=\"thali-400.jpg\"\nsrcset=\"thali-400.jpg 400w, thali-800.jpg 800w\"\nsizes=\"(min-width:700px) 400px, 100vw\"\nalt=\"Steel plate with rice, dal, two rotis and salad\"\nwidth=\"400\" height=\"300\" loading=\"lazy\">\n<figcaption>Today's veg thali</figcaption>\n</figure>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The banner is inside a picture. A source with a media query and srcset comes first, and an img is inside the picture.",
+        "check": "d.all(\"picture\").length === 1 && d.all(\"picture > source[media][srcset]\").length >= 1 && d.all(\"picture > img\").length === 1 && d.all(\"picture > img\").every(i => i.getAttribute(\"src\") !== null)"
+      },
+      {
+        "text": "Every img has useful alt text (not \"image\" or a file name), and a width and a height.",
+        "check": "d.all(\"img\").length >= 2 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\").length > 2 && !/^(image|photo|picture|img)$/.test(lc(i.getAttribute(\"alt\") ?? \"\")) && !/\\.(jpe?g|png|webp|gif)$/.test(lc(i.getAttribute(\"alt\") ?? \"\")) && num(i.getAttribute(\"width\") ?? \"\") > 0 && num(i.getAttribute(\"height\") ?? \"\") > 0)"
+      },
+      {
+        "text": "The thali img is inside a figure with a figcaption. The caption has text, and the alt text is different from the caption.",
+        "check": "d.one(\"figure img\") !== null && d.one(\"figure figcaption\") !== null && lc(d.text(d.one(\"figure figcaption\"))).length > 0 && lc(d.one(\"figure img\").getAttribute(\"alt\") ?? \"\") !== lc(d.text(d.one(\"figure figcaption\")))"
+      },
+      {
+        "text": "The thali img has a src, a srcset with at least two files using w widths, and a sizes attribute.",
+        "check": "d.one(\"figure img\") !== null && d.one(\"figure img\").getAttribute(\"src\") !== null && /\\S+\\s+\\d+w\\s*,\\s*\\S+\\s+\\d+w/.test(d.one(\"figure img\").getAttribute(\"srcset\") ?? \"\") && lc(d.one(\"figure img\").getAttribute(\"sizes\") ?? \"\").length > 0"
+      },
+      {
+        "text": "Only the thali img (far down the page) uses loading=\"lazy\". The banner at the top does not.",
+        "check": "d.one(\"figure img\") !== null && lc(d.one(\"figure img\").getAttribute(\"loading\") ?? \"\") === \"lazy\" && d.all(\"img\").filter(i => lc(i.getAttribute(\"loading\") ?? \"\") === \"lazy\").length === 1"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nimg{max-width:100%;height:auto}\nfigure{margin:0 0 1em}\nfigcaption{font-size:.9em;color:#444}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<picture>\n<source media=\"(min-width:700px)\" srcset=\"banner-wide.jpg\">\n<source srcset=\"banner-small.jpg\">\n</picture>\n<p>Today: veg thali, tea and samosa.</p>\n<h2>Lunch special</h2>\n<figure>\n<img src=\"thali-400.jpg\" srcset=\"thali-400.jpg 400w, thali-800.jpg 800w\" sizes=\"(min-width:700px) 400px, 100vw\" alt=\"Steel plate with rice, dal, two rotis and salad\" width=\"400\" height=\"300\" loading=\"lazy\">\n<figcaption>Today's veg thali</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nimg{max-width:100%;height:auto}\nfigure{margin:0 0 1em}\nfigcaption{font-size:.9em;color:#444}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<picture>\n<source media=\"(min-width:700px)\" srcset=\"banner-wide.jpg\">\n<img src=\"banner-small.jpg\" alt=\"Students eating lunch in the canteen\" width=\"400\" height=\"200\" loading=\"lazy\">\n</picture>\n<p>Today: veg thali, tea and samosa.</p>\n<h2>Lunch special</h2>\n<figure>\n<img src=\"thali-400.jpg\" srcset=\"thali-400.jpg 400w, thali-800.jpg 800w\" sizes=\"(min-width:700px) 400px, 100vw\" alt=\"Today's veg thali\" width=\"400\" height=\"300\" loading=\"lazy\">\n<figcaption>Today's veg thali</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nimg{max-width:100%;height:auto}\nfigure{margin:0 0 1em}\nfigcaption{font-size:.9em;color:#444}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<picture>\n<source media=\"(min-width:700px)\" srcset=\"banner-wide.jpg\">\n<img src=\"banner-small.jpg\" alt=\"Students eating lunch in the canteen\" width=\"400\" height=\"200\">\n</picture>\n<p>Today: veg thali, tea and samosa.</p>\n<h2>Lunch special</h2>\n<figure>\n<img src=\"thali-400.jpg\" srcset=\"thali-400.jpg 1x, thali-800.jpg 2x\" alt=\"Steel plate with rice, dal, two rotis and salad\" width=\"400\" height=\"300\" loading=\"lazy\">\n<figcaption>Today's veg thali</figcaption>\n</figure>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nimg{max-width:100%;height:auto}\nfigcaption{font-size:.9em;color:#444}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<picture>\n<source media=\"(min-width:700px)\" srcset=\"banner-wide.jpg\">\n<img src=\"banner-small.jpg\" alt=\"Students eating lunch in the canteen\" width=\"400\" height=\"200\">\n</picture>\n<p>Today: veg thali, tea and samosa.</p>\n<h2>Lunch special</h2>\n<img src=\"thali-400.jpg\" srcset=\"thali-400.jpg 400w, thali-800.jpg 800w\" sizes=\"(min-width:700px) 400px, 100vw\" alt=\"image\" loading=\"lazy\">\n<p>Today's veg thali</p>\n</body>\n</html>"
+    ]
+  }
+]

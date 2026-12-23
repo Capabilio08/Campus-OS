@@ -1,0 +1,113 @@
+[
+  {
+    "key": "flexbox",
+    "title": "Canteen menu in a row",
+    "statement": "The canteen menu page shows three dishes one under another. Use Flexbox to put them in one row. Give the dishes equal width and a small gap between them.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\n.dish{border:2px solid #b45309;padding:12px;border-radius:8px}\nh2{margin:0 0 8px;font-size:1.1rem}\np{margin:0}\n/* Add your Flexbox CSS here */\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<section class=\"menu\">\n<article class=\"dish\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"dish\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"dish\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\n.menu{display:flex;gap:12px}\n.dish{flex:1;border:2px solid #b45309;padding:12px;border-radius:8px}\nh2{margin:0 0 8px;font-size:1.1rem}\np{margin:0}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<section class=\"menu\">\n<article class=\"dish\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"dish\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"dish\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .menu rule uses display: flex, so the dishes sit in a row.",
+        "check": "['flex','inline-flex'].includes(lc(d.style('.menu','display') ?? ''))"
+      },
+      {
+        "text": "The .menu rule sets a gap bigger than zero between the dishes.",
+        "check": "isNonZeroLength(d.styleAny('.menu', ['gap','column-gap']))"
+      },
+      {
+        "text": "The .dish rule uses flex: 1 so every dish gets equal width.",
+        "check": "num(d.styleAny('.dish', ['flex','flex-grow']) ?? '') === 1"
+      },
+      {
+        "text": "The three dishes are still direct children of .menu.",
+        "check": "d.all('.menu > .dish').length === 3"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\n.menu{gap:12px}\n.dish{display:flex;flex:1;border:2px solid #b45309;padding:12px;border-radius:8px}\nh2{margin:0 0 8px;font-size:1.1rem}\np{margin:0}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<section class=\"menu\">\n<article class=\"dish\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"dish\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"dish\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\n.menu{display:flex}\n.dish{flex:1;border:2px solid #b45309;padding:12px;border-radius:8px}\nh2{margin:0 0 8px;font-size:1.1rem}\np{margin:0}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<section class=\"menu\">\n<article class=\"dish\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"dish\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"dish\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\n.menu{display:flex;gap:12px;justify-content:space-between}\n.dish{border:2px solid #b45309;padding:12px;border-radius:8px}\nh2{margin:0 0 8px;font-size:1.1rem}\np{margin:0}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<section class=\"menu\">\n<article class=\"dish\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"dish\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"dish\"><h2>Tea</h2><p>Rs 10</p></article>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\n.menu{display:flex;gap:12px}\n.dish{flex:1;border:2px solid #b45309;padding:12px;border-radius:8px}\nh2{margin:0 0 8px;font-size:1.1rem}\np{margin:0}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<section class=\"menu\">\n<div class=\"row\">\n<article class=\"dish\"><h2>Idli</h2><p>Rs 20</p></article>\n<article class=\"dish\"><h2>Dosa</h2><p>Rs 40</p></article>\n<article class=\"dish\"><h2>Tea</h2><p>Rs 10</p></article>\n</div>\n</section>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "flexbox",
+    "title": "Coding club poster with flexbox",
+    "statement": "Finish the coding club poster. Put the menu in a row with space between the links. Show the three cards in a row that shares space, wraps on small screens, and looks neat.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav ul{list-style:none;margin:0;padding:0}\n.card{background:#e8f0fe}\n/* TODO: menu row, cards row, wrap, gap, card space */\n</style>\n</head>\n<body>\n<nav><ul><li><a href=\"events.html\">Events</a></li><li><a href=\"join.html\">Join</a></li><li><a href=\"contact.html\">Contact</a></li></ul></nav>\n<h1>Coding Club</h1>\n<div class=\"cards\">\n<article class=\"card\"><h2>Workshop</h2><p>Friday, 3 pm, Lab 2</p></article>\n<article class=\"card\"><h2>Quiz</h2><p>Saturday, 11 am, Hall A</p></article>\n<article class=\"card\"><h2>Demo day</h2><p>Monday, 2 pm, Library</p></article>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav ul{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}\n.cards{display:flex;flex-wrap:wrap;gap:12px}\n.card{flex:1 1 200px;padding:12px;border-radius:8px;background:#e8f0fe}\n</style>\n</head>\n<body>\n<nav><ul><li><a href=\"events.html\">Events</a></li><li><a href=\"join.html\">Join</a></li><li><a href=\"contact.html\">Contact</a></li></ul></nav>\n<h1>Coding Club</h1>\n<div class=\"cards\">\n<article class=\"card\"><h2>Workshop</h2><p>Friday, 3 pm, Lab 2</p></article>\n<article class=\"card\"><h2>Quiz</h2><p>Saturday, 11 am, Hall A</p></article>\n<article class=\"card\"><h2>Demo day</h2><p>Monday, 2 pm, Library</p></article>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .cards box (the parent) is a flex container.",
+        "check": "/^(inline-)?flex$/.test(lc(d.style('.cards', 'display') ?? ''))"
+      },
+      {
+        "text": "The .cards box lets its items wrap onto a new line.",
+        "check": "/(^|\\s)wrap(-reverse)?(\\s|$)/.test(lc(d.styleAny('.cards', ['flex-wrap', 'flex-flow']) ?? ''))"
+      },
+      {
+        "text": "The menu list (nav ul) is a flex row with the links spread out using justify-content: space-between, space-around or space-evenly.",
+        "check": "lc(d.style('nav ul', 'display') ?? '') === 'flex' && /^space-(between|around|evenly)$/.test(lc(d.style('nav ul', 'justify-content') ?? ''))"
+      },
+      {
+        "text": "Each .card shares free space equally with flex: 1 (or flex-grow: 1).",
+        "check": "/^1(\\s|$)/.test(lc(d.styleAny('.card', ['flex', 'flex-grow']) ?? ''))"
+      },
+      {
+        "text": "The .cards box has a gap between the cards.",
+        "check": "isNonZeroLength(d.styleAny('.cards', ['gap', 'column-gap']))"
+      },
+      {
+        "text": "Each .card has padding and rounded corners.",
+        "check": "isNonZeroLength(d.styleAny('.card', ['padding', 'padding-top'])) && isNonZeroLength(d.styleAny('.card', ['border-radius']))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav ul{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}\n.cards{flex-wrap:wrap;gap:12px}\n.card{display:flex;flex:1 1 200px;padding:12px;border-radius:8px;background:#e8f0fe}\n</style>\n</head>\n<body>\n<nav><ul><li><a href=\"events.html\">Events</a></li><li><a href=\"join.html\">Join</a></li><li><a href=\"contact.html\">Contact</a></li></ul></nav>\n<h1>Coding Club</h1>\n<div class=\"cards\">\n<article class=\"card\"><h2>Workshop</h2><p>Friday, 3 pm, Lab 2</p></article>\n<article class=\"card\"><h2>Quiz</h2><p>Saturday, 11 am, Hall A</p></article>\n<article class=\"card\"><h2>Demo day</h2><p>Monday, 2 pm, Library</p></article>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav ul{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}\n.cards{display:flex;gap:12px}\n.card{flex:1 1 200px;padding:12px;border-radius:8px;background:#e8f0fe}\n</style>\n</head>\n<body>\n<nav><ul><li><a href=\"events.html\">Events</a></li><li><a href=\"join.html\">Join</a></li><li><a href=\"contact.html\">Contact</a></li></ul></nav>\n<h1>Coding Club</h1>\n<div class=\"cards\">\n<article class=\"card\"><h2>Workshop</h2><p>Friday, 3 pm, Lab 2</p></article>\n<article class=\"card\"><h2>Quiz</h2><p>Saturday, 11 am, Hall A</p></article>\n<article class=\"card\"><h2>Demo day</h2><p>Monday, 2 pm, Library</p></article>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav ul{display:flex;align-items:space-between;list-style:none;margin:0;padding:0}\n.cards{display:flex;flex-wrap:wrap;gap:12px}\n.card{flex:1 1 200px;padding:12px;border-radius:8px;background:#e8f0fe}\n</style>\n</head>\n<body>\n<nav><ul><li><a href=\"events.html\">Events</a></li><li><a href=\"join.html\">Join</a></li><li><a href=\"contact.html\">Contact</a></li></ul></nav>\n<h1>Coding Club</h1>\n<div class=\"cards\">\n<article class=\"card\"><h2>Workshop</h2><p>Friday, 3 pm, Lab 2</p></article>\n<article class=\"card\"><h2>Quiz</h2><p>Saturday, 11 am, Hall A</p></article>\n<article class=\"card\"><h2>Demo day</h2><p>Monday, 2 pm, Library</p></article>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav ul{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}\n.cards{display:flex;flex-wrap:wrap;gap:12px}\n.card{width:30%;padding:12px;border-radius:8px;background:#e8f0fe}\n</style>\n</head>\n<body>\n<nav><ul><li><a href=\"events.html\">Events</a></li><li><a href=\"join.html\">Join</a></li><li><a href=\"contact.html\">Contact</a></li></ul></nav>\n<h1>Coding Club</h1>\n<div class=\"cards\">\n<article class=\"card\"><h2>Workshop</h2><p>Friday, 3 pm, Lab 2</p></article>\n<article class=\"card\"><h2>Quiz</h2><p>Saturday, 11 am, Hall A</p></article>\n<article class=\"card\"><h2>Demo day</h2><p>Monday, 2 pm, Library</p></article>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nnav ul{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0}\n.cards{display:flex;flex-wrap:wrap}\n.card{flex:1 1 200px;background:#e8f0fe}\n</style>\n</head>\n<body>\n<nav><ul><li><a href=\"events.html\">Events</a></li><li><a href=\"join.html\">Join</a></li><li><a href=\"contact.html\">Contact</a></li></ul></nav>\n<h1>Coding Club</h1>\n<div class=\"cards\">\n<article class=\"card\"><h2>Workshop</h2><p>Friday, 3 pm, Lab 2</p></article>\n<article class=\"card\"><h2>Quiz</h2><p>Saturday, 11 am, Hall A</p></article>\n<article class=\"card\"><h2>Demo day</h2><p>Monday, 2 pm, Library</p></article>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "flexbox",
+    "title": "Robotics club poster with flexbox",
+    "statement": "Finish the Robotics Club page using flexbox. Put the title and menu at opposite ends of the header. Make the cards share one row and wrap on small screens. Keep each Join link at the bottom of its card, even when the text is short.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{padding:12px 16px;background:#123}\nheader h1{color:#fff;font-size:1.3rem;margin:0}\nheader a{color:#fff;margin-left:12px}\n.cards{padding:16px}\n.card{border:1px solid #888;border-radius:8px;padding:12px;margin-bottom:12px}\n</style>\n</head>\n<body>\n<header>\n<h1>Robotics Club</h1>\n<nav><a href=\"#\">Events</a><a href=\"#\">Contact</a></nav>\n</header>\n<main class=\"cards\">\n<section class=\"card\"><div><h2>Line robot</h2><p>Build a robot that follows a black line on the floor.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Drone day</h2><p>Fly a small drone.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Sensors</h2><p>Learn how a robot sees distance, light and heat.</p></div><a href=\"#\">Join</a></section>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#123}\nheader h1{color:#fff;font-size:1.3rem;margin:0}\nheader a{color:#fff;margin-left:12px}\n.cards{display:flex;flex-wrap:wrap;gap:12px;padding:16px}\n.card{flex:1 1 200px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #888;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<header>\n<h1>Robotics Club</h1>\n<nav><a href=\"#\">Events</a><a href=\"#\">Contact</a></nav>\n</header>\n<main class=\"cards\">\n<section class=\"card\"><div><h2>Line robot</h2><p>Build a robot that follows a black line on the floor.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Drone day</h2><p>Fly a small drone.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Sensors</h2><p>Learn how a robot sees distance, light and heat.</p></div><a href=\"#\">Join</a></section>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The header is a flex container and pushes the title and menu to opposite ends.",
+        "check": "lc(d.style('header','display') ?? '') === 'flex' && lc(d.style('header','justify-content') ?? '') === 'space-between'"
+      },
+      {
+        "text": "The header centres the title and menu vertically with align-items.",
+        "check": "lc(d.style('header','align-items') ?? '') === 'center'"
+      },
+      {
+        "text": "The .cards container is a flex container that allows its items to wrap onto new lines.",
+        "check": "lc(d.style('.cards','display') ?? '') === 'flex' && /(^|\\s)wrap(\\s|$)/.test(lc(d.styleAny('.cards',['flex-wrap','flex-flow']) ?? ''))"
+      },
+      {
+        "text": "Each .card grows to share free space and has a starting width above zero, so cards can wrap.",
+        "check": "num(d.styleAny('.card',['flex','flex-grow']) ?? '') >= 1 && (isNonZeroLength(d.styleAny('.card',['min-width','flex-basis'])) || /\\s[1-9]\\d*(\\.\\d+)?(px|rem|em|%)/.test(d.style('.card','flex') ?? ''))"
+      },
+      {
+        "text": "Each .card is also a flex container that stacks its children in a column.",
+        "check": "lc(d.style('.card','display') ?? '') === 'flex' && /column/.test(lc(d.styleAny('.card',['flex-direction','flex-flow']) ?? ''))"
+      },
+      {
+        "text": "The Join link sits at the bottom of each card, using space-between or an auto top margin.",
+        "check": "lc(d.style('.card','justify-content') ?? '') === 'space-between' || /^auto/.test(lc(d.styleAny('.card a',['margin-top','margin-block-start']) ?? ''))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{justify-content:space-between;align-items:center;padding:12px 16px;background:#123}\nnav{display:flex}\nheader h1{color:#fff;font-size:1.3rem;margin:0}\nheader a{color:#fff;margin-left:12px}\n.cards{display:flex;flex-wrap:wrap;gap:12px;padding:16px}\n.card{flex:1 1 200px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #888;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<header>\n<h1>Robotics Club</h1>\n<nav><a href=\"#\">Events</a><a href=\"#\">Contact</a></nav>\n</header>\n<main class=\"cards\">\n<section class=\"card\"><div><h2>Line robot</h2><p>Build a robot that follows a black line on the floor.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Drone day</h2><p>Fly a small drone.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Sensors</h2><p>Learn how a robot sees distance, light and heat.</p></div><a href=\"#\">Join</a></section>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{display:flex;justify-content:center;align-items:space-between;padding:12px 16px;background:#123}\nheader h1{color:#fff;font-size:1.3rem;margin:0}\nheader a{color:#fff;margin-left:12px}\n.cards{display:flex;flex-wrap:wrap;gap:12px;padding:16px}\n.card{flex:1 1 200px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #888;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<header>\n<h1>Robotics Club</h1>\n<nav><a href=\"#\">Events</a><a href=\"#\">Contact</a></nav>\n</header>\n<main class=\"cards\">\n<section class=\"card\"><div><h2>Line robot</h2><p>Build a robot that follows a black line on the floor.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Drone day</h2><p>Fly a small drone.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Sensors</h2><p>Learn how a robot sees distance, light and heat.</p></div><a href=\"#\">Join</a></section>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#123}\nheader h1{color:#fff;font-size:1.3rem;margin:0}\nheader a{color:#fff;margin-left:12px}\n.cards{display:flex;gap:12px;padding:16px}\n.card{flex:1;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #888;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<header>\n<h1>Robotics Club</h1>\n<nav><a href=\"#\">Events</a><a href=\"#\">Contact</a></nav>\n</header>\n<main class=\"cards\">\n<section class=\"card\"><div><h2>Line robot</h2><p>Build a robot that follows a black line on the floor.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Drone day</h2><p>Fly a small drone.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Sensors</h2><p>Learn how a robot sees distance, light and heat.</p></div><a href=\"#\">Join</a></section>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#123}\nheader h1{color:#fff;font-size:1.3rem;margin:0}\nheader a{color:#fff;margin-left:12px}\n.cards{flex-wrap:wrap;gap:12px;padding:16px}\n.card{flex:1 1 200px;display:flex;justify-content:space-between;border:1px solid #888;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<header>\n<h1>Robotics Club</h1>\n<nav><a href=\"#\">Events</a><a href=\"#\">Contact</a></nav>\n</header>\n<main class=\"cards\">\n<section class=\"card\"><div><h2>Line robot</h2><p>Build a robot that follows a black line on the floor.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Drone day</h2><p>Fly a small drone.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Sensors</h2><p>Learn how a robot sees distance, light and heat.</p></div><a href=\"#\">Join</a></section>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Robotics Club</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#123}\nheader h1{color:#fff;font-size:1.3rem;margin:0}\nheader a{color:#fff;margin-left:12px}\n.cards{display:flex;flex-wrap:wrap;gap:12px;padding:16px}\n.card{flex:1 1 200px;display:flex;flex-direction:column;align-items:flex-end;border:1px solid #888;border-radius:8px;padding:12px}\n</style>\n</head>\n<body>\n<header>\n<h1>Robotics Club</h1>\n<nav><a href=\"#\">Events</a><a href=\"#\">Contact</a></nav>\n</header>\n<main class=\"cards\">\n<section class=\"card\"><div><h2>Line robot</h2><p>Build a robot that follows a black line on the floor.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Drone day</h2><p>Fly a small drone.</p></div><a href=\"#\">Join</a></section>\n<section class=\"card\"><div><h2>Sensors</h2><p>Learn how a robot sees distance, light and heat.</p></div><a href=\"#\">Join</a></section>\n</main>\n</body>\n</html>"
+    ]
+  }
+]

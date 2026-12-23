@@ -1,0 +1,113 @@
+[
+  {
+    "key": "landmarks-headings",
+    "title": "Fix the canteen page map",
+    "statement": "This canteen page is built only from div elements. Screen readers find no landmarks. Replace the divs with landmark elements, add real headings, give the page a useful title, and add a skip link as the first link.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Page</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\nbody{font-family:sans-serif}\n</style>\n</head>\n<body>\n<div class=\"top\">\n<div class=\"big\">Campus Canteen</div>\n<div class=\"links\"><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timings</a></div>\n</div>\n<div class=\"content\">\n<div class=\"sub\" id=\"menu\">Today's menu</div>\n<p>Idli, vada and tea.</p>\n<div class=\"sub\" id=\"timing\">Timings</div>\n<p>Open 8 am to 5 pm.</p>\n</div>\n<div class=\"bottom\">Contact: canteen@college.example</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Campus Canteen Menu and Timings</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\nbody{font-family:sans-serif}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timings</a></nav>\n</header>\n<main id=\"main\">\n<h2 id=\"menu\">Today's menu</h2>\n<p>Idli, vada and tea.</p>\n<h2 id=\"timing\">Timings</h2>\n<p>Open 8 am to 5 pm.</p>\n</main>\n<footer>Contact: canteen@college.example</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The title is changed and mentions the word \"canteen\".",
+        "check": "/canteen/.test(lc(d.one(\"title\")?.textContent ?? \"\"))"
+      },
+      {
+        "text": "The page has a header element and a footer element.",
+        "check": "d.all(\"header\").length >= 1 && d.all(\"footer\").length >= 1"
+      },
+      {
+        "text": "The page has one main element and a nav element with at least 2 links.",
+        "check": "d.all(\"main\").length === 1 && d.all(\"nav a\").length >= 2"
+      },
+      {
+        "text": "The page has one h1 with text, at least two h2, and no h3 to h6.",
+        "check": "d.all(\"h1\").length === 1 && d.text(d.one(\"h1\")).length > 0 && d.all(\"h2\").length >= 2 && d.all(\"h3, h4, h5, h6\").length === 0"
+      },
+      {
+        "text": "The first link on the page starts with \"Skip\" and points to the id of main.",
+        "check": "d.all(\"a\").length > 0 && /^skip/.test(lc(d.text(d.all(\"a\")[0]))) && !!d.one(\"main\")?.getAttribute(\"id\") && d.all(\"a\")[0].getAttribute(\"href\") === \"#\" + d.one(\"main\").getAttribute(\"id\")"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Page</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\nbody{font-family:sans-serif}\n</style>\n</head>\n<body>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timings</a></nav>\n</header>\n<main id=\"main\">\n<h2 id=\"menu\">Today's menu</h2>\n<p>Idli, vada and tea.</p>\n<h2 id=\"timing\">Timings</h2>\n<p>Open 8 am to 5 pm.</p>\n</main>\n<footer>Contact: canteen@college.example</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Campus Canteen Menu and Timings</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\nbody{font-family:sans-serif}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timings</a></nav>\n</header>\n<main>\n<h3 id=\"menu\">Today's menu</h3>\n<p>Idli, vada and tea.</p>\n<h3 id=\"timing\">Timings</h3>\n<p>Open 8 am to 5 pm.</p>\n</main>\n<footer>Contact: canteen@college.example</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Campus Canteen Menu and Timings</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\nbody{font-family:sans-serif}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<div class=\"top\">\n<h1>Campus Canteen</h1>\n<div class=\"links\"><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timings</a></div>\n</div>\n<div class=\"content\" id=\"main\">\n<h2 id=\"menu\">Today's menu</h2>\n<p>Idli, vada and tea.</p>\n<h2 id=\"timing\">Timings</h2>\n<p>Open 8 am to 5 pm.</p>\n</div>\n<div class=\"bottom\">Contact: canteen@college.example</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Campus Canteen Menu and Timings</title>\n<style>\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\nbody{font-family:sans-serif}\n</style>\n</head>\n<body>\n<header>\n<h1>Campus Canteen</h1>\n<nav><a href=\"#menu\">Menu</a> <a href=\"#timing\">Timings</a></nav>\n</header>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<main id=\"main\">\n<h1 id=\"menu\">Today's menu</h1>\n<p>Idli, vada and tea.</p>\n<h1 id=\"timing\">Timings</h1>\n<p>Open 8 am to 5 pm.</p>\n</main>\n<footer>Contact: canteen@college.example</footer>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "landmarks-headings",
+    "title": "Canteen menu with landmarks",
+    "statement": "This canteen menu page is built from div elements. Its headings skip levels and its title is \"Page\". Fix it so screen reader users can move around it: use landmarks, a correct heading order, a skip link and a clear title. Keep the section headings small with CSS.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Page</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem}\n.top,.menu,.foot{padding:.5rem 0}\na{margin-right:.75rem}\nh4{font-size:1.1rem}\n</style>\n</head>\n<body>\n<div class=\"top\">\n<h1>Canteen Menu</h1>\n<div class=\"menu\"><a href=\"#\">Home</a><a href=\"#\">Menu</a><a href=\"#\">Contact</a></div>\n</div>\n<div class=\"content\">\n<h4>Breakfast</h4>\n<ul><li>Idli, Rs 20</li><li>Poha, Rs 15</li></ul>\n<h4>Lunch</h4>\n<ul><li>Thali, Rs 50</li><li>Rajma rice, Rs 40</li></ul>\n</div>\n<div class=\"foot\">Open 8 am to 5 pm</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu - Sunrise College</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem}\nheader,nav,footer{padding:.5rem 0}\na{margin-right:.75rem}\nh2{font-size:1.1rem}\n</style>\n</head>\n<body>\n<a href=\"#main\">Skip to main content</a>\n<header><h1>Canteen Menu</h1></header>\n<nav><a href=\"#\">Home</a><a href=\"#\">Menu</a><a href=\"#\">Contact</a></nav>\n<main id=\"main\">\n<h2>Breakfast</h2>\n<ul><li>Idli, Rs 20</li><li>Poha, Rs 15</li></ul>\n<h2>Lunch</h2>\n<ul><li>Thali, Rs 50</li><li>Rajma rice, Rs 40</li></ul>\n</main>\n<footer><p>Open 8 am to 5 pm</p></footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Give the page a title of at least two words that includes the word \"Menu\".",
+        "check": "d.one(\"title\") !== null && /menu/.test(lc(d.text(d.one(\"title\")))) && lc(d.text(d.one(\"title\"))).split(/\\s+/).length >= 2"
+      },
+      {
+        "text": "Use exactly one header, one nav, one main and one footer. The nav must hold at least 3 links.",
+        "check": "d.all(\"header\").length === 1 && d.all(\"nav\").length === 1 && d.all(\"main\").length === 1 && d.all(\"footer\").length === 1 && d.all(\"nav a\").length >= 3"
+      },
+      {
+        "text": "Use one h1, then at least two h2 headings. Never skip a heading level.",
+        "check": "d.all(\"h1\").length === 1 && d.all(\"h2\").length >= 2 && d.all(\"h1,h2,h3,h4,h5,h6\").every((h, i, a) => i === 0 ? lc(h.tagName) === \"h1\" : num(h.tagName.slice(1)) <= num(a[i - 1].tagName.slice(1)) + 1)"
+      },
+      {
+        "text": "Add a skip link as the first link on the page. It must point to the id of the main element.",
+        "check": "d.all(\"a\").length > 0 && lc(d.text(d.all(\"a\")[0])).length > 0 && /^#.+/.test(d.all(\"a\")[0].getAttribute(\"href\") ?? \"\") && d.one(\"main\") !== null && d.one(\"main\").getAttribute(\"id\") === d.all(\"a\")[0].getAttribute(\"href\").slice(1) && d.all(\"nav a\")[0] !== d.all(\"a\")[0]"
+      },
+      {
+        "text": "Use CSS to make the h2 text small: font-size of at most 1.3rem (or 1.3em, or 20px).",
+        "check": "(v => /(rem|em)$/.test(v) ? num(v) <= 1.3 : /px$/.test(v) ? num(v) <= 20 : false)(lc(d.styleAny(\"h2\", [\"font-size\"]) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Page</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem}\nheader,nav,footer{padding:.5rem 0}\na{margin-right:.75rem}\nh2{font-size:1.1rem}\n</style>\n</head>\n<body>\n<a href=\"#main\">Skip to main content</a>\n<header><h1>Canteen Menu</h1></header>\n<nav><a href=\"#\">Home</a><a href=\"#\">Menu</a><a href=\"#\">Contact</a></nav>\n<main>\n<h2>Breakfast</h2>\n<ul><li>Idli, Rs 20</li><li>Poha, Rs 15</li></ul>\n<h2>Lunch</h2>\n<ul><li>Thali, Rs 50</li><li>Rajma rice, Rs 40</li></ul>\n</main>\n<footer><p>Open 8 am to 5 pm</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu - Sunrise College</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem}\n.top,.menu{padding:.5rem 0}\na{margin-right:.75rem}\nh2{font-size:1.1rem}\n</style>\n</head>\n<body>\n<a href=\"#main\">Skip to main content</a>\n<header><h1>Canteen Menu</h1></header>\n<div class=\"menu\"><a href=\"#\">Home</a><a href=\"#\">Menu</a><a href=\"#\">Contact</a></div>\n<div id=\"main\">\n<h2>Breakfast</h2>\n<ul><li>Idli, Rs 20</li><li>Poha, Rs 15</li></ul>\n<h2>Lunch</h2>\n<ul><li>Thali, Rs 50</li><li>Rajma rice, Rs 40</li></ul>\n</div>\n<footer><p>Open 8 am to 5 pm</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu - Sunrise College</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem}\nheader,nav,footer{padding:.5rem 0}\na{margin-right:.75rem}\nh3{font-size:1.1rem}\n</style>\n</head>\n<body>\n<a href=\"#main\">Skip to main content</a>\n<header><h1>Canteen Menu</h1></header>\n<nav><a href=\"#\">Home</a><a href=\"#\">Menu</a><a href=\"#\">Contact</a></nav>\n<main id=\"main\">\n<h3>Breakfast</h3>\n<ul><li>Idli, Rs 20</li><li>Poha, Rs 15</li></ul>\n<h3>Lunch</h3>\n<ul><li>Thali, Rs 50</li><li>Rajma rice, Rs 40</li></ul>\n</main>\n<footer><p>Open 8 am to 5 pm</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu - Sunrise College</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem}\nheader,nav,footer{padding:.5rem 0}\na{margin-right:.75rem}\n</style>\n</head>\n<body>\n<header><h1>Canteen Menu</h1></header>\n<nav><a href=\"#\">Home</a><a href=\"#\">Menu</a><a href=\"#\">Contact</a></nav>\n<a href=\"#main\">Skip to main content</a>\n<main id=\"main\">\n<h2>Breakfast</h2>\n<ul><li>Idli, Rs 20</li><li>Poha, Rs 15</li></ul>\n<h2>Lunch</h2>\n<ul><li>Thali, Rs 50</li><li>Rajma rice, Rs 40</li></ul>\n</main>\n<footer><p>Open 8 am to 5 pm</p></footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu - Sunrise College</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem}\nheader,nav,footer{padding:.5rem 0}\na{margin-right:.75rem}\nh1{font-size:1.1rem}\n</style>\n</head>\n<body>\n<a href=\"#main\">Skip to main content</a>\n<header><h1>Canteen Menu</h1></header>\n<nav><a href=\"#\">Home</a><a href=\"#\">Menu</a><a href=\"#\">Contact</a></nav>\n<main id=\"main\">\n<h1>Breakfast</h1>\n<ul><li>Idli, Rs 20</li><li>Poha, Rs 15</li></ul>\n<h1>Lunch</h1>\n<ul><li>Thali, Rs 50</li><li>Rajma rice, Rs 40</li></ul>\n</main>\n<footer><p>Open 8 am to 5 pm</p></footer>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "landmarks-headings",
+    "title": "Fix the canteen menu page",
+    "statement": "This canteen menu page is built from div elements. It has a weak title, a broken skip link and wrong heading levels. Fix it so a screen reader user can jump around it. Keep the small look of the Veg and Non-veg headings.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Page</title>\n<style>\nbody{font-family:sans-serif}\n.small{font-size:14px}\n.top{background:#eee;padding:8px}\n</style>\n</head>\n<body>\n<a href=\"#\">Skip to main content</a>\n<div class=\"top\">\n<h1>College Canteen</h1>\n<div><a href=\"#\">Home</a> <a href=\"#\">Menu</a></div>\n</div>\n<div class=\"content\">\n<h3>Lunch</h3>\n<h4 class=\"small\">Veg</h4>\n<ul><li>Rice and dal</li><li>Idli</li></ul>\n<h4 class=\"small\">Non-veg</h4>\n<ul><li>Egg curry</li><li>Chicken rice</li></ul>\n</div>\n<div>Open 8 am to 5 pm</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lunch Menu - College Canteen</title>\n<style>\nbody{font-family:sans-serif}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\n.top{background:#eee;padding:8px}\nh3{font-size:14px}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header class=\"top\">\n<h1>College Canteen</h1>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Menu</a></nav>\n</header>\n<main id=\"main\">\n<h2>Lunch</h2>\n<h3>Veg</h3>\n<ul><li>Rice and dal</li><li>Idli</li></ul>\n<h3>Non-veg</h3>\n<ul><li>Egg curry</li><li>Chicken rice</li></ul>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page title is specific. It is not \"Page\" and it differs from the h1 text.",
+        "check": "d.one(\"title\") !== null && d.one(\"title\").textContent.trim().length >= 10 && !/^(page|untitled|home|menu)$/.test(lc(d.one(\"title\").textContent)) && lc(d.one(\"title\").textContent) !== lc(d.one(\"h1\")?.textContent ?? \"\")"
+      },
+      {
+        "text": "Use a header element, a nav element with at least 2 links, and a footer element.",
+        "check": "d.one(\"header\") !== null && d.all(\"nav a\").length >= 2 && d.one(\"footer\") !== null"
+      },
+      {
+        "text": "Use exactly one main element. Put the lunch heading and the lists inside it.",
+        "check": "d.all(\"main\").length === 1 && d.all(\"main h2\").length >= 1 && d.all(\"main li\").length >= 4"
+      },
+      {
+        "text": "The first link on the page is a skip link. Its href points to the id of the main element.",
+        "check": "d.one(\"main[id]\") !== null && d.one(\"body a\") !== null && d.one(\"body a\").getAttribute(\"href\") === \"#\" + d.one(\"main\").getAttribute(\"id\")"
+      },
+      {
+        "text": "Use one h1 and do not skip heading levels. The first heading is h1.",
+        "check": "d.all(\"h1\").length === 1 && d.all(\"h1,h2,h3,h4,h5,h6\").every((h, i, a) => i === 0 ? h.tagName.toLowerCase() === \"h1\" : num(h.tagName.slice(1)) <= num(a[i - 1].tagName.slice(1)) + 1)"
+      },
+      {
+        "text": "Use no h4, h5 or h6. Give the Veg and Non-veg h3 headings a small font-size in CSS.",
+        "check": "d.all(\"h4,h5,h6\").length === 0 && d.all(\"h3\").length >= 2 && isNonZeroLength(d.style(\"h3\", \"font-size\") ?? d.style(\"h3.small\", \"font-size\") ?? d.style(\".small\", \"font-size\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Page</title>\n<style>\nbody{font-family:sans-serif}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\n.top{background:#eee;padding:8px}\nh3{font-size:14px}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header class=\"top\">\n<h1>College Canteen</h1>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Menu</a></nav>\n</header>\n<main id=\"main\">\n<h2>Lunch</h2>\n<h3>Veg</h3>\n<ul><li>Rice and dal</li><li>Idli</li></ul>\n<h3>Non-veg</h3>\n<ul><li>Egg curry</li><li>Chicken rice</li></ul>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lunch Menu - College Canteen</title>\n<style>\nbody{font-family:sans-serif}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\n.top{background:#eee;padding:8px}\nh3{font-size:14px}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<div class=\"top\">\n<h1>College Canteen</h1>\n<div><a href=\"#\">Home</a> <a href=\"#\">Menu</a></div>\n</div>\n<main id=\"main\">\n<h2>Lunch</h2>\n<h3>Veg</h3>\n<ul><li>Rice and dal</li><li>Idli</li></ul>\n<h3>Non-veg</h3>\n<ul><li>Egg curry</li><li>Chicken rice</li></ul>\n</main>\n<div>Open 8 am to 5 pm</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lunch Menu - College Canteen</title>\n<style>\nbody{font-family:sans-serif}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\n.top{background:#eee;padding:8px}\nh3{font-size:14px}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header class=\"top\">\n<h1>College Canteen</h1>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Menu</a></nav>\n</header>\n<div id=\"main\">\n<h2>Lunch</h2>\n<h3>Veg</h3>\n<ul><li>Rice and dal</li><li>Idli</li></ul>\n<h3>Non-veg</h3>\n<ul><li>Egg curry</li><li>Chicken rice</li></ul>\n</div>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lunch Menu - College Canteen</title>\n<style>\nbody{font-family:sans-serif}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\n.top{background:#eee;padding:8px}\nh3{font-size:14px}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#\">Skip to main content</a>\n<header class=\"top\">\n<h1>College Canteen</h1>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Menu</a></nav>\n</header>\n<main id=\"main\">\n<h2>Lunch</h2>\n<h3>Veg</h3>\n<ul><li>Rice and dal</li><li>Idli</li></ul>\n<h3>Non-veg</h3>\n<ul><li>Egg curry</li><li>Chicken rice</li></ul>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lunch Menu - College Canteen</title>\n<style>\nbody{font-family:sans-serif}\n.skip{position:absolute;left:-999px}\n.skip:focus{left:8px;top:8px;background:#ff0;padding:4px}\n.top{background:#eee;padding:8px}\n.small{font-size:14px}\n</style>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">Skip to main content</a>\n<header class=\"top\">\n<h1>College Canteen</h1>\n<nav><a href=\"#\">Home</a> <a href=\"#\">Menu</a></nav>\n</header>\n<main id=\"main\">\n<h2>Lunch</h2>\n<h4 class=\"small\">Veg</h4>\n<ul><li>Rice and dal</li><li>Idli</li></ul>\n<h4 class=\"small\">Non-veg</h4>\n<ul><li>Egg curry</li><li>Chicken rice</li></ul>\n</main>\n<footer>Open 8 am to 5 pm</footer>\n</body>\n</html>"
+    ]
+  }
+]

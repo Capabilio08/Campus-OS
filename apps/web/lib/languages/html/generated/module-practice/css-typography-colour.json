@@ -1,0 +1,107 @@
+[
+  {
+    "key": "css-typography-colour",
+    "title": "Design a Clinic Promotion Card",
+    "statement": "Your manager at the local health clinic asks you to create a small promotional card for a free health‑checkup offer. The card must be readable, attractive and follow the typography, colour and background lessons. Use a gradient background, readable font size, good colour contrast, rounded corners and a subtle shadow.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Offer</title>\n</head>\n<body>\n<div class=\"card\">\n<h2>Free Health Checkup</h2>\n<p>Get a complete health checkup for just ₹199.</p>\n<a href=\"#\">Book Now</a>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Offer</title>\n<style>\n:root{--brand:#2a7ae2;}\nbody{font-family:sans-serif;margin:2rem;background:#f5f5f5;}\n.card{\nfont-size:1rem;\ncolor:#fff;\nbackground:linear-gradient(135deg,var(--brand),#1c5bbf);\npadding:1.5rem;\nborder-radius:0.5rem;\nbox-shadow:0 4px 8px rgba(0,0,0,0.2);\nmax-width:300px;\nmargin:auto;\n}\n.card a{display:inline-block;margin-top:0.5rem;color:#fff;text-decoration:none;background:#fff3;padding:0.5rem 1rem;border-radius:0.3rem;}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<h2>Free Health Checkup</h2>\n<p>Get a complete health checkup for just ₹199.</p>\n<a href=\"#\">Book Now</a>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Use a font size of at least 1 rem for the card text.",
+        "check": "/rem/.test(d.styleAny('.card',[\"font-size\"]) ?? \"\")"
+      },
+      {
+        "text": "Set a text colour on the card.",
+        "check": "d.styleAny('.card',[\"color\"]) !== null"
+      },
+      {
+        "text": "Apply a linear‑gradient as the card background.",
+        "check": "/linear-gradient/.test(d.style('.card','background') ?? \"\")"
+      },
+      {
+        "text": "Give the card rounded corners.",
+        "check": "isNonZeroLength(d.styleResolved('.card','border-radius'))"
+      },
+      {
+        "text": "Add a subtle box‑shadow to the card.",
+        "check": "d.styleResolved('.card','box-shadow') && d.styleResolved('.card','box-shadow') !== 'none'"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Offer</title>\n<style>\n:root{--brand:#2a7ae2;}\nbody{font-family:sans-serif;margin:2rem;background:#f5f5f5;}\n.card{font-size:1rem;color:#fff;background:#2a7ae2;padding:1.5rem;border-radius:0.5rem;box-shadow:0 4px 8px rgba(0,0,0,0.2);max-width:300px;margin:auto;}\n</style>\n</head>\n<body>\n<div class=\"card\"><h2>Free Health Checkup</h2><p>Get a complete health checkup for just ₹199.</p><a href=\"#\">Book Now</a></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Offer</title>\n<style>\n:root{--brand:#2a7ae2;}\nbody{font-family:sans-serif;margin:2rem;background:#f5f5f5;}\n.card{font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--brand),#1c5bbf);padding:1.5rem;box-shadow:0 4px 8px rgba(0,0,0,0.2);max-width:300px;margin:auto;}\n</style>\n</head>\n<body>\n<div class=\"card\"><h2>Free Health Checkup</h2><p>Get a complete health checkup for just ₹199.</p><a href=\"#\">Book Now</a></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Offer</title>\n<style>\n:root{--brand:#2a7ae2;}\nbody{font-family:sans-serif;margin:2rem;background:#f5f5f5;}\n.card{font-size:1rem;color:#fff;background:linear-gradient(135deg,var(--brand),#1c5bbf);padding:1.5rem;border-radius:0.5rem;max-width:300px;margin:auto;}\n</style>\n</head>\n<body>\n<div class=\"card\"><h2>Free Health Checkup</h2><p>Get a complete health checkup for just ₹199.</p><a href=\"#\">Book Now</a></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Offer</title>\n<style>\n:root{--brand:#2a7ae2;}\nbody{font-family:sans-serif;margin:2rem;background:#f5f5f5;}\n.card{font-size:12px;background:linear-gradient(135deg,var(--brand),#1c5bbf);padding:1.5rem;border-radius:0.5rem;box-shadow:0 4px 8px rgba(0,0,0,0.2);max-width:300px;margin:auto;}\n</style>\n</head>\n<body>\n<div class=\"card\"><h2>Free Health Checkup</h2><p>Get a complete health checkup for just ₹199.</p><a href=\"#\">Book Now</a></div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "css-typography-colour",
+    "title": "Design a Clinic Promotion Banner with Card",
+    "statement": "Your clinic wants a web banner for a health‑check‑up promotion. The banner must be attractive, readable and match the clinic’s brand colour. Add a card below with a short description. Use proper units, colour contrast and a gradient background.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Promo</title>\n<style>\n/* add styles here */\n</style>\n</head>\n<body>\n<div class=\"banner\">\n<h1>Health Check‑up</h1>\n<p>Book your free check‑up today.</p>\n</div>\n<div class=\"card\">\n<h2>Why Choose Us?</h2>\n<p>Experienced doctors, modern equipment.</p>\n<a href=\"#\">Learn more</a>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Promo</title>\n<style>\n:root{--brand-color:#ff5722;--link-color:#0066cc;}\nbody{font-size:1rem;font-family:sans-serif;margin:0;padding:0;}\n.banner{background-image:linear-gradient(to right,var(--brand-color),#ff9800);padding:2rem;text-align:center;}\n.banner h1{color:#ffffff;margin:0;}\n.card{margin:1rem auto;max-width:300px;padding:1rem;background:#fff;border-radius:0.5rem;box-shadow:0 2px 6px rgba(0,0,0,0.2);}\n.card a{color:var(--link-color);text-decoration:none;}\n.card a:hover{color:#004499;}\n</style>\n</head>\n<body>\n<div class=\"banner\">\n<h1>Health Check‑up</h1>\n<p>Book your free check‑up today.</p>\n</div>\n<div class=\"card\">\n<h2>Why Choose Us?</h2>\n<p>Experienced doctors, modern equipment.</p>\n<a href=\"#\">Learn more</a>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": ".banner must have a linear‑gradient background that uses the CSS variable --brand-color.",
+        "check": "d.style(\".banner\",\"background-image\") && d.style(\".banner\",\"background-image\").includes(\"var(--brand-color)\")"
+      },
+      {
+        "text": "The h1 inside .banner must have white text colour (#ffffff) for contrast.",
+        "check": "d.style(\".banner h1\",\"color\") && lc(d.style(\".banner h1\",\"color\")) === \"#ffffff\""
+      },
+      {
+        "text": "Body text must use a relative unit (rem or em) for font‑size.",
+        "check": "d.style(\"body\",\"font-size\") && (d.style(\"body\",\"font-size\").endsWith(\"rem\") || d.style(\"body\",\"font-size\").endsWith(\"em\"))"
+      },
+      {
+        "text": ".card must have a border‑radius of at least 0.5rem (any non‑zero length).",
+        "check": "isNonZeroLength(d.style(\".card\",\"border-radius\"))"
+      },
+      {
+        "text": ".card must have a box‑shadow that uses an rgba colour.",
+        "check": "d.style(\".card\",\"box-shadow\") && d.style(\".card\",\"box-shadow\").includes(\"rgba\")"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Promo</title>\n<style>\n.banner{background:#ff5722;padding:2rem;text-align:center;}\n.banner h1{color:#000000;}\n</style>\n</head>\n<body>\n<div class=\"banner\"><h1>Health Check‑up</h1><p>Book today.</p></div>\n<div class=\"card\"><h2>Why Choose Us?</h2><p>Info.</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Promo</title>\n<style>\n:root{--brand-color:#ff5722;}\nbody{font-size:16px;}\n.banner{background-image:linear-gradient(to right,var(--brand-color),#ff9800);}\n.card{box-shadow:0 2px 6px rgba(0,0,0,0.2);}\n</style>\n</head>\n<body>\n<div class=\"banner\"><h1>Health Check‑up</h1></div>\n<div class=\"card\"><p>Info.</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Promo</title>\n<style>\n:root{--brand-color:#ff5722;}\n.banner{background-image:linear-gradient(to right,var(--brand-color),#ff9800);}\n.banner h1{color:#ffffff;}\n.card{border-radius:0.5rem;box-shadow:0 2px 6px #000000;}\n</style>\n</head>\n<body>\n<div class=\"banner\"><h1>Health Check‑up</h1></div>\n<div class=\"card\"><p>Info.</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Promo</title>\n<style>\n:root{--brand-color:#ff5722;}\n.banner{background-image:linear-gradient(to right,#ff5722,#ff9800);padding:2rem;}\n.banner h1{color:#ffffff;}\n.card{border-radius:0.5rem;box-shadow:0 2px 6px rgba(0,0,0,0.2);}\n</style>\n</head>\n<body>\n<div class=\"banner\"><h1>Health Check‑up</h1></div>\n<div class=\"card\"><p>Info.</p></div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "css-typography-colour",
+    "title": "Design a Pharmacy Promotion Banner",
+    "statement": "Your client, a local pharmacy, needs a web banner for a new health‑check‑up package. Create a single HTML page. The banner must be attractive, readable and follow the typography, colour and background rules you learned. Use a gradient, readable font size, proper contrast, rounded corners and a button with depth.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Pharmacy Banner</title>\n</head>\n<body>\n<div class=\"promo\">\n<h1>Health Check‑Up</h1>\n<p>Get a full body check at 20% off.</p>\n<button>Book Now</button>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Pharmacy Banner</title>\n<style>\n:root {--text-color:#fff;--bg-start:#4a90e2;--bg-end:#50e3c2;}\n.promo{background-image:linear-gradient(45deg,var(--bg-start),var(--bg-end));border-radius:0.5rem;padding:1.5rem;color:var(--text-color);text-align:center;max-width:400px;margin:auto;}\n.promo h1{font-size:1.2rem;margin:0 0 .5rem;}\n.promo p{font-size:1rem;margin:0 0 1rem;}\n.promo button{background:#fff;color:#333;padding:.5rem 1rem;border:none;border-radius:.25rem;box-shadow:0 2px 4px rgba(0,0,0,.2);cursor:pointer;}\n</style>\n</head>\n<body>\n<div class=\"promo\">\n<h1>Health Check‑Up</h1>\n<p>Get a full body check at 20% off.</p>\n<button>Book Now</button>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Banner must have a linear gradient background.",
+        "check": "/linear-gradient/.test(d.style('.promo','background-image') ?? '')"
+      },
+      {
+        "text": "Heading text must be at least 1.2rem (≈19px) in size.",
+        "check": "/1\\.2rem|19px/.test(d.style('.promo h1','font-size') ?? '')"
+      },
+      {
+        "text": "Text colour must be set using the CSS variable --text-color.",
+        "check": "(d.style('.promo','color') ?? '').includes('var(--text-color)')"
+      },
+      {
+        "text": "Banner corners must be rounded at least 8px (or 0.5rem).",
+        "check": "/8px|0\\.5rem/.test(d.style('.promo','border-radius') ?? '')"
+      },
+      {
+        "text": "Call‑to‑action button must have a box‑shadow.",
+        "check": "(d.style('.promo button','box-shadow') ?? '').length > 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Pharmacy Banner</title>\n<style>\n:root {--text-color:#fff;}\n.promo{background:#4a90e2;padding:1.5rem;color:var(--text-color);text-align:center;}\n.promo h1{font-size:1rem;}\n.promo button{background:#fff;color:#333;padding:.5rem 1rem;border:none;cursor:pointer;}\n</style>\n</head>\n<body>\n<div class=\"promo\">\n<h1>Health Check‑Up</h1>\n<p>Get a full body check at 20% off.</p>\n<button>Book Now</button>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Pharmacy Banner</title>\n<style>\n:root {--text-color:#fff;--bg-start:#4a90e2;--bg-end:#50e3c2;}\n.promo{background:#4a90e2;border-radius:0.5rem;padding:1.5rem;color:var(--text-color);}\n.promo h1{font-size:1.2rem;}\n.promo button{background:#fff;color:#333;padding:.5rem 1rem;border:none;box-shadow:0 2px 4px rgba(0,0,0,.2);}\n</style>\n</head>\n<body>\n<div class=\"promo\">\n<h1>Health Check‑Up</h1>\n<p>Get a full body check at 20% off.</p>\n<button>Book Now</button>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Pharmacy Banner</title>\n<style>\n:root {--bg-start:#4a90e2;--bg-end:#50e3c2;}\n.promo{background-image:linear-gradient(45deg,var(--bg-start),var(--bg-end));border-radius:0.5rem;padding:1.5rem;color:#fff;}\n.promo h1{font-size:1rem;}\n.promo button{background:#fff;color:#333;padding:.5rem 1rem;border:none;border-radius:.25rem;box-shadow:0 2px 4px rgba(0,0,0,.2);}\n</style>\n</head>\n<body>\n<div class=\"promo\">\n<h1>Health Check‑Up</h1>\n<p>Get a full body check at 20% off.</p>\n<button>Book Now</button>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Pharmacy Banner</title>\n<style>\n:root {--text-color:#fff;--bg-start:#4a90e2;--bg-end:#50e3c2;}\n.promo{background-image:linear-gradient(45deg,var(--bg-start),var(--bg-end));border-radius:0.5rem;padding:1.5rem;color:var(--text-color);}\n.promo h1{font-size:1.2rem;}\n.promo button{background:#fff;color:#333;padding:.5rem 1rem;border:none;border-radius:.25rem;cursor:pointer;}\n</style>\n</head>\n<body>\n<div class=\"promo\">\n<h1>Health Check‑Up</h1>\n<p>Get a full body check at 20% off.</p>\n<button>Book Now</button>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

@@ -1,0 +1,758 @@
+[
+  {
+    "kind": "sql",
+    "title": "Monthly revenue and average booking value",
+    "statement": "The table bookings has one row per booking: booking_id, booking_date (text, YYYY-MM-DD), customer and amount. Write one SELECT that returns three columns in this order: month (as YYYY-MM), revenue (the total of amount), and avg_amount (the average amount rounded to 2 decimals). Return one row per month. Sort by month, oldest first.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "booking_date",
+              "type": "date"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-01-05",
+              "Asha",
+              1200
+            ],
+            [
+              2,
+              "2024-01-18",
+              "Ravi",
+              800
+            ],
+            [
+              3,
+              "2024-02-02",
+              "Asha",
+              1500
+            ],
+            [
+              4,
+              "2024-02-14",
+              "Meena",
+              500
+            ],
+            [
+              5,
+              "2024-02-27",
+              "Ravi",
+              600
+            ],
+            [
+              6,
+              "2024-03-09",
+              "Meena",
+              900
+            ],
+            [
+              7,
+              "2024-03-21",
+              "Asha",
+              1000
+            ],
+            [
+              8,
+              "2024-04-03",
+              "Ravi",
+              650
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "booking_date",
+              "type": "date"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2023-12-30",
+              "Kiran",
+              400
+            ],
+            [
+              2,
+              "2023-12-30",
+              "Kiran",
+              350
+            ],
+            [
+              3,
+              "2024-01-01",
+              "Zoya",
+              999
+            ],
+            [
+              4,
+              "2024-12-15",
+              "Zoya",
+              200
+            ],
+            [
+              5,
+              "2024-12-15",
+              "Kiran",
+              301
+            ],
+            [
+              6,
+              "2025-01-10",
+              "Kiran",
+              500
+            ],
+            [
+              7,
+              "2024-01-20",
+              "Zoya",
+              100
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "booking_date",
+              "type": "date"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-05-01",
+              "Asha",
+              100
+            ],
+            [
+              2,
+              "2024-05-02",
+              "Ravi",
+              101
+            ],
+            [
+              3,
+              "2024-05-03",
+              "Asha",
+              101
+            ],
+            [
+              4,
+              "2024-07-04",
+              "Meena",
+              50
+            ],
+            [
+              5,
+              "2024-05-31",
+              "Ravi",
+              200
+            ],
+            [
+              6,
+              "2023-05-15",
+              "Asha",
+              75
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT strftime('%Y-%m', booking_date) AS month, SUM(amount) AS revenue, ROUND(AVG(amount), 2) AS avg_amount FROM bookings GROUP BY strftime('%Y-%m', booking_date) ORDER BY month;",
+    "probes": [],
+    "starter": "-- Table: bookings(booking_id, booking_date, customer, amount)\nSELECT strftime('%Y-%m', booking_date) AS month,",
+    "commonMistakes": [
+      "SELECT booking_date AS month, SUM(amount) AS revenue, ROUND(AVG(amount), 2) AS avg_amount FROM bookings GROUP BY booking_date ORDER BY month;",
+      "SELECT strftime('%m', booking_date) AS month, SUM(amount) AS revenue, ROUND(AVG(amount), 2) AS avg_amount FROM bookings GROUP BY strftime('%m', booking_date) ORDER BY month;",
+      "SELECT strftime('%Y-%m', booking_date) AS month, SUM(amount) AS revenue, AVG(amount) AS avg_amount FROM bookings GROUP BY strftime('%Y-%m', booking_date) ORDER BY month;",
+      "SELECT strftime('%Y-%m', booking_date) AS month, SUM(amount) AS revenue, ROUND(AVG(amount), 2) AS avg_amount FROM bookings GROUP BY strftime('%Y-%m', booking_date) ORDER BY revenue DESC;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Monthly revenue and growth for bookings",
+    "statement": "Table bookings has one row per booking. Ignore bookings with status 'cancelled'. For each month that has at least one kept booking, return month (as 'YYYY-MM'), revenue (sum of amount), prev_revenue (revenue of the previous listed month) and growth_pct (percent change from prev_revenue, rounded to 1 decimal). The first month has NULL for both prev_revenue and growth_pct. Sort by month, oldest first.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "booking_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-01-05",
+              1200,
+              "confirmed"
+            ],
+            [
+              2,
+              "2024-01-20",
+              800,
+              "confirmed"
+            ],
+            [
+              3,
+              "2024-01-25",
+              500,
+              "cancelled"
+            ],
+            [
+              4,
+              "2024-02-03",
+              1500,
+              "confirmed"
+            ],
+            [
+              5,
+              "2024-02-14",
+              900,
+              "confirmed"
+            ],
+            [
+              6,
+              "2024-02-27",
+              700,
+              "cancelled"
+            ],
+            [
+              7,
+              "2024-03-02",
+              1000,
+              "confirmed"
+            ],
+            [
+              8,
+              "2024-03-18",
+              1100,
+              "confirmed"
+            ],
+            [
+              9,
+              "2024-03-30",
+              400,
+              "confirmed"
+            ],
+            [
+              10,
+              "2024-04-10",
+              1300,
+              "confirmed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "booking_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2023-12-10",
+              700,
+              "confirmed"
+            ],
+            [
+              2,
+              "2023-12-22",
+              650,
+              "confirmed"
+            ],
+            [
+              3,
+              "2024-01-05",
+              900,
+              "confirmed"
+            ],
+            [
+              4,
+              "2024-01-09",
+              300,
+              "cancelled"
+            ],
+            [
+              5,
+              "2024-02-11",
+              600,
+              "cancelled"
+            ],
+            [
+              6,
+              "2024-03-01",
+              450,
+              "confirmed"
+            ],
+            [
+              7,
+              "2024-03-15",
+              450,
+              "confirmed"
+            ],
+            [
+              8,
+              "2024-03-31",
+              200,
+              "confirmed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "booking_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-05-04",
+              500,
+              "confirmed"
+            ],
+            [
+              2,
+              "2024-05-19",
+              500,
+              "confirmed"
+            ],
+            [
+              3,
+              "2024-06-02",
+              1000,
+              "confirmed"
+            ],
+            [
+              4,
+              "2024-06-30",
+              250,
+              "cancelled"
+            ],
+            [
+              5,
+              "2024-07-07",
+              1000,
+              "confirmed"
+            ],
+            [
+              6,
+              "2024-07-21",
+              0,
+              "confirmed"
+            ],
+            [
+              7,
+              "2024-08-15",
+              1500,
+              "confirmed"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH m AS (SELECT strftime('%Y-%m', booking_date) AS month, SUM(amount) AS revenue FROM bookings WHERE status <> 'cancelled' GROUP BY strftime('%Y-%m', booking_date)) SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue, ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month)) / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct FROM m ORDER BY month;",
+    "probes": [],
+    "starter": "-- bookings(booking_id, booking_date, amount, status)\nWITH m AS (\n  SELECT strftime('%Y-%m', booking_date) AS month, SUM(amount) AS revenue\n  FROM bookings\n  -- keep only the bookings that count\n  GROUP BY 1\n)\nSELECT month, revenue",
+    "commonMistakes": [
+      "WITH m AS (SELECT strftime('%Y-%m', booking_date) AS month, SUM(amount) AS revenue FROM bookings GROUP BY strftime('%Y-%m', booking_date)) SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue, ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month)) / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct FROM m ORDER BY month;  -- forgot to remove cancelled bookings, so revenue is too high",
+      "WITH m AS (SELECT strftime('%Y-%m', booking_date) AS month, SUM(amount) AS revenue FROM bookings WHERE status <> 'cancelled' GROUP BY strftime('%Y-%m', booking_date)) SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue, ROUND(100 * (revenue - LAG(revenue) OVER (ORDER BY month)) / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct FROM m ORDER BY month;  -- 100 instead of 100.0: integer division drops the decimals",
+      "WITH m AS (SELECT booking_date AS month, SUM(amount) AS revenue FROM bookings WHERE status <> 'cancelled' GROUP BY booking_date) SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue, ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month)) / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct FROM m ORDER BY month;  -- groups by full date, so one row per day",
+      "WITH m AS (SELECT strftime('%Y-%m', booking_date) AS month, SUM(amount) AS revenue FROM bookings WHERE status <> 'cancelled' GROUP BY strftime('%Y-%m', booking_date)) SELECT month, revenue, COALESCE(LAG(revenue) OVER (ORDER BY month), 0) AS prev_revenue, ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month)) / LAG(revenue) OVER (ORDER BY month), 1) AS growth_pct FROM m ORDER BY month;  -- COALESCE turns the first prev_revenue NULL into 0"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Months where paid revenue fell",
+    "statement": "Table orders has one row per order. Use only rows with status 'paid'. Total the amount for each month. Compare each month with the previous month in your result. Return only months where revenue fell. Return month (YYYY-MM), revenue, prev_revenue and growth_pct. growth_pct is the percent change, rounded to 1 decimal. Sort by growth_pct (lowest first), then by month.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "2024-01-05",
+              400,
+              "paid"
+            ],
+            [
+              2,
+              "Ravi",
+              "2024-01-20",
+              600,
+              "paid"
+            ],
+            [
+              3,
+              "Asha",
+              "2024-02-03",
+              300,
+              "paid"
+            ],
+            [
+              4,
+              "Meena",
+              "2024-02-15",
+              300,
+              "paid"
+            ],
+            [
+              5,
+              "Ravi",
+              "2024-02-18",
+              500,
+              "refunded"
+            ],
+            [
+              6,
+              "Meena",
+              "2024-03-04",
+              700,
+              "paid"
+            ],
+            [
+              7,
+              "Asha",
+              "2024-03-22",
+              100,
+              "paid"
+            ],
+            [
+              8,
+              "Ravi",
+              "2024-04-10",
+              450,
+              "paid"
+            ],
+            [
+              9,
+              "Meena",
+              "2024-05-02",
+              900,
+              "paid"
+            ],
+            [
+              10,
+              "Ravi",
+              "2024-05-09",
+              100,
+              "refunded"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "2024-01-10",
+              1000,
+              "paid"
+            ],
+            [
+              2,
+              "Ravi",
+              "2024-01-25",
+              500,
+              "paid"
+            ],
+            [
+              3,
+              "Meena",
+              "2024-02-02",
+              900,
+              "paid"
+            ],
+            [
+              4,
+              "Asha",
+              "2024-02-14",
+              600,
+              "refunded"
+            ],
+            [
+              5,
+              "Ravi",
+              "2024-03-05",
+              400,
+              "refunded"
+            ],
+            [
+              6,
+              "Asha",
+              "2024-04-01",
+              300,
+              "paid"
+            ],
+            [
+              7,
+              "Ravi",
+              "2024-05-03",
+              300,
+              "paid"
+            ],
+            [
+              8,
+              "Asha",
+              "2024-06-12",
+              350,
+              "paid"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "2023-12-15",
+              800,
+              "paid"
+            ],
+            [
+              2,
+              "Ravi",
+              "2023-12-28",
+              200,
+              "paid"
+            ],
+            [
+              3,
+              "Meena",
+              "2024-01-09",
+              500,
+              "paid"
+            ],
+            [
+              4,
+              "Asha",
+              "2024-02-11",
+              1000,
+              "paid"
+            ],
+            [
+              5,
+              "Ravi",
+              "2024-03-07",
+              300,
+              "paid"
+            ],
+            [
+              6,
+              "Meena",
+              "2024-03-30",
+              200,
+              "paid"
+            ],
+            [
+              7,
+              "Asha",
+              "2024-04-02",
+              500,
+              "paid"
+            ],
+            [
+              8,
+              "Ravi",
+              "2024-04-20",
+              250,
+              "refunded"
+            ],
+            [
+              9,
+              "Meena",
+              "2024-05-06",
+              100,
+              "paid"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH m AS (SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS revenue FROM orders WHERE status = 'paid' GROUP BY strftime('%Y-%m', order_date)), g AS (SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue FROM m) SELECT month, revenue, prev_revenue, ROUND(100.0 * (revenue - prev_revenue) / prev_revenue, 1) AS growth_pct FROM g WHERE revenue < prev_revenue ORDER BY growth_pct, month;",
+    "probes": [],
+    "starter": "-- orders(order_id, customer, order_date, amount, status)\nWITH m AS (\n  SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS revenue\n  FROM orders",
+    "commonMistakes": [
+      "WITH m AS (SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS revenue FROM orders GROUP BY strftime('%Y-%m', order_date)), g AS (SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue FROM m) SELECT month, revenue, prev_revenue, ROUND(100.0 * (revenue - prev_revenue) / prev_revenue, 1) AS growth_pct FROM g WHERE revenue < prev_revenue ORDER BY growth_pct, month;  -- forgot to keep only 'paid' orders, so refunds are counted as revenue",
+      "WITH m AS (SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS revenue FROM orders WHERE status = 'paid' GROUP BY strftime('%Y-%m', order_date)), g AS (SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue FROM m) SELECT month, revenue, prev_revenue, ROUND(100 * (revenue - prev_revenue) / prev_revenue, 1) AS growth_pct FROM g WHERE revenue < prev_revenue ORDER BY growth_pct, month;  -- 100 instead of 100.0: integer division drops the decimals",
+      "WITH m AS (SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS revenue FROM orders WHERE status = 'paid' GROUP BY strftime('%Y-%m', order_date)), g AS (SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue FROM m) SELECT month, revenue, prev_revenue, ROUND(100.0 * (revenue - prev_revenue) / prev_revenue, 1) AS growth_pct FROM g WHERE revenue < prev_revenue ORDER BY month;  -- sorted by month, not by growth_pct",
+      "WITH m AS (SELECT strftime('%Y-%m', order_date) AS month, SUM(amount) AS revenue FROM orders WHERE status = 'paid' GROUP BY strftime('%Y-%m', order_date)), g AS (SELECT month, revenue, LAG(revenue) OVER (ORDER BY month) AS prev_revenue FROM m) SELECT month, revenue, prev_revenue, ROUND(100.0 * (revenue - prev_revenue) / prev_revenue, 1) AS growth_pct FROM g WHERE revenue <= prev_revenue ORDER BY growth_pct, month;  -- <= also returns months with no change, which did not fall"
+    ]
+  }
+]

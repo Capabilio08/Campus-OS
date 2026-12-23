@@ -1,0 +1,111 @@
+[
+  {
+    "key": "html-web-project",
+    "title": "Clinic homepage with hero, services, and contact form",
+    "statement": "Your manager at City Health Clinic asks you to create a simple homepage. It must have a hero banner, three service cards, and a contact form. Use a CSS variable for the hero background and include a responsive meta viewport. Publish the page on GitHub Pages.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>City Health Clinic</title>\n<style>\n/* TODO: add CSS variable --hero-bg and styles */\n.hero { padding:2rem; color:#fff; }\n.cards { display:flex; gap:1rem; }\n.card { flex:1; padding:1rem; border:1px solid #ccc; }\n</style>\n</head>\n<body>\n<section class=\"hero\">\n<h1>City Health Clinic</h1>\n<p>Quality care for your family</p>\n</section>\n\n<section class=\"cards\">\n<div class=\"card\"><h2>General Checkup</h2><p>Basic health screening.</p></div>\n<div class=\"card\"><h2>Vaccination</h2><p>All vaccines available.</p></div>\n</section>\n\n<section class=\"contact\">\n<form>\n<label>Name:<input type=\"text\" name=\"name\"></label>\n<label>Message:<textarea name=\"msg\"></textarea></label>\n<button type=\"submit\">Send</button>\n</form>\n</section>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>City Health Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root{--hero-bg:#2a9d8f;}\nbody{margin:0;font-family:sans-serif;}\n.hero{background:var(--hero-bg);color:#fff;padding:3rem;text-align:center;}\n.cards{display:flex;gap:1rem;justify-content:center;padding:2rem;}\n.card{flex:1;background:#fff;padding:1rem;border:1px solid #ddd;border-radius:4px;}\n.contact{padding:2rem;background:#f0f0f0;}\nform{max-width:400px;margin:auto;display:flex;flex-direction:column;gap:0.5rem;}\nlabel{display:flex;flex-direction:column;font-weight:600;}\ninput,textarea{padding:0.5rem;border:1px solid #ccc;border-radius:3px;}\nbutton{padding:0.5rem;background:#2a9d8f;color:#fff;border:none;border-radius:3px;cursor:pointer;}\n</style>\n</head>\n<body>\n<section class=\"hero\">\n<h1>City Health Clinic</h1>\n<p>Quality care for your family</p>\n</section>\n\n<section class=\"cards\">\n<div class=\"card\"><h2>General Checkup</h2><p>Basic health screening.</p></div>\n<div class=\"card\"><h2>Vaccination</h2><p>All vaccines available.</p></div>\n<div class=\"card\"><h2>Dental Care</h2><p>Teeth cleaning and treatment.</p></div>\n</section>\n\n<section class=\"contact\">\n<form method=\"post\">\n<label>Name:<input type=\"text\" name=\"name\" required></label>\n<label>Email:<input type=\"email\" name=\"email\" required></label>\n<label>Message:<textarea name=\"msg\"></textarea></label>\n<button type=\"submit\">Send</button>\n</form>\n</section>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Set the hero background using the CSS variable --hero-bg.",
+        "check": "d.style('.hero','background') && d.style('.hero','background').includes('var(--hero-bg)')"
+      },
+      {
+        "text": "Define the CSS variable --hero-bg on the :root selector.",
+        "check": "d.customProp('--hero-bg')!==null"
+      },
+      {
+        "text": "Include a meta viewport tag for responsive design.",
+        "check": "d.one('meta[name=viewport]')!==null"
+      },
+      {
+        "text": "Create exactly three .card elements inside the .cards container.",
+        "check": "d.all('.cards .card').length===3"
+      },
+      {
+        "text": "Add a contact form with method='post' and inputs for name (type=text) and email (type=email).",
+        "check": "d.one('form[method=post]')!==null && d.one('input[name=name][type=text]')!==null && d.one('input[name=email][type=email]')!==null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>City Health Clinic</title>\n<style>\n/* Missing --hero-bg variable */\n.hero{background:#2a9d8f;color:#fff;padding:3rem;text-align:center;}\n.cards{display:flex;gap:1rem;justify-content:center;padding:2rem;}\n.card{flex:1;background:#fff;padding:1rem;border:1px solid #ddd;border-radius:4px;}\n</style>\n</head>\n<body>\n<section class=\"hero\"><h1>City Health Clinic</h1><p>Quality care for your family</p></section>\n<section class=\"cards\">\n<div class=\"card\"><h2>General Checkup</h2><p>Basic health screening.</p></div>\n<div class=\"card\"><h2>Vaccination</h2><p>All vaccines available.</p></div>\n<div class=\"card\"><h2>Dental Care</h2><p>Teeth cleaning and treatment.</p></div>\n</section>\n<section class=\"contact\">\n<form method=\"post\">\n<label>Name:<input type=\"text\" name=\"name\" required></label>\n<label>Email:<input type=\"email\" name=\"email\" required></label>\n<label>Message:<textarea name=\"msg\"></textarea></label>\n<button type=\"submit\">Send</button>\n</form>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>City Health Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root{--hero-bg:#2a9d8f;}\n.hero{background:var(--hero-bg);color:#fff;padding:3rem;text-align:center;}\n.cards{display:flex;gap:1rem;justify-content:center;padding:2rem;}\n.card{flex:1;background:#fff;padding:1rem;border:1px solid #ddd;border-radius:4px;}\n</style>\n</head>\n<body>\n<section class=\"hero\"><h1>City Health Clinic</h1><p>Quality care for your family</p></section>\n<section class=\"cards\">\n<div class=\"card\"><h2>General Checkup</h2><p>Basic health screening.</p></div>\n<div class=\"card\"><h2>Vaccination</h2><p>All vaccines available.</p></div>\n</section>\n<section class=\"contact\">\n<form method=\"post\">\n<label>Name:<input type=\"text\" name=\"name\" required></label>\n<label>Email:<input type=\"email\" name=\"email\" required></label>\n<label>Message:<textarea name=\"msg\"></textarea></label>\n<button type=\"submit\">Send</button>\n</form>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>City Health Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root{--hero-bg:#2a9d8f;}\n.hero{background:var(--hero-bg);color:#fff;padding:3rem;text-align:center;}\n.cards{display:flex;gap:1rem;justify-content:center;padding:2rem;}\n.card{flex:1;background:#fff;padding:1rem;border:1px solid #ddd;border-radius:4px;}\n</style>\n</head>\n<body>\n<section class=\"hero\"><h1>City Health Clinic</h1><p>Quality care for your family</p></section>\n<section class=\"cards\">\n<div class=\"card\"><h2>General Checkup</h2><p>Basic health screening.</p></div>\n<div class=\"card\"><h2>Vaccination</h2><p>All vaccines available.</p></div>\n<div class=\"card\"><h2>Dental Care</h2><p>Teeth cleaning and treatment.</p></div>\n</section>\n<section class=\"contact\">\n<form>\n<label>Name:<input type=\"text\" name=\"name\" required></label>\n<label>Email:<input type=\"email\" name=\"email\" required></label>\n<label>Message:<textarea name=\"msg\"></textarea></label>\n<button type=\"submit\">Send</button>\n</form>\n</section>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>City Health Clinic</title>\n<style>\n:root{--hero-bg:#2a9d8f;}\n.hero{background:var(--hero-bg);color:#fff;padding:3rem;text-align:center;}\n.cards{display:flex;gap:1rem;justify-content:center;padding:2rem;}\n.card{flex:1;background:#fff;padding:1rem;border:1px solid #ddd;border-radius:4px;}\n</style>\n</head>\n<body>\n<section class=\"hero\"><h1>City Health Clinic</h1><p>Quality care for your family</p></section>\n<section class=\"cards\">\n<div class=\"card\"><h2>General Checkup</h2><p>Basic health screening.</p></div>\n<div class=\"card\"><h2>Vaccination</h2><p>All vaccines available.</p></div>\n<div class=\"card\"><h2>Dental Care</h2><p>Teeth cleaning and treatment.</p></div>\n</section>\n<section class=\"contact\">\n<form method=\"post\">\n<label>Name:<input type=\"text\" name=\"name\" required></label>\n<label>Email:<input type=\"email\" name=\"email\" required></label>\n<label>Message:<textarea name=\"msg\"></textarea></label>\n<button type=\"submit\">Send</button>\n</form>\n</section>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "html-web-project",
+    "title": "Clinic homepage challenge",
+    "statement": "Your boss at a small health‑care clinic asks you to create a public homepage. The page must have a hero banner, three service cards, and a contact form. Use the HTML and CSS skills you learned, make the page responsive, and ensure accessibility basics are met.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Page</title>\n</head>\n<body>\n<!-- Hero placeholder -->\n<section>\n<h2>Welcome to HealthCare</h2>\n</section>\n\n<!-- Cards placeholder -->\n<div class=\"cards\">\n<div class=\"card\">\n<img src=\"service1.jpg\">\n<p>Service 1</p>\n</div>\n<div class=\"card\">\n<img src=\"service2.jpg\" alt=\"\">\n<p>Service 2</p>\n</div>\n</div>\n\n<!-- Contact placeholder -->\n<div>\n<form>\n<input type=\"text\" placeholder=\"Name\">\n<button>Send</button>\n</form>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Home</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root{--brand:#2a9d8f}\nbody{font-family:sans-serif;margin:0;padding:0}\n.hero{background:var(--brand);color:#fff;padding:2rem;text-align:center}\n.cards{display:flex;gap:1rem;justify-content:center;padding:1rem}\n.card{border:1px solid #ccc;padding:1rem;flex:1}\n#contact{padding:1rem;background:#f0f0f0}\n</style>\n</head>\n<body>\n<section class=\"hero\"><h1>Welcome to HealthCare Clinic</h1></section>\n<div class=\"cards\">\n<div class=\"card\"><img src=\"service1.jpg\" alt=\"Dental care\"><p>Dental</p></div>\n<div class=\"card\"><img src=\"service2.jpg\" alt=\"Eye check\"><p>Eye</p></div>\n<div class=\"card\"><img src=\"service3.jpg\" alt=\"General checkup\"><p>General</p></div>\n</div>\n<div id=\"contact\"><form><label>Name:<input type=\"text\" name=\"name\"></label><button type=\"submit\">Send</button></form></div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a hero section with class \"hero\".",
+        "check": "d.one('.hero')!==null"
+      },
+      {
+        "text": "Hero must contain a main heading (h1).",
+        "check": "d.one('.hero h1')!==null"
+      },
+      {
+        "text": "Create exactly three cards using class \"card\".",
+        "check": "d.all('.card').length===3"
+      },
+      {
+        "text": "Each card image must have a non‑empty alt attribute.",
+        "check": "d.all('.card img').every(i=>i.getAttribute('alt') && i.getAttribute('alt').trim().length>0)"
+      },
+      {
+        "text": "Add a contact form inside an element with id \"contact\".",
+        "check": "d.one('#contact')!==null && d.one('#contact form')!==null"
+      },
+      {
+        "text": "Include a viewport meta tag for mobile devices.",
+        "check": "d.one('meta[name=viewport]')!==null"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<style>\n.hero{background:#2a9d8f;color:#fff;padding:2rem}\n</style>\n</head>\n<body>\n<section class=\"hero\"><h1>Clinic</h1></section>\n<div class=\"cards\">\n<div class=\"card\"><img src=\"s1.jpg\"><p>Service</p></div>\n<div class=\"card\"><img src=\"s2.jpg\" alt=\"\"><p>Service</p></div>\n<div class=\"card\"><img src=\"s3.jpg\"><p>Service</p></div>\n</div>\n<div id=\"contact\"><form><input type=\"text\"><button>Send</button></form></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n</head>\n<body>\n<section><h2>Welcome</h2></section>\n<div class=\"cards\">\n<div class=\"card\"><img src=\"s1.jpg\" alt=\"A\"><p>A</p></div>\n<div class=\"card\"><img src=\"s2.jpg\" alt=\"B\"><p>B</p></div>\n<div class=\"card\"><img src=\"s3.jpg\" alt=\"C\"><p>C</p></div>\n</div>\n<div id=\"contact\"><form><input type=\"text\"><button>Send</button></form></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n</head>\n<body>\n<section class=\"hero\"><h1>Clinic</h1></section>\n<div class=\"cards\">\n<div class=\"card\"><img src=\"s1.jpg\" alt=\"A\"><p>A</p></div>\n<div class=\"card\"><img src=\"s2.jpg\" alt=\"B\"><p>B</p></div>\n</div>\n<div id=\"contact\"><form><input type=\"text\"><button>Send</button></form></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n</head>\n<body>\n<section class=\"hero\"><h1>Clinic</h1></section>\n<div class=\"cards\">\n<div class=\"card\"><img src=\"s1.jpg\" alt=\"A\"><p>A</p></div>\n<div class=\"card\"><img src=\"s2.jpg\" alt=\"B\"><p>B</p></div>\n<div class=\"card\"><img src=\"s3.jpg\" alt=\"C\"><p>C</p></div>\n</div>\n<div><form><input type=\"text\"><button>Send</button></form></div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "html-web-project",
+    "title": "Clinic web page challenge",
+    "statement": "Your client is a small health clinic in a tier‑2 city. They need a single‑page website with a hero banner, a three‑card services section, and a contact form. The page must be responsive, use a CSS custom property for the brand colour, and be ready for publishing on GitHub Pages. Complete the starter page so it meets all requirements.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<header class=\"hero\">\n<h1>Welcome to Our Clinic</h1>\n</header>\n<section class=\"services\">\n<div class=\"card\"><p>Service 1</p></div>\n<div class=\"card\"><p>Service 2</p></div>\n</section>\n<form id=\"contact\">\n<label>Name<input type=\"text\" name=\"name\"></label>\n<label>Email<input type=\"email\" name=\"email\"></label>\n<textarea name=\"msg\"></textarea>\n<button type=\"submit\">Send</button>\n</form>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic Home</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root{--brand:#2a9d8f;}\n.hero{background-color:var(--brand);color:#fff;padding:2rem;text-align:center;}\n.services{display:flex;flex-direction:column;gap:1rem;}\n@media (min-width:768px){.services{display:grid;grid-template-columns:repeat(3,1fr);}}\n.card{border:1px solid #ccc;padding:1rem;}\nform#contact{max-width:400px;margin:2rem auto;display:grid;gap:.5rem;}\nlabel{display:block;}\n</style>\n</head>\n<body>\n<header class=\"hero\">\n<h1>Welcome to Our Clinic</h1>\n<p>Quality care for your family.</p>\n</header>\n<section class=\"services\">\n<div class=\"card\"><h3>General Check‑up</h3><p>Comprehensive health exams.</p></div>\n<div class=\"card\"><h3>Dental Care</h3><p>Cleanings and fillings.</p></div>\n<div class=\"card\"><h3>Physiotherapy</h3><p>Rehabilitation services.</p></div>\n</section>\n<form id=\"contact\">\n<label for=\"name\">Name</label><input id=\"name\" type=\"text\" name=\"name\" required>\n<label for=\"email\">Email</label><input id=\"email\" type=\"email\" name=\"email\" required>\n<label for=\"msg\">Message</label><textarea id=\"msg\" name=\"msg\" required></textarea>\n<button type=\"submit\">Send</button>\n</form>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Hero header must use the CSS custom property --brand for its background colour.",
+        "check": "isNonZeroLength(d.styleResolved('.hero','background-color')) && d.customProp('--brand')!=null"
+      },
+      {
+        "text": "Services section must contain exactly three cards, each with a heading and paragraph.",
+        "check": "d.all('.services .card').length===3 && d.all('.services .card h3').every(el=>el.textContent.trim().length>0)"
+      },
+      {
+        "text": "Contact form must have labels correctly linked to each input via the for attribute.",
+        "check": "labelled(d,'name') && labelled(d,'email') && labelled(d,'message')"
+      },
+      {
+        "text": "Page must include a viewport meta tag for responsive design.",
+        "check": "d.one('meta[name=viewport]')!==null"
+      },
+      {
+        "text": "On screens 768px and wider, services must be displayed as a three‑column grid.",
+        "check": "d.style('.services','display',{media:/min-width:\\s*768px/})==='grid'"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<style>\n.hero{background-color:#2a9d8f;color:#fff;padding:2rem;}\n.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}\n</style>\n</head>\n<body>\n<header class=\"hero\"><h1>Clinic</h1></header>\n<section class=\"services\">\n<div class=\"card\"><h3>Check‑up</h3></div>\n<div class=\"card\"><h3>Dental</h3></div>\n<div class=\"card\"><h3>Physio</h3></div>\n</section>\n<form id=\"contact\">\n<label>Name<input type=\"text\" name=\"name\"></label>\n<label>Email<input type=\"email\" name=\"email\"></label>\n<textarea name=\"msg\"></textarea>\n<button>Send</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root{--brand:#2a9d8f;}\n.hero{background-color:var(--brand);color:#fff;padding:2rem;}\n.services{display:flex;flex-direction:column;gap:1rem;}\n</style>\n</head>\n<body>\n<header class=\"hero\"><h1>Clinic</h1></header>\n<section class=\"services\">\n<div class=\"card\"><h3>Check‑up</h3><p>Info</p></div>\n<div class=\"card\"><h3>Dental</h3><p>Info</p></div>\n</section>\n<form id=\"contact\">\n<label for=\"name\">Name</label><input id=\"name\" type=\"text\" name=\"name\">\n<label for=\"email\">Email</label><input id=\"email\" type=\"email\" name=\"email\">\n<label for=\"msg\">Message</label><textarea id=\"msg\" name=\"msg\"></textarea>\n<button type=\"submit\">Send</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root{--brand:#2a9d8f;}\n.hero{background-color:var(--brand);color:#fff;padding:2rem;}\n.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}\n</style>\n</head>\n<body>\n<header class=\"hero\"><h1>Clinic</h1></header>\n<section class=\"services\">\n<div class=\"card\"><h3>Check‑up</h3><p>Info</p></div>\n<div class=\"card\"><h3>Dental</h3><p>Info</p></div>\n<div class=\"card\"><h3>Physio</h3><p>Info</p></div>\n</section>\n<form id=\"contact\">\n<label for=\"name\">Name</label><input id=\"name\" type=\"text\" name=\"name\">\n<label for=\"email\">Email</label><input id=\"email\" type=\"email\" name=\"email\">\n<label for=\"msg\">Message</label><textarea id=\"msg\" name=\"msg\"></textarea>\n<button type=\"submit\">Send</button>\n</form>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Clinic</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\n:root{--brand:#2a9d8f;}\n.hero{background-color:var(--brand);color:#fff;padding:2rem;}\n.services{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}\n</style>\n</head>\n<body>\n<header class=\"hero\"><h1>Clinic</h1></header>\n<section class=\"services\">\n<div class=\"card\"><h3>Check‑up</h3><p>Info</p></div>\n<div class=\"card\"><h3>Dental</h3><p>Info</p></div>\n<div class=\"card\"><h3>Physio</h3><p>Info</p></div>\n</section>\n<form id=\"contact\">\n<label for=\"name\">Name</label><input id=\"name\" type=\"text\" name=\"name\">\n<label for=\"email\">Email</label><input id=\"email\" type=\"email\" name=\"email\">\n<label for=\"msg\">Message</label><textarea id=\"msg\" name=\"msg\"></textarea>\n<button type=\"submit\">Send</button>\n</form>\n</body>\n</html>"
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "key": "js-objects-deep",
+  "title": "Total Value for Each Key",
+  "statement": "You get n lines. Each line has a key and an integer value, separated by one space. The same key can appear many times. Add up the values for each key. Print every key with its total, one per line as \"key total\". Sort the lines by key in plain string order, where \"10\" comes before \"2\" and \"Z\" before \"a\". Keys can look like \"__proto__\" or \"constructor\", so be careful.",
+  "inputFormat": "First line: integer n. Then n lines, each \"key value\". The key has no spaces. The value is an integer.",
+  "outputFormat": "One line per distinct key, sorted by key in string order: \"key total\".",
+  "constraints": [
+    "1 <= n <= 1000",
+    "Key has 1 to 20 characters: letters, digits or underscore",
+    "-10^9 <= value <= 10^9",
+    "Keys that total 0 are still printed"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "apple gets 3+4=7, banana gets 2-1=1, and cherry has only 10. The keys are printed in sorted order.",
+    "Keys are strings, so \"10\" comes before \"2\" because the character '1' is smaller than '2'. The totals are 10 -> 6 and 2 -> 7."
+  ],
+  "reference": "import sys\ndata = sys.stdin.read().split('\\n')\nn = int(data[0])\nd = {}\nfor i in range(1, n + 1):\n    k, v = data[i].split()\n    d[k] = d.get(k, 0) + int(v)\nfor k in sorted(d):\n    print(k, d[k])\n",
+  "tests": [
+    {
+      "input": "5\napple 3\nbanana 2\napple 4\ncherry 10\nbanana -1\n",
+      "output": "apple 7\nbanana 1\ncherry 10\n"
+    },
+    {
+      "input": "3\n10 5\n2 7\n10 1\n",
+      "output": "10 6\n2 7\n"
+    },
+    {
+      "input": "1\na 0\n",
+      "output": "a 0\n"
+    },
+    {
+      "input": "4\nZed 1\napple 2\nZed -1\n_x 4\n",
+      "output": "Zed 0\n_x 4\napple 2\n"
+    },
+    {
+      "input": "6\n__proto__ 5\nconstructor 2\n__proto__ 3\ntoString 1\nhasOwnProperty 9\nvalueOf -4\n",
+      "output": "__proto__ 8\nconstructor 2\nhasOwnProperty 9\ntoString 1\nvalueOf -4\n"
+    },
+    {
+      "input": "5\nbig 1000000000\nbig 1000000000\nbig 1000000000\nbig -1000000000\nsmall -1000000000\n",
+      "output": "big 2000000000\nsmall -1000000000\n"
+    },
+    {
+      "input": "4\nk 1\nk 2\nk 3\nk 4\n",
+      "output": "k 10\n"
+    },
+    {
+      "input": "6\n100 1\n9 2\n0 3\n09 4\n9 5\n100 6\n",
+      "output": "0 3\n09 4\n100 7\n9 7\n"
+    }
+  ],
+  "solution": "const lines = require('fs').readFileSync(0, 'utf8').split('\\n');\nconst n = parseInt(lines[0], 10);\nconst m = new Map();\nfor (let i = 1; i <= n; i++) {\n  const parts = lines[i].trim().split(/\\s+/);\n  const k = parts[0];\n  const v = Number(parts[1]);\n  m.set(k, (m.has(k) ? m.get(k) : 0) + v);\n}\nconst keys = [...m.keys()].sort();\nconsole.log(keys.map(k => k + ' ' + m.get(k)).join('\\n'));\n"
+}

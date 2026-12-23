@@ -1,0 +1,1106 @@
+[
+  {
+    "kind": "sql",
+    "title": "Get hotel details back from a split design",
+    "statement": "A good design stores each fact once. Hotel name and city live only in the table hotels. The table bookings keeps just hotel_id. Return booking_id, guest, hotel_name and city for every booking. Sort by booking_id, smallest first.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "hotels",
+          "columns": [
+            {
+              "name": "hotel_id",
+              "type": "number"
+            },
+            {
+              "name": "hotel_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lotus Inn",
+              "Pune"
+            ],
+            [
+              2,
+              "Sea View",
+              "Goa"
+            ],
+            [
+              3,
+              "Hill Rest",
+              "Shimla"
+            ],
+            [
+              4,
+              "City Stay",
+              "Pune"
+            ],
+            [
+              5,
+              "Palm Court",
+              "Kochi"
+            ]
+          ]
+        },
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "hotel_id",
+              "type": "number"
+            },
+            {
+              "name": "guest",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              2,
+              "Meera",
+              3
+            ],
+            [
+              102,
+              1,
+              "Arjun",
+              2
+            ],
+            [
+              103,
+              2,
+              "Kiran",
+              4
+            ],
+            [
+              104,
+              4,
+              "Divya",
+              1
+            ],
+            [
+              105,
+              1,
+              "Zoya",
+              5
+            ],
+            [
+              106,
+              3,
+              "Bala",
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "hotels",
+          "columns": [
+            {
+              "name": "hotel_id",
+              "type": "number"
+            },
+            {
+              "name": "hotel_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "Royal Nest",
+              "Jaipur"
+            ],
+            [
+              11,
+              "Lake Pearl",
+              "Udaipur"
+            ],
+            [
+              12,
+              "Green Leaf",
+              "Ooty"
+            ],
+            [
+              13,
+              "Star Lodge",
+              "Jaipur"
+            ],
+            [
+              14,
+              "Blue Bay",
+              "Puri"
+            ]
+          ]
+        },
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "hotel_id",
+              "type": "number"
+            },
+            {
+              "name": "guest",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              11,
+              "Sana",
+              2
+            ],
+            [
+              202,
+              11,
+              "Sana",
+              3
+            ],
+            [
+              203,
+              13,
+              "Rahul",
+              1
+            ],
+            [
+              204,
+              11,
+              "Imran",
+              2
+            ],
+            [
+              205,
+              10,
+              "Asha",
+              4
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "hotels",
+          "columns": [
+            {
+              "name": "hotel_id",
+              "type": "number"
+            },
+            {
+              "name": "hotel_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Taj View",
+              "Agra"
+            ],
+            [
+              2,
+              "Fort Stay",
+              "Agra"
+            ],
+            [
+              3,
+              "Ganga Inn",
+              "Varanasi"
+            ],
+            [
+              4,
+              "Dal Rest",
+              "Srinagar"
+            ],
+            [
+              5,
+              "Sun Rooms",
+              "Goa"
+            ]
+          ]
+        },
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "hotel_id",
+              "type": "number"
+            },
+            {
+              "name": "guest",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              3,
+              "Tara",
+              2
+            ],
+            [
+              2,
+              3,
+              "Tara",
+              2
+            ],
+            [
+              3,
+              1,
+              "Omar",
+              3
+            ],
+            [
+              4,
+              3,
+              "Neha",
+              1
+            ],
+            [
+              5,
+              5,
+              "Vikram",
+              2
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT b.booking_id, b.guest, h.hotel_name, h.city FROM bookings b INNER JOIN hotels h ON h.hotel_id = b.hotel_id ORDER BY b.booking_id;",
+    "probes": [],
+    "starter": "-- Tables: hotels(hotel_id, hotel_name, city), bookings(booking_id, hotel_id, guest, nights)\nSELECT b.booking_id, b.guest",
+    "commonMistakes": [
+      "SELECT b.booking_id, b.guest, h.hotel_name, h.city FROM bookings b, hotels h ORDER BY b.booking_id, h.hotel_id;",
+      "SELECT b.booking_id, b.guest, h.hotel_name, h.city FROM hotels h LEFT JOIN bookings b ON h.hotel_id = b.hotel_id ORDER BY b.booking_id;",
+      "SELECT b.booking_id, b.guest, h.hotel_name, h.city FROM bookings b INNER JOIN hotels h ON h.hotel_id = b.booking_id ORDER BY b.booking_id;",
+      "SELECT b.booking_id, b.guest, h.hotel_name, h.city FROM bookings b INNER JOIN hotels h ON h.hotel_id = b.hotel_id ORDER BY b.guest;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Enrolments per department, split in three tables",
+    "statement": "A college stores each fact once, in three tables: departments, courses and enrolments. Return one row for every department, even if it has no enrolments. Columns, in order: dept_name, enrolments (number of enrolments in its courses), avg_grade (average grade rounded to 1 decimal). The average ignores NULL grades. It is NULL when no grades exist. Sort by enrolments from high to low, then by dept_name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "departments",
+          "columns": [
+            {
+              "name": "dept_id",
+              "type": "number"
+            },
+            {
+              "name": "dept_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Computer Science"
+            ],
+            [
+              2,
+              "Mathematics"
+            ],
+            [
+              3,
+              "History"
+            ],
+            [
+              4,
+              "Physics"
+            ],
+            [
+              5,
+              "Commerce"
+            ]
+          ]
+        },
+        {
+          "name": "courses",
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "dept_id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "Databases"
+            ],
+            [
+              102,
+              1,
+              "Networks"
+            ],
+            [
+              103,
+              2,
+              "Algebra"
+            ],
+            [
+              104,
+              3,
+              "Ancient India"
+            ],
+            [
+              105,
+              4,
+              "Optics"
+            ]
+          ]
+        },
+        {
+          "name": "enrolments",
+          "columns": [
+            {
+              "name": "enrol_id",
+              "type": "number"
+            },
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "grade",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "Asha",
+              8
+            ],
+            [
+              2,
+              101,
+              "Ravi",
+              7
+            ],
+            [
+              3,
+              102,
+              "Meena",
+              9
+            ],
+            [
+              4,
+              103,
+              "Kiran",
+              6
+            ],
+            [
+              5,
+              103,
+              "Sana",
+              null
+            ],
+            [
+              6,
+              103,
+              "Dev",
+              8
+            ],
+            [
+              7,
+              104,
+              "Latha",
+              null
+            ],
+            [
+              8,
+              101,
+              "Omar",
+              null
+            ],
+            [
+              9,
+              102,
+              "Ravi",
+              6
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "departments",
+          "columns": [
+            {
+              "name": "dept_id",
+              "type": "number"
+            },
+            {
+              "name": "dept_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Biology"
+            ],
+            [
+              2,
+              "Chemistry"
+            ],
+            [
+              3,
+              "Economics"
+            ],
+            [
+              4,
+              "Law"
+            ],
+            [
+              5,
+              "English"
+            ]
+          ]
+        },
+        {
+          "name": "courses",
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "dept_id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              "Genetics"
+            ],
+            [
+              202,
+              2,
+              "Organic"
+            ],
+            [
+              203,
+              3,
+              "Micro"
+            ],
+            [
+              204,
+              3,
+              "Macro"
+            ],
+            [
+              205,
+              5,
+              "Poetry"
+            ]
+          ]
+        },
+        {
+          "name": "enrolments",
+          "columns": [
+            {
+              "name": "enrol_id",
+              "type": "number"
+            },
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "grade",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              "Asha",
+              10
+            ],
+            [
+              2,
+              202,
+              "Ravi",
+              5
+            ],
+            [
+              3,
+              203,
+              "Meena",
+              5
+            ],
+            [
+              4,
+              204,
+              "Kiran",
+              null
+            ],
+            [
+              5,
+              205,
+              "Sana",
+              null
+            ],
+            [
+              6,
+              203,
+              "Dev",
+              7
+            ],
+            [
+              7,
+              201,
+              "Omar",
+              9
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "departments",
+          "columns": [
+            {
+              "name": "dept_id",
+              "type": "number"
+            },
+            {
+              "name": "dept_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Arts"
+            ],
+            [
+              2,
+              "Design"
+            ],
+            [
+              3,
+              "Statistics"
+            ],
+            [
+              4,
+              "Music"
+            ],
+            [
+              5,
+              "Zoology"
+            ]
+          ]
+        },
+        {
+          "name": "courses",
+          "columns": [
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "dept_id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              "Drawing"
+            ],
+            [
+              302,
+              2,
+              "Typography"
+            ],
+            [
+              303,
+              3,
+              "Probability"
+            ],
+            [
+              304,
+              3,
+              "Regression"
+            ],
+            [
+              305,
+              4,
+              "Raga"
+            ]
+          ]
+        },
+        {
+          "name": "enrolments",
+          "columns": [
+            {
+              "name": "enrol_id",
+              "type": "number"
+            },
+            {
+              "name": "course_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "grade",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              "Asha",
+              4
+            ],
+            [
+              2,
+              301,
+              "Ravi",
+              null
+            ],
+            [
+              3,
+              302,
+              "Meena",
+              null
+            ],
+            [
+              4,
+              303,
+              "Kiran",
+              9
+            ],
+            [
+              5,
+              303,
+              "Sana",
+              8
+            ],
+            [
+              6,
+              304,
+              "Dev",
+              7
+            ],
+            [
+              7,
+              304,
+              "Asha",
+              null
+            ],
+            [
+              8,
+              305,
+              "Omar",
+              6
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT d.dept_name, COUNT(e.enrol_id) AS enrolments, ROUND(AVG(e.grade), 1) AS avg_grade FROM departments d LEFT JOIN courses c ON c.dept_id = d.dept_id LEFT JOIN enrolments e ON e.course_id = c.course_id GROUP BY d.dept_id, d.dept_name ORDER BY enrolments DESC, d.dept_name;",
+    "probes": [],
+    "starter": "-- Tables: departments(dept_id, dept_name), courses(course_id, dept_id, title), enrolments(enrol_id, course_id, student_name, grade)\nSELECT d.dept_name",
+    "commonMistakes": [
+      "SELECT d.dept_name, COUNT(e.enrol_id) AS enrolments, ROUND(AVG(e.grade), 1) AS avg_grade FROM departments d JOIN courses c ON c.dept_id = d.dept_id JOIN enrolments e ON e.course_id = c.course_id GROUP BY d.dept_id, d.dept_name ORDER BY enrolments DESC, d.dept_name;",
+      "SELECT d.dept_name, COUNT(*) AS enrolments, ROUND(AVG(e.grade), 1) AS avg_grade FROM departments d LEFT JOIN courses c ON c.dept_id = d.dept_id LEFT JOIN enrolments e ON e.course_id = c.course_id GROUP BY d.dept_id, d.dept_name ORDER BY enrolments DESC, d.dept_name;",
+      "SELECT d.dept_name, COUNT(e.enrol_id) AS enrolments, ROUND(AVG(e.grade), 1) AS avg_grade FROM departments d LEFT JOIN courses c ON c.dept_id = d.dept_id LEFT JOIN enrolments e ON e.course_id = c.course_id WHERE e.grade IS NOT NULL GROUP BY d.dept_id, d.dept_name ORDER BY enrolments DESC, d.dept_name;",
+      "SELECT d.dept_name, COUNT(e.enrol_id) AS enrolments, ROUND(COALESCE(AVG(e.grade), 0), 1) AS avg_grade FROM departments d LEFT JOIN courses c ON c.dept_id = d.dept_id LEFT JOIN enrolments e ON e.course_id = c.course_id GROUP BY d.dept_id, d.dept_name ORDER BY enrolments DESC, d.dept_name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Same guest, different names",
+    "statement": "Table bookings stores guest name and city on every row. This repeats facts, so names can differ for one email. Return guest_email, names_used (distinct guest_name values) and bookings (number of rows). Keep only emails with more than one distinct name. Sort by names_used descending, then guest_email ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "guest_email",
+              "type": "text"
+            },
+            {
+              "name": "guest_name",
+              "type": "text"
+            },
+            {
+              "name": "guest_city",
+              "type": "text"
+            },
+            {
+              "name": "hotel",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "a@x.in",
+              "Asha Rao",
+              "Pune",
+              "Lotus",
+              2
+            ],
+            [
+              2,
+              "a@x.in",
+              "Asha R",
+              "Pune",
+              "Lotus",
+              1
+            ],
+            [
+              3,
+              "b@x.in",
+              "Bilal Khan",
+              "Delhi",
+              "Sun",
+              3
+            ],
+            [
+              4,
+              "b@x.in",
+              "Bilal Khan",
+              "Delhi",
+              "Lotus",
+              2
+            ],
+            [
+              5,
+              "c@x.in",
+              "Chitra",
+              "Chennai",
+              "Sun",
+              1
+            ],
+            [
+              6,
+              "c@x.in",
+              "Chitra S",
+              "Chennai",
+              "Sun",
+              2
+            ],
+            [
+              7,
+              "c@x.in",
+              "Chitra Sen",
+              "Chennai",
+              "Lotus",
+              4
+            ],
+            [
+              8,
+              "d@x.in",
+              "Dev",
+              "Jaipur",
+              "Sun",
+              1
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "guest_email",
+              "type": "text"
+            },
+            {
+              "name": "guest_name",
+              "type": "text"
+            },
+            {
+              "name": "guest_city",
+              "type": "text"
+            },
+            {
+              "name": "hotel",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "p@x.in",
+              "Priya",
+              "Surat",
+              "Sun",
+              2
+            ],
+            [
+              2,
+              "p@x.in",
+              "Priya",
+              "Surat",
+              "Lotus",
+              1
+            ],
+            [
+              3,
+              "p@x.in",
+              "Priya K",
+              "Surat",
+              "Sun",
+              3
+            ],
+            [
+              4,
+              "q@x.in",
+              "Qasim",
+              "Agra",
+              "Sun",
+              1
+            ],
+            [
+              5,
+              "q@x.in",
+              null,
+              "Agra",
+              "Lotus",
+              2
+            ],
+            [
+              6,
+              "r@x.in",
+              "Ravi",
+              "Patna",
+              "Sun",
+              1
+            ],
+            [
+              7,
+              "r@x.in",
+              "Ravi T",
+              "Patna",
+              "Lotus",
+              2
+            ],
+            [
+              8,
+              "s@x.in",
+              "Sita",
+              "Kochi",
+              "Sun",
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "bookings",
+          "columns": [
+            {
+              "name": "booking_id",
+              "type": "number"
+            },
+            {
+              "name": "guest_email",
+              "type": "text"
+            },
+            {
+              "name": "guest_name",
+              "type": "text"
+            },
+            {
+              "name": "guest_city",
+              "type": "text"
+            },
+            {
+              "name": "hotel",
+              "type": "text"
+            },
+            {
+              "name": "nights",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "k@x.in",
+              "Kiran",
+              "Nashik",
+              "Sun",
+              1
+            ],
+            [
+              2,
+              "k@x.in",
+              "Kiran M",
+              "Nashik",
+              "Sun",
+              2
+            ],
+            [
+              3,
+              "l@x.in",
+              "Lata",
+              "Goa",
+              "Lotus",
+              3
+            ],
+            [
+              4,
+              "m@x.in",
+              "Mohan",
+              "Bhopal",
+              "Sun",
+              1
+            ],
+            [
+              5,
+              "m@x.in",
+              "Mohan",
+              "Bhopal",
+              "Sun",
+              2
+            ],
+            [
+              6,
+              "n@x.in",
+              "Neha",
+              "Pune",
+              "Lotus",
+              1
+            ],
+            [
+              7,
+              "n@x.in",
+              "Neha Jain",
+              "Pune",
+              "Sun",
+              2
+            ],
+            [
+              8,
+              "n@x.in",
+              null,
+              "Pune",
+              "Sun",
+              1
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT guest_email, COUNT(DISTINCT guest_name) AS names_used, COUNT(*) AS bookings FROM bookings GROUP BY guest_email HAVING COUNT(DISTINCT guest_name) > 1 ORDER BY names_used DESC, guest_email;",
+    "probes": [],
+    "starter": "-- Table: bookings(booking_id, guest_email, guest_name, guest_city, hotel, nights)\nSELECT guest_email",
+    "commonMistakes": [
+      "SELECT guest_email, COUNT(DISTINCT guest_name) AS names_used, COUNT(*) AS bookings FROM bookings GROUP BY guest_email HAVING COUNT(*) > 1 ORDER BY names_used DESC, guest_email; -- This finds guests with many bookings, not guests with many names.",
+      "SELECT guest_email, COUNT(DISTINCT guest_name) AS names_used, COUNT(*) AS bookings FROM bookings GROUP BY guest_email, guest_name HAVING COUNT(*) > 1 ORDER BY names_used DESC, guest_email; -- Grouping by name too means each group has one name.",
+      "SELECT guest_email, COUNT(DISTINCT guest_name) AS names_used, COUNT(*) AS bookings FROM bookings GROUP BY guest_email HAVING COUNT(DISTINCT guest_name) > 1 ORDER BY guest_email; -- The sort rule names_used descending is missing.",
+      "SELECT guest_email, COUNT(guest_name) AS names_used, COUNT(*) AS bookings FROM bookings GROUP BY guest_email HAVING COUNT(DISTINCT guest_name) > 1 ORDER BY names_used DESC, guest_email; -- COUNT without DISTINCT counts repeated names too."
+    ]
+  }
+]

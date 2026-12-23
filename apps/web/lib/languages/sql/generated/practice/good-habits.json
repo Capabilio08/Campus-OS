@@ -1,0 +1,1034 @@
+[
+  {
+    "kind": "sql",
+    "title": "Customers who raised tickets",
+    "statement": "A customer can raise many support tickets. Return one row for each customer who has at least one ticket. Show two columns, in this order: customer_id, name. Sort by customer_id, smallest first. A customer must appear only once, even with many tickets. Customers with no tickets must not appear.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Delhi"
+            ],
+            [
+              3,
+              "Meena",
+              "Patna"
+            ],
+            [
+              4,
+              "Kiran",
+              "Pune"
+            ],
+            [
+              5,
+              "Farah",
+              "Lucknow"
+            ],
+            [
+              6,
+              "John",
+              "Delhi"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "issue",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "login"
+            ],
+            [
+              102,
+              1,
+              "payment"
+            ],
+            [
+              103,
+              2,
+              "refund"
+            ],
+            [
+              104,
+              4,
+              "login"
+            ],
+            [
+              105,
+              4,
+              "delivery"
+            ],
+            [
+              106,
+              4,
+              "payment"
+            ],
+            [
+              107,
+              5,
+              "refund"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Sunil",
+              "Agra"
+            ],
+            [
+              2,
+              "Sunil",
+              "Jaipur"
+            ],
+            [
+              3,
+              "Pooja",
+              "Agra"
+            ],
+            [
+              4,
+              "Imran",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Leela",
+              "Agra"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "issue",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              "login"
+            ],
+            [
+              202,
+              2,
+              "refund"
+            ],
+            [
+              203,
+              2,
+              "login"
+            ],
+            [
+              204,
+              null,
+              "unknown"
+            ],
+            [
+              205,
+              5,
+              "payment"
+            ],
+            [
+              206,
+              5,
+              "delivery"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "Surat"
+            ],
+            [
+              2,
+              "Hari",
+              "Surat"
+            ],
+            [
+              3,
+              "Nisha",
+              "Kochi"
+            ],
+            [
+              4,
+              "Omar",
+              "Kochi"
+            ],
+            [
+              5,
+              "Tara",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "issue",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              3,
+              "login"
+            ],
+            [
+              302,
+              3,
+              "login"
+            ],
+            [
+              303,
+              3,
+              "refund"
+            ],
+            [
+              304,
+              3,
+              "payment"
+            ],
+            [
+              305,
+              99,
+              "delivery"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT c.customer_id, c.name\nFROM customers c\nWHERE EXISTS (\n  SELECT 1 FROM tickets t\n  WHERE t.customer_id = c.customer_id\n)\nORDER BY c.customer_id;",
+    "probes": [],
+    "starter": "-- Tables: customers(customer_id, name, city), tickets(ticket_id, customer_id, issue)\nSELECT c.customer_id, c.name\nFROM customers c\n",
+    "commonMistakes": [
+      "SELECT c.customer_id, c.name\nFROM customers c\nJOIN tickets t ON t.customer_id = c.customer_id\nORDER BY c.customer_id;",
+      "SELECT DISTINCT c.customer_id, c.name\nFROM customers c\nLEFT JOIN tickets t ON t.customer_id = c.customer_id\nORDER BY c.customer_id;",
+      "SELECT MIN(c.customer_id) AS customer_id, c.name\nFROM customers c\nJOIN tickets t ON t.customer_id = c.customer_id\nGROUP BY c.name\nORDER BY customer_id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Refunds must not multiply order totals",
+    "statement": "Tables: orders (one row per order) and refunds (an order can have zero, one or many refunds). Return one row per customer: customer, total_ordered (sum of order amounts), total_refunded (sum of refund amounts, 0 if none). Keep customers with no refunds. Sort by customer A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              500
+            ],
+            [
+              2,
+              "Asha",
+              300
+            ],
+            [
+              3,
+              "Bala",
+              400
+            ],
+            [
+              4,
+              "Chitra",
+              250
+            ],
+            [
+              5,
+              "Chitra",
+              250
+            ],
+            [
+              6,
+              "Deepak",
+              700
+            ]
+          ]
+        },
+        {
+          "name": "refunds",
+          "columns": [
+            {
+              "name": "refund_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "refund_amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              100
+            ],
+            [
+              2,
+              1,
+              50
+            ],
+            [
+              3,
+              3,
+              400
+            ],
+            [
+              4,
+              5,
+              250
+            ],
+            [
+              5,
+              4,
+              0
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Esha",
+              900
+            ],
+            [
+              2,
+              "Farid",
+              200
+            ],
+            [
+              3,
+              "Farid",
+              200
+            ],
+            [
+              4,
+              "Gita",
+              150
+            ],
+            [
+              5,
+              "Gita",
+              350
+            ],
+            [
+              6,
+              "Esha",
+              100
+            ]
+          ]
+        },
+        {
+          "name": "refunds",
+          "columns": [
+            {
+              "name": "refund_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "refund_amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              300
+            ],
+            [
+              2,
+              1,
+              200
+            ],
+            [
+              3,
+              1,
+              100
+            ],
+            [
+              4,
+              3,
+              200
+            ],
+            [
+              5,
+              4,
+              150
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer",
+              "type": "text"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Hari",
+              600
+            ],
+            [
+              2,
+              "Indu",
+              120
+            ],
+            [
+              3,
+              "Indu",
+              120
+            ],
+            [
+              4,
+              "Jai",
+              80
+            ],
+            [
+              5,
+              "Kiran",
+              300
+            ],
+            [
+              6,
+              "Kiran",
+              500
+            ]
+          ]
+        },
+        {
+          "name": "refunds",
+          "columns": [
+            {
+              "name": "refund_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "refund_amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              2,
+              120
+            ],
+            [
+              2,
+              2,
+              20
+            ],
+            [
+              3,
+              5,
+              300
+            ],
+            [
+              4,
+              6,
+              100
+            ],
+            [
+              5,
+              6,
+              100
+            ],
+            [
+              6,
+              99,
+              50
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH r AS (SELECT order_id, SUM(refund_amount) AS refunded FROM refunds GROUP BY order_id) SELECT o.customer, SUM(o.amount) AS total_ordered, COALESCE(SUM(r.refunded), 0) AS total_refunded FROM orders o LEFT JOIN r ON r.order_id = o.order_id GROUP BY o.customer ORDER BY o.customer;",
+    "probes": [],
+    "starter": "-- orders(order_id, customer, amount)\n-- refunds(refund_id, order_id, refund_amount)\nSELECT o.customer",
+    "commonMistakes": [
+      "SELECT o.customer, SUM(o.amount) AS total_ordered, COALESCE(SUM(r.refund_amount), 0) AS total_refunded FROM orders o LEFT JOIN refunds r ON r.order_id = o.order_id GROUP BY o.customer ORDER BY o.customer;",
+      "SELECT o.customer, SUM(o.amount) AS total_ordered, SUM(r.refunded) AS total_refunded FROM orders o INNER JOIN (SELECT order_id, SUM(refund_amount) AS refunded FROM refunds GROUP BY order_id) r ON r.order_id = o.order_id GROUP BY o.customer ORDER BY o.customer;",
+      "SELECT o.customer, SUM(o.amount) AS total_ordered, SUM(r.refunded) AS total_refunded FROM orders o LEFT JOIN (SELECT order_id, SUM(refund_amount) AS refunded FROM refunds GROUP BY order_id) r ON r.order_id = o.order_id GROUP BY o.customer ORDER BY o.customer;",
+      "SELECT o.customer, SUM(DISTINCT o.amount) AS total_ordered, COALESCE(SUM(r.refund_amount), 0) AS total_refunded FROM orders o LEFT JOIN refunds r ON r.order_id = o.order_id GROUP BY o.customer ORDER BY o.customer;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Customer report without double counting",
+    "statement": "Tables: customers, orders, tickets. Return one row per customer with three columns: name, total_amount (sum of all order amounts) and open_tickets (count of tickets with status 'open'). Show 0 when a customer has none. Keep every customer. Sort by total_amount from high to low, then by name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha"
+            ],
+            [
+              2,
+              "Bala"
+            ],
+            [
+              3,
+              "Charu"
+            ],
+            [
+              4,
+              "Dev"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              500
+            ],
+            [
+              102,
+              1,
+              500
+            ],
+            [
+              103,
+              1,
+              300
+            ],
+            [
+              104,
+              2,
+              400
+            ],
+            [
+              105,
+              3,
+              250
+            ],
+            [
+              106,
+              3,
+              150
+            ],
+            [
+              107,
+              5,
+              700
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "open"
+            ],
+            [
+              2,
+              1,
+              "open"
+            ],
+            [
+              3,
+              1,
+              "closed"
+            ],
+            [
+              4,
+              2,
+              "open"
+            ],
+            [
+              5,
+              3,
+              "closed"
+            ],
+            [
+              6,
+              4,
+              "open"
+            ],
+            [
+              7,
+              4,
+              "open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Farid"
+            ],
+            [
+              2,
+              "Gita"
+            ],
+            [
+              3,
+              "Hari"
+            ],
+            [
+              4,
+              "Indu"
+            ],
+            [
+              5,
+              "Jay"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              200
+            ],
+            [
+              202,
+              2,
+              200
+            ],
+            [
+              203,
+              2,
+              200
+            ],
+            [
+              204,
+              2,
+              200
+            ],
+            [
+              205,
+              4,
+              900
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              11,
+              1,
+              "open"
+            ],
+            [
+              12,
+              2,
+              "open"
+            ],
+            [
+              13,
+              2,
+              "open"
+            ],
+            [
+              14,
+              2,
+              "closed"
+            ],
+            [
+              15,
+              3,
+              "closed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran"
+            ],
+            [
+              2,
+              "Lata"
+            ],
+            [
+              3,
+              "Mohan"
+            ],
+            [
+              4,
+              "Neha"
+            ],
+            [
+              5,
+              "Om"
+            ],
+            [
+              6,
+              "Pia"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              null
+            ],
+            [
+              302,
+              1,
+              100
+            ],
+            [
+              303,
+              3,
+              50
+            ],
+            [
+              304,
+              3,
+              50
+            ],
+            [
+              305,
+              4,
+              null
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              21,
+              1,
+              "open"
+            ],
+            [
+              22,
+              3,
+              "open"
+            ],
+            [
+              23,
+              3,
+              "open"
+            ],
+            [
+              24,
+              3,
+              "open"
+            ],
+            [
+              25,
+              6,
+              "closed"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH o AS (SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id), t AS (SELECT customer_id, COUNT(*) AS open_tickets FROM tickets WHERE status = 'open' GROUP BY customer_id) SELECT c.name, COALESCE(o.total, 0) AS total_amount, COALESCE(t.open_tickets, 0) AS open_tickets FROM customers c LEFT JOIN o ON o.customer_id = c.customer_id LEFT JOIN t ON t.customer_id = c.customer_id ORDER BY total_amount DESC, c.name;",
+    "probes": [],
+    "starter": "-- customers(customer_id, name)\n-- orders(order_id, customer_id, amount)\n-- tickets(ticket_id, customer_id, status)\nWITH o AS (\n  SELECT customer_id, SUM(amount) AS total\n  FROM orders\n  GROUP BY customer_id\n)\nSELECT ",
+    "commonMistakes": [
+      "SELECT c.name, COALESCE(SUM(o.amount), 0) AS total_amount, COUNT(t.ticket_id) AS open_tickets FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id LEFT JOIN tickets t ON t.customer_id = c.customer_id AND t.status = 'open' GROUP BY c.customer_id, c.name ORDER BY total_amount DESC, c.name;",
+      "SELECT c.name, COALESCE(SUM(DISTINCT o.amount), 0) AS total_amount, COUNT(DISTINCT t.ticket_id) AS open_tickets FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id LEFT JOIN tickets t ON t.customer_id = c.customer_id AND t.status = 'open' GROUP BY c.customer_id, c.name ORDER BY total_amount DESC, c.name;",
+      "SELECT c.name, COALESCE(SUM(o.amount), 0) AS total_amount, COUNT(DISTINCT t.ticket_id) AS open_tickets FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id LEFT JOIN tickets t ON t.customer_id = c.customer_id WHERE t.status = 'open' GROUP BY c.customer_id, c.name ORDER BY total_amount DESC, c.name;",
+      "WITH o AS (SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id), t AS (SELECT customer_id, COUNT(*) AS open_tickets FROM tickets WHERE status = 'open' GROUP BY customer_id) SELECT c.name, o.total AS total_amount, t.open_tickets AS open_tickets FROM customers c JOIN o ON o.customer_id = c.customer_id JOIN t ON t.customer_id = c.customer_id ORDER BY total_amount DESC, c.name;"
+    ]
+  }
+]

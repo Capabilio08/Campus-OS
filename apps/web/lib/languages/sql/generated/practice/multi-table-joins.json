@@ -1,0 +1,1401 @@
+[
+  {
+    "kind": "sql",
+    "title": "Total sales per branch",
+    "statement": "A shop chain has three tables: branches, employees and sales. Each employee works in one branch. Each sale belongs to one employee. Return two columns: branch_name and total_sales (the sum of amount for all sales made by the branch's employees). Show only branches that have at least one sale. Sort by total_sales from high to low, then by branch_name from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "branches",
+          "columns": [
+            {
+              "name": "branch_id",
+              "type": "number"
+            },
+            {
+              "name": "branch_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pune"
+            ],
+            [
+              2,
+              "Nashik"
+            ],
+            [
+              3,
+              "Nagpur"
+            ],
+            [
+              4,
+              "Solapur"
+            ],
+            [
+              5,
+              "Thane"
+            ]
+          ]
+        },
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "branch_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "Asha"
+            ],
+            [
+              102,
+              1,
+              "Ravi"
+            ],
+            [
+              103,
+              2,
+              "Meena"
+            ],
+            [
+              104,
+              3,
+              "Kiran"
+            ],
+            [
+              105,
+              3,
+              "Sana"
+            ],
+            [
+              106,
+              4,
+              "Dev"
+            ],
+            [
+              107,
+              2,
+              "Omkar"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              500
+            ],
+            [
+              2,
+              101,
+              300
+            ],
+            [
+              3,
+              102,
+              500
+            ],
+            [
+              4,
+              103,
+              700
+            ],
+            [
+              5,
+              104,
+              200
+            ],
+            [
+              6,
+              105,
+              900
+            ],
+            [
+              7,
+              107,
+              300
+            ],
+            [
+              8,
+              103,
+              100
+            ],
+            [
+              9,
+              102,
+              250
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "branches",
+          "columns": [
+            {
+              "name": "branch_id",
+              "type": "number"
+            },
+            {
+              "name": "branch_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Goa"
+            ],
+            [
+              2,
+              "Delhi"
+            ],
+            [
+              3,
+              "Jaipur"
+            ],
+            [
+              4,
+              "Surat"
+            ],
+            [
+              5,
+              "Kochi"
+            ]
+          ]
+        },
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "branch_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              "Tara"
+            ],
+            [
+              202,
+              2,
+              "Imran"
+            ],
+            [
+              203,
+              2,
+              "Lata"
+            ],
+            [
+              204,
+              3,
+              "Hari"
+            ],
+            [
+              205,
+              5,
+              "Zoya"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              400
+            ],
+            [
+              2,
+              202,
+              400
+            ],
+            [
+              3,
+              203,
+              400
+            ],
+            [
+              4,
+              204,
+              150
+            ],
+            [
+              5,
+              201,
+              400
+            ],
+            [
+              6,
+              204,
+              150
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "branches",
+          "columns": [
+            {
+              "name": "branch_id",
+              "type": "number"
+            },
+            {
+              "name": "branch_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Mumbai"
+            ],
+            [
+              2,
+              "Indore"
+            ],
+            [
+              3,
+              "Patna"
+            ],
+            [
+              4,
+              "Bhopal"
+            ],
+            [
+              5,
+              "Agra"
+            ]
+          ]
+        },
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "branch_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              "Neha"
+            ],
+            [
+              302,
+              2,
+              "Farid"
+            ],
+            [
+              303,
+              3,
+              "Joy"
+            ],
+            [
+              304,
+              3,
+              "Uma"
+            ],
+            [
+              305,
+              4,
+              "Vik"
+            ]
+          ]
+        },
+        {
+          "name": "sales",
+          "columns": [
+            {
+              "name": "sale_id",
+              "type": "number"
+            },
+            {
+              "name": "emp_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              1000
+            ],
+            [
+              2,
+              302,
+              null
+            ],
+            [
+              3,
+              303,
+              600
+            ],
+            [
+              4,
+              304,
+              600
+            ],
+            [
+              5,
+              301,
+              250
+            ],
+            [
+              6,
+              302,
+              100
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT b.branch_name, SUM(s.amount) AS total_sales FROM branches b JOIN employees e ON e.branch_id = b.branch_id JOIN sales s ON s.emp_id = e.emp_id GROUP BY b.branch_id, b.branch_name ORDER BY total_sales DESC, b.branch_name;",
+    "probes": [],
+    "starter": "-- Tables: branches(branch_id, branch_name), employees(emp_id, branch_id, emp_name), sales(sale_id, emp_id, amount)\nSELECT b.branch_name, SUM(s.amount) AS total_sales\nFROM branches b",
+    "commonMistakes": [
+      "SELECT b.branch_name, SUM(s.amount) AS total_sales FROM branches b LEFT JOIN employees e ON e.branch_id = b.branch_id LEFT JOIN sales s ON s.emp_id = e.emp_id GROUP BY b.branch_id, b.branch_name ORDER BY total_sales DESC, b.branch_name;  -- LEFT JOIN keeps branches with no sales, so extra rows with NULL appear.",
+      "SELECT b.branch_name, SUM(DISTINCT s.amount) AS total_sales FROM branches b JOIN employees e ON e.branch_id = b.branch_id JOIN sales s ON s.emp_id = e.emp_id GROUP BY b.branch_id, b.branch_name ORDER BY total_sales DESC, b.branch_name;  -- DISTINCT drops real sales that have the same amount.",
+      "SELECT b.branch_name, SUM(s.amount) AS total_sales FROM branches b JOIN employees e ON e.branch_id = b.branch_id JOIN sales s ON s.emp_id = e.emp_id GROUP BY e.emp_id, b.branch_name ORDER BY total_sales DESC, b.branch_name;  -- Groups by employee, so a branch with two selling employees appears twice.",
+      "SELECT b.branch_name, SUM(s.amount) AS total_sales FROM branches b JOIN sales s ON s.emp_id = b.branch_id GROUP BY b.branch_id, b.branch_name ORDER BY total_sales DESC, b.branch_name;  -- Wrong key: compares emp_id with branch_id and skips the employees table."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Project report: tasks and expenses together",
+    "statement": "Each project can have many tasks and many expenses. Return one row per project with these columns, in order: title, task_count, total_expense. Show 0 (not NULL) when there are no tasks or no expense amounts. Include projects with nothing. Sort by total_expense from high to low, then by title A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "projects",
+          "columns": [
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Library App"
+            ],
+            [
+              2,
+              "Hostel Portal"
+            ],
+            [
+              3,
+              "Sports Day"
+            ],
+            [
+              4,
+              "Exam Tracker"
+            ],
+            [
+              5,
+              "Alumni Site"
+            ]
+          ]
+        },
+        {
+          "name": "tasks",
+          "columns": [
+            {
+              "name": "task_id",
+              "type": "number"
+            },
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "done"
+            ],
+            [
+              2,
+              1,
+              "open"
+            ],
+            [
+              3,
+              1,
+              "open"
+            ],
+            [
+              4,
+              2,
+              "done"
+            ],
+            [
+              5,
+              2,
+              "open"
+            ],
+            [
+              6,
+              4,
+              "open"
+            ],
+            [
+              7,
+              5,
+              "done"
+            ]
+          ]
+        },
+        {
+          "name": "expenses",
+          "columns": [
+            {
+              "name": "expense_id",
+              "type": "number"
+            },
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              500
+            ],
+            [
+              2,
+              1,
+              500
+            ],
+            [
+              3,
+              2,
+              1200
+            ],
+            [
+              4,
+              2,
+              300
+            ],
+            [
+              5,
+              2,
+              300
+            ],
+            [
+              6,
+              3,
+              800
+            ],
+            [
+              7,
+              5,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "projects",
+          "columns": [
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Canteen App"
+            ],
+            [
+              2,
+              "Bus Tracker"
+            ],
+            [
+              3,
+              "Fee Portal"
+            ],
+            [
+              4,
+              "Quiz Maker"
+            ],
+            [
+              5,
+              "Notice Board"
+            ],
+            [
+              6,
+              "Lab Booking"
+            ]
+          ]
+        },
+        {
+          "name": "tasks",
+          "columns": [
+            {
+              "name": "task_id",
+              "type": "number"
+            },
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "done"
+            ],
+            [
+              2,
+              1,
+              "done"
+            ],
+            [
+              3,
+              2,
+              "open"
+            ],
+            [
+              4,
+              2,
+              "open"
+            ],
+            [
+              5,
+              2,
+              "done"
+            ],
+            [
+              6,
+              2,
+              "open"
+            ],
+            [
+              7,
+              3,
+              "open"
+            ],
+            [
+              8,
+              5,
+              "done"
+            ]
+          ]
+        },
+        {
+          "name": "expenses",
+          "columns": [
+            {
+              "name": "expense_id",
+              "type": "number"
+            },
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              400
+            ],
+            [
+              2,
+              1,
+              400
+            ],
+            [
+              3,
+              1,
+              400
+            ],
+            [
+              4,
+              2,
+              1200
+            ],
+            [
+              5,
+              3,
+              1200
+            ],
+            [
+              6,
+              3,
+              null
+            ],
+            [
+              7,
+              5,
+              250
+            ],
+            [
+              8,
+              5,
+              250
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "projects",
+          "columns": [
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "title",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Farm Data"
+            ],
+            [
+              2,
+              "Zoo Guide"
+            ],
+            [
+              3,
+              "Metro Map"
+            ],
+            [
+              4,
+              "Art Fest"
+            ],
+            [
+              5,
+              "Blood Camp"
+            ]
+          ]
+        },
+        {
+          "name": "tasks",
+          "columns": [
+            {
+              "name": "task_id",
+              "type": "number"
+            },
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "open"
+            ],
+            [
+              2,
+              3,
+              "done"
+            ],
+            [
+              3,
+              3,
+              "done"
+            ],
+            [
+              4,
+              3,
+              "open"
+            ],
+            [
+              5,
+              3,
+              "open"
+            ],
+            [
+              6,
+              3,
+              "open"
+            ]
+          ]
+        },
+        {
+          "name": "expenses",
+          "columns": [
+            {
+              "name": "expense_id",
+              "type": "number"
+            },
+            {
+              "name": "project_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              90
+            ],
+            [
+              2,
+              1,
+              10
+            ],
+            [
+              3,
+              3,
+              null
+            ],
+            [
+              4,
+              3,
+              null
+            ],
+            [
+              5,
+              4,
+              75
+            ],
+            [
+              6,
+              4,
+              75
+            ],
+            [
+              7,
+              4,
+              75
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT p.title, COALESCE(t.task_count, 0) AS task_count, COALESCE(e.total_expense, 0) AS total_expense FROM projects p LEFT JOIN (SELECT project_id, COUNT(*) AS task_count FROM tasks GROUP BY project_id) t ON t.project_id = p.project_id LEFT JOIN (SELECT project_id, SUM(amount) AS total_expense FROM expenses GROUP BY project_id) e ON e.project_id = p.project_id ORDER BY total_expense DESC, p.title;",
+    "probes": [],
+    "starter": "-- Tables: projects(project_id, title), tasks(task_id, project_id, status), expenses(expense_id, project_id, amount)\nSELECT p.title",
+    "commonMistakes": [
+      "SELECT p.title, COUNT(t.task_id) AS task_count, COALESCE(SUM(e.amount), 0) AS total_expense FROM projects p LEFT JOIN tasks t ON t.project_id = p.project_id LEFT JOIN expenses e ON e.project_id = p.project_id GROUP BY p.project_id, p.title ORDER BY total_expense DESC, p.title; -- Tasks and expenses both join to the project, so rows multiply. Counts and sums come out too big.",
+      "SELECT p.title, COUNT(DISTINCT t.task_id) AS task_count, COALESCE(SUM(DISTINCT e.amount), 0) AS total_expense FROM projects p LEFT JOIN tasks t ON t.project_id = p.project_id LEFT JOIN expenses e ON e.project_id = p.project_id GROUP BY p.project_id, p.title ORDER BY total_expense DESC, p.title; -- SUM(DISTINCT) also drops real expenses that have the same amount, such as two payments of 500.",
+      "SELECT p.title, t.task_count, e.total_expense FROM projects p JOIN (SELECT project_id, COUNT(*) AS task_count FROM tasks GROUP BY project_id) t ON t.project_id = p.project_id JOIN (SELECT project_id, SUM(amount) AS total_expense FROM expenses GROUP BY project_id) e ON e.project_id = p.project_id ORDER BY e.total_expense DESC, p.title; -- Plain JOIN removes projects that have no tasks or no expenses.",
+      "SELECT p.title, t.task_count, e.total_expense FROM projects p LEFT JOIN (SELECT project_id, COUNT(*) AS task_count FROM tasks GROUP BY project_id) t ON t.project_id = p.project_id LEFT JOIN (SELECT project_id, SUM(amount) AS total_expense FROM expenses GROUP BY project_id) e ON e.project_id = p.project_id ORDER BY e.total_expense DESC, p.title; -- No COALESCE, so missing values show as NULL instead of 0, and NULL rows sort last."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Gym members: payments and visits together",
+    "statement": "A gym keeps three tables: members, payments and visits. A member can have many payments and many visits. Return one row for EVERY member with three columns, in this order: name, total_paid (the sum of their payment amounts, 0 if none), visit_count (the number of their visits, 0 if none). Sort by total_paid from high to low. Break ties by name from A to Z. Take care: joining both payments and visits to members can multiply rows.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Pune"
+            ],
+            [
+              3,
+              "Chitra",
+              "Delhi"
+            ],
+            [
+              4,
+              "Deepak",
+              "Delhi"
+            ],
+            [
+              5,
+              "Esha",
+              "Pune"
+            ]
+          ]
+        },
+        {
+          "name": "payments",
+          "columns": [
+            {
+              "name": "payment_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "paid_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              500,
+              "2024-01-05"
+            ],
+            [
+              2,
+              1,
+              500,
+              "2024-02-05"
+            ],
+            [
+              3,
+              2,
+              800,
+              "2024-01-10"
+            ],
+            [
+              4,
+              3,
+              500,
+              "2024-01-12"
+            ],
+            [
+              5,
+              3,
+              300,
+              "2024-03-01"
+            ],
+            [
+              6,
+              5,
+              500,
+              "2024-02-02"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2024-01-06"
+            ],
+            [
+              2,
+              1,
+              "2024-01-08"
+            ],
+            [
+              3,
+              1,
+              "2024-01-09"
+            ],
+            [
+              4,
+              2,
+              "2024-01-11"
+            ],
+            [
+              5,
+              2,
+              "2024-01-15"
+            ],
+            [
+              6,
+              4,
+              "2024-02-01"
+            ],
+            [
+              7,
+              4,
+              "2024-02-03"
+            ],
+            [
+              8,
+              5,
+              "2024-02-05"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Farhan",
+              "Mumbai"
+            ],
+            [
+              2,
+              "Gita",
+              "Mumbai"
+            ],
+            [
+              3,
+              "Harish",
+              "Delhi"
+            ],
+            [
+              4,
+              "Indu",
+              "Delhi"
+            ],
+            [
+              5,
+              "Jaya",
+              "Pune"
+            ],
+            [
+              6,
+              "Kiran",
+              "Pune"
+            ]
+          ]
+        },
+        {
+          "name": "payments",
+          "columns": [
+            {
+              "name": "payment_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "paid_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              400,
+              "2024-01-03"
+            ],
+            [
+              2,
+              1,
+              400,
+              "2024-02-03"
+            ],
+            [
+              3,
+              1,
+              400,
+              "2024-03-03"
+            ],
+            [
+              4,
+              2,
+              600,
+              "2024-01-09"
+            ],
+            [
+              5,
+              4,
+              600,
+              "2024-01-20"
+            ],
+            [
+              6,
+              4,
+              200,
+              "2024-02-20"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "2024-01-04"
+            ],
+            [
+              2,
+              1,
+              "2024-01-05"
+            ],
+            [
+              3,
+              2,
+              "2024-01-10"
+            ],
+            [
+              4,
+              2,
+              "2024-01-11"
+            ],
+            [
+              5,
+              2,
+              "2024-01-12"
+            ],
+            [
+              6,
+              2,
+              "2024-01-13"
+            ],
+            [
+              7,
+              5,
+              "2024-02-01"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "members",
+          "columns": [
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Delhi"
+            ],
+            [
+              2,
+              "Manoj",
+              "Pune"
+            ],
+            [
+              3,
+              "Naveen",
+              "Pune"
+            ],
+            [
+              4,
+              "Omkar",
+              "Delhi"
+            ],
+            [
+              5,
+              "Pooja",
+              "Delhi"
+            ]
+          ]
+        },
+        {
+          "name": "payments",
+          "columns": [
+            {
+              "name": "payment_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            },
+            {
+              "name": "paid_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              2,
+              700,
+              "2024-01-02"
+            ],
+            [
+              2,
+              2,
+              700,
+              "2024-02-02"
+            ],
+            [
+              3,
+              3,
+              300,
+              "2024-01-15"
+            ],
+            [
+              4,
+              5,
+              300,
+              "2024-01-18"
+            ],
+            [
+              5,
+              5,
+              400,
+              "2024-02-18"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "member_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              2,
+              "2024-01-03"
+            ],
+            [
+              2,
+              2,
+              "2024-01-04"
+            ],
+            [
+              3,
+              2,
+              "2024-01-05"
+            ],
+            [
+              4,
+              3,
+              "2024-01-16"
+            ],
+            [
+              5,
+              3,
+              "2024-01-17"
+            ],
+            [
+              6,
+              5,
+              "2024-01-19"
+            ],
+            [
+              7,
+              1,
+              "2024-01-20"
+            ],
+            [
+              8,
+              1,
+              "2024-01-21"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT m.name,\n       COALESCE(p.total_paid, 0) AS total_paid,\n       COALESCE(v.visit_count, 0) AS visit_count\nFROM members m\nLEFT JOIN (SELECT member_id, SUM(amount) AS total_paid FROM payments GROUP BY member_id) p ON p.member_id = m.member_id\nLEFT JOIN (SELECT member_id, COUNT(*) AS visit_count FROM visits GROUP BY member_id) v ON v.member_id = m.member_id\nORDER BY total_paid DESC, m.name;",
+    "probes": [],
+    "starter": "-- members(member_id, name, city)\n-- payments(payment_id, member_id, amount, paid_on)\n-- visits(visit_id, member_id, visit_date)\nSELECT m.name",
+    "commonMistakes": [
+      "SELECT m.name, SUM(p.amount) AS total_paid, COUNT(v.visit_id) AS visit_count FROM members m JOIN payments p ON p.member_id = m.member_id JOIN visits v ON v.member_id = m.member_id GROUP BY m.name ORDER BY total_paid DESC, m.name;  -- plain JOIN drops members with no payments or no visits, and rows multiply",
+      "SELECT m.name, COALESCE(SUM(p.amount), 0) AS total_paid, COUNT(v.visit_id) AS visit_count FROM members m LEFT JOIN payments p ON p.member_id = m.member_id LEFT JOIN visits v ON v.member_id = m.member_id GROUP BY m.name ORDER BY total_paid DESC, m.name;  -- LEFT JOIN keeps everyone, but each payment repeats for every visit, so the sum is too big",
+      "SELECT m.name, COALESCE(SUM(DISTINCT p.amount), 0) AS total_paid, COUNT(DISTINCT v.visit_id) AS visit_count FROM members m LEFT JOIN payments p ON p.member_id = m.member_id LEFT JOIN visits v ON v.member_id = m.member_id GROUP BY m.name ORDER BY total_paid DESC, m.name;  -- SUM(DISTINCT) drops real payments with the same amount",
+      "SELECT m.name, p.total_paid, v.visit_count FROM members m LEFT JOIN (SELECT member_id, SUM(amount) AS total_paid FROM payments GROUP BY member_id) p ON p.member_id = m.member_id LEFT JOIN (SELECT member_id, COUNT(*) AS visit_count FROM visits GROUP BY member_id) v ON v.member_id = m.member_id ORDER BY p.total_paid DESC, m.name;  -- no COALESCE, so missing totals and counts show NULL instead of 0"
+    ]
+  }
+]

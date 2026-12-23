@@ -1,0 +1,120 @@
+[
+  {
+    "key": "meta-seo",
+    "title": "Canteen menu: fix the head and the page",
+    "statement": "This canteen menu page has no useful metadata. Add the head tags a search engine needs. Then fix the heading and the link text so people and search engines can understand the page.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title></title>\n</head>\n<body>\n  <h2>Canteen menu</h2>\n  <p>Today's food at the college canteen.</p>\n  <ul>\n    <li>Idli - Rs 20</li>\n    <li>Veg thali - Rs 50</li>\n    <li>Tea - Rs 10</li>\n  </ul>\n  <p><a href=\"menu.pdf\">click here</a> for the weekly menu.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Canteen Menu - Govt College</title>\n  <meta name=\"description\" content=\"Today's food and prices at the college canteen, with a link to the weekly menu.\">\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <p>Today's food at the college canteen.</p>\n  <ul>\n    <li>Idli - Rs 20</li>\n    <li>Veg thali - Rs 50</li>\n    <li>Tea - Rs 10</li>\n  </ul>\n  <p><a href=\"menu.pdf\">Download the weekly menu</a> for the full list.</p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The head has a meta tag that sets the charset.",
+        "check": "d.one(\"meta[charset]\") !== null"
+      },
+      {
+        "text": "The head has a viewport meta tag with width=device-width.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /width\\s*=\\s*device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "The title is not empty and has at least 8 characters.",
+        "check": "d.one(\"title\") !== null && d.text(d.one(\"title\")).trim().length >= 8"
+      },
+      {
+        "text": "There is a meta description with 30 to 160 characters.",
+        "check": "d.one(\"meta[name=description]\") !== null && lc(d.one(\"meta[name=description]\").getAttribute(\"content\") ?? \"\").length >= 30 && lc(d.one(\"meta[name=description]\").getAttribute(\"content\") ?? \"\").length <= 160"
+      },
+      {
+        "text": "The page has exactly one h1, and it has text.",
+        "check": "d.all(\"h1\").length === 1 && d.text(d.one(\"h1\")).trim().length > 0"
+      },
+      {
+        "text": "Every link has clear text, not 'click here', 'here' or 'read more'.",
+        "check": "d.all(\"a\").length >= 1 && d.all(\"a\").every(a => d.text(a).trim().length > 0 && !/^(click here|here|read more|more|link)$/.test(lc(d.text(a))))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Canteen Menu - Govt College</title>\n  <meta name=\"description\" content=\"Today's food and prices at the college canteen, with a link to the weekly menu.\">\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <p>Today's food at the college canteen.</p>\n  <ul>\n    <li>Idli - Rs 20</li>\n    <li>Veg thali - Rs 50</li>\n    <li>Tea - Rs 10</li>\n  </ul>\n  <p><a href=\"menu.pdf\">Download the weekly menu</a> for the full list.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title></title>\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <p>Today's food at the college canteen.</p>\n  <ul>\n    <li>Idli - Rs 20</li>\n    <li>Veg thali - Rs 50</li>\n    <li>Tea - Rs 10</li>\n  </ul>\n  <p><a href=\"menu.pdf\">Download the weekly menu</a> for the full list.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Canteen Menu - Govt College</title>\n  <meta name=\"description\" content=\"Today's food and prices at the college canteen, with a link to the weekly menu.\">\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <h1>Today's food</h1>\n  <ul>\n    <li>Idli - Rs 20</li>\n    <li>Veg thali - Rs 50</li>\n    <li>Tea - Rs 10</li>\n  </ul>\n  <p><a href=\"menu.pdf\">here</a> for the full list.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Menu</title>\n  <meta name=\"description\" content=\"Menu\">\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <p>Today's food at the college canteen.</p>\n  <ul>\n    <li>Idli - Rs 20</li>\n    <li>Veg thali - Rs 50</li>\n    <li>Tea - Rs 10</li>\n  </ul>\n  <p><a href=\"menu.pdf\">Download the weekly menu</a> for the full list.</p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Canteen Menu - Govt College</title>\n  <meta name=\"description\" content=\"Today's food and prices at the college canteen, with a link to the weekly menu.\">\n</head>\n<body>\n  <h2>Canteen menu</h2>\n  <p>Today's food at the college canteen.</p>\n  <ul>\n    <li>Idli - Rs 20</li>\n    <li>Veg thali - Rs 50</li>\n    <li>Tea - Rs 10</li>\n  </ul>\n  <p><a href=\"menu.pdf\">click here</a> for the weekly menu.</p>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "meta-seo",
+    "title": "Fix the canteen menu page head",
+    "statement": "This canteen menu page has no metadata, an empty title and a weak link. Fix the head, the heading and the link text. Then style the h1.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<title></title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto;padding:1rem}\na{color:#0645ad}\n/* add a style for the h1 here */\n</style>\n</head>\n<body>\n<h2>Canteen Menu</h2>\n<p>Hot food for City College students, Monday to Friday.</p>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 40</li>\n<li>Masala dosa - Rs 30</li>\n<li>Tea - Rs 10</li>\n</ul>\n<p><a href=\"timings.html\">Click here</a></p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu and Prices | City College</title>\n<meta name=\"description\" content=\"Today's canteen menu at City College, with prices for thali, dosa and tea. Open Monday to Friday.\">\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto;padding:1rem}\nh1{font-size:2rem;color:#333}\na{color:#0645ad}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Hot food for City College students, Monday to Friday.</p>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 40</li>\n<li>Masala dosa - Rs 30</li>\n<li>Tea - Rs 10</li>\n</ul>\n<p><a href=\"timings.html\">See canteen opening times</a></p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The head has a meta charset of utf-8 and a viewport meta with width=device-width.",
+        "check": "d.one(\"meta[charset]\") !== null && lc(d.one(\"meta[charset]\").getAttribute(\"charset\") ?? \"\") === \"utf-8\" && d.one(\"meta[name=viewport]\") !== null && /width=device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "The title is not empty. It has at least 15 characters and includes the word canteen.",
+        "check": "d.one(\"title\") !== null && lc(d.text(d.one(\"title\"))).length >= 15 && /canteen/.test(lc(d.text(d.one(\"title\"))))"
+      },
+      {
+        "text": "A meta description exists. Its text is between 50 and 160 characters long.",
+        "check": "d.one(\"meta[name=description]\") !== null && (d.one(\"meta[name=description]\").getAttribute(\"content\") ?? \"\").trim().length >= 50 && (d.one(\"meta[name=description]\").getAttribute(\"content\") ?? \"\").trim().length <= 160"
+      },
+      {
+        "text": "The page has exactly one h1, and it is not empty.",
+        "check": "d.all(\"h1\").length === 1 && d.text(d.one(\"h1\")).trim().length > 0"
+      },
+      {
+        "text": "Every link has a href and clear text of at least 10 characters. Do not use click or here as the link text.",
+        "check": "d.all(\"a\").length > 0 && d.all(\"a\").every(a => a.getAttribute(\"href\") !== null && lc(d.text(a)).length >= 10 && !/\\bclick\\b|\\bhere\\b|read more/.test(lc(d.text(a))))"
+      },
+      {
+        "text": "In your CSS, set the h1 font-size to at least 1.5rem (or 1.5em, or 24px).",
+        "check": "((/r?em$/.test(lc(d.style(\"h1\", \"font-size\") ?? \"\")) && num(d.style(\"h1\", \"font-size\")) >= 1.5) || (/px$/.test(lc(d.style(\"h1\", \"font-size\") ?? \"\")) && num(d.style(\"h1\", \"font-size\")) >= 24))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Menu</title>\n<meta name=\"description\" content=\"Today's canteen menu at City College, with prices for thali, dosa and tea. Open Monday to Friday.\">\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto;padding:1rem}\nh1{font-size:2rem;color:#333}\na{color:#0645ad}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Hot food for City College students, Monday to Friday.</p>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 40</li>\n<li>Masala dosa - Rs 30</li>\n<li>Tea - Rs 10</li>\n</ul>\n<p><a href=\"timings.html\">See canteen opening times</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu and Prices | City College</title>\n<meta name=\"description\" content=\"Canteen menu\">\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto;padding:1rem}\nh1{font-size:2rem;color:#333}\na{color:#0645ad}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Hot food for City College students, Monday to Friday.</p>\n<h1>Lunch</h1>\n<ul>\n<li>Veg thali - Rs 40</li>\n<li>Masala dosa - Rs 30</li>\n<li>Tea - Rs 10</li>\n</ul>\n<p><a href=\"timings.html\">See canteen opening times</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu and Prices | City College</title>\n<meta name=\"description\" content=\"Today's canteen menu at City College, with prices for thali, dosa and tea. Open Monday to Friday.\">\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto;padding:1rem}\nh1{font-size:1rem;color:#333}\na{color:#0645ad}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<p>Hot food for City College students, Monday to Friday.</p>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 40</li>\n<li>Masala dosa - Rs 30</li>\n<li>Tea - Rs 10</li>\n</ul>\n<p><a href=\"timings.html\">Click here</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu and Prices | City College</title>\n<meta name=\"descripton\" content=\"Today's canteen menu at City College, with prices for thali, dosa and tea. Open Monday to Friday.\">\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto;padding:1rem}\nh1{font-size:2rem;color:#333}\na{color:#0645ad}\n</style>\n</head>\n<body>\n<h2>Canteen Menu</h2>\n<p>Hot food for City College students, Monday to Friday.</p>\n<h2>Lunch</h2>\n<ul>\n<li>Veg thali - Rs 40</li>\n<li>Masala dosa - Rs 30</li>\n<li>Tea - Rs 10</li>\n</ul>\n<p><a href=\"timings.html\">See canteen opening times</a></p>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "meta-seo",
+    "title": "Canteen menu: fix the metadata",
+    "statement": "This canteen menu page has a weak head and a messy body. Make it ready for search: complete the head, fix the headings, and give the link a clear name. Do not change the menu items.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Untitled</title>\n</head>\n<body>\n<h1>Green Leaf Canteen</h1>\n<h1>Today's meals</h1>\n<h3>Lunch</h3>\n<ul>\n<li>Rice and dal - Rs 40</li>\n<li>Veg roll - Rs 25</li>\n</ul>\n<h3>Snacks</h3>\n<ul>\n<li>Samosa - Rs 10</li>\n<li>Tea - Rs 8</li>\n</ul>\n<p>Weekly list: <a href=\"menu.pdf\">click here</a></p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Green Leaf Canteen - Daily Menu and Prices</title>\n<meta name=\"description\" content=\"See today's lunch and snack menu with prices at the Green Leaf Canteen, open 8 am to 5 pm.\">\n<link rel=\"canonical\" href=\"https://greenleaf.example.edu/canteen/menu.html\">\n<meta property=\"og:title\" content=\"Green Leaf Canteen - Daily Menu\">\n<meta property=\"og:description\" content=\"Today's lunch and snack prices.\">\n</head>\n<body>\n<h1>Green Leaf Canteen</h1>\n<h2>Today's meals</h2>\n<h3>Lunch</h3>\n<ul>\n<li>Rice and dal - Rs 40</li>\n<li>Veg roll - Rs 25</li>\n</ul>\n<h3>Snacks</h3>\n<ul>\n<li>Samosa - Rs 10</li>\n<li>Tea - Rs 8</li>\n</ul>\n<p>Weekly list: <a href=\"menu.pdf\">Download the weekly canteen menu (PDF)</a></p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The head has a charset meta tag and a viewport meta tag with width=device-width.",
+        "check": "d.one(\"meta[charset]\") !== null && /width=device-width/.test(lc(d.one(\"meta[name=viewport]\")?.getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "The title is not \"Untitled\". It says \"menu\" and is 15 to 60 characters long.",
+        "check": "/menu/.test(lc(d.one(\"title\")?.textContent ?? \"\")) && !/untitled/.test(lc(d.one(\"title\")?.textContent ?? \"\")) && lc(d.one(\"title\")?.textContent ?? \"\").length >= 15 && lc(d.one(\"title\")?.textContent ?? \"\").length <= 60"
+      },
+      {
+        "text": "A meta description is added. Its text is 50 to 160 characters long.",
+        "check": "(d.one(\"meta[name=description]\")?.getAttribute(\"content\") ?? \"\").trim().length >= 50 && (d.one(\"meta[name=description]\")?.getAttribute(\"content\") ?? \"\").trim().length <= 160"
+      },
+      {
+        "text": "Add a canonical link with a full https address, and an og:title meta tag with some content.",
+        "check": "/^https:\\/\\//.test(d.one(\"link[rel=canonical]\")?.getAttribute(\"href\") ?? \"\") && lc(d.one(\"meta[property='og:title']\")?.getAttribute(\"content\") ?? \"\").length > 3"
+      },
+      {
+        "text": "The page has exactly one h1. Any h3 comes only after an h2 exists on the page.",
+        "check": "d.all(\"h1\").length === 1 && (d.all(\"h3\").length === 0 || d.all(\"h2\").length > 0)"
+      },
+      {
+        "text": "The page keeps a link, and no link text is \"click here\", \"here\" or \"read more\".",
+        "check": "d.all(\"a\").length > 0 && d.all(\"a\").every(a => !/^(click here|here|read more|more)$/.test(lc(d.text(a))) && lc(d.text(a)).length >= 8)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Untitled</title>\n<meta name=\"description\" content=\"See today's lunch and snack menu with prices at the Green Leaf Canteen, open 8 am to 5 pm.\">\n<link rel=\"canonical\" href=\"https://greenleaf.example.edu/canteen/menu.html\">\n<meta property=\"og:title\" content=\"Green Leaf Canteen - Daily Menu\">\n</head>\n<body>\n<h1>Green Leaf Canteen</h1>\n<h2>Today's meals</h2>\n<h3>Lunch</h3>\n<ul>\n<li>Rice and dal - Rs 40</li>\n<li>Veg roll - Rs 25</li>\n</ul>\n<h3>Snacks</h3>\n<ul>\n<li>Samosa - Rs 10</li>\n<li>Tea - Rs 8</li>\n</ul>\n<p>Weekly list: <a href=\"menu.pdf\">Download the weekly canteen menu (PDF)</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Green Leaf Canteen - Daily Menu and Prices</title>\n<meta name=\"description\" content=\"Canteen menu\">\n<link rel=\"canonical\" href=\"/canteen/menu.html\">\n<meta property=\"og:title\" content=\"Green Leaf Canteen - Daily Menu\">\n</head>\n<body>\n<h1>Green Leaf Canteen</h1>\n<h2>Today's meals</h2>\n<h3>Lunch</h3>\n<ul>\n<li>Rice and dal - Rs 40</li>\n<li>Veg roll - Rs 25</li>\n</ul>\n<h3>Snacks</h3>\n<ul>\n<li>Samosa - Rs 10</li>\n<li>Tea - Rs 8</li>\n</ul>\n<p>Weekly list: <a href=\"menu.pdf\">Download the weekly canteen menu (PDF)</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Green Leaf Canteen - Daily Menu and Prices</title>\n<meta name=\"description\" content=\"See today's lunch and snack menu with prices at the Green Leaf Canteen, open 8 am to 5 pm.\">\n<link rel=\"canonical\" href=\"https://greenleaf.example.edu/canteen/menu.html\">\n<meta property=\"og:title\" content=\"Green Leaf Canteen - Daily Menu\">\n</head>\n<body>\n<h1>Green Leaf Canteen</h1>\n<h1>Today's meals</h1>\n<h3>Lunch</h3>\n<ul>\n<li>Rice and dal - Rs 40</li>\n<li>Veg roll - Rs 25</li>\n</ul>\n<h3>Snacks</h3>\n<ul>\n<li>Samosa - Rs 10</li>\n<li>Tea - Rs 8</li>\n</ul>\n<p>Weekly list: <a href=\"menu.pdf\">click here</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu canteen food menu best cheap canteen menu college canteen</title>\n<meta name=\"description\" content=\"See today's lunch and snack menu with prices at the Green Leaf Canteen, open 8 am to 5 pm.\">\n<link rel=\"canonical\" href=\"https://greenleaf.example.edu/canteen/menu.html\">\n<meta name=\"og:title\" content=\"Green Leaf Canteen - Daily Menu\">\n</head>\n<body>\n<h1>Green Leaf Canteen</h1>\n<h2>Today's meals</h2>\n<h3>Lunch</h3>\n<ul>\n<li>Rice and dal - Rs 40</li>\n<li>Veg roll - Rs 25</li>\n</ul>\n<h3>Snacks</h3>\n<ul>\n<li>Samosa - Rs 10</li>\n<li>Tea - Rs 8</li>\n</ul>\n<p>Weekly list: <a href=\"menu.pdf\">here</a></p>\n</body>\n</html>"
+    ]
+  }
+]

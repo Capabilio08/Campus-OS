@@ -1,0 +1,109 @@
+[
+  {
+    "key": "transitions-transforms",
+    "title": "Canteen order button that lifts on hover",
+    "statement": "Finish the canteen page. When the mouse is over the \"Order now\" button, it must rise and grow a little, smoothly. Put the transition on the normal rule. Use one transform line.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.btn{background:#c2410c;color:#fff;border:0;padding:10px 18px;font-size:1rem;border-radius:6px}\n/* TODO 1: add a short transition to .btn (the normal rule) */\n.btn:hover{background:#9a3412}\n/* TODO 2: in .btn:hover, move the button up and make it a little bigger */\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<p>Veg thali - Rs 60</p>\n<button class=\"btn\">Order now</button>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.btn{background:#c2410c;color:#fff;border:0;padding:10px 18px;font-size:1rem;border-radius:6px;transition:transform 0.2s ease}\n.btn:hover{background:#9a3412;transform:translateY(-4px) scale(1.05)}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<p>Veg thali - Rs 60</p>\n<button class=\"btn\">Order now</button>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .btn rule has a transition with a duration of more than 0 and at most 0.5 seconds.",
+        "check": "(m => m !== null && (v => v > 0 && v <= 500)(m[2] === 'ms' ? num(m[1]) : num(m[1]) * 1000))(lc(d.styleAny('.btn', ['transition', 'transition-duration']) ?? '').match(/(\\d*\\.?\\d+)(ms|s)/))"
+      },
+      {
+        "text": "The transition does not animate width, height, left, top or margin.",
+        "check": "d.styleAny('.btn', ['transition', 'transition-property', 'transition-duration']) !== null && !/\\b(width|height|left|top|margin)\\b/.test(lc(d.styleAny('.btn', ['transition', 'transition-property']) ?? ''))"
+      },
+      {
+        "text": "In .btn:hover, one transform line moves the button up with a negative translateY and also uses scale.",
+        "check": "/\\.btn:hover\\s*\\{[^}]*transform\\s*:(?=[^;}]*translatey\\(\\s*-)(?=[^;}]*scale\\()/i.test(d.source)"
+      },
+      {
+        "text": "The transition is written on the normal .btn rule, not inside .btn:hover.",
+        "check": "(b => b !== null && !/transition/i.test(b[0]))(d.source.match(/\\.btn:hover\\s*\\{[^}]*\\}/i))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.btn{background:#c2410c;color:#fff;border:0;padding:10px 18px;font-size:1rem;border-radius:6px;transition:transform ease}\n.btn:hover{background:#9a3412;transform:translateY(-4px) scale(1.05)}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<p>Veg thali - Rs 60</p>\n<button class=\"btn\">Order now</button>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.btn{background:#c2410c;color:#fff;border:0;padding:10px 18px;font-size:1rem;border-radius:6px}\n.btn:hover{background:#9a3412;transform:translateY(-4px) scale(1.05);transition:transform 0.2s ease}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<p>Veg thali - Rs 60</p>\n<button class=\"btn\">Order now</button>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.btn{background:#c2410c;color:#fff;border:0;padding:10px 18px;font-size:1rem;border-radius:6px;transition:transform 0.2s ease}\n.btn:hover{background:#9a3412;transform:translateY(-4px);transform:scale(1.05)}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<p>Veg thali - Rs 60</p>\n<button class=\"btn\">Order now</button>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;padding:20px}\n.btn{background:#c2410c;color:#fff;border:0;padding:10px 18px;font-size:1rem;border-radius:6px;transition:width 1s ease}\n.btn:hover{background:#9a3412;transform:translateY(-4px) scale(1.05)}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<p>Veg thali - Rs 60</p>\n<button class=\"btn\">Order now</button>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "transitions-transforms",
+    "title": "Canteen menu hover cards",
+    "statement": "Make the canteen menu cards lift a little when a student points at them or tabs to them. Use a short transition and one transform. Switch the motion off for people who ask for reduced motion.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.item{display:block;margin-bottom:12px;background:#fff3d6;color:#222;text-decoration:none}\n/* TODO 1: give .item padding and rounded corners */\n/* TODO 2: add a short transition on .item */\n/* TODO 3: lift the card on hover and keyboard focus */\n/* TODO 4: switch motion off for reduced motion */\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<a class=\"item\" href=\"#\">Masala dosa - Rs 40</a>\n<a class=\"item\" href=\"#\">Veg thali - Rs 60</a>\n<a class=\"item\" href=\"#\">Masala chai - Rs 10</a>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.item{display:block;margin-bottom:12px;padding:14px;border-radius:8px;background:#fff3d6;color:#222;text-decoration:none;transition:transform 0.2s ease}\n.item:hover,.item:focus-visible{transform:translateY(-4px) scale(1.03)}\n@media (prefers-reduced-motion:reduce){\n.item{transition:none}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<a class=\"item\" href=\"#\">Masala dosa - Rs 40</a>\n<a class=\"item\" href=\"#\">Veg thali - Rs 60</a>\n<a class=\"item\" href=\"#\">Masala chai - Rs 10</a>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The normal .item rule has a transition with a duration between 0.1s and 0.5s.",
+        "check": "/(^|\\s)(0?\\.[1-5]\\d*s|[1-5]\\d\\dms)(\\s|,|;|$)/.test(lc(d.styleAny('.item', ['transition', 'transition-duration']) ?? ''))"
+      },
+      {
+        "text": "The transition names transform (not width, height, left, top or margin).",
+        "check": "/transform/.test(lc(d.styleAny('.item', ['transition', 'transition-property']) ?? '')) && !/width|height|left|top|margin/.test(lc(d.styleAny('.item', ['transition', 'transition-property']) ?? ''))"
+      },
+      {
+        "text": "On hover, one transform line holds both translateY (or translate) and scale.",
+        "check": "/:hover[^{}]*\\{[^}]*transform\\s*:[^;}]*(translate\\w*\\([^)]*\\)[^;}]*scale|scale\\w*\\([^)]*\\)[^;}]*translate)/i.test(d.source) && !/transform\\s*:[^}]*transform\\s*:/i.test(d.source)"
+      },
+      {
+        "text": "The same lift also happens on keyboard focus (:focus or :focus-visible).",
+        "check": "/:focus(-visible)?(?![-\\w])[^{}]*\\{[^}]*transform\\s*:/i.test(d.source)"
+      },
+      {
+        "text": "A prefers-reduced-motion: reduce media query turns the transition or transform off.",
+        "check": "/@media\\s*\\(\\s*prefers-reduced-motion\\s*:\\s*reduce\\s*\\)[\\s\\S]*?(transition\\s*:\\s*none|transition-duration\\s*:\\s*0|transform\\s*:\\s*none)/i.test(d.source)"
+      },
+      {
+        "text": "Each .item has non-zero padding and a non-zero border-radius.",
+        "check": "isNonZeroLength(d.styleAny('.item', ['padding', 'padding-top'])) && isNonZeroLength(d.styleAny('.item', ['border-radius']))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.item{display:block;margin-bottom:12px;padding:14px;border-radius:8px;background:#fff3d6;color:#222;text-decoration:none;transition:transform ease}\n.item:hover,.item:focus-visible{transform:translateY(-4px) scale(1.03)}\n@media (prefers-reduced-motion:reduce){\n.item{transition:none}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<a class=\"item\" href=\"#\">Masala dosa - Rs 40</a>\n<a class=\"item\" href=\"#\">Veg thali - Rs 60</a>\n<a class=\"item\" href=\"#\">Masala chai - Rs 10</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.item{display:block;margin-bottom:12px;padding:14px;border-radius:8px;background:#fff3d6;color:#222;text-decoration:none}\n.item:hover,.item:focus-visible{transition:transform 0.2s ease;transform:translateY(-4px) scale(1.03)}\n@media (prefers-reduced-motion:reduce){\n.item{transition:none}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<a class=\"item\" href=\"#\">Masala dosa - Rs 40</a>\n<a class=\"item\" href=\"#\">Veg thali - Rs 60</a>\n<a class=\"item\" href=\"#\">Masala chai - Rs 10</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.item{display:block;margin-bottom:12px;padding:14px;border-radius:8px;background:#fff3d6;color:#222;text-decoration:none;transition:transform 0.2s ease}\n.item:hover,.item:focus-visible{\ntransform:translateY(-4px);\ntransform:scale(1.03);\n}\n@media (prefers-reduced-motion:reduce){\n.item{transition:none}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<a class=\"item\" href=\"#\">Masala dosa - Rs 40</a>\n<a class=\"item\" href=\"#\">Veg thali - Rs 60</a>\n<a class=\"item\" href=\"#\">Masala chai - Rs 10</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.item{display:block;margin-bottom:12px;padding:14px;border-radius:8px;background:#fff3d6;color:#222;text-decoration:none;transition:transform 0.2s ease}\n.item:hover{transform:translateY(-4px) scale(1.03)}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<a class=\"item\" href=\"#\">Masala dosa - Rs 40</a>\n<a class=\"item\" href=\"#\">Veg thali - Rs 60</a>\n<a class=\"item\" href=\"#\">Masala chai - Rs 10</a>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:20px auto}\n.item{display:block;margin-bottom:12px;background:#fff3d6;color:#222;text-decoration:none;transition:margin-left 1s}\n.item:hover,.item:focus-visible{transform:translateY(-4px) scale(1.03)}\n@media (prefers-reduced-motion:reduce){\n.item{transition:none}\n}\n</style>\n</head>\n<body>\n<h1>Canteen menu</h1>\n<a class=\"item\" href=\"#\">Masala dosa - Rs 40</a>\n<a class=\"item\" href=\"#\">Veg thali - Rs 60</a>\n<a class=\"item\" href=\"#\">Masala chai - Rs 10</a>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "transitions-transforms",
+    "title": "Club poster: lift and fade on hover",
+    "statement": "Finish the club poster. On hover, each card lifts up and grows a little, using ONE transform. A red \"Join\" tag fades in, hidden at first. Keep every effect short, and turn the motion off for people who ask for reduced motion.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;gap:16px;padding:16px}\n.card{width:180px;padding:16px;background:#fff;border:1px solid #999;border-radius:8px;position:relative}\n.tag{position:absolute;top:8px;right:8px;background:#c00;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px}\n/* TODO: transitions, hover effects, reduced motion */\n</style>\n</head>\n<body>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Coding Club</h2><p>Fridays, 4 pm</p></div>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Drama Club</h2><p>Saturdays, 11 am</p></div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;gap:16px;padding:16px}\n.card{width:180px;padding:16px;background:#fff;border:1px solid #999;border-radius:8px;position:relative;transition:transform 0.2s ease}\n.card:hover{transform:translateY(-4px) scale(1.03)}\n.tag{position:absolute;top:8px;right:8px;background:#c00;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px;opacity:0;transition:opacity 0.2s ease}\n.card:hover .tag{opacity:1}\n@media (prefers-reduced-motion: reduce){\n.card,.tag{transition:none}\n}\n</style>\n</head>\n<body>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Coding Club</h2><p>Fridays, 4 pm</p></div>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Drama Club</h2><p>Saturdays, 11 am</p></div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The normal .card rule (not :hover) has a transition on transform with a time under 1 second.",
+        "check": "(v => /transform|all/.test(v) && /(^|[\\s,])(0?\\.\\d+|[1-9]\\d*(\\.\\d+)?)m?s/.test(v) && !/(^|[\\s,])[1-9]\\d*(\\.\\d+)?s/.test(v))(lc([d.style('.card','transition'), d.style('.card','transition-property'), d.style('.card','transition-duration')].join(' ')))"
+      },
+      {
+        "text": "On .card:hover, ONE transform value both moves the card up (translate) and makes it bigger (scale).",
+        "check": "/\\.card:hover[^{]*\\{[^}]*transform\\s*:\\s*[^;}]*(translate[a-z]*\\([^;}]*scale[a-z]*\\(|scale[a-z]*\\([^;}]*translate[a-z]*\\()/i.test(d.source)"
+      },
+      {
+        "text": "The .tag starts with opacity 0 and has a transition on opacity with a time under 1 second.",
+        "check": "num(d.style('.tag','opacity') ?? '') === 0 && (v => /opacity|all/.test(v) && /(^|[\\s,])(0?\\.\\d+|[1-9]\\d*(\\.\\d+)?)m?s/.test(v) && !/(^|[\\s,])[1-9]\\d*(\\.\\d+)?s/.test(v))(lc([d.style('.tag','transition'), d.style('.tag','transition-property'), d.style('.tag','transition-duration')].join(' ')))"
+      },
+      {
+        "text": "Hovering a card (.card:hover .tag) sets the tag opacity to 1.",
+        "check": "/\\.card:hover\\s+\\.tag[^{]*\\{[^}]*opacity\\s*:\\s*1/i.test(d.source)"
+      },
+      {
+        "text": "A prefers-reduced-motion: reduce media query turns the transitions off.",
+        "check": "/@media[^{]*prefers-reduced-motion\\s*:\\s*reduce[^{]*\\{[\\s\\S]*?transition(-duration)?\\s*:\\s*(none|0s|0ms)/i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;gap:16px;padding:16px}\n.card{width:180px;padding:16px;background:#fff;border:1px solid #999;border-radius:8px;position:relative;transition:transform ease}\n.card:hover{transform:translateY(-4px) scale(1.03)}\n.tag{position:absolute;top:8px;right:8px;background:#c00;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px;opacity:0;transition:opacity 0.2s ease}\n.card:hover .tag{opacity:1}\n@media (prefers-reduced-motion: reduce){\n.card,.tag{transition:none}\n}\n</style>\n</head>\n<body>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Coding Club</h2><p>Fridays, 4 pm</p></div>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Drama Club</h2><p>Saturdays, 11 am</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;gap:16px;padding:16px}\n.card{width:180px;padding:16px;background:#fff;border:1px solid #999;border-radius:8px;position:relative}\n.card:hover{transform:translateY(-4px) scale(1.03);transition:transform 0.2s ease}\n.tag{position:absolute;top:8px;right:8px;background:#c00;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px;opacity:0;transition:opacity 0.2s ease}\n.card:hover .tag{opacity:1}\n@media (prefers-reduced-motion: reduce){\n.card,.tag{transition:none}\n}\n</style>\n</head>\n<body>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Coding Club</h2><p>Fridays, 4 pm</p></div>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Drama Club</h2><p>Saturdays, 11 am</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;gap:16px;padding:16px}\n.card{width:180px;padding:16px;background:#fff;border:1px solid #999;border-radius:8px;position:relative;transition:transform 0.2s ease}\n.card:hover{transform:translateY(-4px);transform:scale(1.03)}\n.tag{position:absolute;top:8px;right:8px;background:#c00;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px;opacity:0;transition:opacity 0.2s ease}\n.card:hover .tag{opacity:1}\n@media (prefers-reduced-motion: reduce){\n.card,.tag{transition:none}\n}\n</style>\n</head>\n<body>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Coding Club</h2><p>Fridays, 4 pm</p></div>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Drama Club</h2><p>Saturdays, 11 am</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;gap:16px;padding:16px}\n.card{width:180px;padding:16px;background:#fff;border:1px solid #999;border-radius:8px;position:relative;transition:transform 0.2s ease}\n.card:hover{transform:translateY(-4px) scale(1.03)}\n.tag{position:absolute;top:8px;right:8px;background:#c00;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px;display:none}\n.card:hover .tag{display:block}\n@media (prefers-reduced-motion: reduce){\n.card,.tag{transition:none}\n}\n</style>\n</head>\n<body>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Coding Club</h2><p>Fridays, 4 pm</p></div>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Drama Club</h2><p>Saturdays, 11 am</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Club Poster</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;gap:16px;padding:16px}\n.card{width:180px;padding:16px;background:#fff;border:1px solid #999;border-radius:8px;position:relative;transition:transform 1s ease}\n.card:hover{transform:translateY(-4px) scale(1.03)}\n.tag{position:absolute;top:8px;right:8px;background:#c00;color:#fff;padding:2px 8px;border-radius:4px;font-size:14px;opacity:0;transition:opacity 0.2s ease}\n.tag:hover{opacity:1}\n</style>\n</head>\n<body>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Coding Club</h2><p>Fridays, 4 pm</p></div>\n<div class=\"card\"><span class=\"tag\">Join</span><h2>Drama Club</h2><p>Saturdays, 11 am</p></div>\n</body>\n</html>"
+    ]
+  }
+]

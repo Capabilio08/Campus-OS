@@ -1,0 +1,112 @@
+[
+  {
+    "key": "fluid-images-type",
+    "title": "Club poster that fits every screen",
+    "statement": "Make the coding club poster fluid. Keep it in a centred container, make the image shrink without stretching, make the heading size grow within limits, and make the link easy to tap.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.poster{}\nh1{}\nimg{}\n.join{display:inline-block;background:#124;color:#fff;padding:0 1rem}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Meet</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Every Friday, 4 pm, Room 12.</p>\n<a class=\"join\" href=\"join.html\">Join the club</a>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.poster{max-width:40rem;margin:0 auto;padding:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\nimg{max-width:100%;height:auto}\n.join{display:inline-block;min-height:44px;line-height:44px;background:#124;color:#fff;padding:0 1rem}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Meet</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Every Friday, 4 pm, Room 12.</p>\n<a class=\"join\" href=\"join.html\">Join the club</a>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .poster container has a max-width in px, rem, em or ch (not a percentage) and centres itself with auto side margins.",
+        "check": "/^\\d*\\.?\\d+(px|rem|em|ch)$/.test(lc(d.style('.poster','max-width') ?? '')) && /auto/.test(lc(d.styleAny('.poster',['margin','margin-left','margin-inline']) ?? ''))"
+      },
+      {
+        "text": "The image has max-width: 100% so it can shrink on small screens.",
+        "check": "lc(d.style('img','max-width') ?? '') === '100%'"
+      },
+      {
+        "text": "The image has height: auto so it keeps its shape when it shrinks.",
+        "check": "lc(d.style('img','height') ?? '') === 'auto'"
+      },
+      {
+        "text": "The h1 font-size uses clamp() with a minimum and a maximum, both in rem.",
+        "check": "/^clamp\\(\\s*[\\d.]+rem\\s*,[^,]+,\\s*[\\d.]+rem\\s*\\)$/.test(lc(d.style('h1','font-size') ?? ''))"
+      },
+      {
+        "text": "The .join link is at least 44px tall, set in px with min-height or height.",
+        "check": "/px/.test(d.styleAny('.join',['min-height','height']) ?? '') && num(d.styleAny('.join',['min-height','height'])) >= 44"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.poster{max-width:40rem;margin:0 auto;padding:1rem}\nh1{font-size:5vw}\nimg{max-width:100%;height:auto}\n.join{display:inline-block;min-height:44px;line-height:44px;background:#124;color:#fff;padding:0 1rem}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Meet</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Every Friday, 4 pm, Room 12.</p>\n<a class=\"join\" href=\"join.html\">Join the club</a>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.poster{max-width:40rem;margin:0 auto;padding:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\nimg{max-width:100%}\n.join{display:inline-block;min-height:44px;line-height:44px;background:#124;color:#fff;padding:0 1rem}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Meet</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Every Friday, 4 pm, Room 12.</p>\n<a class=\"join\" href=\"join.html\">Join the club</a>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.poster{max-width:40rem;margin:0 auto;padding:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\nimg{width:100%;height:auto}\n.join{display:inline-block;min-height:44px;line-height:44px;background:#124;color:#fff;padding:0 1rem}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Meet</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Every Friday, 4 pm, Room 12.</p>\n<a class=\"join\" href=\"join.html\">Join the club</a>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.poster{width:40rem;margin:0 auto;padding:1rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\nimg{max-width:100%;height:auto}\n.join{display:inline-block;min-height:44px;line-height:44px;background:#124;color:#fff;padding:0 1rem}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Meet</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Every Friday, 4 pm, Room 12.</p>\n<a class=\"join\" href=\"join.html\">Join the club</a>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.poster{max-width:40rem;padding:1rem}\nh1{font-size:clamp(24px,5vw,40px)}\nimg{max-width:100%;height:auto}\n.join{display:inline-block;min-height:20px;background:#124;color:#fff;padding:0 1rem}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Meet</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Every Friday, 4 pm, Room 12.</p>\n<a class=\"join\" href=\"join.html\">Join the club</a>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "fluid-images-type",
+    "title": "Club poster that fits every screen",
+    "statement": "Fix a coding club poster page. Make the image shrink without stretching, make the heading size fluid with limits, centre the content, and make the button easy to tap on a phone.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:1rem}\n.wrap{width:600px}\nh1{font-size:5vw}\n.btn{display:inline-block;min-height:20px;padding:0 8px;background:#0b5;color:#fff;text-decoration:none}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"800\" height=\"400\">\n<p>Friday, 3 PM, Lab 2. Free entry.</p>\n<a class=\"btn\" href=\"join.html\">Join the club</a>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:clamp(1rem,4vw,2rem)}\n.wrap{max-width:40rem;margin:0 auto}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\nimg{max-width:100%;height:auto}\n.btn{display:inline-block;min-height:44px;line-height:44px;padding:0 1rem;background:#0b5;color:#fff;text-decoration:none}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"800\" height=\"400\">\n<p>Friday, 3 PM, Lab 2. Free entry.</p>\n<a class=\"btn\" href=\"join.html\">Join the club</a>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The page has a viewport meta tag so phones use their real width.",
+        "check": "d.one(\"meta[name=viewport]\") !== null"
+      },
+      {
+        "text": "The img shrinks on small screens: set max-width to 100% on img.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\""
+      },
+      {
+        "text": "The img keeps its shape: set height to auto in CSS on img.",
+        "check": "lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "The h1 font-size uses clamp() with a rem minimum, a preferred value and a rem maximum.",
+        "check": "/^clamp\\(\\s*[\\d.]+rem\\s*,[^,]+,\\s*[\\d.]+rem\\s*\\)$/.test(lc(d.style(\"h1\", \"font-size\") ?? \"\"))"
+      },
+      {
+        "text": "The .wrap box has a max-width and is centred with auto side margins.",
+        "check": "isNonZeroLength(d.style(\".wrap\", \"max-width\")) && /auto/.test(lc(d.styleAny(\".wrap\", [\"margin\", \"margin-inline\"]) ?? \"\"))"
+      },
+      {
+        "text": "The .btn link is at least 44px tall (min-height or height of 44px or more, or 2.75rem).",
+        "check": "(v => /px$/.test(v) ? num(v) >= 44 : /rem$/.test(v) ? num(v) >= 2.75 : false)(lc(d.styleAny(\".btn\", [\"min-height\", \"height\"]) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:clamp(1rem,4vw,2rem)}\n.wrap{max-width:40rem;margin:0 auto}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\nimg{width:100%;height:auto}\n.btn{display:inline-block;min-height:44px;line-height:44px;padding:0 1rem;background:#0b5;color:#fff;text-decoration:none}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"800\" height=\"400\">\n<p>Friday, 3 PM, Lab 2. Free entry.</p>\n<a class=\"btn\" href=\"join.html\">Join the club</a>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:clamp(1rem,4vw,2rem)}\n.wrap{max-width:40rem;margin:0 auto}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\nimg{max-width:100%}\n.btn{display:inline-block;min-height:44px;line-height:44px;padding:0 1rem;background:#0b5;color:#fff;text-decoration:none}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"800\" height=\"400\">\n<p>Friday, 3 PM, Lab 2. Free entry.</p>\n<a class=\"btn\" href=\"join.html\">Join the club</a>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:clamp(1rem,4vw,2rem)}\n.wrap{max-width:40rem;margin:0 auto}\nh1{font-size:5vw}\nimg{max-width:100%;height:auto}\n.btn{display:inline-block;min-height:30px;line-height:30px;padding:0 1rem;background:#0b5;color:#fff;text-decoration:none}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"800\" height=\"400\">\n<p>Friday, 3 PM, Lab 2. Free entry.</p>\n<a class=\"btn\" href=\"join.html\">Join the club</a>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;padding:clamp(1rem,4vw,2rem)}\n.wrap{width:40rem}\nh1{font-size:clamp(1.5rem,5vw,2.5rem)}\nimg{max-width:100%;height:auto}\n.btn{display:inline-block;min-height:44px;line-height:44px;padding:0 1rem;background:#0b5;color:#fff;text-decoration:none}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"800\" height=\"400\">\n<p>Friday, 3 PM, Lab 2. Free entry.</p>\n<a class=\"btn\" href=\"join.html\">Join the club</a>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "fluid-images-type",
+    "title": "Coding club poster: fluid page",
+    "statement": "This club poster breaks on a phone. The page is fixed at 800px, the heading uses 5vw with no limits, the image is stretched, and the Join link is tiny. Fix the CSS so the poster is fluid.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;background:#eef}\n.poster{width:800px;background:#fff;padding:24px}\nh1{font-size:5vw}\nimg{height:300px}\n.btn{background:#0a5;color:#fff;padding:2px 6px;text-decoration:none}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Join us on Friday at 3 pm in Lab 2.</p>\n<a class=\"btn\" href=\"join.html\">Join</a>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;background:#eef}\n.poster{max-width:800px;margin:0 auto;background:#fff;padding:clamp(1rem,4vw,2rem)}\nh1{font-size:clamp(1.5rem,5vw,3rem)}\nimg{max-width:100%;height:auto}\n.btn{display:inline-flex;align-items:center;min-height:44px;background:#0a5;color:#fff;padding:0 16px;text-decoration:none}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Join us on Friday at 3 pm in Lab 2.</p>\n<a class=\"btn\" href=\"join.html\">Join</a>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Centre .poster: give it a max-width and left and right margin auto.",
+        "check": "(d.style(\".poster\", \"max-width\") ?? \"none\") !== \"none\" && /auto/.test(lc(d.styleAny(\".poster\", [\"margin\", \"margin-left\"]) ?? \"\"))"
+      },
+      {
+        "text": "Remove the fixed pixel width from .poster, so it can shrink on a phone.",
+        "check": "!/px/.test(lc(d.style(\".poster\", \"width\") ?? \"\"))"
+      },
+      {
+        "text": "Make the image shrink without stretching: max-width 100% and height auto.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Set the h1 font-size to clamp() with rem for the minimum and maximum, and vw in the middle.",
+        "check": "/^clamp\\(\\s*[\\d.]+rem\\s*,[^,]*vw[^,]*,\\s*[\\d.]+rem\\s*\\)$/.test(lc(d.style(\"h1\", \"font-size\") ?? \"\"))"
+      },
+      {
+        "text": "Make the .btn link at least 44px tall, and give it a display value that lets height work.",
+        "check": "/^(inline-block|block|flex|inline-flex|grid|inline-grid)$/.test(lc(d.style(\".btn\", \"display\") ?? \"\")) && ((p) => p(d.styleAny(\".btn\", [\"min-height\", \"height\"]) ?? \"\") >= 44)((v) => /r?em/.test(v) ? num(v) * 16 : num(v))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;background:#eef}\n.poster{width:800px;max-width:800px;margin:0 auto;background:#fff;padding:clamp(1rem,4vw,2rem)}\nh1{font-size:clamp(1.5rem,5vw,3rem)}\nimg{max-width:100%;height:auto}\n.btn{display:inline-flex;align-items:center;min-height:44px;background:#0a5;color:#fff;padding:0 16px;text-decoration:none}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Join us on Friday at 3 pm in Lab 2.</p>\n<a class=\"btn\" href=\"join.html\">Join</a>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;background:#eef}\n.poster{max-width:800px;margin:0 auto;background:#fff;padding:clamp(1rem,4vw,2rem)}\nh1{font-size:5vw}\nimg{max-width:100%;height:300px}\n.btn{display:inline-flex;align-items:center;min-height:44px;background:#0a5;color:#fff;padding:0 16px;text-decoration:none}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Join us on Friday at 3 pm in Lab 2.</p>\n<a class=\"btn\" href=\"join.html\">Join</a>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;background:#eef}\n.poster{max-width:800px;margin:0 auto;background:#fff;padding:clamp(1rem,4vw,2rem)}\nh1{font-size:clamp(20px,5vw,48px)}\nimg{max-width:100%;height:auto}\n.btn{min-height:44px;background:#0a5;color:#fff;padding:0 16px;text-decoration:none}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Join us on Friday at 3 pm in Lab 2.</p>\n<a class=\"btn\" href=\"join.html\">Join</a>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Coding Club Poster</title>\n<style>\nbody{font-family:sans-serif;margin:0;background:#eef}\n.poster{width:100%;margin:0 auto;background:#fff;padding:clamp(1rem,4vw,2rem)}\nh1{font-size:clamp(1.5rem,5vw,3rem)}\nimg{max-width:100%}\n.btn{display:inline-flex;align-items:center;min-height:44px;background:#0a5;color:#fff;padding:0 16px;text-decoration:none}\n</style>\n</head>\n<body>\n<main class=\"poster\">\n<h1>Coding Club Open Day</h1>\n<img src=\"club.jpg\" alt=\"Students at the coding club\" width=\"600\" height=\"400\">\n<p>Join us on Friday at 3 pm in Lab 2.</p>\n<a class=\"btn\" href=\"join.html\">Join</a>\n</main>\n</body>\n</html>"
+    ]
+  }
+]

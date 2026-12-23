@@ -1,0 +1,57 @@
+{
+  "key": "js-interview",
+  "title": "Longest Substring Without Repeating Characters",
+  "statement": "You are given a string S. A substring is a block of characters that sit next to each other inside S. Find the longest substring in which no character appears twice. Print only its length. Uppercase and lowercase letters are different characters.",
+  "inputFormat": "One line with the string S. It has no spaces.",
+  "outputFormat": "One integer: the length of the longest substring with all different characters.",
+  "constraints": [
+    "1 <= length of S <= 100",
+    "S has letters, digits and symbols, but no spaces",
+    "Uppercase and lowercase letters are different"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "The best substring is abc, which has length 3. Any longer piece, like abca, repeats the letter a.",
+    "The best substring is wke (or kew), with length 3. The piece pwwke is not allowed because w repeats."
+  ],
+  "reference": "import sys\n\ns = sys.stdin.readline().rstrip(\"\\r\\n\")\nlast = {}\nstart = 0\nbest = 0\nfor i, c in enumerate(s):\n    if c in last and last[c] >= start:\n        start = last[c] + 1\n    last[c] = i\n    best = max(best, i - start + 1)\nprint(best)",
+  "tests": [
+    {
+      "input": "abcabcbb\n",
+      "output": "3\n"
+    },
+    {
+      "input": "pwwkew\n",
+      "output": "3\n"
+    },
+    {
+      "input": "bbbbb\n",
+      "output": "1\n"
+    },
+    {
+      "input": "a\n",
+      "output": "1\n"
+    },
+    {
+      "input": "abba\n",
+      "output": "2\n"
+    },
+    {
+      "input": "tmmzuxt\n",
+      "output": "5\n"
+    },
+    {
+      "input": "dvdf\n",
+      "output": "3\n"
+    },
+    {
+      "input": "AaBb\n",
+      "output": "4\n"
+    },
+    {
+      "input": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abc\n",
+      "output": "62\n"
+    }
+  ],
+  "solution": "const s = require('fs').readFileSync(0, 'utf8').split('\\n')[0].replace(/\\r$/, '');\nconst last = new Map();\nlet start = 0;\nlet best = 0;\nfor (let i = 0; i < s.length; i++) {\n  const c = s[i];\n  if (last.has(c) && last.get(c) >= start) {\n    start = last.get(c) + 1;\n  }\n  last.set(c, i);\n  best = Math.max(best, i - start + 1);\n}\nconsole.log(best);"
+}

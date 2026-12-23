@@ -1,0 +1,242 @@
+{
+  "key": "sql-analytics",
+  "kind": "sql",
+  "title": "Funnel: users per event and % of visitors",
+  "statement": "Table events has user_id, event and event_date. A user can do the same event many times. For each event ('visit', 'signup', 'purchase'), return event, users (count of distinct users) and pct_of_visit (users divided by the distinct visit users, times 100, rounded to 1 decimal). Sort by funnel order: visit, signup, purchase.",
+  "mode": "query",
+  "datasets": [
+    [
+      {
+        "name": "events",
+        "columns": [
+          {
+            "name": "user_id",
+            "type": "number"
+          },
+          {
+            "name": "event",
+            "type": "text"
+          },
+          {
+            "name": "event_date",
+            "type": "date"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "visit",
+            "2024-03-01"
+          ],
+          [
+            1,
+            "visit",
+            "2024-03-02"
+          ],
+          [
+            2,
+            "visit",
+            "2024-03-02"
+          ],
+          [
+            3,
+            "visit",
+            "2024-03-03"
+          ],
+          [
+            4,
+            "visit",
+            "2024-03-03"
+          ],
+          [
+            5,
+            "visit",
+            "2024-03-04"
+          ],
+          [
+            1,
+            "signup",
+            "2024-03-02"
+          ],
+          [
+            2,
+            "signup",
+            "2024-03-03"
+          ],
+          [
+            3,
+            "signup",
+            "2024-03-04"
+          ],
+          [
+            1,
+            "purchase",
+            "2024-03-05"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "events",
+        "columns": [
+          {
+            "name": "user_id",
+            "type": "number"
+          },
+          {
+            "name": "event",
+            "type": "text"
+          },
+          {
+            "name": "event_date",
+            "type": "date"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "visit",
+            "2024-04-01"
+          ],
+          [
+            2,
+            "visit",
+            "2024-04-01"
+          ],
+          [
+            3,
+            "visit",
+            "2024-04-02"
+          ],
+          [
+            4,
+            "visit",
+            "2024-04-02"
+          ],
+          [
+            5,
+            "visit",
+            "2024-04-03"
+          ],
+          [
+            6,
+            "visit",
+            "2024-04-03"
+          ],
+          [
+            7,
+            "visit",
+            "2024-04-04"
+          ],
+          [
+            7,
+            "visit",
+            "2024-04-05"
+          ],
+          [
+            1,
+            "signup",
+            "2024-04-02"
+          ],
+          [
+            2,
+            "signup",
+            "2024-04-02"
+          ],
+          [
+            2,
+            "signup",
+            "2024-04-03"
+          ],
+          [
+            5,
+            "signup",
+            "2024-04-04"
+          ],
+          [
+            2,
+            "purchase",
+            "2024-04-05"
+          ],
+          [
+            2,
+            "purchase",
+            "2024-04-06"
+          ]
+        ]
+      }
+    ],
+    [
+      {
+        "name": "events",
+        "columns": [
+          {
+            "name": "user_id",
+            "type": "number"
+          },
+          {
+            "name": "event",
+            "type": "text"
+          },
+          {
+            "name": "event_date",
+            "type": "date"
+          }
+        ],
+        "rows": [
+          [
+            1,
+            "visit",
+            "2024-05-01"
+          ],
+          [
+            2,
+            "visit",
+            "2024-05-01"
+          ],
+          [
+            3,
+            "visit",
+            "2024-05-02"
+          ],
+          [
+            1,
+            "signup",
+            "2024-05-02"
+          ],
+          [
+            2,
+            "signup",
+            "2024-05-03"
+          ],
+          [
+            3,
+            "signup",
+            "2024-05-03"
+          ],
+          [
+            1,
+            "purchase",
+            "2024-05-04"
+          ],
+          [
+            9,
+            "purchase",
+            "2024-05-04"
+          ]
+        ]
+      }
+    ]
+  ],
+  "ordered": true,
+  "reference": "SELECT event, COUNT(DISTINCT user_id) AS users, ROUND(100.0 * COUNT(DISTINCT user_id) / (SELECT COUNT(DISTINCT user_id) FROM events WHERE event = 'visit'), 1) AS pct_of_visit FROM events WHERE event IN ('visit', 'signup', 'purchase') GROUP BY event ORDER BY CASE event WHEN 'visit' THEN 1 WHEN 'signup' THEN 2 ELSE 3 END;",
+  "probes": [],
+  "starter": "-- Table: events(user_id, event, event_date)\nSELECT event,\n       COUNT(DISTINCT user_id) AS users",
+  "commonMistakes": [
+    "SELECT event, COUNT(*) AS users, ROUND(100.0 * COUNT(*) / (SELECT COUNT(DISTINCT user_id) FROM events WHERE event = 'visit'), 1) AS pct_of_visit FROM events GROUP BY event ORDER BY CASE event WHEN 'visit' THEN 1 WHEN 'signup' THEN 2 ELSE 3 END;",
+    "SELECT event, COUNT(DISTINCT user_id) AS users, ROUND(100.0 * COUNT(DISTINCT user_id) / (SELECT COUNT(DISTINCT user_id) FROM events), 1) AS pct_of_visit FROM events GROUP BY event ORDER BY CASE event WHEN 'visit' THEN 1 WHEN 'signup' THEN 2 ELSE 3 END;",
+    "SELECT event, COUNT(DISTINCT user_id) AS users, ROUND(100 * COUNT(DISTINCT user_id) / (SELECT COUNT(DISTINCT user_id) FROM events WHERE event = 'visit'), 1) AS pct_of_visit FROM events GROUP BY event ORDER BY CASE event WHEN 'visit' THEN 1 WHEN 'signup' THEN 2 ELSE 3 END;",
+    "SELECT event, COUNT(DISTINCT user_id) AS users, ROUND(100.0 * COUNT(DISTINCT user_id) / (SELECT COUNT(DISTINCT user_id) FROM events WHERE event = 'visit'), 1) AS pct_of_visit FROM events GROUP BY event ORDER BY event;"
+  ]
+}

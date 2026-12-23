@@ -1,0 +1,803 @@
+[
+  {
+    "kind": "sql",
+    "title": "Busy teams in the ticket system",
+    "statement": "Table tickets has one row per support ticket. For each team, find the number of tickets and the total hours spent. Keep only teams with at least 2 tickets. Return team, ticket_count, total_hours. Sort by ticket_count from high to low, then by team A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Network",
+              "open",
+              5
+            ],
+            [
+              2,
+              "Network",
+              "closed",
+              3
+            ],
+            [
+              3,
+              "Billing",
+              "closed",
+              2
+            ],
+            [
+              4,
+              "Billing",
+              "open",
+              4
+            ],
+            [
+              5,
+              "Billing",
+              "closed",
+              6
+            ],
+            [
+              6,
+              "Security",
+              "open",
+              8
+            ],
+            [
+              7,
+              "Network",
+              "closed",
+              1
+            ],
+            [
+              8,
+              "Helpdesk",
+              "closed",
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Network",
+              "open",
+              null
+            ],
+            [
+              2,
+              "Network",
+              "closed",
+              4
+            ],
+            [
+              3,
+              "Billing",
+              "closed",
+              3
+            ],
+            [
+              4,
+              "Billing",
+              "open",
+              null
+            ],
+            [
+              5,
+              "Security",
+              "open",
+              7
+            ],
+            [
+              6,
+              "Security",
+              "closed",
+              2
+            ],
+            [
+              7,
+              "Helpdesk",
+              "open",
+              5
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Helpdesk",
+              "open",
+              2
+            ],
+            [
+              2,
+              "Helpdesk",
+              "closed",
+              3
+            ],
+            [
+              3,
+              "Helpdesk",
+              "closed",
+              1
+            ],
+            [
+              4,
+              "Network",
+              "open",
+              6
+            ],
+            [
+              5,
+              "Billing",
+              "closed",
+              4
+            ],
+            [
+              6,
+              "Billing",
+              "open",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT team, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY team HAVING COUNT(*) >= 2 ORDER BY ticket_count DESC, team;",
+    "probes": [],
+    "starter": "-- Table: tickets(ticket_id, team, status, hours)\nSELECT team, COUNT(*) AS ticket_count",
+    "commonMistakes": [
+      "SELECT team, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY team ORDER BY ticket_count DESC, team; -- No HAVING, so teams with only one ticket are also shown.",
+      "SELECT team, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY team HAVING COUNT(*) > 2 ORDER BY ticket_count DESC, team; -- Uses > 2 instead of >= 2. 'At least 2' includes 2.",
+      "SELECT team, COUNT(hours) AS ticket_count, SUM(hours) AS total_hours FROM tickets GROUP BY team HAVING COUNT(hours) >= 2 ORDER BY ticket_count DESC, team; -- COUNT(hours) skips NULL hours, so it does not count every ticket.",
+      "SELECT team, COUNT(*) AS ticket_count, SUM(hours) AS total_hours FROM tickets WHERE status = 'closed' GROUP BY team HAVING COUNT(*) >= 2 ORDER BY ticket_count DESC, team; -- Adds a status filter the problem did not ask for, so open tickets are lost."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Ticket load and speed per support agent",
+    "statement": "Table tickets has one row per support ticket. Open tickets have NULL in resolution_hours. For each agent, return agent, tickets (all tickets), closed (tickets with status 'closed') and avg_hours (average resolution_hours of closed tickets, rounded to 1 decimal). Keep only agents with at least 3 tickets. Sort by agent A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "resolution_hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "closed",
+              4
+            ],
+            [
+              2,
+              "Asha",
+              "closed",
+              6
+            ],
+            [
+              3,
+              "Asha",
+              "open",
+              null
+            ],
+            [
+              4,
+              "Ravi",
+              "closed",
+              10
+            ],
+            [
+              5,
+              "Ravi",
+              "open",
+              null
+            ],
+            [
+              6,
+              "Ravi",
+              "open",
+              null
+            ],
+            [
+              7,
+              "Meena",
+              "closed",
+              3
+            ],
+            [
+              8,
+              "Meena",
+              "closed",
+              5
+            ],
+            [
+              9,
+              "Kiran",
+              "closed",
+              8
+            ],
+            [
+              10,
+              "Asha",
+              "closed",
+              8
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "resolution_hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "open",
+              null
+            ],
+            [
+              2,
+              "Dev",
+              "open",
+              null
+            ],
+            [
+              3,
+              "Dev",
+              "open",
+              null
+            ],
+            [
+              4,
+              "Lata",
+              "closed",
+              5
+            ],
+            [
+              5,
+              "Lata",
+              "closed",
+              null
+            ],
+            [
+              6,
+              "Lata",
+              "closed",
+              8
+            ],
+            [
+              7,
+              "Lata",
+              "open",
+              null
+            ],
+            [
+              8,
+              "Omar",
+              "closed",
+              7
+            ],
+            [
+              9,
+              "Omar",
+              "closed",
+              2
+            ],
+            [
+              10,
+              "Omar",
+              "closed",
+              2
+            ],
+            [
+              11,
+              "Zoya",
+              "closed",
+              9
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "resolution_hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              "closed",
+              4
+            ],
+            [
+              2,
+              "Neha",
+              "closed",
+              4
+            ],
+            [
+              3,
+              "Neha",
+              "closed",
+              4
+            ],
+            [
+              4,
+              "Neha",
+              "closed",
+              4
+            ],
+            [
+              5,
+              "Sunil",
+              "open",
+              null
+            ],
+            [
+              6,
+              "Sunil",
+              "open",
+              null
+            ],
+            [
+              7,
+              "Tara",
+              "closed",
+              1
+            ],
+            [
+              8,
+              "Tara",
+              "open",
+              null
+            ],
+            [
+              9,
+              "Sunil",
+              "closed",
+              12
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT agent, COUNT(*) AS tickets, SUM(CASE WHEN status = 'closed' THEN 1 ELSE 0 END) AS closed, ROUND(AVG(resolution_hours), 1) AS avg_hours FROM tickets GROUP BY agent HAVING COUNT(*) >= 3 ORDER BY agent;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, agent, status, resolution_hours)\nSELECT agent, COUNT(*) AS tickets",
+    "commonMistakes": [
+      "SELECT agent, COUNT(*) AS tickets, COUNT(*) AS closed, ROUND(AVG(resolution_hours), 1) AS avg_hours FROM tickets WHERE status = 'closed' GROUP BY agent HAVING COUNT(*) >= 3 ORDER BY agent;",
+      "SELECT agent, COUNT(*) AS tickets, COUNT(resolution_hours) AS closed, ROUND(AVG(resolution_hours), 1) AS avg_hours FROM tickets GROUP BY agent HAVING COUNT(*) >= 3 ORDER BY agent;",
+      "SELECT agent, COUNT(*) AS tickets, SUM(CASE WHEN status = 'closed' THEN 1 ELSE 0 END) AS closed, ROUND(AVG(COALESCE(resolution_hours, 0)), 1) AS avg_hours FROM tickets GROUP BY agent HAVING COUNT(*) >= 3 ORDER BY agent;",
+      "SELECT agent, COUNT(*) AS tickets, SUM(CASE WHEN status = 'closed' THEN 1 ELSE 0 END) AS closed, ROUND(AVG(resolution_hours), 1) AS avg_hours FROM tickets GROUP BY agent HAVING COUNT(*) > 3 ORDER BY agent;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Agents with too many open tickets",
+    "statement": "Table tickets has one row per support ticket. If resolved_on is NULL, the ticket is still open. Find agents with at least 3 tickets in total, where at least half of their tickets are open. Return agent, total_tickets, open_tickets, in this order. Sort by open_tickets from high to low, then by agent A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "high",
+              "2024-01-05"
+            ],
+            [
+              2,
+              "Asha",
+              "low",
+              null
+            ],
+            [
+              3,
+              "Asha",
+              "low",
+              null
+            ],
+            [
+              4,
+              "Ravi",
+              "high",
+              null
+            ],
+            [
+              5,
+              "Ravi",
+              "low",
+              "2024-01-09"
+            ],
+            [
+              6,
+              "Ravi",
+              "low",
+              null
+            ],
+            [
+              7,
+              "Ravi",
+              "high",
+              "2024-01-11"
+            ],
+            [
+              8,
+              "Meena",
+              "low",
+              null
+            ],
+            [
+              9,
+              "Meena",
+              "high",
+              null
+            ],
+            [
+              10,
+              "Kiran",
+              "low",
+              "2024-01-12"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "low",
+              null
+            ],
+            [
+              2,
+              "Dev",
+              "high",
+              null
+            ],
+            [
+              3,
+              "Dev",
+              "low",
+              null
+            ],
+            [
+              4,
+              "Sana",
+              "low",
+              "2024-02-01"
+            ],
+            [
+              5,
+              "Sana",
+              "high",
+              "2024-02-03"
+            ],
+            [
+              6,
+              "Sana",
+              "low",
+              null
+            ],
+            [
+              7,
+              "Tara",
+              "low",
+              null
+            ],
+            [
+              8,
+              "Tara",
+              "high",
+              "2024-02-04"
+            ],
+            [
+              9,
+              "Tara",
+              "low",
+              null
+            ],
+            [
+              10,
+              "Tara",
+              "low",
+              "2024-02-06"
+            ],
+            [
+              11,
+              "Tara",
+              "high",
+              null
+            ],
+            [
+              12,
+              "Omar",
+              "low",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "resolved_on",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Isha",
+              "low",
+              null
+            ],
+            [
+              2,
+              "Isha",
+              "high",
+              "2024-03-01"
+            ],
+            [
+              3,
+              "Isha",
+              "low",
+              null
+            ],
+            [
+              4,
+              "Isha",
+              "low",
+              "2024-03-02"
+            ],
+            [
+              5,
+              "Jay",
+              "high",
+              "2024-03-03"
+            ],
+            [
+              6,
+              "Jay",
+              "low",
+              "2024-03-04"
+            ],
+            [
+              7,
+              "Jay",
+              "low",
+              "2024-03-05"
+            ],
+            [
+              8,
+              "Lata",
+              "low",
+              null
+            ],
+            [
+              9,
+              "Lata",
+              "high",
+              null
+            ],
+            [
+              10,
+              "Neel",
+              "low",
+              null
+            ],
+            [
+              11,
+              "Neel",
+              "high",
+              "2024-03-06"
+            ],
+            [
+              12,
+              "Neel",
+              "low",
+              null
+            ],
+            [
+              13,
+              "Neel",
+              "low",
+              "2024-03-07"
+            ],
+            [
+              14,
+              "Neel",
+              "high",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT agent, COUNT(*) AS total_tickets, SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY agent HAVING COUNT(*) >= 3 AND 2 * SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) >= COUNT(*) ORDER BY open_tickets DESC, agent;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, agent, priority, resolved_on)\nSELECT agent, COUNT(*) AS total_tickets",
+    "commonMistakes": [
+      "SELECT agent, COUNT(*) AS total_tickets, COUNT(*) AS open_tickets FROM tickets WHERE resolved_on IS NULL GROUP BY agent HAVING COUNT(*) >= 3 ORDER BY open_tickets DESC, agent;",
+      "SELECT agent, COUNT(*) AS total_tickets, COUNT(resolved_on) AS open_tickets FROM tickets GROUP BY agent HAVING COUNT(*) >= 3 AND 2 * COUNT(resolved_on) >= COUNT(*) ORDER BY open_tickets DESC, agent;",
+      "SELECT agent, COUNT(*) AS total_tickets, SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY agent HAVING COUNT(*) >= 3 AND 2 * SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) > COUNT(*) ORDER BY open_tickets DESC, agent;",
+      "SELECT agent, COUNT(*) AS total_tickets, SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) AS open_tickets FROM tickets GROUP BY agent HAVING 2 * SUM(CASE WHEN resolved_on IS NULL THEN 1 ELSE 0 END) >= COUNT(*) ORDER BY open_tickets DESC, agent;"
+    ]
+  }
+]

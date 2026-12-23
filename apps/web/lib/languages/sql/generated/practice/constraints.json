@@ -1,0 +1,628 @@
+[
+  {
+    "kind": "sql",
+    "title": "Build a clean member table with constraints",
+    "statement": "The table applicant has columns id, name and city. Some names are NULL. Create a new table member with four columns: id (INTEGER PRIMARY KEY), name (TEXT, required), city (TEXT) and status (TEXT, DEFAULT 'active'). Then copy id, name and city from applicant into member. Copy only applicants whose name is not NULL. Do not write a value for status in the INSERT. The default must fill it.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "applicant",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Nagpur"
+            ],
+            [
+              3,
+              null,
+              "Indore"
+            ],
+            [
+              4,
+              "Meena",
+              null
+            ],
+            [
+              5,
+              "Imran",
+              "Kota"
+            ],
+            [
+              6,
+              "Sunita",
+              "Pune"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "applicant",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "Kiran",
+              "Surat"
+            ],
+            [
+              11,
+              null,
+              null
+            ],
+            [
+              12,
+              "Divya",
+              null
+            ],
+            [
+              13,
+              "Farhan",
+              "Bhopal"
+            ],
+            [
+              14,
+              null,
+              "Agra"
+            ],
+            [
+              15,
+              "Lata",
+              "Surat"
+            ],
+            [
+              16,
+              "Mohan",
+              "Patna"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "applicant",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              7,
+              null,
+              "Kota"
+            ],
+            [
+              3,
+              "Zoya",
+              null
+            ],
+            [
+              9,
+              null,
+              null
+            ],
+            [
+              4,
+              null,
+              "Pune"
+            ],
+            [
+              8,
+              null,
+              "Agra"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "CREATE TABLE member (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT, status TEXT DEFAULT 'active');\nINSERT INTO member (id, name, city) SELECT id, name, city FROM applicant WHERE name IS NOT NULL;",
+    "probes": [
+      "SELECT id, name, city, status FROM member ORDER BY id;",
+      "SELECT COUNT(*) AS total, COUNT(name) AS with_name, SUM(CASE WHEN status = 'active' THEN 1 ELSE 0 END) AS active_rows FROM member;"
+    ],
+    "starter": "-- Tables: applicant(id, name, city)\nCREATE TABLE member (\n  id INTEGER PRIMARY KEY,\n  -- add name, city and status here\n);",
+    "commonMistakes": [
+      "CREATE TABLE member (id INTEGER PRIMARY KEY, name TEXT, city TEXT, status TEXT DEFAULT 'active');\nINSERT INTO member (id, name, city) SELECT id, name, city FROM applicant;\n-- No NOT NULL on name and no filter, so rows with NULL names are copied.",
+      "CREATE TABLE member (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT, status TEXT);\nINSERT INTO member (id, name, city) SELECT id, name, city FROM applicant WHERE name IS NOT NULL;\n-- The DEFAULT 'active' is missing, so status stays NULL.",
+      "CREATE TABLE member (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT, status TEXT DEFAULT 'active');\nINSERT INTO member (id, name, city, status) SELECT id, name, city, NULL FROM applicant WHERE name IS NOT NULL;\n-- An explicit NULL is not replaced by DEFAULT. Status becomes NULL.",
+      "CREATE TABLE member (id INTEGER PRIMARY KEY, name TEXT NOT NULL, city TEXT, status TEXT DEFAULT 'active');\nINSERT INTO member (id, name, city) SELECT id, name, city FROM applicant WHERE city IS NOT NULL;\n-- Filters on the wrong column. It drops rows with a name but no city and keeps rows with no name."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Build a clean members table from messy signups",
+    "statement": "Table signups_raw has messy rows. Create table members with these columns: member_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER with CHECK (age >= 18), city TEXT NOT NULL DEFAULT 'Unknown'. Then copy rows from signups_raw (raw_id becomes member_id). A row is valid if email is not NULL and age is NULL or at least 18. Copy only valid rows. If a valid email repeats, keep the valid row with the smallest raw_id. Replace a NULL city with 'Unknown'.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "signups_raw",
+          "columns": [
+            {
+              "name": "raw_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "age",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "asha@ex.in",
+              22,
+              "Pune"
+            ],
+            [
+              2,
+              "ravi@ex.in",
+              17,
+              "Jaipur"
+            ],
+            [
+              3,
+              "meena@ex.in",
+              null,
+              null
+            ],
+            [
+              4,
+              "asha@ex.in",
+              25,
+              "Delhi"
+            ],
+            [
+              5,
+              null,
+              30,
+              "Patna"
+            ],
+            [
+              6,
+              "imran@ex.in",
+              18,
+              "Lucknow"
+            ],
+            [
+              7,
+              "kiran@ex.in",
+              null,
+              "Nagpur"
+            ],
+            [
+              8,
+              "ravi@ex.in",
+              19,
+              "Jaipur"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "signups_raw",
+          "columns": [
+            {
+              "name": "raw_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "age",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "sunil@ex.in",
+              40,
+              "Surat"
+            ],
+            [
+              2,
+              "sunil@ex.in",
+              41,
+              "Surat"
+            ],
+            [
+              3,
+              "sunil@ex.in",
+              null,
+              null
+            ],
+            [
+              4,
+              "geeta@ex.in",
+              16,
+              "Kota"
+            ],
+            [
+              5,
+              null,
+              null,
+              null
+            ],
+            [
+              6,
+              "farah@ex.in",
+              null,
+              "Mysuru"
+            ],
+            [
+              7,
+              "farah@ex.in",
+              20,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "signups_raw",
+          "columns": [
+            {
+              "name": "raw_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "age",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              null,
+              25,
+              "Agra"
+            ],
+            [
+              2,
+              "tina@ex.in",
+              15,
+              "Agra"
+            ],
+            [
+              3,
+              "tina@ex.in",
+              15,
+              "Agra"
+            ],
+            [
+              4,
+              "omar@ex.in",
+              18,
+              null
+            ],
+            [
+              5,
+              "lata@ex.in",
+              60,
+              "Ranchi"
+            ],
+            [
+              6,
+              "omar@ex.in",
+              null,
+              "Bhopal"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "CREATE TABLE members (member_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age >= 18), city TEXT NOT NULL DEFAULT 'Unknown');\nINSERT INTO members (member_id, email, age, city)\nSELECT r.raw_id, r.email, r.age, COALESCE(r.city, 'Unknown')\nFROM signups_raw r\nWHERE r.email IS NOT NULL\n  AND (r.age IS NULL OR r.age >= 18)\n  AND r.raw_id = (SELECT MIN(s.raw_id) FROM signups_raw s WHERE s.email = r.email AND (s.age IS NULL OR s.age >= 18));",
+    "probes": [
+      "SELECT member_id, email, age, city FROM members ORDER BY member_id;",
+      "SELECT COUNT(*) AS total_rows, COUNT(age) AS rows_with_age FROM members;",
+      "SELECT city, COUNT(*) AS n FROM members GROUP BY city ORDER BY city;"
+    ],
+    "starter": "-- Tables: signups_raw(raw_id, email, age, city)\nCREATE TABLE members (\n  member_id INTEGER PRIMARY KEY,\n  -- add the other columns and rules here\n);",
+    "commonMistakes": [
+      "CREATE TABLE members (member_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age >= 18), city TEXT NOT NULL DEFAULT 'Unknown');\nINSERT INTO members (member_id, email, age, city)\nSELECT r.raw_id, r.email, r.age, COALESCE(r.city, 'Unknown')\nFROM signups_raw r\nWHERE r.email IS NOT NULL AND r.age >= 18\n  AND r.raw_id = (SELECT MIN(s.raw_id) FROM signups_raw s WHERE s.email = r.email AND s.age >= 18);\n-- Wrong: age >= 18 is not true for NULL age, so rows with unknown age are lost. CHECK would have accepted them.",
+      "CREATE TABLE members (member_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age >= 18), city TEXT NOT NULL DEFAULT 'Unknown');\nINSERT INTO members (member_id, email, age, city)\nSELECT r.raw_id, r.email, r.age, COALESCE(r.city, 'Unknown')\nFROM signups_raw r\nWHERE r.email IS NOT NULL AND (r.age IS NULL OR r.age >= 18)\n  AND r.raw_id = (SELECT MIN(s.raw_id) FROM signups_raw s WHERE s.email = r.email);\n-- Wrong: the smallest raw_id is picked from all rows, even invalid ones. A valid later row for the same email is lost.",
+      "CREATE TABLE members (member_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age >= 18), city TEXT NOT NULL DEFAULT 'Unknown');\nINSERT INTO members (member_id, email, age, city)\nSELECT r.raw_id, r.email, r.age, r.city\nFROM signups_raw r\nWHERE r.email IS NOT NULL AND r.city IS NOT NULL AND (r.age IS NULL OR r.age >= 18)\n  AND r.raw_id = (SELECT MIN(s.raw_id) FROM signups_raw s WHERE s.email = r.email AND (s.age IS NULL OR s.age >= 18));\n-- Wrong: rows with NULL city are dropped. They should be copied with city 'Unknown'. DEFAULT does not replace an explicit NULL.",
+      "CREATE TABLE members (member_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age >= 18), city TEXT NOT NULL DEFAULT 'Unknown');\nINSERT INTO members (member_id, email, age, city)\nSELECT r.raw_id, r.email, r.age, COALESCE(r.city, 'Unknown')\nFROM signups_raw r\nWHERE r.email IS NOT NULL AND (r.age IS NULL OR r.age >= 18)\n  AND r.raw_id = (SELECT MAX(s.raw_id) FROM signups_raw s WHERE s.email = r.email AND (s.age IS NULL OR s.age >= 18));\n-- Wrong: MAX keeps the newest duplicate. The problem asks for the smallest raw_id."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Build a clean signups table with rules",
+    "statement": "Table signups_raw holds messy data: signup_id, email, age, city. Create table signups with the same four columns. Rules: signup_id PRIMARY KEY; email NOT NULL and UNIQUE; age CHECK 18 to 60 (NULL is allowed); city DEFAULT 'Unknown'. Then copy only rows that obey the rules. For repeated emails, keep the smallest signup_id among valid rows. A NULL city must be stored as 'Unknown'.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "signups_raw",
+          "columns": [
+            {
+              "name": "signup_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "age",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "asha@mail.com",
+              22,
+              "Pune"
+            ],
+            [
+              2,
+              "ravi@mail.com",
+              17,
+              "Delhi"
+            ],
+            [
+              3,
+              "meena@mail.com",
+              null,
+              "Jaipur"
+            ],
+            [
+              4,
+              "asha@mail.com",
+              25,
+              null
+            ],
+            [
+              5,
+              null,
+              30,
+              "Patna"
+            ],
+            [
+              6,
+              "kiran@mail.com",
+              61,
+              "Surat"
+            ],
+            [
+              7,
+              "dev@mail.com",
+              40,
+              null
+            ],
+            [
+              8,
+              "ravi@mail.com",
+              28,
+              "Delhi"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "signups_raw",
+          "columns": [
+            {
+              "name": "signup_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "age",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "x@mail.com",
+              18,
+              "Nashik"
+            ],
+            [
+              2,
+              "x@mail.com",
+              18,
+              "Nashik"
+            ],
+            [
+              3,
+              "y@mail.com",
+              60,
+              null
+            ],
+            [
+              4,
+              "y@mail.com",
+              null,
+              "Agra"
+            ],
+            [
+              5,
+              "z@mail.com",
+              10,
+              "Goa"
+            ],
+            [
+              6,
+              null,
+              null,
+              null
+            ],
+            [
+              7,
+              "w@mail.com",
+              null,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "signups_raw",
+          "columns": [
+            {
+              "name": "signup_id",
+              "type": "number"
+            },
+            {
+              "name": "email",
+              "type": "text"
+            },
+            {
+              "name": "age",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "a@mail.com",
+              15,
+              "Kota"
+            ],
+            [
+              2,
+              "b@mail.com",
+              70,
+              null
+            ],
+            [
+              3,
+              null,
+              25,
+              "Kota"
+            ],
+            [
+              4,
+              "a@mail.com",
+              15,
+              "Kota"
+            ],
+            [
+              5,
+              "c@mail.com",
+              19,
+              "Kota"
+            ],
+            [
+              6,
+              "c@mail.com",
+              99,
+              "Mysuru"
+            ],
+            [
+              7,
+              "d@mail.com",
+              null,
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "CREATE TABLE signups (signup_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age BETWEEN 18 AND 60), city TEXT DEFAULT 'Unknown');\nINSERT INTO signups (signup_id, email, age, city)\nSELECT r.signup_id, r.email, r.age, COALESCE(r.city, 'Unknown')\nFROM signups_raw r\nWHERE r.email IS NOT NULL\n  AND (r.age IS NULL OR r.age BETWEEN 18 AND 60)\n  AND r.signup_id = (SELECT MIN(x.signup_id) FROM signups_raw x WHERE x.email = r.email AND (x.age IS NULL OR x.age BETWEEN 18 AND 60));",
+    "probes": [
+      "SELECT signup_id, email, age, city FROM signups ORDER BY signup_id;",
+      "SELECT city, COUNT(*) AS n FROM signups GROUP BY city ORDER BY city;",
+      "SELECT COUNT(*) AS total, COUNT(age) AS with_age FROM signups;"
+    ],
+    "starter": "-- Tables: signups_raw(signup_id, email, age, city)\nCREATE TABLE signups (\n  signup_id INTEGER PRIMARY KEY,\n  -- add the other columns and rules\n);",
+    "commonMistakes": [
+      "CREATE TABLE signups (signup_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age BETWEEN 18 AND 60), city TEXT DEFAULT 'Unknown');\nINSERT INTO signups (signup_id, email, age, city) SELECT r.signup_id, r.email, r.age, r.city FROM signups_raw r WHERE r.email IS NOT NULL AND (r.age IS NULL OR r.age BETWEEN 18 AND 60) AND r.signup_id = (SELECT MIN(x.signup_id) FROM signups_raw x WHERE x.email = r.email AND (x.age IS NULL OR x.age BETWEEN 18 AND 60));\n-- Wrong: DEFAULT does not replace an explicit NULL city. The city stays NULL.",
+      "CREATE TABLE signups (signup_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age BETWEEN 18 AND 60), city TEXT DEFAULT 'Unknown');\nINSERT INTO signups (signup_id, email, age, city) SELECT r.signup_id, r.email, r.age, COALESCE(r.city, 'Unknown') FROM signups_raw r WHERE r.email IS NOT NULL AND r.age BETWEEN 18 AND 60 AND r.signup_id = (SELECT MIN(x.signup_id) FROM signups_raw x WHERE x.email = r.email AND x.age BETWEEN 18 AND 60);\n-- Wrong: CHECK accepts NULL age, but this filter throws those rows away.",
+      "CREATE TABLE signups (signup_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age BETWEEN 18 AND 60), city TEXT DEFAULT 'Unknown');\nINSERT INTO signups (signup_id, email, age, city) SELECT r.signup_id, r.email, r.age, COALESCE(r.city, 'Unknown') FROM signups_raw r WHERE r.email IS NOT NULL AND (r.age IS NULL OR r.age BETWEEN 18 AND 60) AND r.signup_id = (SELECT MIN(x.signup_id) FROM signups_raw x WHERE x.email = r.email);\n-- Wrong: the smallest id is taken over all rows, even invalid ones. A valid later row is lost.",
+      "CREATE TABLE signups (signup_id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE, age INTEGER CHECK (age BETWEEN 18 AND 60), city TEXT DEFAULT 'Unknown');\nINSERT INTO signups (signup_id, email, age, city) SELECT r.signup_id, r.email, r.age, COALESCE(r.city, 'Unknown') FROM signups_raw r WHERE r.email IS NOT NULL AND (r.age IS NULL OR r.age BETWEEN 18 AND 60) AND r.signup_id = (SELECT MAX(x.signup_id) FROM signups_raw x WHERE x.email = r.email AND (x.age IS NULL OR x.age BETWEEN 18 AND 60));\n-- Wrong: MAX keeps the newest row. The task asks for the smallest signup_id."
+    ]
+  }
+]

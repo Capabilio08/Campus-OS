@@ -1,0 +1,117 @@
+[
+  {
+    "key": "keyframes",
+    "title": "Fade in the canteen special",
+    "statement": "The canteen notice starts hidden. Write a @keyframes fade-in that goes from opacity 0 to opacity 1. Play it on the notice for a few seconds. Make the notice stay visible at the end.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\n  body { font-family: sans-serif; padding: 16px; }\n  .notice {\n    opacity: 0;\n    background: #fff3cd;\n    border: 2px solid #e0a800;\n    padding: 12px;\n    border-radius: 8px;\n  }\n  /* 1. Write your @keyframes here */\n\n  /* 2. Play it on .notice with the animation property */\n</style>\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <div class=\"notice\">\n    <p>Today's special: masala dosa, Rs 40.</p>\n  </div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\n  body { font-family: sans-serif; padding: 16px; }\n  .notice {\n    opacity: 0;\n    background: #fff3cd;\n    border: 2px solid #e0a800;\n    padding: 12px;\n    border-radius: 8px;\n    animation: fadeIn 2s forwards;\n  }\n  @keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n  }\n</style>\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <div class=\"notice\">\n    <p>Today's special: masala dosa, Rs 40.</p>\n  </div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Write a @keyframes rule whose first step (from or 0%) sets opacity to 0.",
+        "check": "/@keyframes\\s+[\\w-]+[^]*?(?:from|(?<![\\d.])0%)\\s*\\{[^}]*opacity\\s*:\\s*0\\s*[;}]/.test(d.source)"
+      },
+      {
+        "text": "In the same @keyframes, the last step (to or 100%) sets opacity to 1.",
+        "check": "/@keyframes\\s+[\\w-]+[^]*?(?<![\\w-])(?:to|100%)\\s*\\{[^}]*opacity\\s*:\\s*1\\s*[;}]/.test(d.source)"
+      },
+      {
+        "text": "The .notice animation uses exactly the name you gave in @keyframes.",
+        "check": "(d.styleAny(\".notice\", [\"animation\", \"animation-name\"]) ?? \"\").split(/[\\s,]+/).includes(d.source.match(/@keyframes\\s+([\\w-]+)/)?.[1] ?? \"__none__\")"
+      },
+      {
+        "text": "The animation has a duration longer than zero, such as 2s.",
+        "check": "/(^|\\s)(0?\\.\\d*[1-9]\\d*|[1-9]\\d*(\\.\\d+)?)(s|ms)(\\s|$)/.test(d.styleAny(\".notice\", [\"animation\", \"animation-duration\"]) ?? \"\")"
+      },
+      {
+        "text": "The animation uses forwards, so the notice stays visible at the end.",
+        "check": "/(^|\\s)(forwards|both)(\\s|$)/.test(d.styleAny(\".notice\", [\"animation\", \"animation-fill-mode\"]) ?? \"\")"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\n  body { font-family: sans-serif; padding: 16px; }\n  .notice {\n    opacity: 0;\n    background: #fff3cd;\n    border: 2px solid #e0a800;\n    padding: 12px;\n    border-radius: 8px;\n    animation: fadein 2s forwards;\n  }\n  @keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n  }\n</style>\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <div class=\"notice\">\n    <p>Today's special: masala dosa, Rs 40.</p>\n  </div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\n  body { font-family: sans-serif; padding: 16px; }\n  .notice {\n    opacity: 0;\n    background: #fff3cd;\n    border: 2px solid #e0a800;\n    padding: 12px;\n    border-radius: 8px;\n    animation: fadeIn 2s;\n  }\n  @keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n  }\n</style>\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <div class=\"notice\">\n    <p>Today's special: masala dosa, Rs 40.</p>\n  </div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\n  body { font-family: sans-serif; padding: 16px; }\n  .notice {\n    opacity: 0;\n    background: #fff3cd;\n    border: 2px solid #e0a800;\n    padding: 12px;\n    border-radius: 8px;\n    animation: fadeIn forwards;\n  }\n  @keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n  }\n</style>\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <div class=\"notice\">\n    <p>Today's special: masala dosa, Rs 40.</p>\n  </div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\n  body { font-family: sans-serif; padding: 16px; }\n  .notice {\n    opacity: 0;\n    background: #fff3cd;\n    border: 2px solid #e0a800;\n    padding: 12px;\n    border-radius: 8px;\n    animation: fadeIn 2s forwards;\n  }\n  @keyframes fadeIn {\n    from { opacity: 1; }\n    to { opacity: 0; }\n  }\n</style>\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <div class=\"notice\">\n    <p>Today's special: masala dosa, Rs 40.</p>\n  </div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen special</title>\n<style>\n  body { font-family: sans-serif; padding: 16px; }\n  .notice {\n    opacity: 0;\n    background: #fff3cd;\n    border: 2px solid #e0a800;\n    padding: 12px;\n    border-radius: 8px;\n  }\n  .notices { animation: fadeIn 2s forwards; }\n  @keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n  }\n</style>\n</head>\n<body>\n  <h1>Canteen menu</h1>\n  <div class=\"notice\">\n    <p>Today's special: masala dosa, Rs 40.</p>\n  </div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "keyframes",
+    "title": "Canteen notice with a fade-in and spinner",
+    "statement": "Finish this canteen notice page. The notice must fade in and slide up after a short wait, and then stay visible. Below it, a loading circle must spin forever. Write two @keyframes blocks and play them with the animation property. Also give the notice padding and rounded corners.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen notice</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}\n.notice{border:2px solid #0a6;opacity:0}\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#0a6;border-radius:50%}\n/* 1. Add @keyframes and animation for .notice */\n/* 2. Add @keyframes and animation for .spin */\n</style>\n</head>\n<body>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<div class=\"spin\"></div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen notice</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}\n.notice{padding:16px;border:2px solid #0a6;border-radius:8px;opacity:0;animation:rise 1s ease-out 0.5s forwards}\n@keyframes rise{\nfrom{opacity:0;transform:translateY(20px)}\nto{opacity:1;transform:translateY(0)}\n}\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#0a6;border-radius:50%;animation:turn 1s linear infinite}\n@keyframes turn{\nto{transform:rotate(360deg)}\n}\n</style>\n</head>\n<body>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<div class=\"spin\"></div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Write two @keyframes blocks. Each name must match a name used in an animation property exactly.",
+        "check": "(d.source.match(/@keyframes\\s+[\\w-]+/g) ?? []).length >= 2 && d.source.match(/@keyframes\\s+[\\w-]+/g).every(k => new RegExp(\"animation(-name)?\\\\s*:[^;}]*\\\\b\" + k.split(/\\s+/)[1] + \"\\\\b\").test(d.source))"
+      },
+      {
+        "text": "The notice keyframes change opacity and transform. No keyframes step moves things with left, top, width or margin.",
+        "check": "(b => b.some(x => /opacity/.test(x) && /transform/.test(x)) && b.every(x => !/(^|[\\s{;])(left|top|width|height|margin[\\w-]*)\\s*:/.test(x)))(d.source.match(/@keyframes\\s+[\\w-]+\\s*\\{(?:[^{}]*\\{[^{}]*\\})*[^{}]*\\}/g) ?? [])"
+      },
+      {
+        "text": "The notice keeps its last step when the animation ends (use forwards).",
+        "check": "/\\b(forwards|both)\\b/.test(lc((d.style(\".notice\", \"animation\") ?? \"\") + \" \" + (d.style(\".notice\", \"animation-fill-mode\") ?? \"\")))"
+      },
+      {
+        "text": "The notice animation waits before it starts. Use a delay greater than zero.",
+        "check": "/[1-9]/.test((lc(d.style(\".notice\", \"animation\") ?? \"\").match(/[\\d.]+m?s/g) ?? [])[1] ?? \"\") || /[1-9]/.test(d.style(\".notice\", \"animation-delay\") ?? \"\")"
+      },
+      {
+        "text": "The .spin circle rotates with a linear, infinite animation, and a keyframes step uses rotate().",
+        "check": "(s => /\\binfinite\\b/.test(s) && /\\blinear\\b/.test(s))(lc((d.style(\".spin\", \"animation\") ?? \"\") + \" \" + (d.style(\".spin\", \"animation-iteration-count\") ?? \"\") + \" \" + (d.style(\".spin\", \"animation-timing-function\") ?? \"\"))) && /@keyframes[^@]*rotate\\(/.test(d.source)"
+      },
+      {
+        "text": "The .notice box has padding and a border-radius that are not zero.",
+        "check": "isNonZeroLength(d.styleAny(\".notice\", [\"padding\", \"padding-top\"])) && isNonZeroLength(d.styleAny(\".notice\", [\"border-radius\", \"border-top-left-radius\"]))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen notice</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}\n.notice{padding:16px;border:2px solid #0a6;border-radius:8px;opacity:0;animation:Rise 1s ease-out 0.5s forwards}\n@keyframes rise{\nfrom{opacity:0;transform:translateY(20px)}\nto{opacity:1;transform:translateY(0)}\n}\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#0a6;border-radius:50%;animation:turn 1s linear infinite}\n@keyframes turn{\nto{transform:rotate(360deg)}\n}\n</style>\n</head>\n<body>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<div class=\"spin\"></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen notice</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}\n.notice{padding:16px;border:2px solid #0a6;border-radius:8px;opacity:0;animation:rise 1s ease-out}\n@keyframes rise{\nfrom{opacity:0;transform:translateY(20px)}\nto{opacity:1;transform:translateY(0)}\n}\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#0a6;border-radius:50%;animation:turn 1s linear infinite}\n@keyframes turn{\nto{transform:rotate(360deg)}\n}\n</style>\n</head>\n<body>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<div class=\"spin\"></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen notice</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}\n.notice{padding:16px;border:2px solid #0a6;border-radius:8px;opacity:0;animation:rise 1s ease-out 0.5s forwards}\n@keyframes rise{\nfrom{opacity:0;margin-top:20px}\nto{opacity:1;margin-top:0}\n}\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#0a6;border-radius:50%;animation:turn 1s linear infinite}\n@keyframes turn{\nto{transform:rotate(360deg)}\n}\n</style>\n</head>\n<body>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<div class=\"spin\"></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen notice</title>\n<style>\nbody{font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}\n.notice{border:2px solid #0a6;opacity:0;animation:rise 1s ease-out 0.5s forwards}\n@keyframes rise{\nfrom{opacity:0;transform:translateY(20px)}\nto{opacity:1;transform:translateY(0)}\n}\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#0a6;border-radius:50%;animation:turn 1s ease 2}\n@keyframes turn{\nto{transform:rotate(360deg)}\n}\n</style>\n</head>\n<body>\n<p class=\"notice\">Canteen closed on Friday.</p>\n<div class=\"spin\"></div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "keyframes",
+    "title": "Result card: spinner, then fade-in",
+    "statement": "A result page shows a loading ring first. Make the ring spin without stopping. Then make the result card fade in after a 2 second wait, and stay visible. Write the keyframes and the animation properties yourself.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result</title>\n<style>\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#06c;border-radius:50%}\n.card{padding:16px;border:1px solid #333;max-width:260px}\n/* 1. Add @keyframes spin and play it on .spin */\n/* 2. Add @keyframes fade and play it on .card */\n</style>\n</head>\n<body>\n<div class=\"spin\" role=\"status\" aria-label=\"Loading\"></div>\n<div class=\"card\"><h1>Result</h1><p>Asha: 82%</p></div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result</title>\n<style>\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#06c;border-radius:50%;animation:spin 1s linear infinite}\n.card{padding:16px;border:1px solid #333;max-width:260px;opacity:0;animation:fade .6s 2s forwards}\n@keyframes spin{to{transform:rotate(360deg)}}\n@keyframes fade{from{opacity:0}to{opacity:1}}\n</style>\n</head>\n<body>\n<div class=\"spin\" role=\"status\" aria-label=\"Loading\"></div>\n<div class=\"card\"><h1>Result</h1><p>Asha: 82%</p></div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .spin ring uses a @keyframes rule that turns it a full 360deg with rotate.",
+        "check": "[...d.source.matchAll(/@keyframes\\s+([\\w-]+)\\s*\\{((?:[^{}]*\\{[^{}]*\\})*)\\s*\\}/g)].some(m => /rotate\\(\\s*(360deg|1turn)/.test(m[2]) && ((d.style('.spin','animation') ?? '') + ' ' + (d.style('.spin','animation-name') ?? '') + ' ').split(/\\s+/).includes(m[1]))"
+      },
+      {
+        "text": "The spinner has a duration longer than 0, such as 1s.",
+        "check": "num(d.style('.spin','animation-duration') ?? ((d.style('.spin','animation') ?? '').match(/-?[\\d.]+m?s/g) ?? [])[0] ?? '0') > 0"
+      },
+      {
+        "text": "The spinner repeats forever and turns at a steady speed (infinite and linear).",
+        "check": "/infinite/.test(lc((d.style('.spin','animation') ?? '') + ' ' + (d.style('.spin','animation-iteration-count') ?? ''))) && /linear/.test(lc((d.style('.spin','animation') ?? '') + ' ' + (d.style('.spin','animation-timing-function') ?? '')))"
+      },
+      {
+        "text": "The .card uses a @keyframes rule that changes opacity. The name matches exactly.",
+        "check": "[...d.source.matchAll(/@keyframes\\s+([\\w-]+)\\s*\\{((?:[^{}]*\\{[^{}]*\\})*)\\s*\\}/g)].some(m => /opacity/.test(m[2]) && ((d.style('.card','animation') ?? '') + ' ' + (d.style('.card','animation-name') ?? '') + ' ').split(/\\s+/).includes(m[1]))"
+      },
+      {
+        "text": "The card waits before it starts: its animation delay is more than 0.",
+        "check": "num(d.style('.card','animation-delay') ?? ((d.style('.card','animation') ?? '').match(/-?[\\d.]+m?s/g) ?? [])[1] ?? '0') > 0"
+      },
+      {
+        "text": "The card is hidden during the wait and stays visible after the fade ends.",
+        "check": "lc(d.style('.card','opacity') ?? '') === '0' ? /forwards|both/.test(lc((d.style('.card','animation') ?? '') + ' ' + (d.style('.card','animation-fill-mode') ?? ''))) : /backwards|both/.test(lc((d.style('.card','animation') ?? '') + ' ' + (d.style('.card','animation-fill-mode') ?? '')))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result</title>\n<style>\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#06c;border-radius:50%;animation:Spin 1s linear infinite}\n.card{padding:16px;border:1px solid #333;max-width:260px;opacity:0;animation:fade .6s 2s forwards}\n@keyframes spin{to{transform:rotate(360deg)}}\n@keyframes fade{from{opacity:0}to{opacity:1}}\n</style>\n</head>\n<body>\n<div class=\"spin\" role=\"status\" aria-label=\"Loading\"></div>\n<div class=\"card\"><h1>Result</h1><p>Asha: 82%</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result</title>\n<style>\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#06c;border-radius:50%;animation:spin 1s}\n.card{padding:16px;border:1px solid #333;max-width:260px;opacity:0;animation:fade .6s 2s forwards}\n@keyframes spin{to{transform:rotate(360deg)}}\n@keyframes fade{from{opacity:0}to{opacity:1}}\n</style>\n</head>\n<body>\n<div class=\"spin\" role=\"status\" aria-label=\"Loading\"></div>\n<div class=\"card\"><h1>Result</h1><p>Asha: 82%</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result</title>\n<style>\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#06c;border-radius:50%;animation:spin linear infinite}\n.card{padding:16px;border:1px solid #333;max-width:260px;opacity:0;animation:fade .6s 2s forwards}\n@keyframes spin{to{transform:rotate(360deg)}}\n@keyframes fade{from{opacity:0}to{opacity:1}}\n</style>\n</head>\n<body>\n<div class=\"spin\" role=\"status\" aria-label=\"Loading\"></div>\n<div class=\"card\"><h1>Result</h1><p>Asha: 82%</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result</title>\n<style>\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#06c;border-radius:50%;animation:spin 1s linear infinite}\n.card{padding:16px;border:1px solid #333;max-width:260px;opacity:0;animation:fadein .6s forwards}\n@keyframes spin{to{transform:rotate(360deg)}}\n@keyframes fade{from{opacity:0}to{opacity:1}}\n</style>\n</head>\n<body>\n<div class=\"spin\" role=\"status\" aria-label=\"Loading\"></div>\n<div class=\"card\"><h1>Result</h1><p>Asha: 82%</p></div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Result</title>\n<style>\n.spin{width:40px;height:40px;border:5px solid #ccc;border-top-color:#06c;border-radius:50%;animation:spin 1s linear infinite}\n.card{padding:16px;border:1px solid #333;max-width:260px;opacity:0;animation:fade .6s 2s}\n@keyframes spin{to{transform:rotate(360deg)}}\n@keyframes fade{from{opacity:0}to{opacity:1}}\n</style>\n</head>\n<body>\n<div class=\"spin\" role=\"status\" aria-label=\"Loading\"></div>\n<div class=\"card\"><h1>Result</h1><p>Asha: 82%</p></div>\n</body>\n</html>"
+    ]
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "key": "box-model",
+    "title": "Style a college notice card",
+    "statement": "Two notice cards sit on a page with no spacing. Use the box model in the .card rule. Set the width, add padding inside, add a border, add margin outside, and make the width include padding and border.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody { font-family: sans-serif; background: #eef; }\n.card { background: white; }\n/* Write the box model rules for .card here */\n</style>\n</head>\n<body>\n<div class=\"card\">\n<h2>Exam form</h2>\n<p>Last date is 10 March.</p>\n</div>\n<div class=\"card\">\n<h2>Library</h2>\n<p>Open till 8 pm.</p>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody { font-family: sans-serif; background: #eef; }\n.card {\n  background: white;\n  box-sizing: border-box;\n  width: 300px;\n  padding: 16px;\n  border: 2px solid #336;\n  margin-bottom: 20px;\n}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<h2>Exam form</h2>\n<p>Last date is 10 March.</p>\n</div>\n<div class=\"card\">\n<h2>Library</h2>\n<p>Open till 8 pm.</p>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .card rule uses box-sizing: border-box.",
+        "check": "lc(d.style('.card', 'box-sizing') ?? '') === 'border-box'"
+      },
+      {
+        "text": "The .card width is 300px.",
+        "check": "num(d.style('.card', 'width') ?? '') === 300 && /px/.test(lc(d.style('.card', 'width') ?? ''))"
+      },
+      {
+        "text": "The .card has padding, so the text is not touching the edge.",
+        "check": "/[1-9]/.test(d.styleAny('.card', ['padding', 'padding-top', 'padding-left']) ?? '')"
+      },
+      {
+        "text": "The .card has a visible border: a width above zero and a style such as solid.",
+        "check": "/[1-9]/.test(d.styleAny('.card', ['border', 'border-width']) ?? '') && /\\b(solid|dashed|dotted|double)\\b/.test(lc(d.styleAny('.card', ['border', 'border-style']) ?? ''))"
+      },
+      {
+        "text": "The .card has margin, so there is space outside between the two cards.",
+        "check": "/[1-9]/.test(d.styleAny('.card', ['margin', 'margin-bottom', 'margin-top']) ?? '')"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody { font-family: sans-serif; background: #eef; }\n.card {\n  background: white;\n  width: 300px;\n  padding: 16px;\n  border: 2px solid #336;\n  margin-bottom: 20px;\n}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<h2>Exam form</h2>\n<p>Last date is 10 March.</p>\n</div>\n<div class=\"card\">\n<h2>Library</h2>\n<p>Open till 8 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody { font-family: sans-serif; background: #eef; }\n.card {\n  background: white;\n  box-sizing: border-box;\n  width: 300px;\n  padding: 16px;\n  border-width: 2px;\n}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<h2>Exam form</h2>\n<p>Last date is 10 March.</p>\n</div>\n<div class=\"card\">\n<h2>Library</h2>\n<p>Open till 8 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody { font-family: sans-serif; background: #eef; }\n.card {\n  background: white;\n  box-sizing: border-box;\n  max-width: 300px;\n  border: 2px solid #336;\n  margin-bottom: 20px;\n}\nh2 { padding: 16px; }\n</style>\n</head>\n<body>\n<div class=\"card\">\n<h2>Exam form</h2>\n<p>Last date is 10 March.</p>\n</div>\n<div class=\"card\">\n<h2>Library</h2>\n<p>Open till 8 pm.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody { font-family: sans-serif; background: #eef; }\n.card {\n  background: white;\n  box-sizing: border-box;\n  width: 300px;\n  border: 2px solid #336;\n  margin: 16px;\n}\n</style>\n</head>\n<body>\n<div class=\"card\">\n<h2>Exam form</h2>\n<p>Last date is 10 March.</p>\n</div>\n<div class=\"card\">\n<h2>Library</h2>\n<p>Open till 8 pm.</p>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "box-model",
+    "title": "Result cards with the box model",
+    "statement": "Finish this result page. Style each student card as a box with a fixed width, padding, a border and space below it. Use border-box so the width stays true. Fix the HTML too, and make the grade letter a real box.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Semester Results</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#eef}\n/* TODO: style .card and .grade */\n</style>\n</head>\n<body>\n<main>\n<h1>Semester Results</h1>\n<div class=\"card\">\n<h2>Asha Verma</h2>\n<img src=\"asha.jpg\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">A</span></p>\n</div>\n<div class=\"card\">\n<h2>Ravi Kumar</h2>\n<img src=\"ravi.jpg\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">B</span></p>\n</div>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Semester Results</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#eef}\n.card{\nbox-sizing:border-box;\nwidth:280px;\npadding:16px;\nborder:2px solid #335;\nmargin-bottom:16px;\nbackground:#fff}\n.grade{display:inline-block;width:32px;text-align:center;background:#cfc}\n</style>\n</head>\n<body>\n<main>\n<h1>Semester Results</h1>\n<article class=\"card\">\n<h2>Asha Verma</h2>\n<img src=\"asha.jpg\" alt=\"Photo of Asha Verma\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">A</span></p>\n</article>\n<article class=\"card\">\n<h2>Ravi Kumar</h2>\n<img src=\"ravi.jpg\" alt=\"Photo of Ravi Kumar\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">B</span></p>\n</article>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The .card rule uses box-sizing: border-box.",
+        "check": "lc(d.styleAny(\".card\", [\"box-sizing\"]) ?? \"\") === \"border-box\""
+      },
+      {
+        "text": "The .card has a width, some padding and a border of at least 1px.",
+        "check": "/[1-9]/.test(d.styleAny(\".card\", [\"width\", \"max-width\"]) ?? \"\") && /[1-9]/.test(d.styleAny(\".card\", [\"padding\", \"padding-top\"]) ?? \"\") && /[1-9]/.test(d.styleAny(\".card\", [\"border\", \"border-width\", \"border-top\", \"border-top-width\"]) ?? \"\")"
+      },
+      {
+        "text": "The .card has space outside it at the bottom, using margin.",
+        "check": "/[1-9]/.test(d.styleAny(\".card\", [\"margin\", \"margin-bottom\"]) ?? \"\")"
+      },
+      {
+        "text": "Each student card is an article with class card and has an h2 inside it. Use at least two cards.",
+        "check": "d.all(\"article.card\").length >= 2 && d.all(\"article.card h2\").length >= d.all(\"article.card\").length"
+      },
+      {
+        "text": "Every img has a non-empty alt text.",
+        "check": "d.all(\"img\").length > 0 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\") !== \"\")"
+      },
+      {
+        "text": "The .grade span is display: inline-block and has a width, so the width works.",
+        "check": "lc(d.style(\".grade\", \"display\") ?? \"\") === \"inline-block\" && /[1-9]/.test(d.style(\".grade\", \"width\") ?? \"\")"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Semester Results</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#eef}\n.card{width:280px;padding:16px;border:2px solid #335;margin-bottom:16px;background:#fff}\n.grade{display:inline-block;width:32px;text-align:center;background:#cfc}\n</style>\n</head>\n<body>\n<main>\n<h1>Semester Results</h1>\n<article class=\"card\">\n<h2>Asha Verma</h2>\n<img src=\"asha.jpg\" alt=\"Photo of Asha Verma\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">A</span></p>\n</article>\n<article class=\"card\">\n<h2>Ravi Kumar</h2>\n<img src=\"ravi.jpg\" alt=\"Photo of Ravi Kumar\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">B</span></p>\n</article>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Semester Results</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#eef}\n.card{box-sizing:border-box;width:280px;padding:16px;border:2px solid #335;margin-bottom:16px;background:#fff}\n.grade{display:inline-block;width:32px;text-align:center;background:#cfc}\n</style>\n</head>\n<body>\n<main>\n<h1>Semester Results</h1>\n<div class=\"card\">\n<h2>Asha Verma</h2>\n<img src=\"asha.jpg\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">A</span></p>\n</div>\n<div class=\"card\">\n<h2>Ravi Kumar</h2>\n<img src=\"ravi.jpg\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">B</span></p>\n</div>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Semester Results</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#eef}\n.card{box-sizing:border-box;width:280px;padding:16px;border:2px solid #335;margin:0 auto;background:#fff}\n.grade{width:32px;text-align:center;background:#cfc}\n</style>\n</head>\n<body>\n<main>\n<h1>Semester Results</h1>\n<article class=\"card\">\n<h2>Asha Verma</h2>\n<img src=\"asha.jpg\" alt=\"Photo of Asha Verma\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">A</span></p>\n</article>\n<article class=\"card\">\n<h2>Ravi Kumar</h2>\n<img src=\"ravi.jpg\" alt=\"Photo of Ravi Kumar\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">B</span></p>\n</article>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Semester Results</title>\n<style>\nbody{font-family:Arial,sans-serif;background:#eef}\n.card{box-sizing:border-box;padding:16px;margin-bottom:16px;background:#fff}\n.grade{display:inline-block;width:32px;text-align:center;background:#cfc}\n</style>\n</head>\n<body>\n<main>\n<h1>Semester Results</h1>\n<article class=\"card\">\n<h2>Asha Verma</h2>\n<img src=\"asha.jpg\" alt=\"Photo of Asha Verma\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">A</span></p>\n</article>\n<article class=\"card\">\n<h2>Ravi Kumar</h2>\n<img src=\"ravi.jpg\" alt=\"Photo of Ravi Kumar\" width=\"60\" height=\"60\">\n<p>Grade: <span class=\"grade\">B</span></p>\n</article>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "box-model",
+    "title": "Notice cards that fit exactly",
+    "statement": "Style two college notice cards. Each card must be exactly 300px wide in total, including its padding and border. Centre the cards on the page, and give the small \"Exam\" and \"Fees\" labels a real width. Edit the CSS in the style element.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody{font-family:Arial,sans-serif}\n.notice{background:#eef}\n.tag{background:#fc0}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<span class=\"tag\">Exam</span>\n<h2>Exam form</h2>\n<p>Last date is 5 March.</p>\n</div>\n<div class=\"notice\">\n<span class=\"tag\">Fees</span>\n<h2>Fee payment</h2>\n<p>Pay at the office by 10 March.</p>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody{font-family:Arial,sans-serif}\n.notice{box-sizing:border-box;width:300px;padding:16px;border:2px solid #333;margin:0 auto 16px;background:#eef}\n.tag{display:inline-block;width:80px;padding:4px;text-align:center;background:#fc0}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<span class=\"tag\">Exam</span>\n<h2>Exam form</h2>\n<p>Last date is 5 March.</p>\n</div>\n<div class=\"notice\">\n<span class=\"tag\">Fees</span>\n<h2>Fee payment</h2>\n<p>Pay at the office by 10 March.</p>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Each .notice uses box-sizing: border-box, so its width includes padding and border.",
+        "check": "lc(d.style(\".notice\", \"box-sizing\") ?? \"\") === \"border-box\""
+      },
+      {
+        "text": "Each .notice has a width of exactly 300px.",
+        "check": "/^300px$/.test(lc(d.style(\".notice\", \"width\") ?? \"\"))"
+      },
+      {
+        "text": "Each .notice has some padding and a visible border (width and style).",
+        "check": "isNonZeroLength(d.styleAny(\".notice\", [\"padding\", \"padding-top\", \"padding-left\"])) && ((/[1-9]\\d*(\\.\\d+)?(px|rem|em)/.test(lc(d.style(\".notice\", \"border\") ?? \"\")) && /solid|dashed|dotted|double/.test(lc(d.style(\".notice\", \"border\") ?? \"\"))) || (isNonZeroLength(d.style(\".notice\", \"border-width\")) && /solid|dashed|dotted|double/.test(lc(d.style(\".notice\", \"border-style\") ?? \"\"))))"
+      },
+      {
+        "text": "Each .tag label has a width greater than 0 and is made inline-block (or block) so the width works.",
+        "check": "/^(inline-block|block)$/.test(lc(d.style(\".tag\", \"display\") ?? \"\")) && num(d.style(\".tag\", \"width\")) > 0"
+      },
+      {
+        "text": "The cards are centred with automatic left and right margins.",
+        "check": "(lc(d.style(\".notice\", \"margin-left\") ?? \"\") === \"auto\" && lc(d.style(\".notice\", \"margin-right\") ?? \"\") === \"auto\") || /^auto$|^\\S+\\s+auto(\\s+\\S+)?$|^\\S+\\s+auto\\s+\\S+\\s+auto$/.test(lc(d.style(\".notice\", \"margin\") ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody{font-family:Arial,sans-serif}\n.notice{width:300px;padding:16px;border:2px solid #333;margin:0 auto 16px;background:#eef}\n.tag{display:inline-block;width:80px;padding:4px;text-align:center;background:#fc0}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<span class=\"tag\">Exam</span>\n<h2>Exam form</h2>\n<p>Last date is 5 March.</p>\n</div>\n<div class=\"notice\">\n<span class=\"tag\">Fees</span>\n<h2>Fee payment</h2>\n<p>Pay at the office by 10 March.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody{font-family:Arial,sans-serif}\n.notice{box-sizing:border-box;width:268px;padding:16px;border:2px solid #333;margin:0 auto 16px;background:#eef}\n.tag{display:inline-block;width:80px;padding:4px;text-align:center;background:#fc0}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<span class=\"tag\">Exam</span>\n<h2>Exam form</h2>\n<p>Last date is 5 March.</p>\n</div>\n<div class=\"notice\">\n<span class=\"tag\">Fees</span>\n<h2>Fee payment</h2>\n<p>Pay at the office by 10 March.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody{font-family:Arial,sans-serif}\n.notice{box-sizing:border-box;width:300px;padding:16px;margin:0 auto 16px;background:#eef}\n.tag{display:inline-block;width:80px;padding:4px;text-align:center;background:#fc0}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<span class=\"tag\">Exam</span>\n<h2>Exam form</h2>\n<p>Last date is 5 March.</p>\n</div>\n<div class=\"notice\">\n<span class=\"tag\">Fees</span>\n<h2>Fee payment</h2>\n<p>Pay at the office by 10 March.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody{font-family:Arial,sans-serif}\n.notice{box-sizing:border-box;width:300px;padding:16px;border:2px solid #333;margin:0 auto 16px;background:#eef}\n.tag{width:80px;padding:4px;text-align:center;background:#fc0}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<span class=\"tag\">Exam</span>\n<h2>Exam form</h2>\n<p>Last date is 5 March.</p>\n</div>\n<div class=\"notice\">\n<span class=\"tag\">Fees</span>\n<h2>Fee payment</h2>\n<p>Pay at the office by 10 March.</p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College notices</title>\n<style>\nbody{font-family:Arial,sans-serif;text-align:center}\n.notice{box-sizing:border-box;width:300px;padding:16px;border:2px solid #333;margin:0 0 16px;background:#eef}\n.tag{display:inline-block;width:80px;padding:4px;background:#fc0}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<span class=\"tag\">Exam</span>\n<h2>Exam form</h2>\n<p>Last date is 5 March.</p>\n</div>\n<div class=\"notice\">\n<span class=\"tag\">Fees</span>\n<h2>Fee payment</h2>\n<p>Pay at the office by 10 March.</p>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

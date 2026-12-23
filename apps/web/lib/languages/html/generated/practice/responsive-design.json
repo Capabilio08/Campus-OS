@@ -1,0 +1,109 @@
+[
+  {
+    "key": "responsive-design",
+    "title": "Make the canteen menu responsive",
+    "statement": "This canteen menu page works only on a big screen. Make it mobile-first. Add the viewport meta tag, keep the image inside its box, and put the three menu items side by side only when the screen is at least 600px wide.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:12px}\n.item{background:#fff3d6;padding:10px;margin-bottom:10px}\n/* 1. Add the viewport meta tag in the head. */\n/* 2. Style img so it never grows wider than its box. */\n/* 3. Add a min-width: 600px media query. Inside it, make .menu show its items in a row. */\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students eating in the canteen\" width=\"600\" height=\"300\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Breakfast</h2><p>Idli, Rs 30</p></div>\n<div class=\"item\"><h2>Lunch</h2><p>Thali, Rs 60</p></div>\n<div class=\"item\"><h2>Snacks</h2><p>Samosa, Rs 15</p></div>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:12px}\nimg{max-width:100%;height:auto}\n.item{background:#fff3d6;padding:10px;margin-bottom:10px}\n@media (min-width:600px){\n.menu{display:flex;gap:10px}\n.item{flex:1;margin-bottom:0}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students eating in the canteen\" width=\"600\" height=\"300\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Breakfast</h2><p>Idli, Rs 30</p></div>\n<div class=\"item\"><h2>Lunch</h2><p>Thali, Rs 60</p></div>\n<div class=\"item\"><h2>Snacks</h2><p>Samosa, Rs 15</p></div>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The head has a viewport meta tag with width=device-width.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /width\\s*=\\s*device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "The img rule sets max-width to 100%.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\""
+      },
+      {
+        "text": "The img rule also sets height to auto, so the picture is not stretched.",
+        "check": "lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "A min-width media query makes .menu use flex or grid.",
+        "check": "/^(flex|grid)$/.test(lc(d.style(\".menu\", \"display\", { media: /min-width:\\s*\\d+/ }) ?? \"\"))"
+      },
+      {
+        "text": "Outside the media query, .menu is not flex or grid. The phone layout is the base.",
+        "check": "!/^(flex|grid)$/.test(lc(d.style(\".menu\", \"display\") ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:12px}\nimg{max-width:100%;height:auto}\n.item{background:#fff3d6;padding:10px;margin-bottom:10px}\n@media (min-width:600px){\n.menu{display:flex;gap:10px}\n.item{flex:1;margin-bottom:0}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students eating in the canteen\" width=\"600\" height=\"300\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Breakfast</h2><p>Idli, Rs 30</p></div>\n<div class=\"item\"><h2>Lunch</h2><p>Thali, Rs 60</p></div>\n<div class=\"item\"><h2>Snacks</h2><p>Samosa, Rs 15</p></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:12px}\nimg{width:600px}\n.item{background:#fff3d6;padding:10px;margin-bottom:10px}\n@media (min-width:600px){\n.menu{display:flex;gap:10px}\n.item{flex:1;margin-bottom:0}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students eating in the canteen\" width=\"600\" height=\"300\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Breakfast</h2><p>Idli, Rs 30</p></div>\n<div class=\"item\"><h2>Lunch</h2><p>Thali, Rs 60</p></div>\n<div class=\"item\"><h2>Snacks</h2><p>Samosa, Rs 15</p></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:12px}\nimg{max-width:100%}\n.item{background:#fff3d6;padding:10px;margin-bottom:10px}\n@media (min-width:600px){\n.menu{display:flex;gap:10px}\n.item{flex:1;margin-bottom:0}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students eating in the canteen\" width=\"600\" height=\"300\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Breakfast</h2><p>Idli, Rs 30</p></div>\n<div class=\"item\"><h2>Lunch</h2><p>Thali, Rs 60</p></div>\n<div class=\"item\"><h2>Snacks</h2><p>Samosa, Rs 15</p></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:12px}\nimg{max-width:100%;height:auto}\n.item{background:#fff3d6;padding:10px;margin-bottom:10px}\n@media (max-width:600px){\n.menu{display:flex;gap:10px}\n.item{flex:1;margin-bottom:0}\n}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students eating in the canteen\" width=\"600\" height=\"300\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Breakfast</h2><p>Idli, Rs 30</p></div>\n<div class=\"item\"><h2>Lunch</h2><p>Thali, Rs 60</p></div>\n<div class=\"item\"><h2>Snacks</h2><p>Samosa, Rs 15</p></div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:12px}\nimg{max-width:100%;height:auto}\n.menu{display:flex;gap:10px}\n.item{background:#fff3d6;padding:10px;flex:1}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"canteen.jpg\" alt=\"Students eating in the canteen\" width=\"600\" height=\"300\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Breakfast</h2><p>Idli, Rs 30</p></div>\n<div class=\"item\"><h2>Lunch</h2><p>Thali, Rs 60</p></div>\n<div class=\"item\"><h2>Snacks</h2><p>Samosa, Rs 15</p></div>\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "responsive-design",
+    "title": "Make the canteen menu responsive",
+    "statement": "This canteen menu is built for a wide desktop. On a 360-pixel phone it spills out of the screen. Fix the page so it works on a phone first. Then add a second column when the screen is at least 600 pixels wide.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.menu{width:700px}\n.menu img{width:600px;height:200px}\n.items{display:grid;gap:12px;grid-template-columns:1fr 1fr}\n.item{border:1px solid #888;padding:8px}\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A plate of rice, dal and sabzi\" width=\"600\" height=\"200\">\n<div class=\"items\">\n<section class=\"item\"><h2>Veg thali</h2><p>Rs 50</p></section>\n<section class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></section>\n<section class=\"item\"><h2>Tea</h2><p>Rs 10</p></section>\n<section class=\"item\"><h2>Samosa</h2><p>Rs 15</p></section>\n</div>\n</main>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.menu{max-width:700px;margin:0 auto}\nimg{max-width:100%;height:auto}\n.items{display:grid;gap:12px}\n.item{border:1px solid #888;padding:8px}\n@media (min-width:600px){\n.items{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A plate of rice, dal and sabzi\" width=\"600\" height=\"200\">\n<div class=\"items\">\n<section class=\"item\"><h2>Veg thali</h2><p>Rs 50</p></section>\n<section class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></section>\n<section class=\"item\"><h2>Tea</h2><p>Rs 10</p></section>\n<section class=\"item\"><h2>Samosa</h2><p>Rs 15</p></section>\n</div>\n</main>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a viewport meta tag with width=device-width.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /width\\s*=\\s*device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "The .menu box must not have a fixed width wider than a phone (360px). Use max-width or a percentage.",
+        "check": "!/px$/.test(lc(d.style(\".menu\", \"width\") ?? \"\")) || num(d.style(\".menu\", \"width\")) <= 360"
+      },
+      {
+        "text": "The image must shrink with its box: max-width 100% and height auto.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Outside any media query, .items must be one column (the small-screen layout).",
+        "check": "(g => g === \"\" || g === \"none\" || g === \"1fr\" || /^repeat\\(1\\s*,/.test(g))(lc(d.style(\".items\", \"grid-template-columns\") ?? \"\"))"
+      },
+      {
+        "text": "Inside a min-width media query, make .items two columns.",
+        "check": "/^repeat\\(2\\s*,|^\\S+\\s+\\S+$/.test(lc(d.style(\".items\", \"grid-template-columns\", { media: /min-width/ }) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.menu{max-width:700px;margin:0 auto}\nimg{max-width:100%}\n.items{display:grid;gap:12px}\n.item{border:1px solid #888;padding:8px}\n@media (min-width:600px){\n.items{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A plate of rice, dal and sabzi\" width=\"600\" height=\"200\">\n<div class=\"items\">\n<section class=\"item\"><h2>Veg thali</h2><p>Rs 50</p></section>\n<section class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></section>\n<section class=\"item\"><h2>Tea</h2><p>Rs 10</p></section>\n<section class=\"item\"><h2>Samosa</h2><p>Rs 15</p></section>\n</div>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.menu{width:700px}\nimg{max-width:100%;height:auto}\n.items{display:grid;gap:12px;grid-template-columns:1fr 1fr}\n.item{border:1px solid #888;padding:8px}\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A plate of rice, dal and sabzi\" width=\"600\" height=\"200\">\n<div class=\"items\">\n<section class=\"item\"><h2>Veg thali</h2><p>Rs 50</p></section>\n<section class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></section>\n<section class=\"item\"><h2>Tea</h2><p>Rs 10</p></section>\n<section class=\"item\"><h2>Samosa</h2><p>Rs 15</p></section>\n</div>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.menu{max-width:700px;margin:0 auto}\nimg{max-width:100%;height:200px}\n.items{display:grid;gap:12px}\n.item{border:1px solid #888;padding:8px}\n@media (min-width:600px){\n.items{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A plate of rice, dal and sabzi\" width=\"600\" height=\"200\">\n<div class=\"items\">\n<section class=\"item\"><h2>Veg thali</h2><p>Rs 50</p></section>\n<section class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></section>\n<section class=\"item\"><h2>Tea</h2><p>Rs 10</p></section>\n<section class=\"item\"><h2>Samosa</h2><p>Rs 15</p></section>\n</div>\n</main>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:0;padding:16px}\n.menu{max-width:700px;margin:0 auto}\nimg{max-width:100%;height:auto}\n.items{display:grid;gap:12px;grid-template-columns:1fr 1fr}\n.item{border:1px solid #888;padding:8px}\n@media (max-width:599px){\n.items{grid-template-columns:1fr}\n}\n</style>\n</head>\n<body>\n<main class=\"menu\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A plate of rice, dal and sabzi\" width=\"600\" height=\"200\">\n<div class=\"items\">\n<section class=\"item\"><h2>Veg thali</h2><p>Rs 50</p></section>\n<section class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></section>\n<section class=\"item\"><h2>Tea</h2><p>Rs 10</p></section>\n<section class=\"item\"><h2>Samosa</h2><p>Rs 15</p></section>\n</div>\n</main>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "responsive-design",
+    "title": "Responsive canteen menu",
+    "statement": "This canteen menu breaks on a phone. The page is fixed at 900px, the photo is too big, and there is no viewport tag. Fix it for a 360px phone first. Then show two columns on wide screens.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.wrap{width:900px;margin:0 auto;padding:12px}\n.item{border:1px solid #999;padding:8px;margin-bottom:8px}\n/* 1. Fix the page width and the image. */\n/* 2. Make .menu a grid: one column on phones. */\n/* 3. Two columns from 768px width. */\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A full veg thali\" width=\"800\" height=\"400\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Veg thali</h2><p>Rs 60</p></div>\n<div class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></div>\n<div class=\"item\"><h2>Tea</h2><p>Rs 10</p></div>\n<div class=\"item\"><h2>Samosa</h2><p>Rs 15</p></div>\n</div>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.wrap{max-width:900px;margin:0 auto;padding:12px}\nimg{max-width:100%;height:auto}\n.menu{display:grid;gap:8px}\n.item{border:1px solid #999;padding:8px}\n@media (min-width:768px){\n.menu{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A full veg thali\" width=\"800\" height=\"400\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Veg thali</h2><p>Rs 60</p></div>\n<div class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></div>\n<div class=\"item\"><h2>Tea</h2><p>Rs 10</p></div>\n<div class=\"item\"><h2>Samosa</h2><p>Rs 15</p></div>\n</div>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Add a viewport meta tag with width=device-width.",
+        "check": "d.one(\"meta[name=viewport]\") !== null && /width\\s*=\\s*device-width/.test(lc(d.one(\"meta[name=viewport]\").getAttribute(\"content\") ?? \"\"))"
+      },
+      {
+        "text": "The .wrap box must not have a fixed pixel width wider than 360px. Use max-width or a percentage.",
+        "check": "!(/px\\s*$/.test(lc(d.style(\".wrap\", \"width\") ?? \"\")) && num(d.style(\".wrap\", \"width\")) > 360)"
+      },
+      {
+        "text": "The image must shrink with the screen: max-width 100% and height auto.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "Outside any media query, .menu must stay one column (do not set two columns there).",
+        "check": "/^(none|1fr|100%)$/.test(lc(d.style(\".menu\", \"grid-template-columns\") ?? \"none\"))"
+      },
+      {
+        "text": "Inside a min-width: 768px media query, .menu is a grid with two columns.",
+        "check": "lc(d.style(\".menu\", \"display\", { media: /min-width:\\s*768px/ }) ?? d.style(\".menu\", \"display\") ?? \"\") === \"grid\" && /^(repeat\\(\\s*2\\s*,.*|\\S+\\s+\\S+)$/.test(lc(d.style(\".menu\", \"grid-template-columns\", { media: /min-width:\\s*768px/ }) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.wrap{max-width:900px;margin:0 auto;padding:12px}\nimg{max-width:100%;height:auto}\n.menu{display:grid;gap:8px}\n.item{border:1px solid #999;padding:8px}\n@media (min-width:768px){\n.menu{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A full veg thali\" width=\"800\" height=\"400\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Veg thali</h2><p>Rs 60</p></div>\n<div class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></div>\n<div class=\"item\"><h2>Tea</h2><p>Rs 10</p></div>\n<div class=\"item\"><h2>Samosa</h2><p>Rs 15</p></div>\n</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.wrap{width:900px;margin:0 auto;padding:12px}\n.menu{display:grid;gap:8px}\n.item{border:1px solid #999;padding:8px}\n@media (min-width:768px){\n.menu{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A full veg thali\" width=\"800\" height=\"400\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Veg thali</h2><p>Rs 60</p></div>\n<div class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></div>\n<div class=\"item\"><h2>Tea</h2><p>Rs 10</p></div>\n<div class=\"item\"><h2>Samosa</h2><p>Rs 15</p></div>\n</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.wrap{max-width:900px;margin:0 auto;padding:12px}\nimg{max-width:100%;height:auto}\n.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.item{border:1px solid #999;padding:8px}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A full veg thali\" width=\"800\" height=\"400\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Veg thali</h2><p>Rs 60</p></div>\n<div class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></div>\n<div class=\"item\"><h2>Tea</h2><p>Rs 10</p></div>\n<div class=\"item\"><h2>Samosa</h2><p>Rs 15</p></div>\n</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.wrap{max-width:900px;margin:0 auto;padding:12px}\nimg{max-width:100%}\n.menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}\n.item{border:1px solid #999;padding:8px}\n@media (max-width:767px){\n.menu{grid-template-columns:1fr}\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A full veg thali\" width=\"800\" height=\"400\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Veg thali</h2><p>Rs 60</p></div>\n<div class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></div>\n<div class=\"item\"><h2>Tea</h2><p>Rs 10</p></div>\n<div class=\"item\"><h2>Samosa</h2><p>Rs 15</p></div>\n</div>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Canteen menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\n.wrap{max-width:900px;margin:0 auto;padding:12px}\nimg{max-width:100%;height:auto}\n.menu{gap:8px}\n.item{border:1px solid #999;padding:8px}\n@media (min-width:768px){\n.menu{grid-template-columns:1fr 1fr}\n}\n</style>\n</head>\n<body>\n<div class=\"wrap\">\n<h1>Canteen menu</h1>\n<img src=\"thali.jpg\" alt=\"A full veg thali\" width=\"800\" height=\"400\">\n<div class=\"menu\">\n<div class=\"item\"><h2>Veg thali</h2><p>Rs 60</p></div>\n<div class=\"item\"><h2>Masala dosa</h2><p>Rs 40</p></div>\n<div class=\"item\"><h2>Tea</h2><p>Rs 10</p></div>\n<div class=\"item\"><h2>Samosa</h2><p>Rs 15</p></div>\n</div>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

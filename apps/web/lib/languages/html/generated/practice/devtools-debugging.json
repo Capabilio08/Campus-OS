@@ -1,0 +1,105 @@
+[
+  {
+    "key": "devtools-debugging",
+    "title": "Fix a broken college notice",
+    "statement": "This exam notice page looks wrong. Open DevTools. Read the Styles pane, the Console and the Network tab. Find each fault and fix it in the code. The image file is really named notice.jpg.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{font-family:sans-serif;margin:20px}\n.notice{background:#fff3cd;padding:16 px;border:2px solid #c90}\nh1{colour:darkred}\nimg{display:block;margin-top:12px}\n</style>\n</head>\n<body>\n<div class=\"notise\">\n<h1>Exam Notice</h1>\n<p>Semester exams start on Monday.</p>\n<img src=\"noticee.jpg\" alt=\"Exam timetable\" width=\"200\" height=\"120\">\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{font-family:sans-serif;margin:20px}\n.notice{background:#fff3cd;padding:16px;border:2px solid #c90}\nh1{color:darkred}\nimg{display:block;margin-top:12px}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<h1>Exam Notice</h1>\n<p>Semester exams start on Monday.</p>\n<img src=\"notice.jpg\" alt=\"Exam timetable\" width=\"200\" height=\"120\">\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The box around the notice uses class notice, so the .notice rule applies to it.",
+        "check": "d.one(\".notice\") !== null && d.one(\".notice h1\") !== null"
+      },
+      {
+        "text": "The heading h1 has a valid text colour (the property must be spelled correctly).",
+        "check": "lc(d.style(\"h1\", \"color\") ?? \"\") !== \"\""
+      },
+      {
+        "text": "The image src points to notice.jpg, and the image keeps a non-empty alt.",
+        "check": "d.one(\"img\") !== null && /(^|\\/)notice\\.jpg$/.test(d.one(\"img\").getAttribute(\"src\") ?? \"\") && lc(d.one(\"img\").getAttribute(\"alt\") ?? \"\") !== \"\""
+      },
+      {
+        "text": "The .notice box has a valid padding, such as 16px, with no space between number and unit.",
+        "check": "/^(\\d*\\.?\\d+(px|rem|em)\\s*)+$/.test(lc(d.styleAny(\".notice\", [\"padding\", \"padding-top\"]) ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{font-family:sans-serif;margin:20px}\n.notice{background:#fff3cd;padding:16px;border:2px solid #c90}\nh1{color:darkred}\nimg{display:block;margin-top:12px}\n</style>\n</head>\n<body>\n<div class=\"notise\">\n<h1>Exam Notice</h1>\n<p>Semester exams start on Monday.</p>\n<img src=\"notice.jpg\" alt=\"Exam timetable\" width=\"200\" height=\"120\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{font-family:sans-serif;margin:20px}\n.notice{background:#fff3cd;padding:16px;border:2px solid #c90}\nh1{colour:darkred}\nimg{display:block;margin-top:12px}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<h1>Exam Notice</h1>\n<p>Semester exams start on Monday.</p>\n<img src=\"notice.jpg\" alt=\"Exam timetable\" width=\"200\" height=\"120\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{font-family:sans-serif;margin:20px}\n.notice{background:#fff3cd;padding:16px;border:2px solid #c90}\nh1{color:darkred}\nimg{display:block;margin-top:12px}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<h1>Exam Notice</h1>\n<p>Semester exams start on Monday.</p>\n<img src=\"Notice.jpg\" alt=\"Exam timetable\" width=\"200\" height=\"120\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{font-family:sans-serif;margin:20px}\n.notice{background:#fff3cd;padding:16 px;border:2px solid #c90}\nh1{color:darkred}\nimg{display:block;margin-top:12px}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<h1>Exam Notice</h1>\n<p>Semester exams start on Monday.</p>\n<img src=\"notice.jpg\" alt=\"Exam timetable\" width=\"200\" height=\"120\">\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>College Notice</title>\n<style>\nbody{font-family:sans-serif;margin:20px}\n.notice{background:#fff3cd;padding:16px;border:2px solid #c90}\nh1{color:darkred}\nimg{display:block;margin-top:12px}\n</style>\n</head>\n<body>\n<div class=\"notice\">\n<h1>Exam Notice</h1>\n<p>Semester exams start on Monday.</p>\n<img src=\"notice.jpg\" alt=\"\" width=\"200\" height=\"120\">\n</div>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "devtools-debugging",
+    "title": "Fix the broken canteen menu",
+    "statement": "This canteen menu has four bugs. DevTools Network shows a 404 for img/Chai.JPG. The real file is chai.jpg, in the same folder as the page. The Styles pane shows a line through the red Samosa colour. Another price style is not applied at all. Find each bug and fix it in the code. Do not use !important.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #222; }\n.special { color: #b00020; }\n.price { color: green font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/Chai.JPG\" width=\"120\" height=\"80\">\n<ul id=\"menu\">\n<li>Poha <span class=\"price\">₹20</span></li>\n<li class=\"special\">Samosa <span class=\"price\">₹15</span></li>\n<li>Chai <span class=\"price\">₹10</span></li>\n</ul>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #222; }\n#menu .special { color: #b00020; }\n.price { color: green; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"chai.jpg\" alt=\"A cup of chai\" width=\"120\" height=\"80\">\n<ul id=\"menu\">\n<li>Poha <span class=\"price\">₹20</span></li>\n<li class=\"special\">Samosa <span class=\"price\">₹15</span></li>\n<li>Chai <span class=\"price\">₹10</span></li>\n</ul>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The img src points to the real file chai.jpg (lower case, no img/ folder).",
+        "check": "lc(d.one(\"img\")?.getAttribute(\"src\") ?? \"\").replace(/^\\.\\//, \"\") === \"chai.jpg\" && (d.one(\"img\")?.getAttribute(\"src\") ?? \"\").replace(/^\\.\\//, \"\") === \"chai.jpg\""
+      },
+      {
+        "text": "The img has a non-empty alt text and keeps its width and height.",
+        "check": "d.one(\"img\") !== null && lc(d.one(\"img\").getAttribute(\"alt\") ?? \"\") !== \"\" && d.one(\"img\").getAttribute(\"width\") !== null && d.one(\"img\").getAttribute(\"height\") !== null"
+      },
+      {
+        "text": "The .price rule works: it sets a colour and bold text. Check the semicolons.",
+        "check": "d.style(\".price\", \"color\") !== null && (lc(d.style(\".price\", \"font-weight\") ?? \"\") === \"bold\" || num(d.style(\".price\", \"font-weight\") ?? \"\") >= 600)"
+      },
+      {
+        "text": "The Samosa line wins a colour that is not the dark #222 or black. Make its selector stronger.",
+        "check": "d.style(\".special\", \"color\") !== null && ![\"#222\", \"#222222\", \"black\", \"#000\", \"#000000\"].includes(lc(d.style(\".special\", \"color\")))"
+      },
+      {
+        "text": "The page does not use !important anywhere.",
+        "check": "!/!\\s*important/i.test(d.source)"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #222; }\n#menu .special { color: #b00020; }\n.price { color: green; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"Chai.JPG\" alt=\"A cup of chai\" width=\"120\" height=\"80\">\n<ul id=\"menu\">\n<li>Poha <span class=\"price\">₹20</span></li>\n<li class=\"special\">Samosa <span class=\"price\">₹15</span></li>\n<li>Chai <span class=\"price\">₹10</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #222; }\n#menu .special { color: #b00020; }\n.price { color: green; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"chai.jpg\" alt=\"\" width=\"120\" height=\"80\">\n<ul id=\"menu\">\n<li>Poha <span class=\"price\">₹20</span></li>\n<li class=\"special\">Samosa <span class=\"price\">₹15</span></li>\n<li>Chai <span class=\"price\">₹10</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #222; }\n#menu .special { color: #b00020; }\n.price { color: green font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"chai.jpg\" alt=\"A cup of chai\" width=\"120\" height=\"80\">\n<ul id=\"menu\">\n<li>Poha <span class=\"price\">₹20</span></li>\n<li class=\"special\">Samosa <span class=\"price\">₹15</span></li>\n<li>Chai <span class=\"price\">₹10</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #222; }\n.special { color: #b00020; }\n.price { color: green; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"chai.jpg\" alt=\"A cup of chai\" width=\"120\" height=\"80\">\n<ul id=\"menu\">\n<li>Poha <span class=\"price\">₹20</span></li>\n<li class=\"special\">Samosa <span class=\"price\">₹15</span></li>\n<li>Chai <span class=\"price\">₹10</span></li>\n</ul>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #222; }\n.special { color: #b00020 !important; }\n.price { color: green; font-weight: bold; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"chai.jpg\" alt=\"A cup of chai\" width=\"120\" height=\"80\">\n<ul id=\"menu\">\n<li>Poha <span class=\"price\">₹20</span></li>\n<li class=\"special\">Samosa <span class=\"price\">₹15</span></li>\n<li>Chai <span class=\"price\">₹10</span></li>\n</ul>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "devtools-debugging",
+    "title": "Fix the canteen menu page",
+    "statement": "The canteen menu page looks plain. The CSS is written, but some of it does not work. Open DevTools and use Elements and Styles to find the causes. Fix the page so the two boxes have padding and a border, prices are green, and the special item is dark red.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #333; }\n.special { color: #b00020; font-weight: bold; }\n.price { colour: green; }\n.card { padding: 16px border: 1px solid #999; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"crad\">\n<h2>Breakfast</h2>\n<ul id=\"menu\">\n<li class=\"special\">Masala dosa <span class=\"price\">₹40</span></li>\n<li>Idli <span class=\"price\">₹25</span></li>\n</ul>\n</div>\n<div class=\"crad\">\n<h2>Drinks</h2>\n<p>Tea <span class=\"price\">₹10</span></p>\n</div>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #333; }\n#menu li.special { color: #b00020; font-weight: bold; }\n.price { color: green; }\n.card { padding: 16px; border: 1px solid #999; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Breakfast</h2>\n<ul id=\"menu\">\n<li class=\"special\">Masala dosa <span class=\"price\">₹40</span></li>\n<li>Idli <span class=\"price\">₹25</span></li>\n</ul>\n</div>\n<div class=\"card\">\n<h2>Drinks</h2>\n<p>Tea <span class=\"price\">₹10</span></p>\n</div>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "Both menu boxes use the class name card (no box still says crad).",
+        "check": "d.all(\".card\").length >= 2 && d.all(\".crad\").length === 0"
+      },
+      {
+        "text": "The .card rule gives the boxes padding that is not zero.",
+        "check": "isNonZeroLength(d.styleAny(\".card\", [\"padding\", \"padding-top\"]))"
+      },
+      {
+        "text": "The .card rule gives the boxes a visible border with a width such as 1px.",
+        "check": "/[1-9]\\d*(\\.\\d+)?(px|rem|em)/.test(lc(d.styleAny(\".card\", [\"border\", \"border-width\", \"border-top\", \"border-top-width\"]) ?? \"\"))"
+      },
+      {
+        "text": "The three .price items get a text colour from a valid color property.",
+        "check": "d.all(\".price\").length >= 3 && d.styleAny(\".price\", [\"color\"]) !== null"
+      },
+      {
+        "text": "The special list item shows dark red text (#b00020), not the grey from #menu li.",
+        "check": "/b00020|rgb\\(176,\\s*0,\\s*32\\)/.test(lc(d.style(\"li.special\", \"color\") ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #333; }\n#menu li.special { color: #b00020; font-weight: bold; }\n.price { color: green; }\n.card { padding: 16px; border: 1px solid #999; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Breakfast</h2>\n<ul id=\"menu\">\n<li class=\"special\">Masala dosa <span class=\"price\">₹40</span></li>\n<li>Idli <span class=\"price\">₹25</span></li>\n</ul>\n</div>\n<div class=\"crad\">\n<h2>Drinks</h2>\n<p>Tea <span class=\"price\">₹10</span></p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #333; }\n#menu li.special { color: #b00020; font-weight: bold; }\n.price { color: green; }\n.card { padding: 16px border: 1px solid #999; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Breakfast</h2>\n<ul id=\"menu\">\n<li class=\"special\">Masala dosa <span class=\"price\">₹40</span></li>\n<li>Idli <span class=\"price\">₹25</span></li>\n</ul>\n</div>\n<div class=\"card\">\n<h2>Drinks</h2>\n<p>Tea <span class=\"price\">₹10</span></p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n#menu li { color: #333; }\n#menu li.special { color: #b00020; font-weight: bold; }\n.price { colour: green; }\n.card { padding: 16px; border: 1px solid #999; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Breakfast</h2>\n<ul id=\"menu\">\n<li class=\"special\">Masala dosa <span class=\"price\">₹40</span></li>\n<li>Idli <span class=\"price\">₹25</span></li>\n</ul>\n</div>\n<div class=\"card\">\n<h2>Drinks</h2>\n<p>Tea <span class=\"price\">₹10</span></p>\n</div>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody { font-family: sans-serif; }\n.special { color: #b00020; font-weight: bold; }\n#menu li { color: #333; }\n.price { color: green; }\n.card { padding: 16px; border: 1px solid #999; }\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<div class=\"card\">\n<h2>Breakfast</h2>\n<ul id=\"menu\">\n<li class=\"special\">Masala dosa <span class=\"price\">₹40</span></li>\n<li>Idli <span class=\"price\">₹25</span></li>\n</ul>\n</div>\n<div class=\"card\">\n<h2>Drinks</h2>\n<p>Tea <span class=\"price\">₹10</span></p>\n</div>\n</body>\n</html>"
+    ]
+  }
+]

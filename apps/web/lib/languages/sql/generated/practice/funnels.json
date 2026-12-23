@@ -1,0 +1,1135 @@
+[
+  {
+    "kind": "sql",
+    "title": "Course page: view to buy conversion",
+    "statement": "The table course_events logs what users do on a course website. The step is 'view', 'cart' or 'buy'. One user can repeat a step. Return ONE row with three columns, in this order: viewers (distinct users with a 'view'), buyers (distinct users with a 'buy'), conversion_pct (100.0 * buyers / viewers, rounded to 1 decimal).",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "course_events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "view",
+              "2024-03-01"
+            ],
+            [
+              2,
+              101,
+              "view",
+              "2024-03-02"
+            ],
+            [
+              3,
+              102,
+              "view",
+              "2024-03-02"
+            ],
+            [
+              4,
+              103,
+              "view",
+              "2024-03-03"
+            ],
+            [
+              5,
+              101,
+              "buy",
+              "2024-03-03"
+            ],
+            [
+              6,
+              102,
+              "cart",
+              "2024-03-04"
+            ],
+            [
+              7,
+              104,
+              "view",
+              "2024-03-05"
+            ],
+            [
+              8,
+              101,
+              "buy",
+              "2024-03-06"
+            ],
+            [
+              9,
+              104,
+              "cart",
+              "2024-03-06"
+            ],
+            [
+              10,
+              104,
+              "buy",
+              "2024-03-07"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "course_events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              "view",
+              "2024-04-01"
+            ],
+            [
+              2,
+              202,
+              "view",
+              "2024-04-01"
+            ],
+            [
+              3,
+              203,
+              "view",
+              "2024-04-02"
+            ],
+            [
+              4,
+              201,
+              "cart",
+              "2024-04-02"
+            ],
+            [
+              5,
+              202,
+              "cart",
+              "2024-04-03"
+            ],
+            [
+              6,
+              203,
+              "cart",
+              "2024-04-03"
+            ],
+            [
+              7,
+              201,
+              "view",
+              "2024-04-04"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "course_events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              "view",
+              "2024-05-01"
+            ],
+            [
+              2,
+              302,
+              "view",
+              "2024-05-01"
+            ],
+            [
+              3,
+              303,
+              "view",
+              "2024-05-02"
+            ],
+            [
+              4,
+              303,
+              "view",
+              "2024-05-02"
+            ],
+            [
+              5,
+              303,
+              "cart",
+              "2024-05-03"
+            ],
+            [
+              6,
+              303,
+              "buy",
+              "2024-05-03"
+            ],
+            [
+              7,
+              303,
+              "buy",
+              "2024-05-04"
+            ],
+            [
+              8,
+              303,
+              "buy",
+              "2024-05-05"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": false,
+    "reference": "SELECT COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END) AS viewers, COUNT(DISTINCT CASE WHEN step = 'buy' THEN user_id END) AS buyers, ROUND(100.0 * COUNT(DISTINCT CASE WHEN step = 'buy' THEN user_id END) / COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END), 1) AS conversion_pct FROM course_events;",
+    "probes": [],
+    "starter": "-- Table: course_events(event_id, user_id, step, event_date)\nSELECT COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END) AS viewers,",
+    "commonMistakes": [
+      "SELECT COUNT(CASE WHEN step = 'view' THEN 1 END) AS viewers, COUNT(CASE WHEN step = 'buy' THEN 1 END) AS buyers, ROUND(100.0 * COUNT(CASE WHEN step = 'buy' THEN 1 END) / COUNT(CASE WHEN step = 'view' THEN 1 END), 1) AS conversion_pct FROM course_events;",
+      "SELECT COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END) AS viewers, COUNT(DISTINCT CASE WHEN step = 'buy' THEN user_id END) AS buyers, ROUND(COUNT(DISTINCT CASE WHEN step = 'buy' THEN user_id END) / COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END) * 100, 1) AS conversion_pct FROM course_events;",
+      "SELECT COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END) AS viewers, COUNT(DISTINCT CASE WHEN step = 'buy' THEN user_id END) AS buyers, 100.0 * COUNT(DISTINCT CASE WHEN step = 'buy' THEN user_id END) / COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END) AS conversion_pct FROM course_events;",
+      "SELECT COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END) AS viewers, COUNT(DISTINCT CASE WHEN step = 'buy' THEN user_id END) AS buyers, ROUND(100.0 * COUNT(DISTINCT CASE WHEN step = 'buy' THEN user_id END) / COUNT(DISTINCT CASE WHEN step = 'view' THEN user_id END), 0) AS conversion_pct FROM course_events;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Course funnel by city",
+    "statement": "Tables: students (one row per student) and lesson_events (one row per action; a student can repeat a step). For each city return city, students (all students in the city), started (distinct students with step 'started'), completed (distinct students with step 'completed') and completion_pct = completed as a percentage of started, rounded to 1 decimal. If nobody started, completion_pct must be NULL. Sort by city.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Pune"
+            ],
+            [
+              3,
+              "Meena",
+              "Pune"
+            ],
+            [
+              4,
+              "Imran",
+              "Nagpur"
+            ],
+            [
+              5,
+              "Sita",
+              "Nagpur"
+            ],
+            [
+              6,
+              "Kiran",
+              "Nagpur"
+            ],
+            [
+              7,
+              "Divya",
+              "Patna"
+            ],
+            [
+              8,
+              "Omkar",
+              "Patna"
+            ]
+          ]
+        },
+        {
+          "name": "lesson_events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "started",
+              "2024-01-05"
+            ],
+            [
+              2,
+              1,
+              "started",
+              "2024-01-06"
+            ],
+            [
+              3,
+              1,
+              "completed",
+              "2024-01-10"
+            ],
+            [
+              4,
+              2,
+              "started",
+              "2024-01-05"
+            ],
+            [
+              5,
+              3,
+              "started",
+              "2024-01-07"
+            ],
+            [
+              6,
+              4,
+              "started",
+              "2024-01-05"
+            ],
+            [
+              7,
+              4,
+              "completed",
+              "2024-01-09"
+            ],
+            [
+              8,
+              4,
+              "completed",
+              "2024-01-11"
+            ],
+            [
+              9,
+              5,
+              "started",
+              "2024-01-08"
+            ],
+            [
+              10,
+              2,
+              "completed",
+              "2024-01-12"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Neha",
+              "Surat"
+            ],
+            [
+              2,
+              "Arun",
+              "Surat"
+            ],
+            [
+              3,
+              "Pooja",
+              "Surat"
+            ],
+            [
+              4,
+              "Vijay",
+              "Agra"
+            ],
+            [
+              5,
+              "Zoya",
+              "Goa"
+            ],
+            [
+              6,
+              "Hari",
+              "Goa"
+            ]
+          ]
+        },
+        {
+          "name": "lesson_events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "started",
+              "2024-02-01"
+            ],
+            [
+              2,
+              1,
+              "completed",
+              "2024-02-04"
+            ],
+            [
+              3,
+              2,
+              "started",
+              "2024-02-01"
+            ],
+            [
+              4,
+              2,
+              "started",
+              "2024-02-02"
+            ],
+            [
+              5,
+              2,
+              "started",
+              "2024-02-03"
+            ],
+            [
+              6,
+              4,
+              "started",
+              "2024-02-01"
+            ],
+            [
+              7,
+              4,
+              "completed",
+              "2024-02-05"
+            ],
+            [
+              8,
+              4,
+              "completed",
+              "2024-02-06"
+            ],
+            [
+              9,
+              5,
+              "started",
+              "2024-02-02"
+            ],
+            [
+              10,
+              5,
+              "completed",
+              "2024-02-08"
+            ],
+            [
+              11,
+              6,
+              "started",
+              "2024-02-03"
+            ],
+            [
+              12,
+              3,
+              "completed",
+              "2024-02-07"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Tina",
+              "Jaipur"
+            ],
+            [
+              2,
+              "Raju",
+              "Jaipur"
+            ],
+            [
+              3,
+              "Sonu",
+              "Kota"
+            ],
+            [
+              4,
+              "Geeta",
+              "Kota"
+            ],
+            [
+              5,
+              "Manoj",
+              "Kota"
+            ],
+            [
+              6,
+              "Lalit",
+              "Ujjain"
+            ]
+          ]
+        },
+        {
+          "name": "lesson_events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              3,
+              "started",
+              "2024-03-01"
+            ],
+            [
+              2,
+              3,
+              "started",
+              "2024-03-02"
+            ],
+            [
+              3,
+              3,
+              "completed",
+              "2024-03-05"
+            ],
+            [
+              4,
+              4,
+              "started",
+              "2024-03-01"
+            ],
+            [
+              5,
+              4,
+              "started",
+              "2024-03-03"
+            ],
+            [
+              6,
+              5,
+              "started",
+              "2024-03-02"
+            ],
+            [
+              7,
+              6,
+              "started",
+              "2024-03-04"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT s.city,\n  COUNT(DISTINCT s.student_id) AS students,\n  COUNT(DISTINCT CASE WHEN e.step = 'started' THEN e.student_id END) AS started,\n  COUNT(DISTINCT CASE WHEN e.step = 'completed' THEN e.student_id END) AS completed,\n  ROUND(100.0 * COUNT(DISTINCT CASE WHEN e.step = 'completed' THEN e.student_id END) / NULLIF(COUNT(DISTINCT CASE WHEN e.step = 'started' THEN e.student_id END), 0), 1) AS completion_pct\nFROM students s\nLEFT JOIN lesson_events e ON e.student_id = s.student_id\nGROUP BY s.city\nORDER BY s.city;",
+    "probes": [],
+    "starter": "-- Tables: students(student_id, name, city), lesson_events(event_id, student_id, step, event_date)\nSELECT s.city,\n  COUNT(DISTINCT s.student_id) AS students",
+    "commonMistakes": [
+      "SELECT s.city, COUNT(DISTINCT s.student_id) AS students, COUNT(DISTINCT CASE WHEN e.step = 'started' THEN e.student_id END) AS started, COUNT(DISTINCT CASE WHEN e.step = 'completed' THEN e.student_id END) AS completed, ROUND(100.0 * COUNT(DISTINCT CASE WHEN e.step = 'completed' THEN e.student_id END) / NULLIF(COUNT(DISTINCT CASE WHEN e.step = 'started' THEN e.student_id END), 0), 1) AS completion_pct FROM students s INNER JOIN lesson_events e ON e.student_id = s.student_id GROUP BY s.city ORDER BY s.city; -- INNER JOIN drops students with no events, and cities with no events disappear.",
+      "SELECT s.city, COUNT(DISTINCT s.student_id) AS students, COUNT(CASE WHEN e.step = 'started' THEN 1 END) AS started, COUNT(CASE WHEN e.step = 'completed' THEN 1 END) AS completed, ROUND(100.0 * COUNT(CASE WHEN e.step = 'completed' THEN 1 END) / NULLIF(COUNT(CASE WHEN e.step = 'started' THEN 1 END), 0), 1) AS completion_pct FROM students s LEFT JOIN lesson_events e ON e.student_id = s.student_id GROUP BY s.city ORDER BY s.city; -- Counts repeated actions, not distinct students.",
+      "SELECT s.city, COUNT(DISTINCT s.student_id) AS students, COUNT(DISTINCT CASE WHEN e.step = 'started' THEN e.student_id END) AS started, COUNT(DISTINCT CASE WHEN e.step = 'completed' THEN e.student_id END) AS completed, ROUND(COUNT(DISTINCT CASE WHEN e.step = 'completed' THEN e.student_id END) / NULLIF(COUNT(DISTINCT CASE WHEN e.step = 'started' THEN e.student_id END), 0) * 100.0, 1) AS completion_pct FROM students s LEFT JOIN lesson_events e ON e.student_id = s.student_id GROUP BY s.city ORDER BY s.city; -- Whole-number division happens first, so the rate is 0 or 100 only.",
+      "SELECT s.city, COUNT(DISTINCT s.student_id) AS students, COUNT(DISTINCT CASE WHEN e.step = 'started' THEN e.student_id END) AS started, COUNT(DISTINCT CASE WHEN e.step = 'completed' THEN e.student_id END) AS completed, ROUND(100.0 * COUNT(DISTINCT CASE WHEN e.step = 'completed' THEN e.student_id END) / NULLIF(COUNT(DISTINCT CASE WHEN e.step = 'started' THEN e.student_id END), 0), 1) AS completion_pct FROM students s LEFT JOIN lesson_events e ON e.student_id = s.student_id WHERE e.step IN ('started', 'completed') GROUP BY s.city ORDER BY s.city; -- WHERE removes students with no events, so the students column is too small."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Visit-to-pay funnel by city",
+    "statement": "A shop app logs steps in events: visit, cart and pay. A user can repeat a step. Count a payer only if the same user also has a visit event. For each city, return city, visitors, payers and pay_rate. pay_rate is 100.0 * payers / visitors, rounded to 1 decimal. Count each user once. Skip cities with no visitors. Sort by pay_rate descending, then city ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "users",
+          "columns": [
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pune"
+            ],
+            [
+              2,
+              "Pune"
+            ],
+            [
+              3,
+              "Pune"
+            ],
+            [
+              4,
+              "Jaipur"
+            ],
+            [
+              5,
+              "Jaipur"
+            ],
+            [
+              6,
+              "Nagpur"
+            ],
+            [
+              7,
+              "Nagpur"
+            ],
+            [
+              8,
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "visit",
+              "2024-05-01"
+            ],
+            [
+              2,
+              1,
+              "visit",
+              "2024-05-02"
+            ],
+            [
+              3,
+              1,
+              "pay",
+              "2024-05-02"
+            ],
+            [
+              4,
+              2,
+              "visit",
+              "2024-05-01"
+            ],
+            [
+              5,
+              3,
+              "visit",
+              "2024-05-03"
+            ],
+            [
+              6,
+              4,
+              "visit",
+              "2024-05-01"
+            ],
+            [
+              7,
+              4,
+              "pay",
+              "2024-05-02"
+            ],
+            [
+              8,
+              5,
+              "pay",
+              "2024-05-03"
+            ],
+            [
+              9,
+              6,
+              "visit",
+              "2024-05-04"
+            ],
+            [
+              10,
+              7,
+              "pay",
+              "2024-05-04"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "users",
+          "columns": [
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Indore"
+            ],
+            [
+              2,
+              "Indore"
+            ],
+            [
+              3,
+              "Kochi"
+            ],
+            [
+              4,
+              "Kochi"
+            ],
+            [
+              5,
+              "Kochi"
+            ],
+            [
+              6,
+              "Patna"
+            ],
+            [
+              7,
+              "Mysuru"
+            ],
+            [
+              8,
+              "Mysuru"
+            ],
+            [
+              9,
+              "Delhi"
+            ]
+          ]
+        },
+        {
+          "name": "events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "visit",
+              "2024-06-01"
+            ],
+            [
+              2,
+              1,
+              "pay",
+              "2024-06-01"
+            ],
+            [
+              3,
+              2,
+              "visit",
+              "2024-06-02"
+            ],
+            [
+              4,
+              2,
+              "pay",
+              "2024-06-03"
+            ],
+            [
+              5,
+              3,
+              "visit",
+              "2024-06-01"
+            ],
+            [
+              6,
+              3,
+              "visit",
+              "2024-06-02"
+            ],
+            [
+              7,
+              4,
+              "visit",
+              "2024-06-02"
+            ],
+            [
+              8,
+              4,
+              "pay",
+              "2024-06-03"
+            ],
+            [
+              9,
+              4,
+              "pay",
+              "2024-06-04"
+            ],
+            [
+              10,
+              5,
+              "visit",
+              "2024-06-05"
+            ],
+            [
+              11,
+              6,
+              "pay",
+              "2024-06-05"
+            ],
+            [
+              12,
+              7,
+              "visit",
+              "2024-06-06"
+            ],
+            [
+              13,
+              7,
+              "pay",
+              "2024-06-06"
+            ],
+            [
+              14,
+              8,
+              "cart",
+              "2024-06-06"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "users",
+          "columns": [
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Goa"
+            ],
+            [
+              2,
+              "Goa"
+            ],
+            [
+              3,
+              "Goa"
+            ],
+            [
+              4,
+              "Goa"
+            ],
+            [
+              5,
+              "Agra"
+            ],
+            [
+              6,
+              "Agra"
+            ],
+            [
+              7,
+              "Bhopal"
+            ],
+            [
+              8,
+              "Rohtak"
+            ]
+          ]
+        },
+        {
+          "name": "events",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "number"
+            },
+            {
+              "name": "user_id",
+              "type": "number"
+            },
+            {
+              "name": "step",
+              "type": "text"
+            },
+            {
+              "name": "event_day",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "visit",
+              "2024-07-01"
+            ],
+            [
+              2,
+              1,
+              "cart",
+              "2024-07-01"
+            ],
+            [
+              3,
+              1,
+              "pay",
+              "2024-07-02"
+            ],
+            [
+              4,
+              2,
+              "visit",
+              "2024-07-01"
+            ],
+            [
+              5,
+              2,
+              "cart",
+              "2024-07-02"
+            ],
+            [
+              6,
+              3,
+              "visit",
+              "2024-07-03"
+            ],
+            [
+              7,
+              3,
+              "pay",
+              "2024-07-03"
+            ],
+            [
+              8,
+              4,
+              "pay",
+              "2024-07-04"
+            ],
+            [
+              9,
+              5,
+              "visit",
+              "2024-07-01"
+            ],
+            [
+              10,
+              5,
+              "visit",
+              "2024-07-02"
+            ],
+            [
+              11,
+              6,
+              "visit",
+              "2024-07-05"
+            ],
+            [
+              12,
+              7,
+              "visit",
+              "2024-07-05"
+            ],
+            [
+              13,
+              7,
+              "pay",
+              "2024-07-06"
+            ],
+            [
+              14,
+              7,
+              "pay",
+              "2024-07-07"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH per_user AS (\n  SELECT user_id,\n         MAX(CASE WHEN step = 'visit' THEN 1 ELSE 0 END) AS v,\n         MAX(CASE WHEN step = 'pay' THEN 1 ELSE 0 END) AS p\n  FROM events\n  GROUP BY user_id\n)\nSELECT u.city,\n       SUM(pu.v) AS visitors,\n       SUM(pu.v * pu.p) AS payers,\n       ROUND(100.0 * SUM(pu.v * pu.p) / SUM(pu.v), 1) AS pay_rate\nFROM users u\nJOIN per_user pu ON pu.user_id = u.user_id\nGROUP BY u.city\nHAVING SUM(pu.v) > 0\nORDER BY pay_rate DESC, u.city;",
+    "probes": [],
+    "starter": "-- users(user_id, city)\n-- events(event_id, user_id, step, event_day)\nWITH per_user AS (\n  SELECT user_id\n  FROM events\n  GROUP BY user_id\n)\nSELECT",
+    "commonMistakes": [
+      "SELECT u.city, COUNT(CASE WHEN e.step = 'visit' THEN 1 END) AS visitors, COUNT(CASE WHEN e.step = 'pay' THEN 1 END) AS payers, ROUND(100.0 * COUNT(CASE WHEN e.step = 'pay' THEN 1 END) / COUNT(CASE WHEN e.step = 'visit' THEN 1 END), 1) AS pay_rate FROM users u JOIN events e ON e.user_id = u.user_id GROUP BY u.city HAVING COUNT(CASE WHEN e.step = 'visit' THEN 1 END) > 0 ORDER BY pay_rate DESC, u.city;  -- COUNT without DISTINCT counts repeated events, not users.",
+      "SELECT u.city, COUNT(DISTINCT CASE WHEN e.step = 'visit' THEN e.user_id END) AS visitors, COUNT(DISTINCT CASE WHEN e.step = 'pay' THEN e.user_id END) AS payers, ROUND(100.0 * COUNT(DISTINCT CASE WHEN e.step = 'pay' THEN e.user_id END) / COUNT(DISTINCT CASE WHEN e.step = 'visit' THEN e.user_id END), 1) AS pay_rate FROM users u JOIN events e ON e.user_id = u.user_id GROUP BY u.city HAVING COUNT(DISTINCT CASE WHEN e.step = 'visit' THEN e.user_id END) > 0 ORDER BY pay_rate DESC, u.city;  -- Counts users who paid without a visit as payers, so the rate can pass 100.",
+      "WITH per_user AS (SELECT user_id, MAX(CASE WHEN step = 'visit' THEN 1 ELSE 0 END) AS v, MAX(CASE WHEN step = 'pay' THEN 1 ELSE 0 END) AS p FROM events GROUP BY user_id) SELECT u.city, SUM(pu.v) AS visitors, SUM(pu.v * pu.p) AS payers, ROUND(SUM(pu.v * pu.p) / SUM(pu.v) * 100, 1) AS pay_rate FROM users u JOIN per_user pu ON pu.user_id = u.user_id GROUP BY u.city HAVING SUM(pu.v) > 0 ORDER BY pay_rate DESC, u.city;  -- Divides whole numbers first, so the rate is 0 or 1 times 100.",
+      "WITH per_user AS (SELECT user_id, MAX(CASE WHEN step = 'visit' THEN 1 ELSE 0 END) AS v, MAX(CASE WHEN step = 'pay' THEN 1 ELSE 0 END) AS p FROM events GROUP BY user_id) SELECT u.city, COALESCE(SUM(pu.v), 0) AS visitors, COALESCE(SUM(pu.v * pu.p), 0) AS payers, ROUND(100.0 * SUM(pu.v * pu.p) / SUM(pu.v), 1) AS pay_rate FROM users u LEFT JOIN per_user pu ON pu.user_id = u.user_id GROUP BY u.city ORDER BY pay_rate DESC, u.city;  -- No HAVING and a LEFT JOIN keep cities with no visitors, with an empty rate."
+    ]
+  }
+]

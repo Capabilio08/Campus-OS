@@ -1,0 +1,1046 @@
+[
+  {
+    "kind": "sql",
+    "title": "Top scorers in each class",
+    "statement": "The table exam_scores has one row per student with a class and a score. Return the top scorers of each class. If students tie for the highest score, return all of them. Return class_name, student_name, score. Sort by class_name, then student_name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "10A",
+              88
+            ],
+            [
+              2,
+              "Bilal",
+              "10A",
+              92
+            ],
+            [
+              3,
+              "Chitra",
+              "10A",
+              75
+            ],
+            [
+              4,
+              "Deepak",
+              "10B",
+              81
+            ],
+            [
+              5,
+              "Esha",
+              "10B",
+              81
+            ],
+            [
+              6,
+              "Farhan",
+              "10B",
+              67
+            ],
+            [
+              7,
+              "Gita",
+              "10C",
+              90
+            ],
+            [
+              8,
+              "Harsh",
+              "10C",
+              72
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Imran",
+              "11A",
+              70
+            ],
+            [
+              2,
+              "Jaya",
+              "11A",
+              70
+            ],
+            [
+              3,
+              "Kiran",
+              "11A",
+              70
+            ],
+            [
+              4,
+              "Lata",
+              "11B",
+              95
+            ],
+            [
+              5,
+              "Manoj",
+              "11C",
+              60
+            ],
+            [
+              6,
+              "Nisha",
+              "11C",
+              85
+            ],
+            [
+              7,
+              "Omkar",
+              "11C",
+              85
+            ],
+            [
+              8,
+              "Pooja",
+              "11C",
+              59
+            ],
+            [
+              9,
+              "Qasim",
+              "11B",
+              95
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "exam_scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            },
+            {
+              "name": "class_name",
+              "type": "text"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Ravi",
+              "12A",
+              55
+            ],
+            [
+              2,
+              "Sana",
+              "12A",
+              78
+            ],
+            [
+              3,
+              "Tara",
+              "12B",
+              64
+            ],
+            [
+              4,
+              "Uday",
+              "12B",
+              64
+            ],
+            [
+              5,
+              "Vimal",
+              "12B",
+              50
+            ],
+            [
+              6,
+              "Wasim",
+              "12C",
+              99
+            ],
+            [
+              7,
+              "Yash",
+              "12A",
+              78
+            ],
+            [
+              8,
+              "Zoya",
+              "12D",
+              40
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH ranked AS (\n  SELECT class_name, student_name, score,\n         RANK() OVER (PARTITION BY class_name ORDER BY score DESC) AS rnk\n  FROM exam_scores\n)\nSELECT class_name, student_name, score\nFROM ranked\nWHERE rnk = 1\nORDER BY class_name, student_name;",
+    "probes": [],
+    "starter": "-- Table: exam_scores(student_id, student_name, class_name, score)\nWITH ranked AS (\n  SELECT class_name, student_name, score\n  -- add a rank column here\n  FROM exam_scores\n)\nSELECT class_name, student_name, score\nFROM ranked",
+    "commonMistakes": [
+      "WITH ranked AS (SELECT class_name, student_name, score, ROW_NUMBER() OVER (PARTITION BY class_name ORDER BY score DESC) AS rn FROM exam_scores) SELECT class_name, student_name, score FROM ranked WHERE rn = 1 ORDER BY class_name, student_name;  -- ROW_NUMBER gives each row a different number, so tied students are dropped.",
+      "WITH ranked AS (SELECT class_name, student_name, score, RANK() OVER (ORDER BY score DESC) AS rnk FROM exam_scores) SELECT class_name, student_name, score FROM ranked WHERE rnk = 1 ORDER BY class_name, student_name;  -- No PARTITION BY, so the rank covers the whole table and only the overall winner stays.",
+      "SELECT class_name, student_name, MAX(score) AS score FROM exam_scores GROUP BY class_name ORDER BY class_name, student_name;  -- GROUP BY gives one row per class, so tied students are lost and the name may be wrong.",
+      "WITH ranked AS (SELECT class_name, student_name, score, RANK() OVER (PARTITION BY class_name ORDER BY score) AS rnk FROM exam_scores) SELECT class_name, student_name, score FROM ranked WHERE rnk = 1 ORDER BY class_name, student_name;  -- Missing DESC, so this returns the lowest scorers."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Top 2 agents per team, with ties",
+    "statement": "Tables: agents(agent_id, agent_name, team) and tickets(ticket_id, agent_id, points). Points can be NULL. For each agent, add up the points. An agent with no points counts as 0, and every agent must be included. Inside each team, give DENSE_RANK by total points, highest first. Keep ranks 1 and 2 only. Return team, agent_name, total_points, rnk. Sort by team, then rnk, then agent_name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "North"
+            ],
+            [
+              2,
+              "Bala",
+              "North"
+            ],
+            [
+              3,
+              "Chitra",
+              "North"
+            ],
+            [
+              4,
+              "Dev",
+              "South"
+            ],
+            [
+              5,
+              "Esha",
+              "South"
+            ],
+            [
+              6,
+              "Farid",
+              "South"
+            ],
+            [
+              7,
+              "Gita",
+              "East"
+            ],
+            [
+              8,
+              "Hari",
+              "North"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "points",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              5
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              3,
+              2,
+              8
+            ],
+            [
+              4,
+              3,
+              5
+            ],
+            [
+              5,
+              3,
+              null
+            ],
+            [
+              6,
+              4,
+              10
+            ],
+            [
+              7,
+              5,
+              4
+            ],
+            [
+              8,
+              5,
+              2
+            ],
+            [
+              9,
+              6,
+              null
+            ],
+            [
+              10,
+              8,
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Imran",
+              "West"
+            ],
+            [
+              2,
+              "Jaya",
+              "West"
+            ],
+            [
+              3,
+              "Kiran",
+              "West"
+            ],
+            [
+              4,
+              "Lata",
+              "West"
+            ],
+            [
+              5,
+              "Manoj",
+              "West"
+            ],
+            [
+              6,
+              "Neha",
+              "Central"
+            ],
+            [
+              7,
+              "Om",
+              "Central"
+            ],
+            [
+              8,
+              "Pooja",
+              "Remote"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "points",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              9
+            ],
+            [
+              2,
+              2,
+              6
+            ],
+            [
+              3,
+              3,
+              6
+            ],
+            [
+              4,
+              4,
+              6
+            ],
+            [
+              5,
+              5,
+              null
+            ],
+            [
+              6,
+              6,
+              null
+            ],
+            [
+              7,
+              7,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Qadir",
+              "North"
+            ],
+            [
+              2,
+              "Rekha",
+              "North"
+            ],
+            [
+              3,
+              "Sunil",
+              "South"
+            ],
+            [
+              4,
+              "Tara",
+              "South"
+            ],
+            [
+              5,
+              "Uma",
+              "South"
+            ],
+            [
+              6,
+              "Vijay",
+              "East"
+            ],
+            [
+              7,
+              "Wasim",
+              "East"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "points",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              7
+            ],
+            [
+              2,
+              1,
+              3
+            ],
+            [
+              3,
+              2,
+              10
+            ],
+            [
+              4,
+              3,
+              4
+            ],
+            [
+              5,
+              4,
+              4
+            ],
+            [
+              6,
+              5,
+              4
+            ],
+            [
+              7,
+              6,
+              6
+            ],
+            [
+              8,
+              7,
+              null
+            ],
+            [
+              9,
+              7,
+              2
+            ],
+            [
+              10,
+              2,
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH totals AS (\n  SELECT a.agent_id, a.agent_name, a.team, COALESCE(SUM(t.points), 0) AS total_points\n  FROM agents a\n  LEFT JOIN tickets t ON t.agent_id = a.agent_id\n  GROUP BY a.agent_id, a.agent_name, a.team\n),\nranked AS (\n  SELECT team, agent_name, total_points,\n         DENSE_RANK() OVER (PARTITION BY team ORDER BY total_points DESC) AS rnk\n  FROM totals\n)\nSELECT team, agent_name, total_points, rnk\nFROM ranked\nWHERE rnk <= 2\nORDER BY team, rnk, agent_name;",
+    "probes": [],
+    "starter": "-- Tables: agents(agent_id, agent_name, team), tickets(ticket_id, agent_id, points)\nWITH totals AS (\n  SELECT a.agent_id, a.agent_name, a.team\n  FROM agents a\n)\nSELECT * FROM totals;",
+    "commonMistakes": [
+      "WITH totals AS (SELECT a.agent_id, a.agent_name, a.team, COALESCE(SUM(t.points), 0) AS total_points FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name, a.team), ranked AS (SELECT team, agent_name, total_points, ROW_NUMBER() OVER (PARTITION BY team ORDER BY total_points DESC, agent_name) AS rnk FROM totals) SELECT team, agent_name, total_points, rnk FROM ranked WHERE rnk <= 2 ORDER BY team, rnk, agent_name;  -- ROW_NUMBER gives tied agents different ranks and drops some of them.",
+      "WITH totals AS (SELECT a.agent_id, a.agent_name, a.team, COALESCE(SUM(t.points), 0) AS total_points FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name, a.team), ranked AS (SELECT team, agent_name, total_points, RANK() OVER (PARTITION BY team ORDER BY total_points DESC) AS rnk FROM totals) SELECT team, agent_name, total_points, rnk FROM ranked WHERE rnk <= 2 ORDER BY team, rnk, agent_name;  -- RANK skips numbers after a tie (1, 1, 3), so the agent who should have rank 2 is lost.",
+      "WITH totals AS (SELECT a.agent_id, a.agent_name, a.team, COALESCE(SUM(t.points), 0) AS total_points FROM agents a INNER JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name, a.team), ranked AS (SELECT team, agent_name, total_points, DENSE_RANK() OVER (PARTITION BY team ORDER BY total_points DESC) AS rnk FROM totals) SELECT team, agent_name, total_points, rnk FROM ranked WHERE rnk <= 2 ORDER BY team, rnk, agent_name;  -- INNER JOIN removes agents who have no tickets.",
+      "WITH totals AS (SELECT a.agent_id, a.agent_name, a.team, COALESCE(SUM(t.points), 0) AS total_points FROM agents a LEFT JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name, a.team), ranked AS (SELECT team, agent_name, total_points, DENSE_RANK() OVER (ORDER BY total_points DESC) AS rnk FROM totals) SELECT team, agent_name, total_points, rnk FROM ranked WHERE rnk <= 2 ORDER BY team, rnk, agent_name;  -- No PARTITION BY: the ranking covers all agents, not each team."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Second-best scorer in each team",
+    "statement": "Each player has many innings in the runs table. Add up the runs of each player. In each team, find the players whose total is the second highest distinct total. Players with equal totals share a rank. Skip teams with fewer than two distinct totals. Return team, name, total_runs. Sort by team, then name.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "players",
+          "columns": [
+            {
+              "name": "player_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Lions"
+            ],
+            [
+              2,
+              "Bala",
+              "Lions"
+            ],
+            [
+              3,
+              "Chitra",
+              "Lions"
+            ],
+            [
+              4,
+              "Dev",
+              "Tigers"
+            ],
+            [
+              5,
+              "Esha",
+              "Tigers"
+            ],
+            [
+              6,
+              "Farid",
+              "Tigers"
+            ],
+            [
+              7,
+              "Gita",
+              "Eagles"
+            ]
+          ]
+        },
+        {
+          "name": "runs",
+          "columns": [
+            {
+              "name": "player_id",
+              "type": "number"
+            },
+            {
+              "name": "match_date",
+              "type": "date"
+            },
+            {
+              "name": "runs",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-01-05",
+              40
+            ],
+            [
+              1,
+              "2024-01-12",
+              30
+            ],
+            [
+              2,
+              "2024-01-05",
+              50
+            ],
+            [
+              2,
+              "2024-01-12",
+              25
+            ],
+            [
+              3,
+              "2024-01-05",
+              50
+            ],
+            [
+              4,
+              "2024-01-06",
+              60
+            ],
+            [
+              5,
+              "2024-01-06",
+              45
+            ],
+            [
+              5,
+              "2024-01-13",
+              15
+            ],
+            [
+              6,
+              "2024-01-06",
+              30
+            ],
+            [
+              7,
+              "2024-01-06",
+              80
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "players",
+          "columns": [
+            {
+              "name": "player_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Hari",
+              "Lions"
+            ],
+            [
+              2,
+              "Indu",
+              "Lions"
+            ],
+            [
+              3,
+              "Jay",
+              "Lions"
+            ],
+            [
+              4,
+              "Kavi",
+              "Lions"
+            ],
+            [
+              5,
+              "Lata",
+              "Tigers"
+            ],
+            [
+              6,
+              "Mani",
+              "Tigers"
+            ],
+            [
+              7,
+              "Nila",
+              "Eagles"
+            ],
+            [
+              8,
+              "Omar",
+              "Eagles"
+            ],
+            [
+              9,
+              "Pia",
+              "Hawks"
+            ]
+          ]
+        },
+        {
+          "name": "runs",
+          "columns": [
+            {
+              "name": "player_id",
+              "type": "number"
+            },
+            {
+              "name": "match_date",
+              "type": "date"
+            },
+            {
+              "name": "runs",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-02-01",
+              50
+            ],
+            [
+              1,
+              "2024-02-08",
+              30
+            ],
+            [
+              2,
+              "2024-02-01",
+              80
+            ],
+            [
+              3,
+              "2024-02-01",
+              20
+            ],
+            [
+              3,
+              "2024-02-08",
+              40
+            ],
+            [
+              4,
+              "2024-02-01",
+              60
+            ],
+            [
+              5,
+              "2024-02-01",
+              90
+            ],
+            [
+              6,
+              "2024-02-01",
+              90
+            ],
+            [
+              7,
+              "2024-02-01",
+              40
+            ],
+            [
+              8,
+              "2024-02-01",
+              55
+            ],
+            [
+              9,
+              "2024-02-01",
+              70
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "players",
+          "columns": [
+            {
+              "name": "player_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Pooja",
+              "Lions"
+            ],
+            [
+              2,
+              "Qasim",
+              "Lions"
+            ],
+            [
+              3,
+              "Ravi",
+              "Tigers"
+            ],
+            [
+              4,
+              "Sana",
+              "Tigers"
+            ],
+            [
+              5,
+              "Tara",
+              "Tigers"
+            ],
+            [
+              6,
+              "Uma",
+              "Eagles"
+            ],
+            [
+              7,
+              "Vik",
+              "Eagles"
+            ],
+            [
+              8,
+              "Wasim",
+              "Eagles"
+            ]
+          ]
+        },
+        {
+          "name": "runs",
+          "columns": [
+            {
+              "name": "player_id",
+              "type": "number"
+            },
+            {
+              "name": "match_date",
+              "type": "date"
+            },
+            {
+              "name": "runs",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2024-03-02",
+              35
+            ],
+            [
+              1,
+              "2024-03-09",
+              25
+            ],
+            [
+              2,
+              "2024-03-02",
+              45
+            ],
+            [
+              3,
+              "2024-03-02",
+              100
+            ],
+            [
+              4,
+              "2024-03-02",
+              100
+            ],
+            [
+              5,
+              "2024-03-02",
+              20
+            ],
+            [
+              6,
+              "2024-03-02",
+              15
+            ],
+            [
+              6,
+              "2024-03-09",
+              15
+            ],
+            [
+              6,
+              "2024-03-16",
+              15
+            ],
+            [
+              7,
+              "2024-03-02",
+              30
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH totals AS (SELECT p.team, p.name, SUM(r.runs) AS total_runs FROM players p JOIN runs r ON r.player_id = p.player_id GROUP BY p.player_id, p.team, p.name), ranked AS (SELECT team, name, total_runs, DENSE_RANK() OVER (PARTITION BY team ORDER BY total_runs DESC) AS rnk FROM totals) SELECT team, name, total_runs FROM ranked WHERE rnk = 2 ORDER BY team, name;",
+    "probes": [],
+    "starter": "-- Tables: players(player_id, name, team), runs(player_id, match_date, runs)\nWITH totals AS (\n  SELECT ",
+    "commonMistakes": [
+      "WITH totals AS (SELECT p.team, p.name, SUM(r.runs) AS total_runs FROM players p JOIN runs r ON r.player_id = p.player_id GROUP BY p.player_id, p.team, p.name), ranked AS (SELECT team, name, total_runs, ROW_NUMBER() OVER (PARTITION BY team ORDER BY total_runs DESC) AS rnk FROM totals) SELECT team, name, total_runs FROM ranked WHERE rnk = 2 ORDER BY team, name;  -- ROW_NUMBER gives each tied player a different number, so ties are lost or cut.",
+      "WITH totals AS (SELECT p.team, p.name, SUM(r.runs) AS total_runs FROM players p JOIN runs r ON r.player_id = p.player_id GROUP BY p.player_id, p.team, p.name), ranked AS (SELECT team, name, total_runs, RANK() OVER (PARTITION BY team ORDER BY total_runs DESC) AS rnk FROM totals) SELECT team, name, total_runs FROM ranked WHERE rnk = 2 ORDER BY team, name;  -- RANK skips numbers after a tie. If two players tie at the top, rank 2 does not exist.",
+      "WITH totals AS (SELECT p.team, p.name, SUM(r.runs) AS total_runs FROM players p JOIN runs r ON r.player_id = p.player_id GROUP BY p.player_id, p.team, p.name), ranked AS (SELECT team, name, total_runs, DENSE_RANK() OVER (ORDER BY total_runs DESC) AS rnk FROM totals) SELECT team, name, total_runs FROM ranked WHERE rnk = 2 ORDER BY team, name;  -- No PARTITION BY, so only one overall second place is found, not one per team.",
+      "WITH ranked AS (SELECT p.team, p.name, r.runs AS total_runs, DENSE_RANK() OVER (PARTITION BY p.team ORDER BY r.runs DESC) AS rnk FROM players p JOIN runs r ON r.player_id = p.player_id) SELECT team, name, total_runs FROM ranked WHERE rnk = 2 ORDER BY team, name;  -- This ranks single innings, not player totals. The SUM step is missing."
+    ]
+  }
+]

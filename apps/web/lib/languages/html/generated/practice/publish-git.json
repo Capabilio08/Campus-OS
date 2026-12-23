@@ -1,0 +1,118 @@
+[
+  {
+    "key": "publish-git",
+    "title": "Publish-ready canteen menu",
+    "statement": "This canteen menu works on your laptop but will break online. Fix the file paths so they work on GitHub Pages. Then add your live link and a short image description.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"C:\\Users\\me\\site\\img\\Thali.jpg\" alt=\"\" width=\"200\" height=\"150\">\n<p><a href=\"C:\\Users\\me\\site\\notice.html\">Read the notice</a></p>\n<p>Live site: add your GitHub Pages link here.</p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"200\" height=\"150\">\n<p><a href=\"notice.html\">Read the notice</a></p>\n<p>Live site: <a href=\"https://riya.github.io/canteen-menu/\">riya.github.io/canteen-menu</a></p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The image src is a relative path. It does not start with C:, a slash, http or file.",
+        "check": "d.one(\"img\") !== null && (d.one(\"img\").getAttribute(\"src\") ?? \"\").trim().length > 0 && !/^([a-z]:|\\/|\\\\|https?:|file:)/i.test((d.one(\"img\").getAttribute(\"src\") ?? \"\").trim())"
+      },
+      {
+        "text": "The image src is img/thali.jpg, with exactly these small letters.",
+        "check": "d.one(\"img\") !== null && (d.one(\"img\").getAttribute(\"src\") ?? \"\").trim().replace(/^\\.\\//, \"\") === \"img/thali.jpg\""
+      },
+      {
+        "text": "One link points to notice.html with a relative path.",
+        "check": "d.all(\"a\").some(a => (a.getAttribute(\"href\") ?? \"\").trim().replace(/^\\.\\//, \"\") === \"notice.html\")"
+      },
+      {
+        "text": "The page has no backslash (\\) anywhere. Web paths use forward slashes (/).",
+        "check": "!d.source.includes(\"\\\\\")"
+      },
+      {
+        "text": "A link goes to a GitHub Pages address that starts with https:// and has github.io in it.",
+        "check": "d.all(\"a\").some(a => /^https:\\/\\/[a-z0-9-]+\\.github\\.io(\\/|$)/i.test((a.getAttribute(\"href\") ?? \"\").trim()))"
+      },
+      {
+        "text": "The image has a short alt text that is not empty.",
+        "check": "d.one(\"img\") !== null && lc(d.one(\"img\").getAttribute(\"alt\") ?? \"\").length > 0"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/Thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"200\" height=\"150\">\n<p><a href=\"notice.html\">Read the notice</a></p>\n<p>Live site: <a href=\"https://riya.github.io/canteen-menu/\">riya.github.io/canteen-menu</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"/img/thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"200\" height=\"150\">\n<p><a href=\"notice.html\">Read the notice</a></p>\n<p>Live site: <a href=\"https://riya.github.io/canteen-menu/\">riya.github.io/canteen-menu</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"200\" height=\"150\">\n<p><a href=\"pages\\notice.html\">Read the notice</a></p>\n<p>Live site: <a href=\"https://riya.github.io/canteen-menu/\">riya.github.io/canteen-menu</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/thali.jpg\" alt=\"Veg thali on a steel plate\" width=\"200\" height=\"150\">\n<p><a href=\"notice.html\">Read the notice</a></p>\n<p>Code: <a href=\"https://github.com/riya/canteen-menu\">github.com/riya/canteen-menu</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;max-width:480px;margin:auto}\nimg{max-width:100%;height:auto}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/thali.jpg\" alt=\"\" width=\"200\" height=\"150\">\n<p><a href=\"notice.html\">Read the notice</a></p>\n<p>Live site: <a href=\"https://riya.github.io/canteen-menu/\">riya.github.io/canteen-menu</a></p>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "publish-git",
+    "title": "Canteen menu: ready to publish",
+    "statement": "You will publish this canteen menu on GitHub Pages. Your repo has index.html, contact.html and img/thali.jpg (all lowercase). Fix the paths so they work online. Then make the image fluid and finish the page basics.",
+    "starter": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nimg{border-radius:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"C:\\Users\\Ravi\\Pictures\\Thali.jpg\">\n<p>Today: rice, dal, sabzi.</p>\n<p><a href=\"file:///C:/Users/Ravi/contact.html\">Contact the canteen</a></p>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nimg{max-width:100%;height:auto;border-radius:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/thali.jpg\" alt=\"A steel thali with rice, dal and sabzi\" width=\"400\" height=\"300\">\n<p>Today: rice, dal, sabzi.</p>\n<p><a href=\"contact.html\">Contact the canteen</a></p>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "The image uses the relative path img/thali.jpg, with exactly these small letters.",
+        "check": "d.all(\"img\").length > 0 && d.all(\"img\").every(i => /^(\\.\\/)?img\\/thali\\.jpg$/.test(i.getAttribute(\"src\") ?? \"\"))"
+      },
+      {
+        "text": "Every image has a non-empty alt, and width and height attributes.",
+        "check": "d.all(\"img\").length > 0 && d.all(\"img\").every(i => lc(i.getAttribute(\"alt\") ?? \"\") !== \"\" && num(i.getAttribute(\"width\") ?? \"\") > 0 && num(i.getAttribute(\"height\") ?? \"\") > 0)"
+      },
+      {
+        "text": "The contact link goes to contact.html as a relative link. No C: drive or file: address anywhere.",
+        "check": "d.all(\"a\").some(a => /^(\\.\\/)?contact\\.html$/.test(a.getAttribute(\"href\") ?? \"\")) && !/[a-z]:\\\\|file:/i.test(d.source)"
+      },
+      {
+        "text": "In CSS, img has max-width: 100% and height: auto, so it fits small screens.",
+        "check": "lc(d.style(\"img\", \"max-width\") ?? \"\") === \"100%\" && lc(d.style(\"img\", \"height\") ?? \"\") === \"auto\""
+      },
+      {
+        "text": "The page has a doctype, a lang on html, and a non-empty title.",
+        "check": "d.hasDoctype && /\\S/.test(d.one(\"html\")?.getAttribute(\"lang\") ?? \"\") && d.one(\"title\") !== null && lc(d.text(d.one(\"title\"))) !== \"\""
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nimg{max-width:100%;height:auto;border-radius:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/Thali.jpg\" alt=\"A steel thali with rice, dal and sabzi\" width=\"400\" height=\"300\">\n<p>Today: rice, dal, sabzi.</p>\n<p><a href=\"contact.html\">Contact the canteen</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nimg{max-width:100%;height:auto;border-radius:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"C:\\Users\\Ravi\\Pictures\\thali.jpg\" alt=\"A steel thali with rice, dal and sabzi\" width=\"400\" height=\"300\">\n<p>Today: rice, dal, sabzi.</p>\n<p><a href=\"contact.html\">Contact the canteen</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nimg{max-width:100%;height:auto;border-radius:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/thali.jpg\">\n<p>Today: rice, dal, sabzi.</p>\n<p><a href=\"contact.html\">Contact the canteen</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nimg{max-width:100%;height:auto;border-radius:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/thali.jpg\" alt=\"A steel thali with rice, dal and sabzi\" width=\"400\" height=\"300\">\n<p>Today: rice, dal, sabzi.</p>\n<p><a href=\"file:///C:/Users/Ravi/contact.html\">Contact the canteen</a></p>\n</body>\n</html>",
+      "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\nbody{font-family:Arial,sans-serif;margin:16px}\nimg{border-radius:8px}\n</style>\n</head>\n<body>\n<h1>Canteen Menu</h1>\n<img src=\"img/thali.jpg\" alt=\"A steel thali with rice, dal and sabzi\" width=\"400\" height=\"300\">\n<p>Today: rice, dal, sabzi.</p>\n<p><a href=\"contact.html\">Contact the canteen</a></p>\n</body>\n</html>"
+    ]
+  },
+  {
+    "key": "publish-git",
+    "title": "Fix a canteen menu before publishing",
+    "statement": "This canteen menu works on Asha's laptop but will break on GitHub Pages. Fix every file path so it works online. Then add a link to the repo in the footer.",
+    "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{background:#fde68a url(\"C:\\Users\\Asha\\canteen\\img\\Pattern.png\");padding:16px}\nimg{width:120px;height:auto}\nfooter{padding:12px;background:#eee}\n</style>\n</head>\n<body>\n<!-- Files in the repo (index.html is at the top):\nindex.html, about.html, img/Thali.jpg, img/Chai.jpg, img/Pattern.png -->\n<header>\n<h1>College Canteen Menu</h1>\n<a href=\"/about.html\">About us</a>\n</header>\n<main>\n<img src=\"C:\\Users\\Asha\\canteen\\img\\thali.jpg\" alt=\"Veg thali\" width=\"120\" height=\"90\">\n<img src=\"/img/chai.jpg\" alt=\"Cup of chai\" width=\"120\" height=\"90\">\n</main>\n<footer>\n<p>Made by Asha. Repo: github.com/asha/canteen</p>\n</footer>\n</body>\n</html>",
+    "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{background:#fde68a url(\"img/Pattern.png\");padding:16px}\nimg{width:120px;height:auto}\nfooter{padding:12px;background:#eee}\n</style>\n</head>\n<body>\n<!-- Files in the repo (index.html is at the top):\nindex.html, about.html, img/Thali.jpg, img/Chai.jpg, img/Pattern.png -->\n<header>\n<h1>College Canteen Menu</h1>\n<a href=\"about.html\">About us</a>\n</header>\n<main>\n<img src=\"img/Thali.jpg\" alt=\"Veg thali\" width=\"120\" height=\"90\">\n<img src=\"img/Chai.jpg\" alt=\"Cup of chai\" width=\"120\" height=\"90\">\n</main>\n<footer>\n<p>Made by Asha. <a href=\"https://github.com/asha/canteen\">Repo</a></p>\n</footer>\n</body>\n</html>",
+    "requirements": [
+      {
+        "text": "No path on the page points to a drive like C: or uses a backslash.",
+        "check": "!/\\\\|file:|(^|[^a-z])[a-z]:\\//i.test(d.source)"
+      },
+      {
+        "text": "The two images use the exact paths img/Thali.jpg and img/Chai.jpg, with the same capital letters.",
+        "check": "d.all(\"img\").some(i => /^(\\.\\/)?img\\/Thali\\.jpg$/.test(i.getAttribute(\"src\") ?? \"\")) && d.all(\"img\").some(i => /^(\\.\\/)?img\\/Chai\\.jpg$/.test(i.getAttribute(\"src\") ?? \"\"))"
+      },
+      {
+        "text": "The header background in the CSS uses the relative path img/Pattern.png inside url().",
+        "check": "/url\\(\\s*[\"']?(\\.\\/)?img\\/Pattern\\.png[\"']?\\s*\\)/.test(d.source)"
+      },
+      {
+        "text": "No src or href starts with a slash (/). Paths must stay relative to the page.",
+        "check": "d.all(\"[src],[href]\").every(e => !/^\\//.test(e.getAttribute(\"src\") ?? e.getAttribute(\"href\") ?? \"\"))"
+      },
+      {
+        "text": "The \"About us\" link goes to about.html with a relative path.",
+        "check": "d.all(\"a\").some(a => /^(\\.\\/)?about\\.html$/.test(a.getAttribute(\"href\") ?? \"\"))"
+      },
+      {
+        "text": "The footer has a link whose href is a full https://github.com/ address with a user name and repo name.",
+        "check": "d.all(\"footer a\").some(a => /^https:\\/\\/github\\.com\\/[^\\/]+\\/[^\\/]+/.test(a.getAttribute(\"href\") ?? \"\"))"
+      }
+    ],
+    "commonMistakes": [
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{background:#fde68a url(\"img/Pattern.png\");padding:16px}\nimg{width:120px;height:auto}\nfooter{padding:12px;background:#eee}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen Menu</h1>\n<a href=\"about.html\">About us</a>\n</header>\n<main>\n<img src=\"img/thali.jpg\" alt=\"Veg thali\" width=\"120\" height=\"90\">\n<img src=\"img/chai.jpg\" alt=\"Cup of chai\" width=\"120\" height=\"90\">\n</main>\n<footer>\n<p>Made by Asha. <a href=\"https://github.com/asha/canteen\">Repo</a></p>\n</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{background:#fde68a url(\"C:\\Users\\Asha\\canteen\\img\\Pattern.png\");padding:16px}\nimg{width:120px;height:auto}\nfooter{padding:12px;background:#eee}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen Menu</h1>\n<a href=\"about.html\">About us</a>\n</header>\n<main>\n<img src=\"img/Thali.jpg\" alt=\"Veg thali\" width=\"120\" height=\"90\">\n<img src=\"img/Chai.jpg\" alt=\"Cup of chai\" width=\"120\" height=\"90\">\n</main>\n<footer>\n<p>Made by Asha. <a href=\"https://github.com/asha/canteen\">Repo</a></p>\n</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{background:#fde68a url(\"/img/Pattern.png\");padding:16px}\nimg{width:120px;height:auto}\nfooter{padding:12px;background:#eee}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen Menu</h1>\n<a href=\"/about.html\">About us</a>\n</header>\n<main>\n<img src=\"/img/Thali.jpg\" alt=\"Veg thali\" width=\"120\" height=\"90\">\n<img src=\"/img/Chai.jpg\" alt=\"Cup of chai\" width=\"120\" height=\"90\">\n</main>\n<footer>\n<p>Made by Asha. <a href=\"https://github.com/asha/canteen\">Repo</a></p>\n</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{background:#fde68a url(\"img/Pattern.png\");padding:16px}\nimg{width:120px;height:auto}\nfooter{padding:12px;background:#eee}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen Menu</h1>\n<a href=\"about.html\">About us</a>\n</header>\n<main>\n<img src=\"img/Thali.jpg\" alt=\"Veg thali\" width=\"120\" height=\"90\">\n<img src=\"img/Chai.jpg\" alt=\"Cup of chai\" width=\"120\" height=\"90\">\n</main>\n<footer>\n<p>Made by Asha. Repo: github.com/asha/canteen</p>\n</footer>\n</body>\n</html>",
+      "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Canteen Menu</title>\n<style>\nbody{font-family:sans-serif;margin:0}\nheader{background:#fde68a url(\"img\\Pattern.png\");padding:16px}\nimg{width:120px;height:auto}\nfooter{padding:12px;background:#eee}\n</style>\n</head>\n<body>\n<header>\n<h1>College Canteen Menu</h1>\n<a href=\"about.html\">About us</a>\n</header>\n<main>\n<img src=\"img/Thali.jpg\" alt=\"Veg thali\" width=\"120\" height=\"90\">\n<img src=\"img/Chai.jpg\" alt=\"Cup of chai\" width=\"120\" height=\"90\">\n</main>\n<footer>\n<p>Made by Asha. <a href=\"github.com/asha/canteen\">Repo</a></p>\n</footer>\n</body>\n</html>"
+    ]
+  }
+]

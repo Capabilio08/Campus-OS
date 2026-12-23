@@ -1,0 +1,49 @@
+{
+  "key": "css-typography-colour",
+  "title": "Style an article page",
+  "statement": "Style the study-tips article page. Set readable text, a text width, a heading colour from a CSS variable, a gradient hero, and a card with a shadow and rounded corners. Write all CSS inside the style element. Do not change the HTML.",
+  "starter": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Study tips</title>\n<style>\n/* Write your CSS here */\n</style>\n</head>\n<body>\n<div class=\"hero\">Read better, study better</div>\n<article>\n<h1>Study tips</h1>\n<p>Study a little every day. Short sessions help you remember more.</p>\n<div class=\"card\"><p>Tip: write one question after each page.</p></div>\n<p>Rest your eyes. Sleep well before an exam.</p>\n</article>\n</body>\n</html>",
+  "reference": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Study tips</title>\n<style>\n:root{--brand:#1d4ed8}\nbody{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:1.125rem;line-height:1.6;margin:0;background:#f1f5f9}\n.hero{background:linear-gradient(90deg,#fde68a,#fca5a5);padding:2rem;text-align:center}\narticle{max-width:65ch;margin:0 auto;padding:1rem}\nh1{color:var(--brand)}\n.card{background:#fff;padding:1rem;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n</style>\n</head>\n<body>\n<div class=\"hero\">Read better, study better</div>\n<article>\n<h1>Study tips</h1>\n<p>Study a little every day. Short sessions help you remember more.</p>\n<div class=\"card\"><p>Tip: write one question after each page.</p></div>\n<p>Rest your eyes. Sleep well before an exam.</p>\n</article>\n</body>\n</html>",
+  "requirements": [
+    {
+      "text": "Set the font size on body (or html) in rem units, for example 1.125rem.",
+      "check": "/rem\\s*$/.test(lc(d.styleAny(\"body\", [\"font-size\"]) ?? d.styleAny(\"html\", [\"font-size\"]) ?? \"\"))"
+    },
+    {
+      "text": "Set font-family on body to a system font stack: two or more fonts, one of them system-ui or Segoe UI, ending with sans-serif or serif.",
+      "check": "(f => /,/.test(f) && /(system-ui|-apple-system|blinkmacsystemfont|segoe ui|roboto)/.test(f) && /(sans-serif|serif)\\s*$/.test(f))(lc(d.styleAny(\"body\", [\"font-family\"]) ?? \"\"))"
+    },
+    {
+      "text": "Set line-height to a plain number of at least 1.5 (no unit), on body or p.",
+      "check": "(v => /^[0-9.]+$/.test(v) && num(v) >= 1.5)(lc(d.styleAny(\"p\", [\"line-height\"]) ?? d.styleAny(\"body\", [\"line-height\"]) ?? \"\"))"
+    },
+    {
+      "text": "Limit the text width with max-width in ch units, between 60ch and 70ch, on article.",
+      "check": "(v => /ch$/.test(v) && num(v) >= 60 && num(v) <= 70)(lc(d.styleAny(\"article\", [\"max-width\"]) ?? d.styleAny(\"p\", [\"max-width\"]) ?? \"\"))"
+    },
+    {
+      "text": "Define a custom property on :root and use it with var() as the h1 colour.",
+      "check": "(m => m !== null && d.customProp(m[1]) !== null)(/var\\(\\s*(--[\\w-]+)/.exec(d.style(\"h1\", \"color\") ?? \"\"))"
+    },
+    {
+      "text": "Give the .hero element a background that uses linear-gradient().",
+      "check": "/linear-gradient\\(/.test(lc(d.styleAny(\".hero\", [\"background-image\", \"background\"]) ?? \"\"))"
+    },
+    {
+      "text": "Give the .card a box-shadow that is not none.",
+      "check": "(v => v !== \"\" && v !== \"none\")(lc(d.style(\".card\", \"box-shadow\") ?? \"\"))"
+    },
+    {
+      "text": "Give the .card a border-radius larger than zero, such as 12px.",
+      "check": "isNonZeroLength(d.styleAny(\".card\", [\"border-radius\"]))"
+    }
+  ],
+  "commonMistakes": [
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Study tips</title>\n<style>\n:root{--brand:#1d4ed8}\nbody{font-family:Arial;font-size:18px;line-height:1.6;margin:0;background:#f1f5f9}\n.hero{background:linear-gradient(90deg,#fde68a,#fca5a5);padding:2rem;text-align:center}\narticle{max-width:65ch;margin:0 auto;padding:1rem}\nh1{color:var(--brand)}\n.card{background:#fff;padding:1rem;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n</style>\n</head>\n<body>\n<div class=\"hero\">Read better, study better</div>\n<article>\n<h1>Study tips</h1>\n<p>Study a little every day. Short sessions help you remember more.</p>\n<div class=\"card\"><p>Tip: write one question after each page.</p></div>\n<p>Rest your eyes. Sleep well before an exam.</p>\n</article>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Study tips</title>\n<style>\n:root{--brand:#1d4ed8}\nbody{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:1.125rem;line-height:24px;margin:0;background:#f1f5f9}\n.hero{background:linear-gradient(90deg,#fde68a,#fca5a5);padding:2rem;text-align:center}\narticle{max-width:650px;margin:0 auto;padding:1rem}\nh1{color:var(--brand)}\n.card{background:#fff;padding:1rem;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n</style>\n</head>\n<body>\n<div class=\"hero\">Read better, study better</div>\n<article>\n<h1>Study tips</h1>\n<p>Study a little every day. Short sessions help you remember more.</p>\n<div class=\"card\"><p>Tip: write one question after each page.</p></div>\n<p>Rest your eyes. Sleep well before an exam.</p>\n</article>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Study tips</title>\n<style>\n:root{--brand:#1d4ed8}\nbody{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:1.125rem;line-height:1.6;margin:0;background:#f1f5f9}\n.hero{background:linear-gradient(90deg,#fde68a,#fca5a5);padding:2rem;text-align:center}\narticle{max-width:65ch;margin:0 auto;padding:1rem}\nh1{color:--brand}\n.card{background:#fff;padding:1rem;border-radius:12px;box-shadow:none}\n</style>\n</head>\n<body>\n<div class=\"hero\">Read better, study better</div>\n<article>\n<h1>Study tips</h1>\n<p>Study a little every day. Short sessions help you remember more.</p>\n<div class=\"card\"><p>Tip: write one question after each page.</p></div>\n<p>Rest your eyes. Sleep well before an exam.</p>\n</article>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Study tips</title>\n<style>\nbody{--brand:#1d4ed8;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:1.125rem;line-height:1.6;margin:0;background:#f1f5f9}\n.hero{background-color:linear-gradient(90deg,#fde68a,#fca5a5);padding:2rem;text-align:center}\narticle{max-width:65ch;margin:0 auto;padding:1rem}\nh1{color:var(--brand)}\n.card{background:#fff;padding:1rem;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n</style>\n</head>\n<body>\n<div class=\"hero\">Read better, study better</div>\n<article>\n<h1>Study tips</h1>\n<p>Study a little every day. Short sessions help you remember more.</p>\n<div class=\"card\"><p>Tip: write one question after each page.</p></div>\n<p>Rest your eyes. Sleep well before an exam.</p>\n</article>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Study tips</title>\n<style>\n:root{--brand:#1d4ed8}\nbody{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:1.125rem;line-height:1.2;margin:0;background:#f1f5f9}\n.hero{background:linear-gradient(90deg,#fde68a,#fca5a5);padding:2rem;text-align:center}\narticle{max-width:65%;margin:0 auto;padding:1rem}\nh1{color:var(--brand)}\n.card{background:#fff;padding:1rem;radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.25)}\n</style>\n</head>\n<body>\n<div class=\"hero\">Read better, study better</div>\n<article>\n<h1>Study tips</h1>\n<p>Study a little every day. Short sessions help you remember more.</p>\n<div class=\"card\"><p>Tip: write one question after each page.</p></div>\n<p>Rest your eyes. Sleep well before an exam.</p>\n</article>\n</body>\n</html>",
+    "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Study tips</title>\n<style>\n:root{--brand:#1d4ed8}\nbody{font-family:system-ui,\"Segoe UI\";font-size:1.125rem;line-height:1.6;margin:0;background:#f1f5f9}\n.hero{background:linear-gradient(90deg,#fde68a,#fca5a5);padding:2rem;text-align:center}\narticle{max-width:65ch;margin:0 auto;padding:1rem}\nh1{color:var(--brand)}\n.card{background:#fff;padding:1rem;border-radius:12px}\n.cards{box-shadow:0 2px 8px rgba(0,0,0,.25)}\n</style>\n</head>\n<body>\n<div class=\"hero\">Read better, study better</div>\n<article>\n<h1>Study tips</h1>\n<p>Study a little every day. Short sessions help you remember more.</p>\n<div class=\"card\"><p>Tip: write one question after each page.</p></div>\n<p>Rest your eyes. Sleep well before an exam.</p>\n</article>\n</body>\n</html>"
+  ]
+}

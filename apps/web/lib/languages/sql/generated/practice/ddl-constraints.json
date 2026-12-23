@@ -1,0 +1,944 @@
+[
+  {
+    "kind": "sql",
+    "title": "Build a memberships table with a primary key",
+    "statement": "Table club_requests holds requests to join clubs. Create a table memberships with columns student_id INTEGER, club_id INTEGER and joined_on TEXT. None of them may be NULL. Make (student_id, club_id) the PRIMARY KEY. Then insert one row for each request with status 'approved'. Use request_date as joined_on.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "club_requests",
+          "columns": [
+            {
+              "name": "request_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "request_date",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              1,
+              "2024-06-03",
+              "approved"
+            ],
+            [
+              2,
+              102,
+              1,
+              "2024-06-04",
+              "pending"
+            ],
+            [
+              3,
+              101,
+              2,
+              "2024-06-05",
+              "rejected"
+            ],
+            [
+              4,
+              103,
+              2,
+              "2024-06-06",
+              "approved"
+            ],
+            [
+              5,
+              104,
+              3,
+              "2024-06-07",
+              "approved"
+            ],
+            [
+              6,
+              102,
+              3,
+              "2024-06-08",
+              "approved"
+            ],
+            [
+              7,
+              105,
+              1,
+              "2024-06-09",
+              "pending"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "club_requests",
+          "columns": [
+            {
+              "name": "request_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "request_date",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              5,
+              "2024-07-01",
+              "pending"
+            ],
+            [
+              2,
+              202,
+              5,
+              "2024-07-02",
+              "pending"
+            ],
+            [
+              3,
+              201,
+              6,
+              "2024-07-03",
+              "approved"
+            ],
+            [
+              4,
+              203,
+              6,
+              "2024-07-03",
+              "approved"
+            ],
+            [
+              5,
+              203,
+              5,
+              "2024-07-04",
+              "rejected"
+            ],
+            [
+              6,
+              204,
+              7,
+              "2024-07-05",
+              "approved"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "club_requests",
+          "columns": [
+            {
+              "name": "request_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "request_date",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              9,
+              "2024-08-01",
+              "pending"
+            ],
+            [
+              2,
+              302,
+              9,
+              "2024-08-02",
+              "rejected"
+            ],
+            [
+              3,
+              301,
+              8,
+              "2024-08-03",
+              "pending"
+            ],
+            [
+              4,
+              303,
+              8,
+              "2024-08-04",
+              "rejected"
+            ],
+            [
+              5,
+              302,
+              8,
+              "2024-08-05",
+              "pending"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "CREATE TABLE memberships (student_id INTEGER NOT NULL, club_id INTEGER NOT NULL, joined_on TEXT NOT NULL, PRIMARY KEY (student_id, club_id));\nINSERT INTO memberships (student_id, club_id, joined_on) SELECT student_id, club_id, request_date FROM club_requests WHERE status = 'approved';",
+    "probes": [
+      "SELECT student_id, club_id, joined_on FROM memberships ORDER BY student_id, club_id;",
+      "SELECT COUNT(*) AS total_rows FROM memberships;",
+      "SELECT club_id, COUNT(*) AS members FROM memberships GROUP BY club_id ORDER BY club_id;"
+    ],
+    "starter": "-- Table: club_requests(request_id, student_id, club_id, request_date, status)\nCREATE TABLE memberships (\n  student_id INTEGER NOT NULL,\n  -- add the other columns and the primary key\n);",
+    "commonMistakes": [
+      "CREATE TABLE memberships (student_id INTEGER NOT NULL, club_id INTEGER NOT NULL, joined_on TEXT NOT NULL, PRIMARY KEY (student_id, club_id));\nINSERT INTO memberships (student_id, club_id, joined_on) SELECT student_id, club_id, request_date FROM club_requests;",
+      "CREATE TABLE memberships (student_id INTEGER NOT NULL, club_id INTEGER NOT NULL, joined_on TEXT NOT NULL, PRIMARY KEY (student_id, club_id));\nINSERT INTO memberships (student_id, club_id, joined_on) SELECT student_id, club_id, request_date FROM club_requests WHERE status <> 'rejected';",
+      "CREATE TABLE memberships (student_id INTEGER NOT NULL, club_id INTEGER NOT NULL, joined_on TEXT NOT NULL, PRIMARY KEY (student_id, club_id));\nINSERT INTO memberships (student_id, club_id, joined_on) SELECT club_id, student_id, request_date FROM club_requests WHERE status = 'approved';",
+      "CREATE TABLE memberships (student_id INTEGER NOT NULL, club_id INTEGER NOT NULL, joined_on TEXT NOT NULL, PRIMARY KEY (student_id, club_id));\nINSERT INTO memberships (student_id, club_id, joined_on) SELECT student_id, club_id, request_date FROM club_requests WHERE status = 'Approved';"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Club memberships: a junction table",
+    "statement": "Students sign up for clubs. The signups table has repeats and some rows with no club. Create a table memberships with student_id INTEGER, club_id INTEGER and first_signup TEXT. All three must be NOT NULL. The primary key is the pair (student_id, club_id). Both ids must reference students and clubs. Then fill it with one row per student and club pair. Set first_signup to the earliest signup_date. Skip signups with no club.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha"
+            ],
+            [
+              2,
+              "Ravi"
+            ],
+            [
+              3,
+              "Meena"
+            ],
+            [
+              4,
+              "Imran"
+            ],
+            [
+              5,
+              "Sunita"
+            ]
+          ]
+        },
+        {
+          "name": "clubs",
+          "columns": [
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "club_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "Chess"
+            ],
+            [
+              20,
+              "Drama"
+            ],
+            [
+              30,
+              "Coding"
+            ],
+            [
+              40,
+              "Music"
+            ],
+            [
+              50,
+              "Quiz"
+            ]
+          ]
+        },
+        {
+          "name": "signups",
+          "columns": [
+            {
+              "name": "signup_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "signup_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              10,
+              "2024-07-05"
+            ],
+            [
+              2,
+              1,
+              10,
+              "2024-07-01"
+            ],
+            [
+              3,
+              1,
+              20,
+              "2024-07-03"
+            ],
+            [
+              4,
+              2,
+              30,
+              "2024-07-02"
+            ],
+            [
+              5,
+              3,
+              null,
+              "2024-07-04"
+            ],
+            [
+              6,
+              3,
+              30,
+              "2024-07-06"
+            ],
+            [
+              7,
+              4,
+              10,
+              "2024-07-07"
+            ],
+            [
+              8,
+              2,
+              30,
+              "2024-07-09"
+            ],
+            [
+              9,
+              5,
+              null,
+              "2024-07-08"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Kiran"
+            ],
+            [
+              2,
+              "Lata"
+            ],
+            [
+              3,
+              "Mohan"
+            ],
+            [
+              4,
+              "Neha"
+            ],
+            [
+              5,
+              "Omar"
+            ],
+            [
+              6,
+              "Pooja"
+            ]
+          ]
+        },
+        {
+          "name": "clubs",
+          "columns": [
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "club_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "Chess"
+            ],
+            [
+              20,
+              "Drama"
+            ],
+            [
+              30,
+              "Coding"
+            ],
+            [
+              40,
+              "Music"
+            ],
+            [
+              50,
+              "Quiz"
+            ]
+          ]
+        },
+        {
+          "name": "signups",
+          "columns": [
+            {
+              "name": "signup_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "signup_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              40,
+              "2024-08-01"
+            ],
+            [
+              2,
+              1,
+              40,
+              "2024-08-01"
+            ],
+            [
+              3,
+              2,
+              40,
+              "2024-08-02"
+            ],
+            [
+              4,
+              2,
+              50,
+              "2024-08-02"
+            ],
+            [
+              5,
+              2,
+              50,
+              "2024-08-09"
+            ],
+            [
+              6,
+              3,
+              null,
+              "2024-08-03"
+            ],
+            [
+              7,
+              4,
+              10,
+              "2024-08-04"
+            ],
+            [
+              8,
+              5,
+              20,
+              "2024-08-05"
+            ],
+            [
+              9,
+              5,
+              10,
+              "2024-08-06"
+            ],
+            [
+              10,
+              5,
+              null,
+              "2024-08-07"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "student_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Tara"
+            ],
+            [
+              2,
+              "Uday"
+            ],
+            [
+              3,
+              "Vimal"
+            ],
+            [
+              4,
+              "Wasim"
+            ],
+            [
+              5,
+              "Yash"
+            ]
+          ]
+        },
+        {
+          "name": "clubs",
+          "columns": [
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "club_name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              "Chess"
+            ],
+            [
+              20,
+              "Drama"
+            ],
+            [
+              30,
+              "Coding"
+            ],
+            [
+              40,
+              "Music"
+            ],
+            [
+              50,
+              "Quiz"
+            ]
+          ]
+        },
+        {
+          "name": "signups",
+          "columns": [
+            {
+              "name": "signup_id",
+              "type": "number"
+            },
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "club_id",
+              "type": "number"
+            },
+            {
+              "name": "signup_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              30,
+              "2024-09-01"
+            ],
+            [
+              2,
+              2,
+              30,
+              "2024-09-01"
+            ],
+            [
+              3,
+              3,
+              30,
+              "2024-09-02"
+            ],
+            [
+              4,
+              4,
+              null,
+              "2024-09-02"
+            ],
+            [
+              5,
+              1,
+              30,
+              "2024-09-05"
+            ],
+            [
+              6,
+              5,
+              20,
+              "2024-09-03"
+            ],
+            [
+              7,
+              5,
+              20,
+              "2024-09-03"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "CREATE TABLE memberships (student_id INTEGER NOT NULL REFERENCES students(student_id), club_id INTEGER NOT NULL REFERENCES clubs(club_id), first_signup TEXT NOT NULL, PRIMARY KEY (student_id, club_id)); INSERT INTO memberships (student_id, club_id, first_signup) SELECT student_id, club_id, MIN(signup_date) FROM signups WHERE club_id IS NOT NULL GROUP BY student_id, club_id;",
+    "probes": [
+      "SELECT student_id, club_id, first_signup FROM memberships ORDER BY student_id, club_id;",
+      "SELECT c.club_name, COUNT(m.student_id) AS members FROM clubs c LEFT JOIN memberships m ON m.club_id = c.club_id GROUP BY c.club_id, c.club_name ORDER BY c.club_name;",
+      "SELECT s.student_name, COUNT(m.club_id) AS clubs_joined FROM students s LEFT JOIN memberships m ON m.student_id = s.student_id GROUP BY s.student_id, s.student_name ORDER BY s.student_name;"
+    ],
+    "starter": "-- Tables: students(student_id, student_name), clubs(club_id, club_name), signups(signup_id, student_id, club_id, signup_date)\nCREATE TABLE memberships (",
+    "commonMistakes": [
+      "CREATE TABLE memberships (student_id INTEGER NOT NULL REFERENCES students(student_id), club_id INTEGER NOT NULL REFERENCES clubs(club_id), first_signup TEXT NOT NULL, PRIMARY KEY (student_id, club_id)); INSERT INTO memberships (student_id, club_id, first_signup) SELECT student_id, club_id, MAX(signup_date) FROM signups WHERE club_id IS NOT NULL GROUP BY student_id, club_id;",
+      "CREATE TABLE memberships (student_id INTEGER, club_id INTEGER, first_signup TEXT); INSERT INTO memberships (student_id, club_id, first_signup) SELECT DISTINCT student_id, club_id, signup_date FROM signups WHERE club_id IS NOT NULL;",
+      "CREATE TABLE memberships (student_id INTEGER NOT NULL REFERENCES students(student_id), club_id INTEGER NOT NULL REFERENCES clubs(club_id), first_signup TEXT NOT NULL, PRIMARY KEY (student_id, club_id)); INSERT INTO memberships (student_id, club_id, first_signup) SELECT student_id, club_id, MIN(signup_date) FROM signups WHERE club_id IS NOT NULL GROUP BY student_id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Fix a wide table with a junction table",
+    "statement": "The table candidates stores up to three skills per person in the columns skill1, skill2 and skill3. Empty slots are NULL. A skill can repeat for one person. Write a script with two steps. First, create the table candidate_skill with columns candidate_id (INTEGER) and skill (TEXT). Neither column may be NULL. One candidate can have one skill only once. Second, fill it with one row for each candidate and each distinct skill. Do not insert NULL skills. Do not change candidates.",
+    "mode": "script",
+    "datasets": [
+      [
+        {
+          "name": "candidates",
+          "columns": [
+            {
+              "name": "candidate_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "skill1",
+              "type": "text"
+            },
+            {
+              "name": "skill2",
+              "type": "text"
+            },
+            {
+              "name": "skill3",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "SQL",
+              "Python",
+              "SQL"
+            ],
+            [
+              2,
+              "Bilal",
+              "Java",
+              null,
+              null
+            ],
+            [
+              3,
+              "Chitra",
+              null,
+              null,
+              null
+            ],
+            [
+              4,
+              "Dev",
+              "Python",
+              "Java",
+              "SQL"
+            ],
+            [
+              5,
+              "Esha",
+              null,
+              "SQL",
+              null
+            ],
+            [
+              6,
+              "Farhan",
+              "Java",
+              "Java",
+              "Java"
+            ],
+            [
+              7,
+              "Gita",
+              null,
+              "Python",
+              "Python"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "candidates",
+          "columns": [
+            {
+              "name": "candidate_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "skill1",
+              "type": "text"
+            },
+            {
+              "name": "skill2",
+              "type": "text"
+            },
+            {
+              "name": "skill3",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Meena",
+              "Excel",
+              null,
+              "Excel"
+            ],
+            [
+              2,
+              "Nitin",
+              null,
+              null,
+              "Excel"
+            ],
+            [
+              3,
+              "Omar",
+              "Tally",
+              "Excel",
+              "Tally"
+            ],
+            [
+              4,
+              "Pooja",
+              null,
+              null,
+              null
+            ],
+            [
+              5,
+              "Qadir",
+              "Tally",
+              null,
+              null
+            ],
+            [
+              6,
+              "Riya",
+              "Excel",
+              "Tally",
+              "Typing"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "candidates",
+          "columns": [
+            {
+              "name": "candidate_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "skill1",
+              "type": "text"
+            },
+            {
+              "name": "skill2",
+              "type": "text"
+            },
+            {
+              "name": "skill3",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Sana",
+              "C",
+              "C",
+              "C"
+            ],
+            [
+              2,
+              "Tarun",
+              null,
+              null,
+              "C"
+            ],
+            [
+              3,
+              "Uma",
+              "Go",
+              null,
+              "Rust"
+            ],
+            [
+              4,
+              "Vijay",
+              "Rust",
+              "Go",
+              null
+            ],
+            [
+              5,
+              "Wasim",
+              null,
+              null,
+              null
+            ],
+            [
+              6,
+              "Yash",
+              "Go",
+              "Go",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": false,
+    "reference": "CREATE TABLE candidate_skill (\n  candidate_id INTEGER NOT NULL,\n  skill TEXT NOT NULL,\n  PRIMARY KEY (candidate_id, skill)\n);\nINSERT INTO candidate_skill (candidate_id, skill)\nSELECT candidate_id, skill1 FROM candidates WHERE skill1 IS NOT NULL\nUNION\nSELECT candidate_id, skill2 FROM candidates WHERE skill2 IS NOT NULL\nUNION\nSELECT candidate_id, skill3 FROM candidates WHERE skill3 IS NOT NULL;",
+    "probes": [
+      "SELECT candidate_id, skill FROM candidate_skill ORDER BY candidate_id, skill;",
+      "SELECT skill, COUNT(*) AS people FROM candidate_skill GROUP BY skill ORDER BY skill;",
+      "SELECT c.name, COUNT(s.skill) AS skills FROM candidates c LEFT JOIN candidate_skill s ON s.candidate_id = c.candidate_id GROUP BY c.candidate_id, c.name ORDER BY c.name;"
+    ],
+    "starter": "-- Table: candidates(candidate_id, name, skill1, skill2, skill3)\nCREATE TABLE candidate_skill (\n  -- add columns and constraints here\n);\n-- then INSERT INTO candidate_skill ... SELECT ...",
+    "commonMistakes": [
+      "CREATE TABLE candidate_skill (candidate_id INTEGER, skill TEXT);\nINSERT INTO candidate_skill (candidate_id, skill)\nSELECT candidate_id, skill1 FROM candidates WHERE skill1 IS NOT NULL\nUNION ALL\nSELECT candidate_id, skill2 FROM candidates WHERE skill2 IS NOT NULL\nUNION ALL\nSELECT candidate_id, skill3 FROM candidates WHERE skill3 IS NOT NULL;\n-- No primary key, and UNION ALL keeps repeated skills, so one person gets the same skill twice.",
+      "CREATE TABLE candidate_skill (\n  candidate_id INTEGER,\n  skill TEXT,\n  PRIMARY KEY (candidate_id, skill)\n);\nINSERT INTO candidate_skill (candidate_id, skill)\nSELECT candidate_id, skill1 FROM candidates\nUNION\nSELECT candidate_id, skill2 FROM candidates\nUNION\nSELECT candidate_id, skill3 FROM candidates;\n-- Forgot NOT NULL and the IS NOT NULL filter. SQLite lets NULL skills into the primary key columns.",
+      "CREATE TABLE candidate_skill (\n  candidate_id INTEGER NOT NULL,\n  skill TEXT NOT NULL,\n  PRIMARY KEY (candidate_id, skill)\n);\nINSERT INTO candidate_skill (candidate_id, skill)\nSELECT candidate_id, skill1 FROM candidates WHERE skill1 IS NOT NULL\nUNION\nSELECT candidate_id, skill2 FROM candidates WHERE skill2 IS NOT NULL;\n-- The third skill column, skill3, is never copied, so some skills are lost."
+    ]
+  }
+]

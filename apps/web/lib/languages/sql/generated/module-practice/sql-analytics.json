@@ -1,0 +1,1356 @@
+[
+  {
+    "kind": "sql",
+    "title": "Daily visitor‑to‑order conversion with duplicate order check",
+    "statement": "Return each visit_date, the number of distinct visitors that day (total_visitors), the total number of orders placed that day (total_orders), the conversion_rate as a percentage rounded to two decimals (total_orders*100.0/total_visitors), and a duplicate_flag that is 'YES' when any order_id appears more than once on that date otherwise 'NO'. Order the rows by visit_date ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "visitor_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2023-01-01",
+              101
+            ],
+            [
+              2,
+              "2023-01-01",
+              102
+            ],
+            [
+              3,
+              "2023-01-01",
+              103
+            ],
+            [
+              4,
+              "2023-01-02",
+              104
+            ],
+            [
+              5,
+              "2023-01-02",
+              105
+            ],
+            [
+              6,
+              "2023-01-02",
+              106
+            ],
+            [
+              7,
+              "2023-01-03",
+              107
+            ],
+            [
+              8,
+              "2023-01-03",
+              108
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "visitor_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1001,
+              "2023-01-01",
+              101,
+              250
+            ],
+            [
+              1002,
+              "2023-01-01",
+              102,
+              150
+            ],
+            [
+              1002,
+              "2023-01-01",
+              102,
+              150
+            ],
+            [
+              1003,
+              "2023-01-02",
+              104,
+              300
+            ],
+            [
+              1004,
+              "2023-01-02",
+              105,
+              200
+            ],
+            [
+              1005,
+              "2023-01-03",
+              108,
+              120
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "visitor_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2023-02-01",
+              201
+            ],
+            [
+              2,
+              "2023-02-01",
+              202
+            ],
+            [
+              3,
+              "2023-02-02",
+              203
+            ],
+            [
+              4,
+              "2023-02-02",
+              204
+            ],
+            [
+              5,
+              "2023-02-02",
+              205
+            ],
+            [
+              6,
+              "2023-02-03",
+              206
+            ],
+            [
+              7,
+              "2023-02-04",
+              207
+            ],
+            [
+              8,
+              "2023-02-04",
+              208
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "visitor_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              2001,
+              "2023-02-01",
+              201,
+              500
+            ],
+            [
+              2002,
+              "2023-02-01",
+              202,
+              300
+            ],
+            [
+              2002,
+              "2023-02-01",
+              202,
+              300
+            ],
+            [
+              2003,
+              "2023-02-02",
+              203,
+              400
+            ],
+            [
+              2004,
+              "2023-02-02",
+              204,
+              250
+            ],
+            [
+              2004,
+              "2023-02-02",
+              204,
+              250
+            ],
+            [
+              2005,
+              "2023-02-02",
+              204,
+              250
+            ],
+            [
+              2006,
+              "2023-02-03",
+              206,
+              150
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            },
+            {
+              "name": "visitor_id",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "2023-03-01",
+              301
+            ],
+            [
+              2,
+              "2023-03-01",
+              302
+            ],
+            [
+              3,
+              "2023-03-01",
+              303
+            ],
+            [
+              4,
+              "2023-03-02",
+              304
+            ],
+            [
+              5,
+              "2023-03-02",
+              305
+            ],
+            [
+              6,
+              "2023-03-03",
+              306
+            ],
+            [
+              7,
+              "2023-03-03",
+              307
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "visitor_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              3001,
+              "2023-03-01",
+              301,
+              100
+            ],
+            [
+              3002,
+              "2023-03-01",
+              302,
+              200
+            ],
+            [
+              3003,
+              "2023-03-02",
+              304,
+              150
+            ],
+            [
+              3003,
+              "2023-03-02",
+              304,
+              150
+            ],
+            [
+              3004,
+              "2023-03-03",
+              306,
+              120
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH v AS (SELECT visit_date, COUNT(DISTINCT visitor_id) AS total_visitors FROM visits GROUP BY visit_date), o AS (SELECT order_date, COUNT(*) AS total_orders, CASE WHEN COUNT(*)>COUNT(DISTINCT order_id) THEN 'YES' ELSE 'NO' END AS duplicate_flag FROM orders GROUP BY order_date) SELECT v.visit_date, v.total_visitors, COALESCE(o.total_orders,0) AS total_orders, ROUND(COALESCE(o.total_orders,0)*100.0/v.total_visitors,2) AS conversion_rate, COALESCE(o.duplicate_flag,'NO') AS duplicate_flag FROM v LEFT JOIN o ON v.visit_date=o.order_date ORDER BY v.visit_date;",
+    "probes": [],
+    "starter": "-- Tables: visits, orders\nSELECT ...",
+    "commonMistakes": [
+      "SELECT v.visit_date, COUNT(DISTINCT v.visitor_id) AS total_visitors, COUNT(o.order_id) AS total_orders, ROUND(COUNT(o.order_id)*100.0/COUNT(DISTINCT v.visitor_id),2) AS conversion_rate FROM visits v LEFT JOIN orders o ON v.visit_date=o.order_date GROUP BY v.visit_date; -- counts orders incorrectly because join duplicates rows",
+      "SELECT order_date, CASE WHEN COUNT(order_id)>COUNT(DISTINCT order_id) THEN 'YES' ELSE 'NO' END AS duplicate_flag FROM orders GROUP BY order_date HAVING COUNT(order_id)>1; -- filters out days without duplicates, losing required rows",
+      "SELECT v.visit_date, COUNT(DISTINCT v.visitor_id) AS total_visitors, COUNT(o.order_id) AS total_orders, ROUND(COUNT(o.order_id)*100/COUNT(DISTINCT v.visitor_id),2) AS conversion_rate FROM visits v LEFT JOIN orders o ON v.visit_date=o.order_date GROUP BY v.visit_date; -- integer division may truncate percentage"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Daily funnel metrics with duplicate order detection",
+    "statement": "For each day, return the date, total visitors, customers who added items to cart, customers who placed an order, conversion rate (orders divided by visitors times 100, rounded to two decimals), and the count of duplicate orders (extra orders beyond the first per customer per day). Sort the result by date ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "2023-01-01"
+            ],
+            [
+              2,
+              102,
+              "2023-01-01"
+            ],
+            [
+              3,
+              103,
+              "2023-01-01"
+            ],
+            [
+              4,
+              101,
+              "2023-01-02"
+            ],
+            [
+              5,
+              104,
+              "2023-01-02"
+            ],
+            [
+              6,
+              105,
+              "2023-01-02"
+            ],
+            [
+              7,
+              106,
+              "2023-01-03"
+            ],
+            [
+              8,
+              107,
+              "2023-01-03"
+            ],
+            [
+              9,
+              108,
+              "2023-01-03"
+            ],
+            [
+              10,
+              109,
+              "2023-01-03"
+            ]
+          ]
+        },
+        {
+          "name": "carts",
+          "columns": [
+            {
+              "name": "cart_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "cart_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "2023-01-01"
+            ],
+            [
+              2,
+              102,
+              "2023-01-01"
+            ],
+            [
+              3,
+              101,
+              "2023-01-02"
+            ],
+            [
+              4,
+              104,
+              "2023-01-02"
+            ],
+            [
+              5,
+              106,
+              "2023-01-03"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "2023-01-01",
+              120
+            ],
+            [
+              2,
+              102,
+              "2023-01-01",
+              80
+            ],
+            [
+              3,
+              101,
+              "2023-01-02",
+              150
+            ],
+            [
+              4,
+              104,
+              "2023-01-02",
+              200
+            ],
+            [
+              5,
+              106,
+              "2023-01-03",
+              50
+            ],
+            [
+              6,
+              106,
+              "2023-01-03",
+              30
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              "2023-02-01"
+            ],
+            [
+              2,
+              202,
+              "2023-02-01"
+            ],
+            [
+              3,
+              203,
+              "2023-02-02"
+            ],
+            [
+              4,
+              204,
+              "2023-02-03"
+            ],
+            [
+              5,
+              205,
+              "2023-02-03"
+            ],
+            [
+              6,
+              206,
+              "2023-02-04"
+            ],
+            [
+              7,
+              207,
+              "2023-02-04"
+            ],
+            [
+              8,
+              208,
+              "2023-02-04"
+            ],
+            [
+              9,
+              209,
+              "2023-02-05"
+            ],
+            [
+              10,
+              210,
+              "2023-02-05"
+            ],
+            [
+              11,
+              211,
+              null
+            ]
+          ]
+        },
+        {
+          "name": "carts",
+          "columns": [
+            {
+              "name": "cart_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "cart_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              "2023-02-01"
+            ],
+            [
+              2,
+              202,
+              "2023-02-01"
+            ],
+            [
+              3,
+              203,
+              "2023-02-02"
+            ],
+            [
+              4,
+              204,
+              "2023-02-03"
+            ],
+            [
+              5,
+              204,
+              "2023-02-03"
+            ],
+            [
+              6,
+              206,
+              "2023-02-04"
+            ],
+            [
+              7,
+              207,
+              "2023-02-04"
+            ],
+            [
+              8,
+              208,
+              "2023-02-04"
+            ],
+            [
+              9,
+              210,
+              "2023-02-05"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              "2023-02-01",
+              100
+            ],
+            [
+              2,
+              202,
+              "2023-02-01",
+              150
+            ],
+            [
+              3,
+              203,
+              "2023-02-02",
+              200
+            ],
+            [
+              4,
+              204,
+              "2023-02-03",
+              250
+            ],
+            [
+              5,
+              204,
+              "2023-02-03",
+              300
+            ],
+            [
+              6,
+              206,
+              "2023-02-04",
+              120
+            ],
+            [
+              7,
+              207,
+              "2023-02-04",
+              80
+            ],
+            [
+              8,
+              207,
+              "2023-02-04",
+              20
+            ],
+            [
+              9,
+              208,
+              "2023-02-04",
+              60
+            ],
+            [
+              10,
+              209,
+              "2023-02-05",
+              0
+            ],
+            [
+              11,
+              210,
+              "2023-02-05",
+              90
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              "2023-03-01"
+            ],
+            [
+              2,
+              302,
+              "2023-03-01"
+            ],
+            [
+              3,
+              303,
+              "2023-03-01"
+            ],
+            [
+              4,
+              304,
+              "2023-03-02"
+            ],
+            [
+              5,
+              305,
+              "2023-03-02"
+            ],
+            [
+              6,
+              306,
+              "2023-03-03"
+            ],
+            [
+              7,
+              307,
+              "2023-03-03"
+            ],
+            [
+              8,
+              308,
+              "2023-03-04"
+            ],
+            [
+              9,
+              309,
+              "2023-03-04"
+            ],
+            [
+              10,
+              310,
+              "2023-03-04"
+            ]
+          ]
+        },
+        {
+          "name": "carts",
+          "columns": [
+            {
+              "name": "cart_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "cart_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              "2023-03-01"
+            ],
+            [
+              2,
+              302,
+              "2023-03-01"
+            ],
+            [
+              3,
+              303,
+              "2023-03-01"
+            ],
+            [
+              4,
+              304,
+              "2023-03-02"
+            ],
+            [
+              5,
+              305,
+              "2023-03-02"
+            ],
+            [
+              6,
+              306,
+              "2023-03-03"
+            ],
+            [
+              7,
+              307,
+              "2023-03-03"
+            ],
+            [
+              8,
+              308,
+              "2023-03-04"
+            ],
+            [
+              9,
+              309,
+              "2023-03-04"
+            ],
+            [
+              10,
+              310,
+              "2023-03-04"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              "2023-03-01",
+              50
+            ],
+            [
+              2,
+              301,
+              "2023-03-01",
+              70
+            ],
+            [
+              3,
+              302,
+              "2023-03-01",
+              30
+            ],
+            [
+              4,
+              304,
+              "2023-03-02",
+              80
+            ],
+            [
+              5,
+              304,
+              "2023-03-02",
+              20
+            ],
+            [
+              6,
+              304,
+              "2023-03-02",
+              10
+            ],
+            [
+              7,
+              306,
+              "2023-03-03",
+              40
+            ],
+            [
+              8,
+              308,
+              "2023-03-04",
+              0
+            ],
+            [
+              9,
+              309,
+              "2023-03-04",
+              0
+            ],
+            [
+              10,
+              310,
+              "2023-03-04",
+              0
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH\nvis AS (\n  SELECT visit_date,\n         COUNT(DISTINCT customer_id) AS visitors\n  FROM visits\n  WHERE visit_date IS NOT NULL\n  GROUP BY visit_date\n),\ncart AS (\n  SELECT cart_date,\n         COUNT(DISTINCT customer_id) AS added_to_cart\n  FROM carts\n  WHERE cart_date IS NOT NULL\n  GROUP BY cart_date\n),\nord AS (\n  SELECT order_date,\n         COUNT(DISTINCT customer_id) AS purchasers,\n         SUM(CASE WHEN cnt > 1 THEN cnt - 1 ELSE 0 END) AS duplicate_orders\n  FROM (\n    SELECT order_date, customer_id, COUNT(*) AS cnt\n    FROM orders\n    WHERE order_date IS NOT NULL\n    GROUP BY order_date, customer_id\n  )\n  GROUP BY order_date\n)\nSELECT v.visit_date,\n       v.visitors,\n       COALESCE(c.added_to_cart, 0) AS added_to_cart,\n       COALESCE(o.purchasers, 0) AS purchasers,\n       ROUND(CASE WHEN v.visitors = 0 THEN 0 ELSE (o.purchasers * 100.0) / v.visitors END, 2) AS conversion_rate,\n       COALESCE(o.duplicate_orders, 0) AS duplicate_orders\nFROM vis v\nLEFT JOIN cart c ON v.visit_date = c.cart_date\nLEFT JOIN ord o ON v.visit_date = o.order_date\nORDER BY v.visit_date;",
+    "probes": [],
+    "starter": "-- Tables: visits, carts, orders\nSELECT",
+    "commonMistakes": [
+      "-- Mistake 1: Using INNER JOIN loses days without carts or orders\nSELECT v.visit_date,\n       COUNT(DISTINCT v.customer_id) AS visitors,\n       COUNT(DISTINCT c.customer_id) AS added_to_cart,\n       COUNT(DISTINCT o.customer_id) AS purchasers,\n       ROUND((COUNT(DISTINCT o.customer_id) * 100.0) / COUNT(DISTINCT v.customer_id), 2) AS conversion_rate,\n       SUM(CASE WHEN o.cnt > 1 THEN o.cnt - 1 ELSE 0 END) AS duplicate_orders\nFROM visits v\nINNER JOIN carts c ON v.visit_date = c.cart_date\nINNER JOIN (\n  SELECT order_date, customer_id, COUNT(*) AS cnt\n  FROM orders\n  GROUP BY order_date, customer_id\n) o ON v.visit_date = o.order_date\nGROUP BY v.visit_date\nORDER BY v.visit_date;",
+      "-- Mistake 2: Counting total orders instead of distinct customers for purchasers\nWITH vis AS (\n  SELECT visit_date, COUNT(DISTINCT customer_id) AS visitors\n  FROM visits GROUP BY visit_date\n),\nord AS (\n  SELECT order_date,\n         COUNT(*) AS purchasers,  -- wrong: counts orders\n         SUM(CASE WHEN cnt > 1 THEN cnt - 1 ELSE 0 END) AS duplicate_orders\n  FROM (\n    SELECT order_date, customer_id, COUNT(*) AS cnt\n    FROM orders GROUP BY order_date, customer_id\n  )\n  GROUP BY order_date\n)\nSELECT v.visit_date, v.visitors, COALESCE(o.purchasers,0) AS purchasers,\n       ROUND(CASE WHEN v.visitors=0 THEN 0 ELSE (o.purchasers*100.0)/v.visitors END,2) AS conversion_rate,\n       COALESCE(o.duplicate_orders,0) AS duplicate_orders\nFROM vis v LEFT JOIN ord o ON v.visit_date = o.order_date\nORDER BY v.visit_date;",
+      "-- Mistake 3: Using WHERE to filter duplicate orders instead of aggregating per day\nSELECT v.visit_date,\n       COUNT(DISTINCT v.customer_id) AS visitors,\n       COUNT(DISTINCT c.customer_id) AS added_to_cart,\n       COUNT(DISTINCT o.customer_id) AS purchasers,\n       ROUND((COUNT(DISTINCT o.customer_id) * 100.0) / COUNT(DISTINCT v.customer_id), 2) AS conversion_rate,\n       (SELECT COUNT(*) FROM orders o2 WHERE o2.order_date = v.visit_date AND o2.customer_id IN (\n          SELECT customer_id FROM orders o3 WHERE o3.order_date = v.visit_date GROUP BY customer_id HAVING COUNT(*) > 1\n       )) - (SELECT COUNT(DISTINCT customer_id) FROM orders o4 WHERE o4.order_date = v.visit_date AND o4.customer_id IN (\n          SELECT customer_id FROM orders o5 WHERE o5.order_date = v.visit_date GROUP BY customer_id HAVING COUNT(*) > 1\n       )) AS duplicate_orders\nFROM visits v\nLEFT JOIN carts c ON v.visit_date = c.cart_date\nLEFT JOIN orders o ON v.visit_date = o.order_date\nGROUP BY v.visit_date\nORDER BY v.visit_date;",
+      "-- Mistake 4: Ignoring NULL dates, causing division by zero or missing rows\nSELECT visit_date,\n       COUNT(DISTINCT customer_id) AS visitors,\n       COALESCE(COUNT(DISTINCT c.customer_id),0) AS added_to_cart,\n       COALESCE(COUNT(DISTINCT o.customer_id),0) AS purchasers,\n       ROUND((COUNT(DISTINCT o.customer_id) * 100.0) / COUNT(DISTINCT customer_id), 2) AS conversion_rate,\n       0 AS duplicate_orders\nFROM visits v\nLEFT JOIN carts c ON v.visit_date = c.cart_date\nLEFT JOIN orders o ON v.visit_date = o.order_date\nGROUP BY visit_date\nORDER BY visit_date;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Weekly visit-to-order funnel with duplicate-order detection",
+    "statement": "For each week (Monday as the first day) compute: the week start date, total number of visits, total number of orders, conversion rate as orders divided by visits times 100 rounded to two decimals, and the number of days where a customer placed more than one order (duplicate orders). Show all weeks that have at least one visit, even if there are no orders. Order the result by week start descending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "2023-01-02"
+            ],
+            [
+              2,
+              102,
+              "2023-01-03"
+            ],
+            [
+              3,
+              103,
+              "2023-01-04"
+            ],
+            [
+              4,
+              101,
+              "2023-01-05"
+            ],
+            [
+              5,
+              104,
+              "2023-01-08"
+            ],
+            [
+              6,
+              105,
+              "2023-01-09"
+            ],
+            [
+              7,
+              106,
+              "2023-01-10"
+            ],
+            [
+              8,
+              101,
+              "2023-01-11"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              101,
+              "2023-01-02"
+            ],
+            [
+              11,
+              101,
+              "2023-01-02"
+            ],
+            [
+              12,
+              102,
+              "2023-01-03"
+            ],
+            [
+              13,
+              107,
+              "2023-01-09"
+            ],
+            [
+              14,
+              108,
+              "2023-01-10"
+            ],
+            [
+              15,
+              101,
+              "2023-01-11"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              "2023-01-02"
+            ],
+            [
+              2,
+              202,
+              "2023-01-03"
+            ],
+            [
+              3,
+              203,
+              "2023-01-04"
+            ],
+            [
+              4,
+              204,
+              "2023-01-05"
+            ],
+            [
+              5,
+              205,
+              "2023-01-08"
+            ],
+            [
+              6,
+              206,
+              "2023-01-16"
+            ],
+            [
+              7,
+              207,
+              "2023-01-17"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              201,
+              "2023-01-02"
+            ],
+            [
+              11,
+              201,
+              "2023-01-02"
+            ],
+            [
+              12,
+              202,
+              "2023-01-03"
+            ],
+            [
+              13,
+              208,
+              "2023-01-16"
+            ],
+            [
+              14,
+              209,
+              "2023-01-18"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "visit_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "visit_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              "2023-01-02"
+            ],
+            [
+              2,
+              302,
+              "2023-01-03"
+            ],
+            [
+              3,
+              303,
+              "2023-01-04"
+            ],
+            [
+              4,
+              304,
+              "2023-01-05"
+            ],
+            [
+              5,
+              305,
+              "2023-01-08"
+            ],
+            [
+              6,
+              306,
+              "2023-01-09"
+            ],
+            [
+              7,
+              307,
+              "2023-01-10"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            }
+          ],
+          "rows": [
+            [
+              10,
+              301,
+              "2023-01-02"
+            ],
+            [
+              11,
+              301,
+              "2023-01-02"
+            ],
+            [
+              12,
+              301,
+              "2023-01-02"
+            ],
+            [
+              13,
+              302,
+              "2023-01-03"
+            ],
+            [
+              14,
+              303,
+              "2023-01-04"
+            ],
+            [
+              15,
+              308,
+              "2023-01-11"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH v AS (\n  SELECT date(visit_date, 'weekday 1', '-7 days') AS week_start,\n         COUNT(*) AS total_visits\n  FROM visits\n  GROUP BY week_start\n),\no AS (\n  SELECT date(order_date, 'weekday 1', '-7 days') AS week_start,\n         COUNT(*) AS total_orders,\n         SUM(CASE WHEN cnt > 1 THEN 1 ELSE 0 END) AS duplicate_order_days\n  FROM (\n    SELECT order_date, customer_id, COUNT(*) AS cnt\n    FROM orders\n    GROUP BY order_date, customer_id\n  ) sub\n  GROUP BY week_start\n)\nSELECT v.week_start,\n       v.total_visits,\n       COALESCE(o.total_orders, 0) AS total_orders,\n       ROUND(100.0 * COALESCE(o.total_orders, 0) / v.total_visits, 2) AS conversion_rate,\n       COALESCE(o.duplicate_order_days, 0) AS duplicate_order_days\nFROM v\nLEFT JOIN o USING (week_start)\nORDER BY v.week_start DESC;",
+    "probes": [],
+    "starter": "-- Tables: visits(visit_id,customer_id,visit_date), orders(order_id,customer_id,order_date)\n-- Write your SELECT below",
+    "commonMistakes": [
+      "-- Mistake 1: Build weeks only from orders, losing weeks with visits but no orders\nWITH o AS (\n  SELECT date(order_date, 'weekday 1', '-7 days') AS week_start,\n         COUNT(*) AS total_orders\n  FROM orders\n  GROUP BY week_start\n)\nSELECT o.week_start, o.total_orders\nFROM o\nORDER BY o.week_start DESC;",
+      "-- Mistake 2: Count each duplicate order instead of each day with duplicates\nWITH dup AS (\n  SELECT date(order_date) AS d, COUNT(*) AS cnt\n  FROM orders\n  GROUP BY d, customer_id\n  HAVING cnt > 1\n)\nSELECT d, SUM(cnt) AS duplicate_order_days FROM dup GROUP BY d;",
+      "-- Mistake 3: Use WHERE to filter duplicate orders before grouping, removing needed rows\nSELECT date(order_date, 'weekday 1', '-7 days') AS week_start,\n       COUNT(*) AS total_orders,\n       SUM(CASE WHEN cnt > 1 THEN 1 ELSE 0 END) AS duplicate_order_days\nFROM (\n  SELECT order_date, customer_id, COUNT(*) AS cnt\n  FROM orders\n  WHERE cnt > 1 -- invalid: cnt not defined here\n  GROUP BY order_date, customer_id\n) sub\nGROUP BY week_start;"
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "key": "js-collections-text",
+  "title": "Word Count, Sorted",
+  "statement": "Read one line of text. A word is a run of English letters (a to z or A to Z). Any other character, such as a space, digit, or punctuation mark, ends a word. Make every word lower-case. Print each distinct word and how many times it appears, as \"word count\". Sort by count from high to low. If counts are equal, sort the words alphabetically.",
+  "inputFormat": "One line of text with printable ASCII characters.",
+  "outputFormat": "One line per distinct word, in the form \"word count\", in the sorted order.",
+  "constraints": [
+    "1 <= length of the line <= 400",
+    "The line has only printable ASCII characters",
+    "The line has at least one English letter"
+  ],
+  "exampleCount": 2,
+  "explanations": [
+    "'the' appears 2 times, so it comes first. The other words appear once, so they follow in alphabetical order.",
+    "'be' and 'to' both appear 2 times, so they are sorted alphabetically. The punctuation is ignored and the capital T becomes t."
+  ],
+  "reference": "import sys, re\nfrom collections import Counter\n\ns = sys.stdin.readline()\nc = Counter(w.lower() for w in re.findall('[A-Za-z]+', s))\nfor w, n in sorted(c.items(), key=lambda x: (-x[1], x[0])):\n    print(w, n)",
+  "tests": [
+    {
+      "input": "the cat and the hat\n",
+      "output": "the 2\nand 1\ncat 1\nhat 1\n"
+    },
+    {
+      "input": "To be, or not to be: that is the question.\n",
+      "output": "be 2\nto 2\nis 1\nnot 1\nor 1\nquestion 1\nthat 1\nthe 1\n"
+    },
+    {
+      "input": "a\n",
+      "output": "a 1\n"
+    },
+    {
+      "input": "Hello HELLO hello\n",
+      "output": "hello 3\n"
+    },
+    {
+      "input": "don't stop 2day, x1y\n",
+      "output": "day 1\ndon 1\nstop 1\nt 1\nx 1\ny 1\n"
+    },
+    {
+      "input": "constructor toString constructor valueOf hasOwnProperty __proto__ proto\n",
+      "output": "constructor 2\nproto 2\nhasownproperty 1\ntostring 1\nvalueof 1\n"
+    },
+    {
+      "input": "   Wait   what?? WAIT!  \n",
+      "output": "wait 2\nwhat 1\n"
+    },
+    {
+      "input": "zebra apple zebra apple mango Mango banana\n",
+      "output": "apple 2\nmango 2\nzebra 2\nbanana 1\n"
+    },
+    {
+      "input": "a-b-c a,b;c A.B.C abc ABC a1b2c3\n",
+      "output": "a 4\nb 4\nc 4\nabc 2\n"
+    }
+  ],
+  "solution": "const fs = require('fs');\nconst line = fs.readFileSync(0, 'utf8').split('\\n')[0];\nconst words = line.match(/[A-Za-z]+/g) || [];\nconst counts = new Map();\nfor (const w of words) {\n  const k = w.toLowerCase();\n  counts.set(k, (counts.get(k) || 0) + 1);\n}\nconst items = [...counts.entries()];\nitems.sort((x, y) => {\n  if (x[1] !== y[1]) return y[1] - x[1];\n  return x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0;\n});\nfor (const [w, n] of items) console.log(w + ' ' + n);"
+}

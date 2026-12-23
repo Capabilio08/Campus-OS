@@ -1,0 +1,999 @@
+[
+  {
+    "kind": "sql",
+    "title": "List patients visiting General only or both departments",
+    "statement": "The clinic needs a report of every patient who visited the General department. For each patient show whether they visited only General or also visited Dental. Return patient_id, name, and status ('General only' or 'Both'). Sort by patient_id ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepa"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "department",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "General"
+            ],
+            [
+              2,
+              "Dental"
+            ],
+            [
+              3,
+              "General"
+            ],
+            [
+              3,
+              "Dental"
+            ],
+            [
+              4,
+              "General"
+            ],
+            [
+              5,
+              "Dental"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepa"
+            ],
+            [
+              5,
+              "Esha"
+            ],
+            [
+              6,
+              "Farhan"
+            ],
+            [
+              7,
+              "Gita"
+            ],
+            [
+              8,
+              "Hitesh"
+            ],
+            [
+              9,
+              "Isha"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "department",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "General"
+            ],
+            [
+              2,
+              "Dental"
+            ],
+            [
+              3,
+              "General"
+            ],
+            [
+              3,
+              "Dental"
+            ],
+            [
+              4,
+              "General"
+            ],
+            [
+              5,
+              "Dental"
+            ],
+            [
+              6,
+              "General"
+            ],
+            [
+              7,
+              "General"
+            ],
+            [
+              7,
+              "Dental"
+            ],
+            [
+              8,
+              "Dental"
+            ],
+            [
+              9,
+              "General"
+            ],
+            [
+              9,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "patients",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Amit"
+            ],
+            [
+              2,
+              "Bina"
+            ],
+            [
+              3,
+              "Chandra"
+            ],
+            [
+              4,
+              "Deepa"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "visits",
+          "columns": [
+            {
+              "name": "patient_id",
+              "type": "number"
+            },
+            {
+              "name": "department",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "General"
+            ],
+            [
+              1,
+              "Dental"
+            ],
+            [
+              2,
+              "General"
+            ],
+            [
+              2,
+              "Dental"
+            ],
+            [
+              3,
+              "Dental"
+            ],
+            [
+              4,
+              "General"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH\ngeneral_visits AS (\n  SELECT patient_id FROM visits WHERE department = 'General'\n),\ndental_visits AS (\n  SELECT patient_id FROM visits WHERE department = 'Dental'\n),\nonly_general AS (\n  SELECT patient_id FROM general_visits\n  EXCEPT\n  SELECT patient_id FROM dental_visits\n),\nboth AS (\n  SELECT patient_id FROM general_visits\n  INTERSECT\n  SELECT patient_id FROM dental_visits\n),\ncombined AS (\n  SELECT p.patient_id, p.name, 'General only' AS status\n  FROM patients p\n  JOIN only_general og ON p.patient_id = og.patient_id\n  UNION ALL\n  SELECT p.patient_id, p.name, 'Both' AS status\n  FROM patients p\n  JOIN both b ON p.patient_id = b.patient_id\n)\nSELECT patient_id, name, status\nFROM combined\nORDER BY patient_id;",
+    "probes": [],
+    "starter": "/* tables: patients(patient_id, name), visits(patient_id, department) */\nWITH ",
+    "commonMistakes": [
+      "WITH\ngeneral_visits AS (SELECT patient_id FROM visits WHERE department = 'General'),\ndental_visits AS (SELECT patient_id FROM visits WHERE department = 'Dental')\nSELECT p.patient_id, p.name, 'General only' AS status\nFROM patients p\nWHERE p.patient_id IN (SELECT patient_id FROM general_visits)\nUNION ALL\nSELECT p.patient_id, p.name, 'Both' AS status\nFROM patients p\nWHERE p.patient_id IN (SELECT patient_id FROM dental_visits)\nORDER BY patient_id;",
+      "WITH\ngeneral_visits AS (SELECT patient_id FROM visits WHERE department = 'General'),\ndental_visits AS (SELECT patient_id FROM visits WHERE department = 'Dental'),\nonly_general AS (\n  SELECT patient_id FROM general_visits\n  INTERSECT\n  SELECT patient_id FROM dental_visits\n),\nboth AS (\n  SELECT patient_id FROM general_visits\n  INTERSECT\n  SELECT patient_id FROM dental_visits\n)\nSELECT p.patient_id, p.name, 'General only' AS status\nFROM patients p\nJOIN only_general og ON p.patient_id = og.patient_id\nUNION ALL\nSELECT p.patient_id, p.name, 'Both' AS status\nFROM patients p\nJOIN both b ON p.patient_id = b.patient_id\nORDER BY patient_id;",
+      "WITH\ngeneral_visits AS (SELECT patient_id FROM visits WHERE department = 'General')\nSELECT p.patient_id, p.name,\n       CASE WHEN d.patient_id IS NOT NULL THEN 'Both' ELSE 'General only' END AS status\nFROM patients p\nLEFT JOIN (SELECT patient_id FROM visits WHERE department = 'Dental') d\n  ON p.patient_id = d.patient_id\nWHERE p.patient_id IN (SELECT patient_id FROM general_visits)\nORDER BY patient_id;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "City service summary with total orders",
+    "statement": "The manager wants a report of every city that has at least one pickup or delivery. For each city show the total number of orders (pickups plus deliveries) and indicate whether the city offers both services, only pickup, or only delivery. Exclude rows where city is NULL. Order the result by total orders descending, then city name ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "pickups",
+          "columns": [
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              "Bengaluru",
+              101,
+              120
+            ],
+            [
+              "Mumbai",
+              102,
+              80
+            ],
+            [
+              "Chennai",
+              103,
+              150
+            ],
+            [
+              "Delhi",
+              104,
+              200
+            ],
+            [
+              null,
+              105,
+              50
+            ],
+            [
+              "Kolkata",
+              106,
+              70
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              "Mumbai",
+              201,
+              90
+            ],
+            [
+              "Chennai",
+              202,
+              130
+            ],
+            [
+              "Delhi",
+              203,
+              210
+            ],
+            [
+              "Hyderabad",
+              204,
+              60
+            ],
+            [
+              "Bengaluru",
+              205,
+              110
+            ],
+            [
+              null,
+              206,
+              40
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "pickups",
+          "columns": [
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              "Ahmedabad",
+              301,
+              60
+            ],
+            [
+              "Bengaluru",
+              302,
+              110
+            ],
+            [
+              "Bengaluru",
+              303,
+              115
+            ],
+            [
+              "Jaipur",
+              304,
+              90
+            ],
+            [
+              "Mumbai",
+              305,
+              85
+            ],
+            [
+              "Mumbai",
+              306,
+              95
+            ],
+            [
+              "Pune",
+              307,
+              70
+            ],
+            [
+              "NullCity",
+              308,
+              55
+            ],
+            [
+              null,
+              309,
+              40
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              "Bengaluru",
+              401,
+              120
+            ],
+            [
+              "Bengaluru",
+              402,
+              130
+            ],
+            [
+              "Jaipur",
+              403,
+              80
+            ],
+            [
+              "Kolkata",
+              404,
+              75
+            ],
+            [
+              "Mumbai",
+              405,
+              100
+            ],
+            [
+              "Mumbai",
+              406,
+              110
+            ],
+            [
+              "Pune",
+              407,
+              65
+            ],
+            [
+              "Hyderabad",
+              408,
+              50
+            ],
+            [
+              null,
+              409,
+              30
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "pickups",
+          "columns": [
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              "Chennai",
+              501,
+              140
+            ],
+            [
+              "Chennai",
+              502,
+              150
+            ],
+            [
+              "Delhi",
+              503,
+              200
+            ],
+            [
+              "Delhi",
+              504,
+              210
+            ],
+            [
+              "Goa",
+              505,
+              55
+            ],
+            [
+              "Goa",
+              506,
+              60
+            ],
+            [
+              "Kochi",
+              507,
+              45
+            ],
+            [
+              "Kochi",
+              508,
+              50
+            ],
+            [
+              "Nagpur",
+              509,
+              70
+            ],
+            [
+              null,
+              510,
+              20
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "city",
+              "type": "text"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              "Chennai",
+              601,
+              130
+            ],
+            [
+              "Delhi",
+              602,
+              190
+            ],
+            [
+              "Goa",
+              603,
+              65
+            ],
+            [
+              "Kochi",
+              604,
+              55
+            ],
+            [
+              "Nagpur",
+              605,
+              75
+            ],
+            [
+              "Nagpur",
+              606,
+              80
+            ],
+            [
+              "Patna",
+              607,
+              40
+            ],
+            [
+              "Patna",
+              608,
+              45
+            ],
+            [
+              "Surat",
+              609,
+              60
+            ],
+            [
+              null,
+              610,
+              25
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH p AS (SELECT city FROM pickups WHERE city IS NOT NULL),\n     d AS (SELECT city FROM deliveries WHERE city IS NOT NULL),\n     all_cities AS (SELECT city FROM p UNION ALL SELECT city FROM d),\n     city_counts AS (SELECT city, COUNT(*) AS total_orders FROM all_cities GROUP BY city),\n     both AS (SELECT city FROM p INTERSECT SELECT city FROM d),\n     pickup_only AS (SELECT city FROM p EXCEPT SELECT city FROM d),\n     delivery_only AS (SELECT city FROM d EXCEPT SELECT city FROM p)\nSELECT cc.city,\n       cc.total_orders,\n       CASE WHEN b.city IS NOT NULL THEN 'Both'\n            WHEN po.city IS NOT NULL THEN 'Pickup only'\n            ELSE 'Delivery only' END AS service_type\nFROM city_counts cc\nLEFT JOIN both b ON cc.city = b.city\nLEFT JOIN pickup_only po ON cc.city = po.city\nLEFT JOIN delivery_only do ON cc.city = do.city\nORDER BY cc.total_orders DESC, cc.city ASC;",
+    "probes": [],
+    "starter": "-- Tables: pickups(city, order_id, amount), deliveries(city, order_id, amount)\nWITH ",
+    "commonMistakes": [
+      "WITH p AS (SELECT city FROM pickups WHERE city IS NOT NULL),\n     d AS (SELECT city FROM deliveries WHERE city IS NOT NULL),\n     all_cities AS (SELECT city FROM p UNION SELECT city FROM d),\n     city_counts AS (SELECT city, COUNT(*) AS total_orders FROM all_cities GROUP BY city)\nSELECT city, total_orders FROM city_counts ORDER BY total_orders DESC, city ASC;",
+      "WITH p AS (SELECT city FROM pickups),\n     d AS (SELECT city FROM deliveries),\n     all_cities AS (SELECT city FROM p UNION ALL SELECT city FROM d),\n     city_counts AS (SELECT city, COUNT(*) AS total_orders FROM all_cities GROUP BY city)\nSELECT city, total_orders FROM city_counts WHERE city IS NOT NULL ORDER BY total_orders DESC, city ASC;",
+      "WITH p AS (SELECT city FROM pickups WHERE city IS NOT NULL),\n     d AS (SELECT city FROM deliveries WHERE city IS NOT NULL),\n     both AS (SELECT city FROM p INTERSECT SELECT city FROM d)\nSELECT city FROM both ORDER BY city ASC;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Customer delivery categories with CTEs and set ops",
+    "statement": "Return each customer_id, a label showing whether they have only on‑time deliveries, only delayed deliveries, or both types, and the total number of orders they placed. Label column must be delivery_type with values 'Only_OnTime', 'Only_Delayed', or 'Both'. Sort rows by customer_id ascending.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              101,
+              "2023-01-01",
+              100
+            ],
+            [
+              2,
+              101,
+              "2023-01-05",
+              150
+            ],
+            [
+              3,
+              102,
+              "2023-01-03",
+              200
+            ],
+            [
+              4,
+              103,
+              "2023-01-04",
+              120
+            ],
+            [
+              5,
+              104,
+              "2023-01-06",
+              80
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "on_time",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Y"
+            ],
+            [
+              2,
+              2,
+              "N"
+            ],
+            [
+              3,
+              3,
+              "Y"
+            ],
+            [
+              4,
+              4,
+              "Y"
+            ],
+            [
+              5,
+              5,
+              "N"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              201,
+              "2023-02-01",
+              50
+            ],
+            [
+              2,
+              202,
+              "2023-02-02",
+              70
+            ],
+            [
+              3,
+              202,
+              "2023-02-05",
+              30
+            ],
+            [
+              4,
+              203,
+              "2023-02-03",
+              90
+            ],
+            [
+              5,
+              204,
+              "2023-02-04",
+              110
+            ],
+            [
+              6,
+              205,
+              "2023-02-06",
+              60
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "on_time",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Y"
+            ],
+            [
+              2,
+              2,
+              "N"
+            ],
+            [
+              3,
+              3,
+              "N"
+            ],
+            [
+              4,
+              4,
+              null
+            ],
+            [
+              5,
+              5,
+              "Y"
+            ],
+            [
+              6,
+              6,
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "order_date",
+              "type": "date"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              301,
+              "2023-03-01",
+              40
+            ],
+            [
+              2,
+              301,
+              "2023-03-02",
+              60
+            ],
+            [
+              3,
+              302,
+              "2023-03-03",
+              80
+            ],
+            [
+              4,
+              302,
+              "2023-03-04",
+              100
+            ],
+            [
+              5,
+              303,
+              "2023-03-05",
+              120
+            ]
+          ]
+        },
+        {
+          "name": "deliveries",
+          "columns": [
+            {
+              "name": "delivery_id",
+              "type": "number"
+            },
+            {
+              "name": "order_id",
+              "type": "number"
+            },
+            {
+              "name": "on_time",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "Y"
+            ],
+            [
+              2,
+              2,
+              "N"
+            ],
+            [
+              3,
+              3,
+              "Y"
+            ],
+            [
+              4,
+              4,
+              "Y"
+            ],
+            [
+              5,
+              5,
+              "Y"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "WITH on_time_customers AS (SELECT o.customer_id FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time = 'Y' GROUP BY o.customer_id), delayed_customers AS (SELECT o.customer_id FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time = 'N' GROUP BY o.customer_id), both AS (SELECT customer_id FROM on_time_customers INTERSECT SELECT customer_id FROM delayed_customers), only_on AS (SELECT customer_id FROM on_time_customers EXCEPT SELECT customer_id FROM delayed_customers), only_delayed AS (SELECT customer_id FROM delayed_customers EXCEPT SELECT customer_id FROM on_time_customers), all_customers AS (SELECT customer_id, 'Both' AS delivery_type FROM both UNION ALL SELECT customer_id, 'Only_OnTime' FROM only_on UNION ALL SELECT customer_id, 'Only_Delayed' FROM only_delayed) SELECT ac.customer_id, ac.delivery_type, COUNT(o.order_id) AS total_orders FROM all_customers ac JOIN orders o ON ac.customer_id = o.customer_id GROUP BY ac.customer_id, ac.delivery_type ORDER BY ac.customer_id;",
+    "probes": [],
+    "starter": "-- Tables: orders(order_id,customer_id,order_date,amount), deliveries(delivery_id,order_id,on_time)\nWITH ",
+    "commonMistakes": [
+      "WITH on_time AS (SELECT o.customer_id FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time = 'Y' GROUP BY o.customer_id), delayed AS (SELECT o.customer_id FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time = 'N' GROUP BY o.customer_id), both AS (SELECT customer_id FROM on_time INTERSECT SELECT customer_id FROM delayed), only_on AS (SELECT customer_id FROM on_time), all_customers AS (SELECT customer_id, 'Only_OnTime' AS delivery_type FROM only_on UNION ALL SELECT customer_id, 'Both' FROM both) SELECT ac.customer_id, ac.delivery_type, COUNT(o.order_id) FROM all_customers ac JOIN orders o ON ac.customer_id = o.customer_id GROUP BY ac.customer_id, ac.delivery_type ORDER BY ac.customer_id;",
+      "WITH on_time_customers AS (SELECT o.customer_id FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time = 'Y' GROUP BY o.customer_id), delayed_customers AS (SELECT o.customer_id FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time = 'N' GROUP BY o.customer_id) SELECT o.customer_id, CASE WHEN d.on_time = 'Y' THEN 'Only_OnTime' ELSE 'Only_Delayed' END AS delivery_type, COUNT(o.order_id) AS total_orders FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time IN ('Y','N') GROUP BY o.customer_id, delivery_type ORDER BY o.customer_id;",
+      "WITH on_time AS (SELECT o.customer_id FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time = 'Y' GROUP BY o.customer_id), delayed AS (SELECT o.customer_id FROM orders o JOIN deliveries d ON o.order_id = d.order_id WHERE d.on_time = 'N' GROUP BY o.customer_id), both AS (SELECT customer_id FROM on_time INTERSECT SELECT customer_id FROM delayed), only_on AS (SELECT customer_id FROM on_time EXCEPT SELECT customer_id FROM delayed), only_delayed AS (SELECT customer_id FROM delayed EXCEPT SELECT customer_id FROM on_time) SELECT customer_id, 'Both' AS delivery_type FROM both UNION SELECT customer_id, 'Only_OnTime' FROM only_on UNION SELECT customer_id, 'Only_Delayed' FROM only_delayed ORDER BY customer_id;"
+    ]
+  }
+]

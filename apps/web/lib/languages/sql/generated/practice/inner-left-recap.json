@@ -1,0 +1,1032 @@
+[
+  {
+    "kind": "sql",
+    "title": "Closed tickets for every employee",
+    "statement": "Tables: employees(id, name) and tickets(id, employee_id, status). Show every employee, even if they closed no tickets. Return two columns: name, then closed_tickets. closed_tickets is the number of tickets with status 'closed' for that employee. An employee with none shows 0. Sort by name, A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha"
+            ],
+            [
+              2,
+              "Bala"
+            ],
+            [
+              3,
+              "Chitra"
+            ],
+            [
+              4,
+              "Dev"
+            ],
+            [
+              5,
+              "Esha"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "employee_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "closed"
+            ],
+            [
+              2,
+              1,
+              "open"
+            ],
+            [
+              3,
+              1,
+              "closed"
+            ],
+            [
+              4,
+              2,
+              "open"
+            ],
+            [
+              5,
+              2,
+              "open"
+            ],
+            [
+              6,
+              4,
+              "closed"
+            ],
+            [
+              7,
+              5,
+              "closed"
+            ],
+            [
+              8,
+              5,
+              "closed"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Farhan"
+            ],
+            [
+              2,
+              "Gita"
+            ],
+            [
+              3,
+              "Hari"
+            ],
+            [
+              4,
+              "Indu"
+            ],
+            [
+              5,
+              "Jay"
+            ],
+            [
+              6,
+              "Kiran"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "employee_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "closed"
+            ],
+            [
+              2,
+              1,
+              "closed"
+            ],
+            [
+              3,
+              1,
+              "closed"
+            ],
+            [
+              4,
+              2,
+              "closed"
+            ],
+            [
+              5,
+              3,
+              "open"
+            ],
+            [
+              6,
+              3,
+              "closed"
+            ],
+            [
+              7,
+              null,
+              "closed"
+            ],
+            [
+              8,
+              3,
+              "open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "employees",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata"
+            ],
+            [
+              2,
+              "Mohan"
+            ],
+            [
+              3,
+              "Neha"
+            ],
+            [
+              4,
+              "Omkar"
+            ],
+            [
+              5,
+              "Pooja"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "employee_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "open"
+            ],
+            [
+              2,
+              1,
+              "pending"
+            ],
+            [
+              3,
+              2,
+              "open"
+            ],
+            [
+              4,
+              3,
+              "pending"
+            ],
+            [
+              5,
+              99,
+              "closed"
+            ],
+            [
+              6,
+              3,
+              "open"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT e.name, COUNT(t.id) AS closed_tickets FROM employees e LEFT JOIN tickets t ON t.employee_id = e.id AND t.status = 'closed' GROUP BY e.id, e.name ORDER BY e.name;",
+    "probes": [],
+    "starter": "-- employees(id, name)\n-- tickets(id, employee_id, status)\nSELECT e.name, COUNT(t.id) AS closed_tickets\nFROM employees e\nLEFT JOIN tickets t ON ",
+    "commonMistakes": [
+      "SELECT e.name, COUNT(t.id) AS closed_tickets FROM employees e LEFT JOIN tickets t ON t.employee_id = e.id WHERE t.status = 'closed' GROUP BY e.id, e.name ORDER BY e.name;",
+      "SELECT e.name, COUNT(*) AS closed_tickets FROM employees e LEFT JOIN tickets t ON t.employee_id = e.id AND t.status = 'closed' GROUP BY e.id, e.name ORDER BY e.name;",
+      "SELECT e.name, COUNT(t.id) AS closed_tickets FROM employees e INNER JOIN tickets t ON t.employee_id = e.id AND t.status = 'closed' GROUP BY e.id, e.name ORDER BY e.name;",
+      "SELECT e.name, COUNT(t.id) AS closed_tickets FROM employees e LEFT JOIN tickets t ON t.employee_id = e.id GROUP BY e.id, e.name ORDER BY e.name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Closed tickets per agent, keep every agent",
+    "statement": "Tables: agents(id, name, team) and tickets(id, agent_id, status, hours). Show every agent, even an agent with no closed tickets. Return three columns in this order: name, closed_tickets (number of tickets with status 'closed'), closed_hours (total hours on closed tickets, 0 if none). Sort by closed_hours from high to low, then by name from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Billing"
+            ],
+            [
+              2,
+              "Ravi",
+              "Billing"
+            ],
+            [
+              3,
+              "Meena",
+              "Tech"
+            ],
+            [
+              4,
+              "Imran",
+              "Tech"
+            ],
+            [
+              5,
+              "Kavya",
+              "Tech"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              "closed",
+              3
+            ],
+            [
+              102,
+              1,
+              "open",
+              2
+            ],
+            [
+              103,
+              1,
+              "closed",
+              4
+            ],
+            [
+              104,
+              2,
+              "open",
+              5
+            ],
+            [
+              105,
+              3,
+              "closed",
+              6
+            ],
+            [
+              106,
+              3,
+              "closed",
+              2
+            ],
+            [
+              107,
+              3,
+              "closed",
+              1
+            ],
+            [
+              108,
+              4,
+              "open",
+              1
+            ],
+            [
+              109,
+              2,
+              "closed",
+              2
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Divya",
+              "Billing"
+            ],
+            [
+              2,
+              "Farhan",
+              "Tech"
+            ],
+            [
+              3,
+              "Gita",
+              "Tech"
+            ],
+            [
+              4,
+              "Harish",
+              "Billing"
+            ],
+            [
+              5,
+              "Sunil",
+              "Tech"
+            ],
+            [
+              6,
+              "Zoya",
+              "Billing"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              "closed",
+              5
+            ],
+            [
+              202,
+              2,
+              "closed",
+              null
+            ],
+            [
+              203,
+              2,
+              "open",
+              4
+            ],
+            [
+              204,
+              3,
+              "closed",
+              2
+            ],
+            [
+              205,
+              3,
+              "closed",
+              3
+            ],
+            [
+              206,
+              4,
+              "open",
+              6
+            ],
+            [
+              207,
+              6,
+              "closed",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Billing"
+            ],
+            [
+              2,
+              "Mohan",
+              "Tech"
+            ],
+            [
+              3,
+              "Neha",
+              "Tech"
+            ],
+            [
+              4,
+              "Omkar",
+              "Billing"
+            ],
+            [
+              5,
+              "Pooja",
+              "Tech"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              1,
+              "open",
+              2
+            ],
+            [
+              302,
+              1,
+              "open",
+              3
+            ],
+            [
+              303,
+              2,
+              "open",
+              1
+            ],
+            [
+              304,
+              3,
+              "closed",
+              4
+            ],
+            [
+              305,
+              3,
+              "open",
+              2
+            ],
+            [
+              306,
+              5,
+              "open",
+              7
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT a.name, COUNT(t.id) AS closed_tickets, COALESCE(SUM(t.hours), 0) AS closed_hours FROM agents a LEFT JOIN tickets t ON t.agent_id = a.id AND t.status = 'closed' GROUP BY a.id, a.name ORDER BY closed_hours DESC, a.name;",
+    "probes": [],
+    "starter": "-- agents(id, name, team)\n-- tickets(id, agent_id, status, hours)\nSELECT a.name\nFROM agents a",
+    "commonMistakes": [
+      "SELECT a.name, COUNT(t.id) AS closed_tickets, COALESCE(SUM(t.hours), 0) AS closed_hours FROM agents a LEFT JOIN tickets t ON t.agent_id = a.id WHERE t.status = 'closed' GROUP BY a.id, a.name ORDER BY closed_hours DESC, a.name;",
+      "SELECT a.name, COUNT(*) AS closed_tickets, COALESCE(SUM(t.hours), 0) AS closed_hours FROM agents a LEFT JOIN tickets t ON t.agent_id = a.id AND t.status = 'closed' GROUP BY a.id, a.name ORDER BY closed_hours DESC, a.name;",
+      "SELECT a.name, COUNT(t.id) AS closed_tickets, SUM(t.hours) AS closed_hours FROM agents a LEFT JOIN tickets t ON t.agent_id = a.id AND t.status = 'closed' GROUP BY a.id, a.name ORDER BY closed_hours DESC, a.name;",
+      "SELECT a.name, COUNT(t.id) AS closed_tickets, COALESCE(SUM(t.hours), 0) AS closed_hours FROM agents a LEFT JOIN tickets t ON a.id = t.id AND t.status = 'closed' GROUP BY a.id, a.name ORDER BY closed_hours DESC, a.name;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Billing agents with few resolved urgent tickets",
+    "statement": "A support team keeps agents and tickets. Take only agents in team 'Billing'. For each one, count the tickets assigned to them with priority 'high' AND status 'resolved'. Keep agents whose count is less than 2. Agents with no such ticket must appear with 0. Return name and resolved_high (the count). Sort by name, A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Billing"
+            ],
+            [
+              2,
+              "Bala",
+              "Billing"
+            ],
+            [
+              3,
+              "Chitra",
+              "Billing"
+            ],
+            [
+              4,
+              "Dev",
+              "Billing"
+            ],
+            [
+              5,
+              "Esha",
+              "Network"
+            ],
+            [
+              6,
+              "Farid",
+              "Billing"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "high",
+              "resolved"
+            ],
+            [
+              2,
+              1,
+              "high",
+              "resolved"
+            ],
+            [
+              3,
+              1,
+              "high",
+              "open"
+            ],
+            [
+              4,
+              2,
+              "high",
+              "resolved"
+            ],
+            [
+              5,
+              2,
+              "low",
+              "resolved"
+            ],
+            [
+              6,
+              3,
+              "low",
+              "open"
+            ],
+            [
+              7,
+              5,
+              "high",
+              "resolved"
+            ],
+            [
+              8,
+              null,
+              "high",
+              "resolved"
+            ],
+            [
+              9,
+              4,
+              "high",
+              "open"
+            ],
+            [
+              10,
+              6,
+              "high",
+              "resolved"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "Billing"
+            ],
+            [
+              2,
+              "Hari",
+              "Billing"
+            ],
+            [
+              3,
+              "Imran",
+              "Billing"
+            ],
+            [
+              4,
+              "Jaya",
+              "Network"
+            ],
+            [
+              5,
+              "Kiran",
+              "Billing"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "high",
+              "resolved"
+            ],
+            [
+              2,
+              2,
+              "high",
+              "resolved"
+            ],
+            [
+              3,
+              2,
+              "high",
+              "resolved"
+            ],
+            [
+              4,
+              3,
+              "high",
+              "open"
+            ],
+            [
+              5,
+              4,
+              "high",
+              "resolved"
+            ],
+            [
+              6,
+              5,
+              "low",
+              "resolved"
+            ],
+            [
+              7,
+              null,
+              "low",
+              "open"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Billing"
+            ],
+            [
+              2,
+              "Mohan",
+              "Billing"
+            ],
+            [
+              3,
+              "Neha",
+              "Network"
+            ],
+            [
+              4,
+              "Om",
+              "Billing"
+            ],
+            [
+              5,
+              "Pooja",
+              "Billing"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "high",
+              "open"
+            ],
+            [
+              2,
+              1,
+              "low",
+              "resolved"
+            ],
+            [
+              3,
+              3,
+              "high",
+              "resolved"
+            ],
+            [
+              4,
+              4,
+              "high",
+              "open"
+            ],
+            [
+              5,
+              null,
+              "high",
+              "resolved"
+            ],
+            [
+              6,
+              2,
+              "low",
+              "open"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT a.name, COUNT(t.id) AS resolved_high\nFROM agents a\nLEFT JOIN tickets t\n  ON t.agent_id = a.id AND t.priority = 'high' AND t.status = 'resolved'\nWHERE a.team = 'Billing'\nGROUP BY a.id, a.name\nHAVING COUNT(t.id) < 2\nORDER BY a.name;",
+    "probes": [],
+    "starter": "-- agents(id, name, team)\n-- tickets(id, agent_id, priority, status)\nSELECT a.name, COUNT(t.id) AS resolved_high\nFROM agents a\n",
+    "commonMistakes": [
+      "SELECT a.name, COUNT(t.id) AS resolved_high FROM agents a LEFT JOIN tickets t ON t.agent_id = a.id WHERE a.team = 'Billing' AND t.priority = 'high' AND t.status = 'resolved' GROUP BY a.id, a.name HAVING COUNT(t.id) < 2 ORDER BY a.name;",
+      "SELECT a.name, COUNT(*) AS resolved_high FROM agents a LEFT JOIN tickets t ON t.agent_id = a.id AND t.priority = 'high' AND t.status = 'resolved' WHERE a.team = 'Billing' GROUP BY a.id, a.name HAVING COUNT(*) < 2 ORDER BY a.name;",
+      "SELECT a.name, COUNT(t.id) AS resolved_high FROM agents a INNER JOIN tickets t ON t.agent_id = a.id AND t.priority = 'high' AND t.status = 'resolved' WHERE a.team = 'Billing' GROUP BY a.id, a.name HAVING COUNT(t.id) < 2 ORDER BY a.name;",
+      "SELECT a.name, COUNT(t.id) AS resolved_high FROM agents a LEFT JOIN tickets t ON t.agent_id = a.id AND t.priority = 'high' WHERE a.team = 'Billing' GROUP BY a.id, a.name HAVING COUNT(t.id) < 2 ORDER BY a.name;"
+    ]
+  }
+]

@@ -1,0 +1,1000 @@
+[
+  {
+    "kind": "sql",
+    "title": "Customers who never placed an order",
+    "statement": "Tables: customers(id, name, city) and orders(id, customer_id, amount). Show customers who have no order at all. Return two columns: id and name. Sort by id, smallest first. Some orders may have NULL in customer_id, so be careful.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Delhi"
+            ],
+            [
+              3,
+              "Meena",
+              "Jaipur"
+            ],
+            [
+              4,
+              "Imran",
+              "Pune"
+            ],
+            [
+              5,
+              "Kiran",
+              "Patna"
+            ],
+            [
+              6,
+              "Sita",
+              "Delhi"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              101,
+              1,
+              500
+            ],
+            [
+              102,
+              1,
+              250
+            ],
+            [
+              103,
+              2,
+              900
+            ],
+            [
+              104,
+              4,
+              300
+            ],
+            [
+              105,
+              4,
+              150
+            ],
+            [
+              106,
+              5,
+              700
+            ],
+            [
+              107,
+              2,
+              400
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Dev",
+              "Agra"
+            ],
+            [
+              2,
+              "Lata",
+              "Surat"
+            ],
+            [
+              3,
+              "Omar",
+              "Agra"
+            ],
+            [
+              4,
+              "Nisha",
+              "Pune"
+            ],
+            [
+              5,
+              "Tara",
+              "Surat"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              201,
+              1,
+              120
+            ],
+            [
+              202,
+              null,
+              300
+            ],
+            [
+              203,
+              3,
+              80
+            ],
+            [
+              204,
+              3,
+              60
+            ],
+            [
+              205,
+              1,
+              200
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "customers",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "Goa"
+            ],
+            [
+              2,
+              "Hari",
+              "Goa"
+            ],
+            [
+              3,
+              "Zoya",
+              "Kota"
+            ],
+            [
+              4,
+              "Mohan",
+              "Kota"
+            ],
+            [
+              5,
+              "Jay",
+              "Goa"
+            ]
+          ]
+        },
+        {
+          "name": "orders",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "customer_id",
+              "type": "number"
+            },
+            {
+              "name": "amount",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              301,
+              2,
+              50
+            ],
+            [
+              302,
+              3,
+              75
+            ],
+            [
+              303,
+              null,
+              20
+            ],
+            [
+              304,
+              4,
+              90
+            ],
+            [
+              305,
+              2,
+              40
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT c.id, c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id) ORDER BY c.id;",
+    "probes": [],
+    "starter": "-- customers(id, name, city)\n-- orders(id, customer_id, amount)\nSELECT c.id, c.name\nFROM customers c\nWHERE ",
+    "commonMistakes": [
+      "SELECT c.id, c.name FROM customers c WHERE c.id NOT IN (SELECT customer_id FROM orders) ORDER BY c.id; -- NOT IN fails when the list has NULL, so you get no rows.",
+      "SELECT c.id, c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders) ORDER BY c.id; -- The link o.customer_id = c.id is missing, so the answer is the same for every customer.",
+      "SELECT c.id, c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id) ORDER BY c.id; -- This keeps customers who HAVE orders, the opposite of the question.",
+      "SELECT c.id, c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id ORDER BY c.id; -- There is no WHERE o.id IS NULL, so every customer is returned, some of them twice."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Agents with no high-priority ticket",
+    "statement": "A help desk has agents and tickets. Some tickets are not assigned yet, so their agent_id is NULL. Show every agent who has no ticket with priority 'high'. Return two columns: name and ticket_count. The ticket_count is the total number of tickets of that agent, with any priority. It is 0 if the agent has no tickets. Sort by ticket_count from high to low, then by name from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "North"
+            ],
+            [
+              2,
+              "Bilal",
+              "South"
+            ],
+            [
+              3,
+              "Chitra",
+              "North"
+            ],
+            [
+              4,
+              "Deepak",
+              "South"
+            ],
+            [
+              5,
+              "Esha",
+              "North"
+            ],
+            [
+              6,
+              "Farhan",
+              "South"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "high"
+            ],
+            [
+              2,
+              1,
+              "low"
+            ],
+            [
+              3,
+              2,
+              "low"
+            ],
+            [
+              4,
+              2,
+              "medium"
+            ],
+            [
+              5,
+              2,
+              "low"
+            ],
+            [
+              6,
+              3,
+              "high"
+            ],
+            [
+              7,
+              null,
+              "high"
+            ],
+            [
+              8,
+              4,
+              "medium"
+            ],
+            [
+              9,
+              1,
+              "medium"
+            ],
+            [
+              10,
+              4,
+              "low"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "East"
+            ],
+            [
+              2,
+              "Imran",
+              "West"
+            ],
+            [
+              3,
+              "Jaya",
+              "East"
+            ],
+            [
+              4,
+              "Kiran",
+              "West"
+            ],
+            [
+              5,
+              "Lata",
+              "East"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "low"
+            ],
+            [
+              2,
+              1,
+              "low"
+            ],
+            [
+              3,
+              2,
+              "low"
+            ],
+            [
+              4,
+              2,
+              "low"
+            ],
+            [
+              5,
+              3,
+              "high"
+            ],
+            [
+              6,
+              null,
+              "high"
+            ],
+            [
+              7,
+              4,
+              "medium"
+            ],
+            [
+              8,
+              null,
+              "low"
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Mohan",
+              "North"
+            ],
+            [
+              2,
+              "Neha",
+              "South"
+            ],
+            [
+              3,
+              "Omkar",
+              "North"
+            ],
+            [
+              4,
+              "Pooja",
+              "South"
+            ],
+            [
+              5,
+              "Ravi",
+              "North"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "high"
+            ],
+            [
+              2,
+              1,
+              "low"
+            ],
+            [
+              3,
+              2,
+              "high"
+            ],
+            [
+              4,
+              3,
+              "low"
+            ],
+            [
+              5,
+              4,
+              "high"
+            ],
+            [
+              6,
+              5,
+              "high"
+            ],
+            [
+              7,
+              5,
+              "low"
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT a.name, (SELECT COUNT(*) FROM tickets t WHERE t.agent_id = a.id) AS ticket_count FROM agents a WHERE NOT EXISTS (SELECT 1 FROM tickets t WHERE t.agent_id = a.id AND t.priority = 'high') ORDER BY ticket_count DESC, a.name;",
+    "probes": [],
+    "starter": "-- agents(id, name, team)\n-- tickets(id, agent_id, priority)\nSELECT a.name,\n       (SELECT COUNT(*) FROM tickets t WHERE t.agent_id = a.id) AS ticket_count\nFROM agents a\nWHERE ",
+    "commonMistakes": [
+      "SELECT a.name, (SELECT COUNT(*) FROM tickets t WHERE t.agent_id = a.id) AS ticket_count FROM agents a WHERE a.id NOT IN (SELECT agent_id FROM tickets WHERE priority = 'high') ORDER BY ticket_count DESC, a.name;  -- NOT IN fails when the list has NULL. An unassigned high ticket makes the result empty.",
+      "SELECT a.name, COUNT(t.id) AS ticket_count FROM agents a LEFT JOIN tickets t ON t.agent_id = a.id WHERE t.priority <> 'high' GROUP BY a.id, a.name ORDER BY ticket_count DESC, a.name;  -- WHERE removes only the high rows. Agents with a high ticket and other tickets stay in. Agents with no tickets are lost.",
+      "SELECT a.name, (SELECT COUNT(*) FROM tickets) AS ticket_count FROM agents a WHERE NOT EXISTS (SELECT 1 FROM tickets t WHERE t.agent_id = a.id AND t.priority = 'high') ORDER BY ticket_count DESC, a.name;  -- The count has no link to the outer agent. Every agent gets the same total.",
+      "SELECT a.name, COUNT(t.id) AS ticket_count FROM agents a JOIN tickets t ON t.agent_id = a.id GROUP BY a.id, a.name HAVING SUM(CASE WHEN t.priority = 'high' THEN 1 ELSE 0 END) = 0 ORDER BY ticket_count DESC, a.name;  -- INNER JOIN drops agents who have no tickets. They should show with 0."
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Top students with no failed subject",
+    "statement": "Tables: students(id, name, city) and scores(student_id, subject, marks). First find each student's average marks. Then find the average of those student averages. Return students whose average is above it and who have no mark below 40. Columns: name, avg_marks (rounded to 2 decimals). Sort by avg_marks high to low, then name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Bilal",
+              "Nagpur"
+            ],
+            [
+              3,
+              "Chitra",
+              "Madurai"
+            ],
+            [
+              4,
+              "Dev",
+              "Patna"
+            ],
+            [
+              5,
+              "Esha",
+              "Indore"
+            ],
+            [
+              6,
+              "Farid",
+              "Kanpur"
+            ]
+          ]
+        },
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              90
+            ],
+            [
+              1,
+              "Physics",
+              80
+            ],
+            [
+              2,
+              "Maths",
+              95
+            ],
+            [
+              2,
+              "Physics",
+              30
+            ],
+            [
+              2,
+              "Chemistry",
+              100
+            ],
+            [
+              3,
+              "Maths",
+              60
+            ],
+            [
+              3,
+              "Physics",
+              62
+            ],
+            [
+              4,
+              "Maths",
+              88
+            ],
+            [
+              4,
+              "Chemistry",
+              92
+            ],
+            [
+              5,
+              "Maths",
+              50
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Gita",
+              "Surat"
+            ],
+            [
+              2,
+              "Hari",
+              "Rajkot"
+            ],
+            [
+              3,
+              "Isha",
+              "Bhopal"
+            ],
+            [
+              4,
+              "Jay",
+              "Vapi"
+            ],
+            [
+              5,
+              "Kiran",
+              "Ujjain"
+            ]
+          ]
+        },
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              80
+            ],
+            [
+              1,
+              "Physics",
+              80
+            ],
+            [
+              2,
+              "Maths",
+              80
+            ],
+            [
+              3,
+              "Maths",
+              null
+            ],
+            [
+              3,
+              "Physics",
+              90
+            ],
+            [
+              4,
+              "Maths",
+              40
+            ],
+            [
+              4,
+              "Physics",
+              60
+            ],
+            [
+              5,
+              "Maths",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "students",
+          "columns": [
+            {
+              "name": "id",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Lata",
+              "Salem"
+            ],
+            [
+              2,
+              "Manoj",
+              "Kota"
+            ],
+            [
+              3,
+              "Nita",
+              "Jalna"
+            ],
+            [
+              4,
+              "Om",
+              "Rewa"
+            ],
+            [
+              5,
+              "Pooja",
+              "Satna"
+            ]
+          ]
+        },
+        {
+          "name": "scores",
+          "columns": [
+            {
+              "name": "student_id",
+              "type": "number"
+            },
+            {
+              "name": "subject",
+              "type": "text"
+            },
+            {
+              "name": "marks",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Maths",
+              50
+            ],
+            [
+              1,
+              "Physics",
+              50
+            ],
+            [
+              1,
+              "Chemistry",
+              50
+            ],
+            [
+              1,
+              "Biology",
+              50
+            ],
+            [
+              2,
+              "Maths",
+              70
+            ],
+            [
+              3,
+              "Maths",
+              56
+            ],
+            [
+              4,
+              "Maths",
+              45
+            ],
+            [
+              5,
+              "Maths",
+              100
+            ],
+            [
+              5,
+              "Physics",
+              30
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT s.name, ROUND(a.avg_marks, 2) AS avg_marks FROM students s JOIN (SELECT student_id, AVG(marks) AS avg_marks FROM scores GROUP BY student_id) a ON a.student_id = s.id WHERE a.avg_marks > (SELECT AVG(t.avg_marks) FROM (SELECT student_id, AVG(marks) AS avg_marks FROM scores GROUP BY student_id) t) AND NOT EXISTS (SELECT 1 FROM scores x WHERE x.student_id = s.id AND x.marks < 40) ORDER BY a.avg_marks DESC, s.name;",
+    "probes": [],
+    "starter": "-- students(id, name, city)\n-- scores(student_id, subject, marks)\nSELECT s.name, ROUND(a.avg_marks, 2) AS avg_marks\nFROM students s",
+    "commonMistakes": [
+      "SELECT s.name, ROUND(a.avg_marks, 2) AS avg_marks FROM students s JOIN (SELECT student_id, AVG(marks) AS avg_marks FROM scores GROUP BY student_id) a ON a.student_id = s.id WHERE a.avg_marks > (SELECT AVG(marks) FROM scores) AND NOT EXISTS (SELECT 1 FROM scores x WHERE x.student_id = s.id AND x.marks < 40) ORDER BY a.avg_marks DESC, s.name;",
+      "SELECT s.name, ROUND(a.avg_marks, 2) AS avg_marks FROM students s JOIN (SELECT student_id, AVG(marks) AS avg_marks FROM scores GROUP BY student_id) a ON a.student_id = s.id WHERE a.avg_marks > (SELECT AVG(t.avg_marks) FROM (SELECT student_id, AVG(marks) AS avg_marks FROM scores GROUP BY student_id) t) ORDER BY a.avg_marks DESC, s.name;",
+      "SELECT s.name, ROUND(a.avg_marks, 2) AS avg_marks FROM students s JOIN (SELECT student_id, AVG(marks) AS avg_marks FROM scores WHERE marks >= 40 GROUP BY student_id) a ON a.student_id = s.id WHERE a.avg_marks > (SELECT AVG(t.avg_marks) FROM (SELECT student_id, AVG(marks) AS avg_marks FROM scores WHERE marks >= 40 GROUP BY student_id) t) ORDER BY a.avg_marks DESC, s.name;"
+    ]
+  }
+]

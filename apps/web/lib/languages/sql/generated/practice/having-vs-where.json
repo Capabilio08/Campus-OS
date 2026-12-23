@@ -1,0 +1,974 @@
+[
+  {
+    "kind": "sql",
+    "title": "Busy agents with closed tickets",
+    "statement": "The table tickets lists support tickets. Each ticket has an agent, a status ('closed' or 'open') and the hours spent. Count only tickets with status 'closed'. Return agent, closed_count (number of closed tickets) and total_hours (sum of hours_spent on closed tickets). Keep only agents with at least 2 closed tickets. Sort by agent from A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "closed",
+              3
+            ],
+            [
+              2,
+              "Asha",
+              "closed",
+              2
+            ],
+            [
+              3,
+              "Asha",
+              "open",
+              5
+            ],
+            [
+              4,
+              "Ravi",
+              "closed",
+              4
+            ],
+            [
+              5,
+              "Ravi",
+              "open",
+              1
+            ],
+            [
+              6,
+              "Ravi",
+              "open",
+              2
+            ],
+            [
+              7,
+              "Meena",
+              "closed",
+              1
+            ],
+            [
+              8,
+              "Meena",
+              "closed",
+              2
+            ],
+            [
+              9,
+              "Meena",
+              "closed",
+              6
+            ],
+            [
+              10,
+              "Kiran",
+              "open",
+              3
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Divya",
+              "closed",
+              2
+            ],
+            [
+              2,
+              "Divya",
+              "closed",
+              2
+            ],
+            [
+              3,
+              "Farid",
+              "closed",
+              5
+            ],
+            [
+              4,
+              "Farid",
+              "closed",
+              1
+            ],
+            [
+              5,
+              "Gita",
+              "closed",
+              3
+            ],
+            [
+              6,
+              "Gita",
+              "open",
+              4
+            ],
+            [
+              7,
+              "Gita",
+              "open",
+              2
+            ],
+            [
+              8,
+              "Hari",
+              "open",
+              1
+            ],
+            [
+              9,
+              "Hari",
+              "open",
+              2
+            ],
+            [
+              10,
+              "Divya",
+              "open",
+              6
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Omar",
+              "closed",
+              3
+            ],
+            [
+              2,
+              "Omar",
+              "closed",
+              3
+            ],
+            [
+              3,
+              "Pooja",
+              "closed",
+              2
+            ],
+            [
+              4,
+              "Pooja",
+              "closed",
+              4
+            ],
+            [
+              5,
+              "Qadir",
+              "closed",
+              5
+            ],
+            [
+              6,
+              "Qadir",
+              "open",
+              1
+            ],
+            [
+              7,
+              "Rina",
+              "closed",
+              1
+            ],
+            [
+              8,
+              "Rina",
+              "closed",
+              1
+            ],
+            [
+              9,
+              "Rina",
+              "closed",
+              1
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT agent, COUNT(*) AS closed_count, SUM(hours_spent) AS total_hours FROM tickets WHERE status = 'closed' GROUP BY agent HAVING COUNT(*) >= 2 ORDER BY agent;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, agent, status, hours_spent)\nSELECT agent, COUNT(*) AS closed_count, SUM(hours_spent) AS total_hours\nFROM tickets\n",
+    "commonMistakes": [
+      "SELECT agent, COUNT(*) AS closed_count, SUM(hours_spent) AS total_hours FROM tickets GROUP BY agent HAVING COUNT(*) >= 2 ORDER BY agent;",
+      "SELECT agent, COUNT(*) AS closed_count, SUM(hours_spent) AS total_hours FROM tickets WHERE status = 'closed' GROUP BY agent ORDER BY agent;",
+      "SELECT agent, COUNT(*) AS closed_count, SUM(hours_spent) AS total_hours FROM tickets WHERE status = 'closed' GROUP BY agent HAVING COUNT(*) > 2 ORDER BY agent;",
+      "SELECT agent, COUNT(*) AS closed_count, SUM(hours_spent) AS total_hours FROM tickets WHERE status = 'closed' GROUP BY agent HAVING COUNT(*) >= 2 ORDER BY total_hours DESC;"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Busy closed-ticket groups by team and priority",
+    "statement": "Table tickets holds support tickets. Use only tickets with status 'closed'. For each team and priority, return team, priority, ticket_count (number of tickets) and total_hours (sum of hours_spent, with NULL counted as 0). Keep only groups with at least 2 tickets and total_hours of at least 6. Sort by total_hours highest first, then team, then priority.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "network",
+              "high",
+              "closed",
+              4
+            ],
+            [
+              2,
+              "network",
+              "high",
+              "closed",
+              3
+            ],
+            [
+              3,
+              "network",
+              "high",
+              "open",
+              5
+            ],
+            [
+              4,
+              "network",
+              "low",
+              "closed",
+              2
+            ],
+            [
+              5,
+              "billing",
+              "high",
+              "closed",
+              6
+            ],
+            [
+              6,
+              "billing",
+              "high",
+              "closed",
+              null
+            ],
+            [
+              7,
+              "billing",
+              "high",
+              "closed",
+              1
+            ],
+            [
+              8,
+              "billing",
+              "low",
+              "closed",
+              null
+            ],
+            [
+              9,
+              "billing",
+              "low",
+              "closed",
+              2
+            ],
+            [
+              10,
+              "network",
+              "high",
+              "closed",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "support",
+              "high",
+              "closed",
+              8
+            ],
+            [
+              2,
+              "support",
+              "high",
+              "closed",
+              null
+            ],
+            [
+              3,
+              "support",
+              "low",
+              "closed",
+              3
+            ],
+            [
+              4,
+              "support",
+              "low",
+              "closed",
+              3
+            ],
+            [
+              5,
+              "support",
+              "low",
+              "closed",
+              1
+            ],
+            [
+              6,
+              "network",
+              "high",
+              "closed",
+              9
+            ],
+            [
+              7,
+              "network",
+              "low",
+              "open",
+              4
+            ],
+            [
+              8,
+              "network",
+              "low",
+              "open",
+              5
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "team",
+              "type": "text"
+            },
+            {
+              "name": "priority",
+              "type": "text"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours_spent",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "billing",
+              "low",
+              "closed",
+              null
+            ],
+            [
+              2,
+              "billing",
+              "low",
+              "closed",
+              null
+            ],
+            [
+              3,
+              "network",
+              "high",
+              "closed",
+              3
+            ],
+            [
+              4,
+              "network",
+              "high",
+              "closed",
+              3
+            ],
+            [
+              5,
+              "network",
+              "high",
+              "open",
+              2
+            ],
+            [
+              6,
+              "billing",
+              "high",
+              "closed",
+              6
+            ],
+            [
+              7,
+              "billing",
+              "high",
+              "closed",
+              0
+            ],
+            [
+              8,
+              "network",
+              "low",
+              "closed",
+              5
+            ],
+            [
+              9,
+              "network",
+              "low",
+              "closed",
+              1
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT team, priority, COUNT(*) AS ticket_count, SUM(COALESCE(hours_spent, 0)) AS total_hours FROM tickets WHERE status = 'closed' GROUP BY team, priority HAVING COUNT(*) >= 2 AND SUM(COALESCE(hours_spent, 0)) >= 6 ORDER BY total_hours DESC, team, priority;",
+    "probes": [],
+    "starter": "-- tickets(ticket_id, team, priority, status, hours_spent)\nSELECT team, priority, COUNT(*) AS ticket_count\nFROM tickets",
+    "commonMistakes": [
+      "SELECT team, priority, COUNT(*) AS ticket_count, SUM(COALESCE(hours_spent, 0)) AS total_hours FROM tickets GROUP BY team, priority HAVING COUNT(*) >= 2 AND SUM(COALESCE(hours_spent, 0)) >= 6 ORDER BY total_hours DESC, team, priority;  -- forgot WHERE status = 'closed', so open tickets are counted too",
+      "SELECT team, priority, COUNT(hours_spent) AS ticket_count, SUM(COALESCE(hours_spent, 0)) AS total_hours FROM tickets WHERE status = 'closed' GROUP BY team, priority HAVING COUNT(hours_spent) >= 2 AND SUM(COALESCE(hours_spent, 0)) >= 6 ORDER BY total_hours DESC, team, priority;  -- COUNT(column) skips NULL, so tickets with no hours are not counted",
+      "SELECT team, priority, COUNT(*) AS ticket_count, SUM(COALESCE(hours_spent, 0)) AS total_hours FROM tickets WHERE status = 'closed' GROUP BY team, priority HAVING COUNT(*) >= 2 ORDER BY total_hours DESC, team, priority;  -- forgot the total_hours condition in HAVING",
+      "SELECT team, priority, COUNT(*) AS ticket_count, SUM(hours_spent) AS total_hours FROM tickets WHERE status = 'closed' AND hours_spent IS NOT NULL GROUP BY team, priority HAVING COUNT(*) >= 2 AND SUM(hours_spent) >= 6 ORDER BY total_hours DESC, team, priority;  -- WHERE removes tickets with NULL hours, so they are not counted as tickets"
+    ]
+  },
+  {
+    "kind": "sql",
+    "title": "Reliable support agents",
+    "statement": "Tables: agents(agent_id, agent_name, city) and tickets(ticket_id, agent_id, status, hours). Hours is empty for open tickets. Look only at closed tickets. Keep an agent only if they closed at least 2 tickets and none took more than 48 hours. Return agent_name, closed_count, total_hours. Sort by total_hours high to low, then agent_name A to Z.",
+    "mode": "query",
+    "datasets": [
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "Pune"
+            ],
+            [
+              2,
+              "Ravi",
+              "Delhi"
+            ],
+            [
+              3,
+              "Meena",
+              "Chennai"
+            ],
+            [
+              4,
+              "Kiran",
+              "Jaipur"
+            ],
+            [
+              5,
+              "Lata",
+              "Nagpur"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "closed",
+              10
+            ],
+            [
+              2,
+              1,
+              "closed",
+              30
+            ],
+            [
+              3,
+              1,
+              "open",
+              null
+            ],
+            [
+              4,
+              2,
+              "closed",
+              20
+            ],
+            [
+              5,
+              2,
+              "closed",
+              60
+            ],
+            [
+              6,
+              2,
+              "closed",
+              12
+            ],
+            [
+              7,
+              3,
+              "closed",
+              48
+            ],
+            [
+              8,
+              3,
+              "closed",
+              5
+            ],
+            [
+              9,
+              3,
+              "closed",
+              8
+            ],
+            [
+              10,
+              4,
+              "open",
+              null
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Ravi",
+              "Delhi"
+            ],
+            [
+              2,
+              "Ravi",
+              "Mumbai"
+            ],
+            [
+              3,
+              "Neha",
+              "Pune"
+            ],
+            [
+              4,
+              "Omar",
+              "Surat"
+            ],
+            [
+              5,
+              "Tina",
+              "Patna"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "closed",
+              20
+            ],
+            [
+              2,
+              2,
+              "closed",
+              25
+            ],
+            [
+              3,
+              3,
+              "closed",
+              40
+            ],
+            [
+              4,
+              3,
+              "closed",
+              40
+            ],
+            [
+              5,
+              3,
+              "closed",
+              10
+            ],
+            [
+              6,
+              4,
+              "closed",
+              15
+            ],
+            [
+              7,
+              4,
+              "open",
+              null
+            ],
+            [
+              8,
+              4,
+              "open",
+              null
+            ],
+            [
+              9,
+              5,
+              "closed",
+              70
+            ],
+            [
+              10,
+              5,
+              "closed",
+              3
+            ],
+            [
+              11,
+              2,
+              "open",
+              null
+            ],
+            [
+              12,
+              4,
+              "closed",
+              12
+            ]
+          ]
+        }
+      ],
+      [
+        {
+          "name": "agents",
+          "columns": [
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_name",
+              "type": "text"
+            },
+            {
+              "name": "city",
+              "type": "text"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              "Zoya",
+              "Pune"
+            ],
+            [
+              2,
+              "Arjun",
+              "Delhi"
+            ],
+            [
+              3,
+              "Bhumi",
+              "Goa"
+            ],
+            [
+              4,
+              "Dev",
+              "Kochi"
+            ],
+            [
+              5,
+              "Esha",
+              "Kolkata"
+            ]
+          ]
+        },
+        {
+          "name": "tickets",
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "number"
+            },
+            {
+              "name": "agent_id",
+              "type": "number"
+            },
+            {
+              "name": "status",
+              "type": "text"
+            },
+            {
+              "name": "hours",
+              "type": "number"
+            }
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              "closed",
+              24
+            ],
+            [
+              2,
+              1,
+              "closed",
+              24
+            ],
+            [
+              3,
+              2,
+              "closed",
+              24
+            ],
+            [
+              4,
+              2,
+              "closed",
+              24
+            ],
+            [
+              5,
+              3,
+              "closed",
+              48
+            ],
+            [
+              6,
+              3,
+              "closed",
+              49
+            ],
+            [
+              7,
+              4,
+              "closed",
+              1
+            ],
+            [
+              8,
+              4,
+              "open",
+              null
+            ],
+            [
+              9,
+              4,
+              "open",
+              null
+            ]
+          ]
+        }
+      ]
+    ],
+    "ordered": true,
+    "reference": "SELECT a.agent_name, COUNT(*) AS closed_count, SUM(t.hours) AS total_hours\nFROM agents a\nJOIN tickets t ON t.agent_id = a.agent_id\nWHERE t.status = 'closed'\nGROUP BY a.agent_id, a.agent_name\nHAVING COUNT(*) >= 2 AND MAX(t.hours) <= 48\nORDER BY total_hours DESC, a.agent_name;",
+    "probes": [],
+    "starter": "-- agents(agent_id, agent_name, city)\n-- tickets(ticket_id, agent_id, status, hours)\nSELECT a.agent_name\nFROM agents a\nJOIN tickets t ON t.agent_id = a.agent_id",
+    "commonMistakes": [
+      "SELECT a.agent_name, COUNT(*) AS closed_count, SUM(t.hours) AS total_hours FROM agents a JOIN tickets t ON t.agent_id = a.agent_id WHERE t.status = 'closed' AND t.hours <= 48 GROUP BY a.agent_id, a.agent_name HAVING COUNT(*) >= 2 ORDER BY total_hours DESC, a.agent_name;  -- WHERE removes the slow ticket only. The agent should be removed completely. Use HAVING MAX(hours) <= 48.",
+      "SELECT a.agent_name, COUNT(*) AS closed_count, SUM(t.hours) AS total_hours FROM agents a JOIN tickets t ON t.agent_id = a.agent_id GROUP BY a.agent_id, a.agent_name HAVING COUNT(*) >= 2 AND MAX(t.hours) <= 48 ORDER BY total_hours DESC, a.agent_name;  -- No WHERE on status. Open tickets are counted as closed ones.",
+      "SELECT a.agent_name, COUNT(*) AS closed_count, SUM(t.hours) AS total_hours FROM agents a JOIN tickets t ON t.agent_id = a.agent_id WHERE t.status = 'closed' GROUP BY a.agent_name HAVING COUNT(*) >= 2 AND MAX(t.hours) <= 48 ORDER BY total_hours DESC, a.agent_name;  -- Grouping by name only joins two different agents who share a name.",
+      "SELECT a.agent_name, COUNT(*) AS closed_count, SUM(t.hours) AS total_hours FROM agents a JOIN tickets t ON t.agent_id = a.agent_id WHERE t.status = 'closed' GROUP BY a.agent_id, a.agent_name HAVING COUNT(*) >= 2 AND MAX(t.hours) < 48 ORDER BY total_hours DESC, a.agent_name;  -- 'More than 48' means 48 itself is allowed. Use <= 48."
+    ]
+  }
+]
