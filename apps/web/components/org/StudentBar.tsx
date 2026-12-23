@@ -11,7 +11,7 @@ const LINKS = [
 /** Shown on a college's public page to a signed-in student, so opening it from Pulse never strands them outside the app. */
 export function StudentBar() {
   return (
-    <nav aria-label="Capabilio" className="sticky top-0 z-30 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-app-border bg-[#fff]/90 px-4 py-2.5 backdrop-blur">
+    <nav aria-label="Campus OS" className="sticky top-0 z-30 flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-app-border bg-[#fff]/90 px-4 py-2.5 backdrop-blur">
       <Link href="/pulse" className="o-btn-ghost !h-9 !px-3">
         <ArrowLeft size={14} aria-hidden="true" /> Back to Pulse
       </Link>

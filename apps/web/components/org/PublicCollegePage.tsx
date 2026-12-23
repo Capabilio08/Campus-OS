@@ -77,7 +77,7 @@ export function PublicCollegePage({ org, posts, tab, signedIn }: { org: PublicOr
             <h1 className="flex flex-wrap items-center gap-x-2 text-[26px] font-extrabold leading-tight tracking-[-0.02em] text-app-charcoal sm:text-[32px]">
               {org.name}
               {org.verified && (
-                <span title="Reviewed and approved by the Capabilio team" className="inline-flex items-center gap-1 rounded-full bg-app-success-container px-2 py-0.5 text-[11px] font-bold tracking-normal text-app-success">
+                <span title="Reviewed and approved by the Campus OS team" className="inline-flex items-center gap-1 rounded-full bg-app-success-container px-2 py-0.5 text-[11px] font-bold tracking-normal text-app-success">
                   <BadgeCheck size={13} aria-hidden="true" /> Verified
                 </span>
               )}
