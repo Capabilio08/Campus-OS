@@ -1,12 +1,14 @@
 /* eslint-disable @next/next/no-img-element -- /_next/image is not served on this host, so pictures are plain <img> */
 import Link from "next/link";
-import { ArrowRight, Building2, CalendarDays, Globe, Mail, MapPin, Phone, Search, Users } from "lucide-react";
+import { ArrowRight, Building2, CalendarDays, Globe, LayoutDashboard, Mail, MapPin, Phone, Search, ShieldCheck, Users } from "lucide-react";
 import { campusFonts } from "@/components/campus/font";
 import { KIND_META, POST_KINDS, compact, dateParts, excerpt, type PostKind } from "@/lib/campus/public-page";
 import { PAGE_SIZE, mediaUrl, type PublicCollege, type PublicPost } from "@/lib/campus/public-db";
 import { FollowButton } from "./ActionButtons";
+import { DraftsPanel, EditPageDialog, EditPageTrigger, StartPost } from "./AdminTools";
 import { PostCard, initialsOf } from "./PostCard";
 import "./public-page.css";
+import "@/components/campus/glass.css";
 
 export type TabId = "home" | "about" | "events" | "photos";
 export const TABS: { id: TabId; label: string }[] = [
@@ -18,7 +20,7 @@ export const TABS: { id: TabId; label: string }[] = [
 export const isTab = (v: unknown): v is TabId => TABS.some((t) => t.id === v);
 
 /** The slim bar and footer around every public page. */
-export function PublicFrame({ college, signedIn, q, children }: { college: PublicCollege; signedIn: boolean; q?: string; children: React.ReactNode }) {
+export function PublicFrame({ college, signedIn, admin = false, q, children }: { college: PublicCollege; signedIn: boolean; admin?: boolean; q?: string; children: React.ReactNode }) {
   return (
     <div className={`pp ${campusFonts}`}>
       <header className="pp-top">
@@ -27,10 +29,17 @@ export function PublicFrame({ college, signedIn, q, children }: { college: Publi
             <svg viewBox="0 0 64 64" aria-hidden><rect width="64" height="64" rx="15" fill="#0c1020" /><text x="14" y="46" fontFamily="Georgia,serif" fontSize="44" fontWeight="700" fill="#fff">C</text><path d="M30 8 C32 26 42 34 58 32.5" fill="none" stroke="#ff5701" strokeWidth="3" strokeLinecap="round" /><circle cx="52" cy="54" r="3.6" fill="#ff5701" /></svg>
             Campus OS
           </Link>
+          {admin && <span className="pp-adminchip"><ShieldCheck size={13} aria-hidden /> Admin view</span>}
           <form className="pp-search" action={`/college/${college.slug}`} role="search">
             <Search size={15} aria-hidden style={{ color: "#8a8fa3" }} />
             <input name="q" defaultValue={q ?? ""} placeholder="Search this page" aria-label="Search this page" maxLength={80} />
           </form>
+          {admin && (
+            <div className="cos-glass" role="toolbar" aria-label="Admin tools">
+              <Link href="/org/campus" className="cos-glass-btn" data-tip="Back to workspace" aria-label="Back to workspace"><LayoutDashboard size={17} aria-hidden /></Link>
+              <EditPageTrigger variant="bar" />
+            </div>
+          )}
           {!signedIn && <Link href="/login" className="pp-signin">Sign in</Link>}
         </div>
       </header>
@@ -53,6 +62,8 @@ export interface ViewProps {
   college: PublicCollege;
   tab: TabId;
   signedIn: boolean;
+  admin: boolean;
+  drafts: PublicPost[];
   followers: number;
   following: boolean;
   programmes: string[];
@@ -73,7 +84,7 @@ function EventRow({ e, slug }: { e: PublicPost; slug: string }) {
 }
 
 export function CollegePublicView(v: ViewProps) {
-  const { college, tab, signedIn, followers, following, programmes, upcoming, past, photos, feed } = v;
+  const { college, tab, signedIn, admin, drafts, followers, following, programmes, upcoming, past, photos, feed } = v;
   const place = [college.city, college.state].filter(Boolean).join(", ");
   const base = `/college/${college.slug}`;
   const pages = Math.max(1, Math.ceil(feed.total / PAGE_SIZE));
@@ -95,10 +106,10 @@ export function CollegePublicView(v: ViewProps) {
   );
 
   return (
-    <PublicFrame college={college} signedIn={signedIn} q={feed.q}>
+    <PublicFrame college={college} signedIn={signedIn} admin={admin} q={feed.q}>
       <div className="pp-wrap">
         <section className="pp-profile">
-          <div className={`pp-cover${college.coverPath ? " has-img" : ""}`}>{college.coverPath && <img src={mediaUrl(college.coverPath)} alt="" />}</div>
+          <div className={`pp-cover${college.coverPath ? " has-img" : ""}`}>{college.coverPath && <img src={mediaUrl(college.coverPath)} alt="" />}{admin && <div className="pp-cover-tools"><EditPageTrigger variant="cover" /></div>}</div>
           <div className="pp-head">
             <div className="pp-logo">{college.logoPath ? <img src={mediaUrl(college.logoPath)} alt={`${college.name} logo`} /> : <b>{initialsOf(college.name)}</b>}</div>
             <div className="pp-id">
@@ -126,6 +137,8 @@ export function CollegePublicView(v: ViewProps) {
         {tab === "home" && (
           <div className="pp-grid">
             <main>
+              {admin && <StartPost name={college.name} logoUrl={college.logoPath ? mediaUrl(college.logoPath) : null} initials={initialsOf(college.name)} />}
+              {admin && <DraftsPanel drafts={drafts} />}
               <nav className="pp-kinds" aria-label="Filter posts">
                 <Link href={feedHref(college.slug, { q: feed.q })} className="pp-kindchip" aria-current={!feed.kind}>All posts · {all}</Link>
                 {POST_KINDS.filter((k) => (feed.counts[k] ?? 0) > 0 || feed.kind === k).map((k) => (
@@ -136,7 +149,7 @@ export function CollegePublicView(v: ViewProps) {
               {feed.rows.length === 0 ? (
                 <div className="pp-empty"><b>{feed.q || feed.kind ? "Nothing matches" : "No posts yet"}</b>{feed.q || feed.kind ? "Try another word or choose All posts." : "This college has not posted anything yet. Follow the page to see its updates here."}</div>
               ) : (
-                <div className="pp-feed">{feed.rows.map((p) => <PostCard key={p.id} post={p} college={college} signedIn={signedIn} />)}</div>
+                <div className="pp-feed">{feed.rows.map((p) => <PostCard key={p.id} post={p} college={college} signedIn={signedIn} admin={admin} />)}</div>
               )}
               {pages > 1 && (
                 <div className="pp-pager">
@@ -199,6 +212,7 @@ export function CollegePublicView(v: ViewProps) {
           </div>
         )}
       </div>
+      {admin && <EditPageDialog college={college} />}
     </PublicFrame>
   );
 }

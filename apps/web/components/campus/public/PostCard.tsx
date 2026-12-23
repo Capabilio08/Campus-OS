@@ -4,6 +4,7 @@ import { CalendarClock, MessageSquareText, Paperclip, Pin } from "lucide-react";
 import { KIND_META, dateParts, timeAgo } from "@/lib/campus/public-page";
 import { mediaUrl, type PublicCollege, type PublicPost } from "@/lib/campus/public-db";
 import { LikeButton } from "./ActionButtons";
+import { PostAdminMenu } from "./AdminTools";
 
 export const initialsOf = (name: string): string => name.split(/[^A-Za-z]+/).filter((w) => w.length > 2).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "C";
 
@@ -28,7 +29,7 @@ export function Photos({ images, href }: { images: string[]; href: string }) {
   );
 }
 
-export function PostCard({ post, college, signedIn }: { post: PublicPost; college: PublicCollege; signedIn: boolean }) {
+export function PostCard({ post, college, signedIn, admin = false }: { post: PublicPost; college: PublicCollege; signedIn: boolean; admin?: boolean }) {
   const k = KIND_META[post.kind];
   const href = `/college/${college.slug}/p/${post.id}`;
   const ev = post.kind === "event" && post.eventOn ? dateParts(post.eventOn) : null;
@@ -40,6 +41,7 @@ export function PostCard({ post, college, signedIn }: { post: PublicPost; colleg
         <Avatar college={college} />
         <div className="pp-who"><strong>{college.name}</strong><small>{timeAgo(post.publishedAt)}</small></div>
         <span className="pp-kind" style={{ background: k.soft, color: k.color }}>{k.label}</span>
+        {admin && <PostAdminMenu postId={post.id} pinned={post.pinned} status={post.status} />}
       </div>
       <h3><Link href={href}>{post.title}</Link></h3>
       <p className="pp-text">{post.body}</p>

@@ -4,7 +4,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { FileText, ImagePlus, Send, X } from "lucide-react";
-import { Field, FormMessage, SubmitButton } from "./Form";
+import { Field, FormMessage } from "./Form";
 import { createPostAction, savePageAction } from "@/app/org/campus/public/actions";
 import { KIND_META, MAX_IMAGES, POST_KINDS, type PostKind } from "@/lib/campus/public-page";
 import { mediaUrl as publicUrl } from "@/lib/campus/public-media";
@@ -16,9 +16,9 @@ const input = "h-11 w-full rounded-xl border border-[#e0ddd2] bg-[#fff] px-3.5 f
 const area = "w-full rounded-xl border border-[#e0ddd2] bg-[#fff] px-3.5 py-3 font-lp-body text-[14px] leading-relaxed text-[#0c1020] outline-none focus:border-[#4361ee]";
 const none: FormState = {};
 
-export function PostComposer() {
+export function PostComposer({ onPosted, initialKind = "update" }: { onPosted?: () => void; initialKind?: PostKind }) {
   const [state, action, pending] = useActionState(createPostAction, none);
-  const [kind, setKind] = useState<PostKind>("update");
+  const [kind, setKind] = useState<PostKind>(initialKind);
   const [previews, setPreviews] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const form = useRef<HTMLFormElement>(null);
@@ -26,8 +26,11 @@ export function PostComposer() {
 
   // After a successful post the form is cleared, and the old previews are released.
   useEffect(() => {
-    if (state.ok) form.current?.reset();
-  }, [state]);
+    if (state.ok) {
+      form.current?.reset();
+      onPosted?.();
+    }
+  }, [state, onPosted]);
   useEffect(() => () => previews.forEach((u) => URL.revokeObjectURL(u)), [previews]);
   const [prevState, setPrevState] = useState(state);
   if (prevState !== state) {
@@ -94,8 +97,8 @@ export function PostComposer() {
 
       <FormMessage state={state} />
       <div className="flex flex-wrap gap-3">
-        <button type="submit" name="intent" value="publish" disabled={pending || busy} className="o-btn inline-flex items-center gap-2"><Send size={15} aria-hidden />{pending ? "Posting…" : "Post to the page"}</button>
-        <button type="submit" name="intent" value="draft" disabled={pending || busy} className="rounded-full border border-[#e0ddd2] bg-[#fff] px-5 py-2.5 font-lp-body text-[13.5px] font-bold text-[#0c1020] disabled:opacity-60">Save as draft</button>
+        <button type="submit" name="intent" value="publish" disabled={pending || busy} className="pp-btn primary"><Send size={15} aria-hidden />{pending ? "Posting…" : "Post to the page"}</button>
+        <button type="submit" name="intent" value="draft" disabled={pending || busy} className="pp-btn">Save as draft</button>
       </div>
     </form>
   );
@@ -142,7 +145,7 @@ export function PageSettingsForm({ college }: { college: PublicCollege }) {
       <Field label="Address"><input name="address" defaultValue={college.address ?? ""} maxLength={200} className={input} /></Field>
       <Field label="Contact email"><input name="email" type="email" defaultValue={college.email ?? ""} maxLength={120} className={input} /></Field>
       <Field label="Contact phone"><input name="phone" defaultValue={college.phone ?? ""} maxLength={40} className={input} /></Field>
-      <div className="flex flex-col gap-3 sm:col-span-2"><FormMessage state={state} /><div><SubmitButton pending={pending}>Save page details</SubmitButton></div></div>
+      <div className="flex flex-col gap-3 sm:col-span-2"><FormMessage state={state} /><div><button type="submit" disabled={pending} className="pp-btn primary">{pending ? "Saving…" : "Save page details"}</button></div></div>
     </form>
   );
 }

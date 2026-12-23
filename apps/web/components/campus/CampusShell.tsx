@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowUpRight,
@@ -12,7 +12,6 @@ import {
   LayoutGrid,
   PanelsTopLeft,
   Menu,
-  School,
   Settings,
   Upload,
   X,
@@ -20,6 +19,7 @@ import {
 } from "lucide-react";
 import clsx from "clsx";
 import "@/components/campus/campus.css";
+import "@/components/campus/glass.css";
 import { campusFonts } from "@/components/campus/font";
 import type { OrgNavGroup } from "@/lib/org/nav";
 import { CAMPUS_NAV } from "@/lib/campus/modules";
@@ -73,6 +73,12 @@ function initialsOf(name: string): string {
   );
 }
 
+/** Shown inside a Link: while the next page is loading the button pulses, so a click is never silent. */
+function LinkPending() {
+  const { pending } = useLinkStatus();
+  return <span aria-hidden data-pending={pending} className="pointer-events-none absolute inset-0" />;
+}
+
 function TopAction({
   href,
   label,
@@ -86,15 +92,19 @@ function TopAction({
   badge?: ReactNode;
   children: ReactNode;
 }) {
+  const pathname = usePathname();
+  const current = !external && (pathname === href || pathname.startsWith(`${href}/`));
   return (
     <Link
       href={href}
-      title={label}
+      data-tip={label}
       aria-label={label}
+      aria-current={current ? "page" : undefined}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="relative grid h-9 w-9 shrink-0 place-items-center rounded-[10px] text-[var(--m-muted)] transition-colors hover:bg-[#fff] hover:text-[var(--m-ink)] hover:shadow-[0_1px_2px_rgba(13,27,30,0.06)] active:scale-[0.96]"
+      className="cos-glass-btn"
     >
       {children}
+      {!external && <LinkPending />}
       {badge}
     </Link>
   );
@@ -310,15 +320,12 @@ export function CampusShell({
           <div className="ml-auto flex items-center gap-2 sm:gap-2.5">
             <OrgHeaderSearch />
 
-            <div className="flex items-center gap-0.5 rounded-[12px] border border-[var(--m-rule)] bg-[#fff]/75 p-0.5">
+            <div className="cos-glass">
               {publicHref && (
-                <TopAction href={publicHref} label="Public page" external>
+                <TopAction href={publicHref} label="Public page">
                   <Eye size={17} strokeWidth={1.9} />
                 </TopAction>
               )}
-              <TopAction href="/org/campus/public" label="Manage public page">
-                <School size={17} strokeWidth={1.9} />
-              </TopAction>
               <TopAction
                 href="/org/notifications"
                 label="Notifications"
@@ -329,7 +336,7 @@ export function CampusShell({
               <TopAction href="/org/settings" label="Settings">
                 <Settings size={17} strokeWidth={1.9} />
               </TopAction>
-              <span aria-hidden className="mx-1 h-5 w-px bg-[var(--m-rule)]" />
+              <span aria-hidden className="cos-glass-sep" />
               <OrgAccountMenu
                 approved={approved}
                 institutionName={institutionName}
