@@ -35,7 +35,7 @@ const CAMPUS_ICONS: Record<string, LucideIcon> = {
 };
 
 const SECTION_GROUPS: { label: string; hrefs: string[] }[] = [
-  { label: "Workspace", hrefs: ["/org/campus", "/org/campus/import"] },
+  { label: "Workspace", hrefs: ["/org/campus", "/org/campus/import", "/org/campus/public"] },
   { label: "People", hrefs: ["/org/campus/admissions", "/org/campus/students", "/org/campus/people", "/org/campus/faculty", "/org/campus/alumni"] },
   { label: "Academics", hrefs: ["/org/campus/academics", "/org/campus/attendance", "/org/campus/results", "/org/campus/obe", "/org/campus/placements", "/org/campus/research"] },
   { label: "Operations", hrefs: ["/org/campus/finance", "/org/campus/inventory", "/org/campus/front-desk", "/org/campus/transport", "/org/campus/hostel", "/org/campus/library"] },
@@ -316,7 +316,7 @@ export function CampusShell({
                   <Eye size={17} strokeWidth={1.9} />
                 </TopAction>
               )}
-              <TopAction href="/org/college" label="College page">
+              <TopAction href="/org/campus/public" label="Manage public page">
                 <School size={17} strokeWidth={1.9} />
               </TopAction>
               <TopAction

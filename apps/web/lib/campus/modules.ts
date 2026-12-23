@@ -1,4 +1,4 @@
-import { MessagesSquare, Award, BedDouble, Bell, Boxes, FlaskConical, Plug, Scale, Trophy, BookOpen, Briefcase, Bus, CalendarCheck, ClipboardList, GraduationCap, IdCard, Landmark, Library, School, UserPlus, Users, type LucideIcon } from "lucide-react";
+import { Megaphone, MessagesSquare, Award, BedDouble, Bell, Boxes, FlaskConical, Plug, Scale, Trophy, BookOpen, Briefcase, Bus, CalendarCheck, ClipboardList, GraduationCap, IdCard, Landmark, Library, School, UserPlus, Users, type LucideIcon } from "lucide-react";
 
 // Campus OS modules, read from the ERP schemas in the same database. Every SQL takes $1 = college id.
 // A module's views are its pages (the sidebar). Read-only for now: writes arrive module by module.
@@ -324,6 +324,7 @@ export const CAMPUS_NAV: { label: string; href: string; icon: LucideIcon }[] = [
   { label: "Home", href: "/org/campus", icon: School },
   ...CAMPUS_MODULES.filter((m) => !m.planned && m.key !== "library" && m.key !== "hostel" && m.key !== "transport").map((m) => ({ label: m.label, href: `/org/campus/${m.key}`, icon: m.icon })),
   ...CAMPUS_MODULES.filter((m) => ["transport", "hostel", "library"].includes(m.key)).map((m) => ({ label: m.label, href: `/org/campus/${m.key}`, icon: m.icon })),
+  { label: "Public page", href: "/org/campus/public", icon: Megaphone },
 ];
 
 export const moduleByKey = (k: string) => CAMPUS_MODULES.find((m) => m.key === k);
